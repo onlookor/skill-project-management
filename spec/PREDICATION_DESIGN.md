@@ -277,4 +277,4 @@ P0/P1 不引入新依赖；P2 只用标准库；P3 不参与运行期判定。
 | D8 | human“不产生 verdict” vs `cannot_evaluate/pending_human` | **实现** | §2.3 约束 | 四值封闭集不允许空 verdict；`cannot_evaluate` 明示机器不可判，不冒充人类结论 |
 | D9 | `G-D2#2` 依据 `assumptions[].status` vs 两个实际载体 | **实现 + 设计改写** | §6 表、§2.3 示例 | schema 无 `assumptions[]`；实际载体是 `changes[].assumption.status` 与 `assertions[].assumption.status` |
 | D10 | 样例/覆盖/规则数 68/90/8 vs 69/91/15 | **实现** | §1、§3.5、§9 | 新增 A.1.12-4 与规则 9–15 后的实际数量 |
-| D11 | `AGENTS.md` 两处写“68 条样例” vs 实现 69 条 | **实现**（69） | `AGENTS.md` §3.6.8、§4 目录树 | A.1 增补后计数未同步；该两处是操作指令与索引注释，必须写实际数 |
+| D11 | `AGENTS.md` 两处、`PREDICATION_PLAN.md` P2-4 写“68 条/68 个样例” vs 实现 69 条；P2-4 用 `reason_code` vs 实现字段 `reason` | **实现**（69；`reason`） | `AGENTS.md` §3.6.8、§4 目录树；`PREDICATION_PLAN.md` P2-4 | A.1 增补与 finding 字段定稿后计数/字段名未同步；P2-4 的“三重一致”必须比实际字段名，否则差分脚本会永远对不上 |

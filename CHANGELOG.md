@@ -2068,3 +2068,20 @@
 - **未做**：未改任何 schema、配置实例或检查器；未触碰 `validation/d6/**`；未 push。
 - **关联 ADR**：ADR-0022（accepted）
 - **状态**：生效（仅文档与计划对齐；P1 仍待三条裁定）
+
+---
+
+### 批次 0120 — 2026-11-18 — R1/R3/R4 裁定落稿，P1 迁移影响盘点
+
+- **涉及文件**：
+  - 修改：`spec/PREDICATION_RULINGS.md`（裁定结果入表、R1/R3/R4 定稿、R5 标记已定）、`spec/PREDICATION_PLAN.md`（§3.1 决策状态、§3.2 迁移影响盘点、§3.3 验收判据对齐 strict/lenient、§3.4 钉扎范围、P2-4 计数与字段名）、`spec/PREDICATION_DESIGN.md`（D11 扩到计划 P2-4 的 68/`reason_code` 残留）、`knowledge/glossary-usage.json`、`CHANGELOG.md`
+- **变更摘要**：
+  - R1 定稿：不允许跨币种汇总，跨币种一律 `cannot_evaluate`，不引入汇率；`currency` 进契约，`CFG-16` 五币种、`CFG-09` 共用。
+  - R3 定稿：允许项目扩展类别、空表起步；`CFG-18` 每条扩展必须带归并理由，缺理由按 `config_invalid`（2）。
+  - R4 定稿：默认 `strict`，缺 `wbs_node_ids`/`lag` 入口拒绝（2）；`lenient` 判 `cannot_evaluate`（3）。
+  - 迁移影响（只读盘点）：strict 影响 2 个依赖图负例（SYN-DEP-NOWBS、UC no-lag），码 3→2，关联 D6-SYN-03、D6-PUB-08；R1 影响 4 个 EVM 与 6 个 status 实例，关联 8 道 D6 题；R3/R2 无迁移。清单写入计划 §3.2。
+  - 修正计划 P2-4 残留的“68 个样例”与 `reason_code`，并在设计 §11 D11 登记。
+- **实测**：`check_anchors.py` 无 `E-LINE-LOCATOR`（仅剩 7 条 `validation/d6` 目标缺失）；`check_three_table.py` rc=0；`check_glossary_usage.py` 重算后 rc=0；`check_state.py` rc=0。
+- **未做**：未改任何 schema、配置实例或检查器；未落受钉改动；未触碰 `validation/d6/**`；未 push。
+- **关联 ADR**：ADR-0022（accepted）；R1/R3/R4 的配置落点待 P1 时建 ADR。
+- **状态**：生效（P1 可开工；受钉落盘仍待 T-184）

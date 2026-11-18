@@ -93,29 +93,46 @@
 
 ### 3.1 工作分解
 
-P1 的四个字段方向按“契约定形状、配置定取值域与阈值、运行时定退化”分层，见 `spec/PREDICATION_RULINGS.md`；裁定前只做只读盘点与草稿，不落受钉 schema。
+P1 的四个字段方向按“契约定形状、配置定取值域与阈值、运行时定退化”分层，见 `spec/PREDICATION_RULINGS.md`。R1/R3/R4 已于 2026-11-18 裁定，P1 可开工；受钉落盘仍由 T-184 阻塞，实现与只读盘点先行。
 
 | 编号 | 缺口 | 工作 | 输入 token | 输出 token | 墙钟 | 依赖 |
 |---|---|---|---|---|---|---|
-| P1-1 | G-023 | `currency` 进预算/挣值/状态金额工件的契约；允许币种集合进 `CFG-16`（与 `CFG-09` 共用，默认 5 币种）；缺/越界由运行时退化。跨币种汇总按 R1 裁定 | 90–160k | 8–15k | 0.5–1 h | P0 + R1 裁定 |
+| P1-1 | G-023 | `currency` 进预算/挣值/状态金额工件的契约；允许币种集合进 `CFG-16`（与 `CFG-09` 共用，默认 5 币种）；缺/越界由运行时退化；跨币种汇总一律 `cannot_evaluate` | 90–160k | 8–15k | 0.5–1 h | P0 + R1 已裁 |
 | P1-2 | G-024 | 两个上限从 schema 移除，改由 `CFG-17 duration_limit_days`（默认 36500）在运行时比较；schema 只留“整数天、从项目开始日计”的形状 | 70–130k | 6–12k | 0.4–0.8 h | P0 |
-| P1-3 | G-025 | 核心六类进 schema 与术语表；项目扩展与 `category_mapping` 进 `CFG-18`（默认空表）；未知类别由运行时判 `undefined_enum_value`。是否允许扩展按 R3 裁定 | 80–150k | 6–12k | 0.4–0.8 h + 裁定等待 | P0 + R3 裁定 |
-| P1-4 | G-029 | `wbs_node_ids` 与 `lag` 的形状进契约但不进 `required`；严格度进 `CFG-19`（默认 `strict`），strict 入口拒绝、lenient 判 `cannot_evaluate`。默认档按 R4 裁定 | 80–150k | 7–13k | 0.4–0.8 h | P0 + R4 裁定 |
+| P1-3 | G-025 | 核心六类进 schema 与术语表；项目扩展与归并理由进 `CFG-18`（默认空表，缺理由即配置无效）；未知类别由运行时判 `undefined_enum_value` | 80–150k | 6–12k | 0.4–0.8 h | P0 + R3 已裁 |
+| P1-4 | G-029 | `wbs_node_ids` 与 `lag` 的形状进契约但不进 `required`；严格度进 `CFG-19`（默认 `strict`），strict 入口拒绝、lenient 判 `cannot_evaluate` | 80–150k | 7–13k | 0.4–0.8 h | P0 + R4 已裁 |
 | P1-5 | 回归 | 69 个 A.1 样例 + D6 题集重跑；覆盖表更新。D6 目录由另一路占用，只读运行、协调后再跑，不编辑 `validation/d6/**` | 30–60k | 3–8k | 0.3–0.6 h | P1-1..P1-4、T-184 关闭 |
 
-### 3.2 验收判据（G1）
+### 3.3 验收判据（G1）
 
 1. G-023/024/025/029 各自：要么关闭（有复核记录），要么显式降级并写明“为什么仍不可判”；不得只改文档不改 schema。
-2. 四个缺口对应的检查在正例上不再 `cannot_evaluate`；在缺字段的负例上稳定给 `missing_input`/`insufficient_input`，不得空真通过。
+2. 四个缺口对应的检查在正例上不再 `cannot_evaluate`；缺字段的负例在 `strict` 下入口拒绝（2），在 `lenient` 下稳定给 `missing_input`/`insufficient_input`（3），不得空真通过。
 3. 69 个 A.1 样例、D6 34 题回归结果与 P0 基线可比；新增差异逐条解释。
 4. `spec/CHECKER_INPUT_SCHEMA.md` 与 schema 的字段/枚举一致；`scripts/pm_check.py` 的五值退出码语义不变。
 5. 受钉 schema/输入契约完成复核与 `spec-pins.json` 更新。
 
-### 3.3 钉扎与复核范围
+### 3.2 迁移影响盘点（2026-11-18，只读）
+
+**R4 / strict（依赖图字段）**：全仓 10 个依赖图实例中，8 个字段齐全；2 个会因 strict 从 `cannot_evaluate`（3）变为入口拒绝（2）：
+
+| 文件 | 缺什么 | 现语义 | strict 后 | 关联题 |
+|---|---|---|---|---|
+| `validation/cases/synthetic/SYN-DEP-NOWBS/inputs/dependency-graph.json` | `data.wbs_node_ids` | 3 | 2 | D6-SYN-03 |
+| `validation/cases/NAO-UNIVERSAL-CREDIT/inputs/dependency-graph-no-lag.json` | 4 条依赖的 `lag` | 3 | 2 | D6-PUB-08 |
+
+两者都是负例，断言需随 P1-4 从“码 3”改为“码 2”；其余 8 个实例（含 `runtime/demo/inputs/schedule.json`）不受影响。
+
+**R1 / currency（金额工件）**：4 个 `evm-record` 与 6 个 `status-snapshot` 没有 `currency`，`currency` 进契约后会在入口变红（2）。涉及 D6 题：`D6-PUB-04/05/06/11/17/19`、`D6-SYN-08/09`；`runtime/demo` 的 `evm.json`、`status.json` 也缺。8 个 `cost-budget` 已有 `currency`（CNY/GBP），不受影响。
+
+**R3 / 风险类别**：现有类别都在五类核心内，扩为六类不产生迁移；`CFG-18` 默认空表，行为不变。
+
+**R2 / 期限**：现有 `duration_days` 最大 3200、`due_day` 最大 3280，均低于 36500；上限下沉不产生迁移。Universal Credit 的 2028 目标此前因 3650 上限没有表达，P1-2 后可补。
+
+### 3.4 钉扎与复核范围
 
 - **`spec/CHECKER_INPUT_SCHEMA.md`**：整文件受钉，必须复核 + `--write`。
 - **`runtime/artifacts/deviation-report.schema.json`**：受钉；若 G-029 触及它，按同流程。
-- **其余 3 个 artifact schema**（status-snapshot、evm-record、risk-register、dependency-graph 中实际改动者）：当前不在 `spec-pins.json`，但仍属 ADR-0019 的受钉 schema 纪律与打包指纹范围；改动需在 CHANGELOG 记录并重跑打包校验，不得绕过。
+- **其余 4 个 artifact schema**（status-snapshot、evm-record、risk-register、dependency-graph 中实际改动者）：当前不在 `spec-pins.json`，但仍属 ADR-0019 的受钉 schema 纪律与打包指纹范围；改动需在 CHANGELOG 记录并重跑打包校验，不得绕过。
 - **coverage.json**：若覆盖表变，受钉，需复核。
 - **ADR-0021 来源准入**：G-023 的币种属于来源字段语义，若涉及来源登记表，按 ADR-0021 的准入规则办，不在本计划内自行扩权。
 
@@ -128,7 +145,7 @@ P1 的四个字段方向按“契约定形状、配置定取值域与阈值、�
 | P2-1 | 实现 `scripts/predicate_dsl.py`（待编写）：词法/语法（设计 §3.2）、类型检查、三值求值、稳定 finding | 纯标准库模块 + 单元测试 | 350–600k | 60–100k | 3–6 h | P0 |
 | P2-2 | 编写期 linter：R1–R12 拒绝规则、节点数/量词深度上限、词项闭集核对 | `scripts/predicate_lint.py`（待编写）+ 12 组负例 | 100–180k | 15–30k | 1–2 h | P2-1 |
 | P2-3 | 首批迁移 10 条 mechanical 结构子句（单工件、无跨工件 join，覆盖 ≥5 个 check_id） | A.2 谓词表达式 + 算子映射 | 150–300k | 25–50k | 1–2.5 h | P2-1、P2-2、P0 |
-| P2-4 | 差分验收：68 个 A.1 样例上旧算子 vs DSL 的 verdict/reason_code/finding 三重一致 | 差分脚本 + 报告 | 70–140k | 10–25k | 0.5–1 h | P2-3 |
+| P2-4 | 差分验收：69 个 A.1 样例上旧算子 vs DSL 的 verdict/reason/finding 三重一致 | 差分脚本 + 报告 | 70–140k | 10–25k | 0.5–1 h | P2-3 |
 | P2-5 | 文档与登记：DSL 版本、内置函数白名单、拒绝码表 | `spec/PREDICATION_DESIGN.md` 附录或独立小节 | 30–80k | 10–15k | 0.5–1 h | P2-1..P2-4 |
 
 ### 4.2 验收判据（G2）
