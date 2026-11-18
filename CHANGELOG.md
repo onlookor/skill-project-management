@@ -1953,3 +1953,55 @@
 - **实测**：`check_no_raw_material.py` rc=0（306 文件，D 25 / O 30 / P 109 / C 142 / 未归类 0，0 错误）；`check_state.py`、`check_anchors.py`、`check_gap_ledger.py`、`check_three_table.py`、`check_ledger_landings.py`、`check_clause_basis.py`、`check_coverage_gate.py`、`check_glossary_usage.py` 均 rc=0。两个 pins 检查器仍因既有未复核声明 rc=1。
 - **钩子绕过**：受钉区段改动且无复核产物，按 3.5.3 第 3 条新建 T-183 后携带 `Hook-Bypass: pin-review-debt`、`Hook-Bypass-Items: T-183` 提交。
 - **未做**：未改任何运行记录或任务工件，未改检查器逻辑；漏登记的结构性原因由 T-183 复核项承接。
+
+---
+
+### 批次 0114 — 2026-11-18 — D6 弱档实测暴露“契约可选字段 vs 检查必须项”；题卡补明并登记 G-029
+
+- **涉及文件**：`validation/d6/tasks/task-set.json`、`GAP_LEDGER.md`、`knowledge/glossary-usage.json`、`CHANGELOG.md`
+- **变更摘要**：
+  - D6 弱档实测 `D6-PUB-02`：期望 `must_flag schedule.critical_path`（violation）、`must_pass dep.wbs_mapping`；实际退出码 3，findings 中**不含任何 violation**——`dep.wbs_mapping` 与 `schedule.critical_path` 均 `cannot_evaluate`，原因分别是模型未给 `data.wbs_node_ids`、依赖未给 `lag`。查 `runtime/artifacts/dependency-graph.schema.json`：两者**均为可选字段**，题卡原文未要求必填，模型按契约合法省略 → 期望的 violation 在该题形态下不可达。
+  - 按用户 2026-11-18 裁定：只补题卡，要求显式给出非空 `data.wbs_node_ids` 与每段依赖的 `lag`（无滞后写 0），**期望值不变**，该题重跑；**不放宽检查、不改受钉扎 schema**（缺输入判 `cannot_evaluate` 与判错必须区分）。
+  - 登记 G-029（`representation-defect` / L2 / `open` / 到期 M2 / 关联 T-150），核查矩阵首行同步；台账 29 条（`open` 8 / `closed` 21）。
+  - 仓库外运行记录（不影响本仓库判定）：弱档跑具参数 `max_output_tokens` 8192 → 32768（三臂同参数），9 题 `finish_reason=length` 作废重跑，连 2 题 429 失败共 11 题重跑；9 条记录的 `request_params` / `request_params_digest` 因 429 重试时局部变量遮蔽被错误文本覆盖，按复算值回填（原值留档 `runs/digest-repair-report-weak.json`，审计 `runs/digest-backfill-audit-weak.json`）——**元数据修复，不影响任何判定**；`D6-PUB-02` 旧记录因题卡改动不可重建，由重跑结果取代。
+- **实测**：`check_gap_ledger.py` rc=0（29 条，显式 `open` 8 / `closed` 21，到期 0）；`check_state.py` rc=0（`check_glossary_usage.py --write` 重算位置；发布态警告为既有）。
+- **未做**：未改检查器逻辑，未改受钉扎 schema，未改其余 33 题的期望与判定。
+
+---
+
+### 批次 0115 — 2026-11-18 — ADR-0022：谓词化只做检查层；设计与计划成稿
+
+- **涉及文件**：
+  - 新建：`adr/0022-predication-scope-and-authority.md`、`spec/PREDICATION_DESIGN.md`、`spec/PREDICATION_PLAN.md`
+  - 修改：`TODO.md`（T-184–T-188）、`CHANGELOG.md`
+- **变更摘要**：
+  - ADR-0022 `accepted`：定位“只做检查层”（34 真谓词 / 7 名义谓词 / 41 算子 / 41 子句 / 17 `check_id`）；语法与翻译分离，运行期不设翻译；翻译三供给（人写入库、模板+槽位、结构化台账抽取）均为一次性资产；词项闭集；路径裁决为 schema-first 现状最优、受限 DSL 中期唯一合理扩展、Datalog 仅依赖图局部价值、z3 与 Rego/CEL 不选；权威方向不变（判定以形式层为准、文本以母本为准、漂移由钉扎检测）；三空间谓词不适用于 PM；往返有损，派生散文只作视图；P0→P1→P2 顺序与 4–7 人日粗估。
+  - `spec/PREDICATION_DESIGN.md`：A.2 判定类型/代理依据两列与 7 条强制规则；finding 署名；受限 DSL 最小 EBNF、三值语义、12 条拒绝规则；7 条名义谓词逐条处置（`G-C2#1` 升格、`G-F2#2` 降为 human、其余 5 条明标 proxy）；反述成对保存与三视图；与 G-017、GAP-023/024/025/029、T-105 的关系；DoD。
+  - `spec/PREDICATION_PLAN.md`：P0/P1/P2/P3 分解、依赖图、每阶段 gate、受钉区段与复核范围、回退。P0+P1 合计与 ADR 的 4–7 人日一致。
+  - `TODO.md` 新增 T-184–T-188，分别承接 P0 判定登记、P1 表示层、P2 DSL、P3 反述视图、复核与缺口处置。
+- **关联 ADR**：ADR-0022（accepted）
+- **状态**：生效（文档与计划；实现未开始）
+- **未做**：未改 `GRAMMAR.md`、A.2、任何 schema、检查器或 `spec-pins.json`；未触碰 `validation/d6/results/**` 与 `validation/d6/acceptance.json`；未运行 D6。
+
+---
+
+### 批次 0116 — 2026-11-18 — 估算口径落文档：token 预算 / 墙钟区间 / 闸门数（ADR-0023）
+
+- **涉及文件**：
+  - 新建：`adr/0023-estimation-in-token-wall-gates.md`、`spec/ESTIMATION_METHOD.md`、`scripts/estimation-calibration.json`
+  - 修改：`spec/PREDICATION_PLAN.md`（估算定义改为引用，阶段数值保留）、`AGENTS.md`（第 4 条目录树）、`README.md`（文件地图）、`knowledge/glossary-usage.json`（`--write` 重算位置）、`CHANGELOG.md`
+- **变更摘要**：
+  - ADR-0023 `accepted`：本仓内部计划估算改用 **token 预算（输入/输出分开）+ 墙钟区间 + 闸门数** 三件并列数；人日降为对外换算口径，固定折算率 **1 人日 ≡ 150k 总 token（约 50k 输出 + 100k 输入）≈ 6 小时有效墙钟**；明确取代旧做法（内部用人日、无校准基线、无回填），并写明影响文档。
+  - `spec/ESTIMATION_METHOD.md`：三单位定义、墙钟公式（含串行依赖与本地排队系数 1.5–3）、吞吐锚（D6：输出 100–108 tok/s、总 146–157 tok/s）、批次锚 0087–0114（27 条，逐条对应 JSON）、D6 三件套锚（2,361 + 261 行、73 项测试）、样本分类与剔除、每阶段回填流程、人日换算与失效条件。该文件是唯一正文。
+  - `scripts/estimation-calibration.json`：机器可读校准数据，含 `coefficients`、`d6_anchor`、27 条 `entries`（阶段、类、输入/输出 token、计划/实际墙钟、闸门、偏差、剔除理由）与 P0–P3 的 `phases` 计划值（实际值待回填）。
+  - `spec/PREDICATION_PLAN.md`：删除原 §0.1 方法与 §0.2 校准表，改为引用 `ESTIMATION_METHOD.md` 与 JSON；阶段表保留 token/墙钟/闸门数值；补“墙钟只含生成与本地排队，复核等待按闸门另计”。
+  - 索引：`AGENTS.md` 目录树与 `README.md` 文件地图登记新文件；`manifest.json` 与 `STATE.md` 无需改动（无版本/tag 变化，`spec/`、`scripts/`、`adr/` 均由目录默认值覆盖），`check_state.py` rc=0 验证。
+- **实测**：
+  - `python3 -m json.tool scripts/estimation-calibration.json` 通过；
+  - `check_state.py`、`check_gap_ledger.py`、`check_three_table.py`、`check_clause_basis.py`、`check_ledger_landings.py`、`check_coverage_gate.py`、`check_no_raw_material.py`、`check_glossary_usage.py` 均 rc=0；
+  - `check_anchors.py` rc=1，剩余 `E-FILE-MISSING` 全部来自 `validation/d6/**`（另一路在跑的运行记录），本批新增文档已无文件锚点错误；
+  - `check_spec_pins.py`、`check_checker_pins.py` 仍为既有未复核声明导致的 rc=1，本批未改任何受钉对象。
+- **未做**：未开始 P0；未改 A.2、任何 schema、检查器或 `spec-pins.json`；未触碰 `validation/d6/results/**` 与 `validation/d6/acceptance.json`。
+- **钩子绕过**：`check_anchors.py` 因 `validation/d6/**` 既有运行记录引用缺失 rc=1，两个 pins 检查器为既有未复核声明 rc=1；本批未改受钉对象，按 3.5.3 携带 `Hook-Bypass: pin-review-debt`、`Hook-Bypass-Items: T-183` 提交。
+- **关联 ADR**：ADR-0023（accepted）
+- **状态**：生效（文档与数据；P0 实施未开始）

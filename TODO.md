@@ -46,6 +46,11 @@
 | T-134 | M2 | 判定口径裁定 | 裁定 G-C1 的“`Assertion` 内容须是关于该交付物是什么、处于什么状态、满足什么条件的明确陈述”是否纳入 `DELIVERABLE_ASSERTION_LINK`：当前判定列只检查 `asserted_by` 边存在，未检查断言内容，也未检查 `about` 是否指向该交付物；样例 A.1.3-2 的空断言仍期望 `pass`。若纳入，属于改变已有 `check_id` 判定，需 ADR；缺口台账编号 G-005 | 结构性变更需 ADR | T-133 复核结论 | `done`（2026-11-14：G-005 经非同源复核关闭，批次 0043） |
 | T-135 | M2 | 判定口径裁定 | 裁定 G-D1 的“变更提议的对象限于 `Commitment` 或 `Deliverable`”是否纳入 `CHANGE_CONSTRAINT_LINK`：当前判定列对任何变更提议生效，缺少 `target` 对象类型谓词；若纳入，属于改变已有 `check_id` 判定，需 ADR；缺口台账编号 G-006 | 结构性变更需 ADR | T-133 复核结论 | `done`（2026-11-14：G-006 经非同源复核关闭；`constraint=null` 走 `cannot_evaluate/missing_input`，措辞更正见批次 0046） |
 | T-136 | M2 | 判定口径裁定 | 裁定判定列的五处语义口径并写回附录 A：端点量词（`Commitment` 的 `by`/`to` 是“每个”还是“存在一个”）、空对象语义（`{}` 与缺键/空列表的区分）、悬空引用的原因码（`fail` 还是 `cannot_evaluate`）、多违规时 `reason` 的优先级、`about` 反向引用是否构成 G-C1 的“出边”；裁定结果属判定列语义补全，改变已有 `check_id` 判定时需 ADR；缺口台账编号 G-007 | 结构性变更需 ADR | T-133 复核结论 | `done`（2026-11-14：G-007 经非同源复核基线 `9519b82` 关闭，批次 0046；G-001 同时关闭，`actors[].type` 另立 G-018） |
+| T-184 | M2 | 判定登记 | P0：A.2 每行增加“判定类型（`mechanical`/`proxy`/`human`/`computed`）+ 代理依据”；`check_three_table.py` 增 7 条强制规则与 6 组负例；7 条名义谓词按 ADR-0022 与设计 §6 定稿（`G-C2#1` 标 proxy 待 P1 升格、`G-F2#2` 标 human、其余 5 条标 proxy） | 结构性变更需 ADR（ADR-0022）；A.2 受钉，需非同源复核 | 无 | `open` |
+| T-185 | M2 | 表示层收口 | P1：补 G-023（币种）、G-024（长期限 `due_date`）、G-025（治理风险类别）、G-029（WBS/lag 必填或显式 `insufficient_input`）的字段与检查；68 个 A.1 样例与 D6 题集重跑；受钉 schema 按仓规复核 | 结构性变更需 ADR（ADR-0022）；受钉区段复核 | T-184 | `open` |
+| T-186 | M2 | 谓词 DSL | P2：实现 `scripts/predicate_dsl.py`（受限语法、三值求值、稳定 finding）与 `scripts/predicate_lint.py`（R1–R12）；首批迁移 10 条单工件 mechanical 子句，68 样例差分一致；零第三方依赖 | 执行层补丁；A.2 谓词列若受钉需复核 | T-184 | `open` |
+| T-187 | M2 | 反述视图 | P3：反述资产 `spec/paraphrase/<clause_id>.json`、三视图渲染器、成对哈希校验与手改检测；视图不得作判定依据 | 文档/工具变更；若被 A.2 引用再登记钉扎 | T-184；完整条款视图依赖 T-186 | `open` |
+| T-188 | M2 | 复核与缺口 | 对 P0/P1/P2 的受钉改动做非同源复核；逐条复核 7 条名义谓词的处置；G-023/024/025/029 的关闭或降级结论登记；G-017 维持 `open`，不以本批次关闭 | 结果登记 | T-184–T-186 | `open` |
 
 ### M3 本体定义
 

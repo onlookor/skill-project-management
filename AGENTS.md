@@ -275,6 +275,7 @@ project-management-grounding/
 │   ├── CONTEXT_ASSEMBLY.md         # 上下文装配规范：四场景加载集、token 预算、装配清单
 │   ├── GROUNDING_CRITERIA.md       # 接地完成判据：六条判据、状态语义、判据记录
 │   ├── ANCHOR_SPEC.md              # 锚点与引用规范：稳定 ID、标题路径、指纹、失效语义
+│   ├── ESTIMATION_METHOD.md        # 本仓计划估算：token 预算 / 墙钟区间 / 闸门数、校准锚、回填、人日换算
 │   ├── ACCESS_ZONES.md             # 原始资料分区准入：路径归区表与数据区准入登记（唯一归区来源）
 │   ├── ONTOLOGY_FEASIBILITY.md     # 自建本体的可行性评估与方案对比（评估报告，非规范）
 │   ├── CHECKER_INPUT_SCHEMA.md      # 确定性校验器的谓词快照输入 schema（T-107 起的新样例必须遵循）
@@ -359,6 +360,7 @@ project-management-grounding/
 │   ├── config_codes.py             # 配置层错误分类、配置摘要与配置 schema 自检（可运行）
 │   ├── checker-pins.json           # 检查器脚本 sha256 与 basis 登记
 │   ├── spec-pins.json              # 规格区段指纹登记（区段数量以该文件为准）
+│   ├── estimation-calibration.json # 估算校准数据：批次锚、D6 锚、阶段计划/实际/偏差（见 spec/ESTIMATION_METHOD.md）
 │   ├── no-review-declarations.json # 钉扎面无复核例外登记（受 pins 保护；见 3.5.3）
 │   ├── test_check_table_mutations.py   # A.2 固定变异集 + 签收正负例（可运行）
 │   ├── test_coverage_gate.py       # 覆盖闸门四条负例（可运行）

@@ -1,0 +1,179 @@
+# 谓词化计划（ADR-0022 / PREDICATION_DESIGN 的实施顺序）
+
+- **状态**：计划稿，待执行
+- **依据**：`adr/0022-predication-scope-and-authority.md`、`spec/PREDICATION_DESIGN.md`
+- **范围**：P0 判定登记 → P1 表示层字段 → P2 受限 DSL → P3 反述视图（P3 可在 P1/P2 期间并行，但不改变运行期判定）
+- **非目标**：整层谓词化、运行期翻译、引入 z3/Rego/CEL、关闭 G-017、解决 T-105
+- **估算口径**：内部单位、折算公式、校准锚与回填流程见 `spec/ESTIMATION_METHOD.md`（ADR-0023）；机器可读数据见 `scripts/estimation-calibration.json`。本文件只给各阶段数值与门禁，不重复定义。人日仅作对外换算，按该文件 §5 的折算率标注。
+
+### 0.1 口径引用
+
+本计划的 token 预算、墙钟区间与闸门数均按 `spec/ESTIMATION_METHOD.md` 计算：
+
+- 输入/输出 token 为 `estimate`（按行反推），回填后改标 `measured`；
+- 墙钟区间为生成侧估算（公式 × 1.5–3），跨会话复核等待按“闸门数”列另计；
+- 每阶段结束按该文件 §4 回填实际值到 `scripts/estimation-calibration.json`，并在此处补偏差。
+
+本节不复制系数、公式与校准表；需要核对时直接读上述两处。
+
+## 1. 阶段总览
+
+| 阶段 | 目标 | 依赖 | 输入 token | 输出 token | 墙钟区间 | 闸门数 | 出口 gate |
+|---|---|---|---|---|---|---|---|
+| P0 | 41/41 子句有判定类型 + 代理依据；检查器强制；finding 署名 | ADR-0022 | 180–320k | 18–35k | 1–2.5 h | 复核 1–2 轮；钉扎 1–2 次；决策 0 | G0 |
+| P1 | G-023/024/025/029 表示层可判或显式出界 | P0 | 350–650k | 30–60k | 2–4 h | 复核 2 轮；钉扎 2 次；决策 1 | G1 |
+| P2 | 受限 DSL + 求值器；首批结构子句迁移 | P0（P1 非阻塞） | 700k–1.3M | 120–220k | 6–12.5 h | 复核 2–3 轮；钉扎 1–2 次；决策 1 | G2 |
+| P3 | 反述资产 + 三视图 + 损失标注 | P0；完整资产需 P2 的谓词列 | 200–350k | 30–60k | 1.5–3 h | 复核 1 轮；钉扎 0–1 次；决策 0 | G3 |
+| **合计** | — | — | **1.43–2.62M** | **198–375k** | **10.5–22 h** | **复核 6–8 轮；钉扎 4–6 次；决策 2** | — |
+
+墙钟区间只含生成与本地工具/排队（`ESTIMATION_METHOD.md` §1.2）；跨会话复核等待按闸门列另计，不塞进区间。
+
+对外换算：合计约 **10.9–20.0 人日**（折算率见 `spec/ESTIMATION_METHOD.md` §5），含读入、排队与复核等待，不与墙钟线性对应。ADR-0022 的“P0+P1 4–7 人日”按同一折算率为 600k–1.05M 总 token；本计划 P0+P1 为 578–1.07M 总 token，区间一致。
+
+顺序约束：**P0 必须先于 P1/P2/P3**。P1 与 P2 可并行，但 P2 的迁移清单以 P0 的 `mechanical` 标注为准；P3 的条款视图以 P2 的谓词列为准，解释/入门视图可先用 P0 的判定类型与 A.2 条件起草。
+
+## 2. P0：判定登记与强制（输入 180–320k / 输出 18–35k / 1–2.5 h）
+
+### 2.1 工作分解
+
+| 编号 | 工作 | 产物 | 输入 token | 输出 token | 墙钟 | 依赖 |
+|---|---|---|---|---|---|---|
+| P0-1 | 盘点 41 条 A.2 行，逐行给出 `判定类型` 与 `代理依据`；7 条名义谓词按设计 §6 定稿 | A.2 增两列（草稿） | 80–130k | 8–14k | 0.5–1 h | — |
+| P0-2 | 在 `scripts/check_three_table.py` 增 7 条规则（设计 §2.2）与白名单 | 检查器改动 + 6 组负例 fixture | 50–90k | 5–9k | 0.3–0.8 h | P0-1 |
+| P0-3 | finding 增 `clause_id`/`judgment_type`/`proxy_basis`/`evidence_path`；`G-F2#2` 改 `pending_human` | `validation/checker-prototype/checker.py` + `validation/pinned/checker.py` 同步 | 35–60k | 4–8k | 0.2–0.5 h | P0-1 |
+| P0-4 | 回归与留痕：68 个 A.1 样例、三表检查、checker pins、spec pins | 回归记录 + `spec-pins.json` history | 15–40k | 1–4k | 0.2–0.5 h | P0-1..P0-3 |
+
+### 2.2 验收判据（G0）
+
+1. A.2 41/41 行两列非空；`判定类型` 全部在四值闭集内。
+2. 7 条名义谓词：`G-C2#1` 标 `proxy` 且注明 P1 升格条件；`G-F2#2` 标 `human`；其余 5 条标 `proxy` 且 `代理依据` 指向真实字段。
+3. `check_three_table.py` 六类负例均 rc=1：缺类型、类型越界、mechanical 无算子、proxy 无依据、human 无判据、proxy 白名单被改成 mechanical。
+4. 68 个 A.1 样例的 verdict/reason_code 与 P0 前逐条一致（`G-F2#2` 相关样例除外，其期望改为 `cannot_evaluate`/`pending_human`，并在覆盖表中注明）。
+5. `validation/pinned/checker.py` 与原型字节一致（`check_checker_pins.py` rc=0）。
+6. A.2 变更完成非同源复核与 `spec-pins.json --write --basis`；不得用无复核声明充当认可。
+7. `G-017` 仍为 `open`；`T-041` 不因 P0 关闭。
+
+### 2.3 钉扎与复核范围
+
+- **A.2**：受钉区段（`spec/methods/deterministic-checker.md#A.2`）。改动前记录基线；改动后 `--write --basis`，basis 必须是合格非同源复核；`history` 追加，不删旧指纹。
+- **A.1**：若为 `G-F2#2` 增改样例，`#A.1` 同时受钉，同流程。
+- **coverage.json**：若新增/改样例覆盖，受钉，需复核。
+- **checker.py 快照**：`validation/pinned/checker.py` 是 `validation/checker-prototype/checker.py` 的只读快照；先改原型，再同步快照并跑 `check_checker_pins.py`。这是漂移检测，不是权限分离（AGENTS.md:242）。
+- **`check_three_table.py`**：不在 spec-pins；按普通脚本改动 + 自测。
+
+## 3. P1：表示层字段（输入 350–650k / 输出 30–60k / 2–4 h）
+
+### 3.1 工作分解
+
+| 编号 | 缺口 | 工作 | 输入 token | 输出 token | 墙钟 | 依赖 |
+|---|---|---|---|---|---|---|
+| P1-1 | G-023 | 为金额字段增 `currency`（ISO-4217 封闭枚举），并在状态/挣值检查中核对币种一致；缺币种 → `cannot_evaluate` | 90–160k | 8–15k | 0.5–1 h | P0 |
+| P1-2 | G-024 | 长周期改用 `due_date`（ISO-8601）为主表示；`due_day` 仅保留 ≤5475 的兼容区，超出必须用 `due_date` | 70–130k | 6–12k | 0.4–0.8 h | P0 |
+| P1-3 | G-025 | 风险类别：优先扩展枚举增 `governance`；若不扩展，则强制写 `category_mapping` 记录“按五类就近归类”及理由 | 80–150k | 6–12k | 0.4–0.8 h + 裁定等待 | P0 + 裁定 |
+| P1-4 | G-029 | `wbs_node_ids` 与 `lag` 改必填（`lag` 允许 0），缺失时显式 `insufficient_input`，不再静默跳过 | 80–150k | 7–13k | 0.4–0.8 h | P0 |
+| P1-5 | 回归 | 68 个 A.1 样例 + D6 题集重跑；覆盖表更新 | 30–60k | 3–8k | 0.3–0.6 h | P1-1..P1-4 |
+
+### 3.2 验收判据（G1）
+
+1. G-023/024/025/029 各自：要么关闭（有复核记录），要么显式降级并写明“为什么仍不可判”；不得只改文档不改 schema。
+2. 四个缺口对应的检查在正例上不再 `cannot_evaluate`；在缺字段的负例上稳定给 `missing_input`/`insufficient_input`，不得空真通过。
+3. 68 个 A.1 样例、D6 34 题回归结果与 P0 基线可比；新增差异逐条解释。
+4. `spec/CHECKER_INPUT_SCHEMA.md` 与 schema 的字段/枚举一致；`scripts/pm_check.py` 的五值退出码语义不变。
+5. 受钉 schema/输入契约完成复核与 `spec-pins.json` 更新。
+
+### 3.3 钉扎与复核范围
+
+- **`spec/CHECKER_INPUT_SCHEMA.md`**：整文件受钉，必须复核 + `--write`。
+- **`runtime/artifacts/deviation-report.schema.json`**：受钉；若 G-029 触及它，按同流程。
+- **其余 3 个 artifact schema**（status-snapshot、evm-record、risk-register、dependency-graph 中实际改动者）：当前不在 `spec-pins.json`，但仍属 ADR-0019 的受钉 schema 纪律与打包指纹范围；改动需在 CHANGELOG 记录并重跑打包校验，不得绕过。
+- **coverage.json**：若覆盖表变，受钉，需复核。
+- **ADR-0021 来源准入**：G-023 的币种属于来源字段语义，若涉及来源登记表，按 ADR-0021 的准入规则办，不在本计划内自行扩权。
+
+## 4. P2：受限 DSL（输入 700k–1.3M / 输出 120–220k / 6–12.5 h）
+
+### 4.1 工作分解
+
+| 编号 | 工作 | 产物 | 输入 token | 输出 token | 墙钟 | 依赖 |
+|---|---|---|---|---|---|---|
+| P2-1 | 实现 `scripts/predicate_dsl.py`（待编写）：词法/语法（设计 §3.2）、类型检查、三值求值、稳定 finding | 纯标准库模块 + 单元测试 | 350–600k | 60–100k | 3–6 h | P0 |
+| P2-2 | 编写期 linter：R1–R12 拒绝规则、节点数/量词深度上限、词项闭集核对 | `scripts/predicate_lint.py`（待编写）+ 12 组负例 | 100–180k | 15–30k | 1–2 h | P2-1 |
+| P2-3 | 首批迁移 10 条 mechanical 结构子句（单工件、无跨工件 join，覆盖 ≥5 个 check_id） | A.2 谓词表达式 + 算子映射 | 150–300k | 25–50k | 1–2.5 h | P2-1、P2-2、P0 |
+| P2-4 | 差分验收：68 个 A.1 样例上旧算子 vs DSL 的 verdict/reason_code/finding 三重一致 | 差分脚本 + 报告 | 70–140k | 10–25k | 0.5–1 h | P2-3 |
+| P2-5 | 文档与登记：DSL 版本、内置函数白名单、拒绝码表 | `spec/PREDICATION_DESIGN.md` 附录或独立小节 | 30–80k | 10–15k | 0.5–1 h | P2-1..P2-4 |
+
+### 4.2 验收判据（G2）
+
+1. 首批 10 条子句全部为 P0 标注的 `mechanical`，且均为单工件；7 个计算算子、7 条 proxy/human 未迁。
+2. 68 个样例的 verdict/reason_code/finding 集合逐条一致；任一不一致即回退该子句，不得修改期望来迁就实现。
+3. R1–R12 各有负例，均被 linter 拒绝并给出编号；递归、跨工件 join、正则、运行期翻译四类必须覆盖。
+4. 三值测试覆盖：缺键、类型错、空数组 `forall`（vacuous）、`not unknown`、`unknown and false`、`unknown or true`。
+5. 零第三方依赖（仅标准库）；无时钟/随机/网络/环境变量读取；同一输入重复运行字节级一致。
+6. 性能基线：单工件 1,000 条记录、64 节点表达式在 1 秒内完成（粗基线，超出则记录并复核）。
+
+### 4.3 钉扎与复核范围
+
+- **A.2 谓词表达式列**：新增受钉内容，按 A.2 流程复核 + `--write`。
+- **coverage.json**：若为 DSL 增样例，受钉，需复核。
+- **checker 快照**：若 DSL 接入 `validation/checker-prototype/checker.py`，同步 `validation/pinned/checker.py`。
+- **新脚本**：不在 spec-pins；需自测 + CHANGELOG。
+
+## 5. P3：反述与三视图（输入 200–350k / 输出 30–60k / 1.5–3 h，可并行）
+
+| 编号 | 工作 | 产物 | 输入 token | 输出 token | 墙钟 |
+|---|---|---|---|---|---|
+| P3-1 | 反述资产 schema 与目录（`spec/paraphrase/<clause_id>.json`） | schema + 样例 | 60–100k | 8–15k | 0.4–0.8 h |
+| P3-2 | 渲染器：条款/解释/入门三视图；`generated`/`do_not_edit` 头；损失标注 | `scripts/render_paraphrase.py`（待编写） | 90–150k | 12–25k | 0.6–1.2 h |
+| P3-3 | 成对校验：谓词与反述同版本、哈希一致；手改视图被检出 | 校验脚本 + 负例 | 40–70k | 6–12k | 0.3–0.6 h |
+| P3-4 | 文档：三视图读者与“不得作判定依据”的边界 | 设计附录 | 10–30k | 4–8k | 0.2–0.4 h |
+
+**G3**：三视图可从同一谓词稳定生成；手改视图触发失败；解释视图逐条标注五类损失；条款视图不含叙事替代谓词。
+
+## 6. 依赖图与关键路径
+
+```text
+P0-1 → P0-2 → P0-4
+  └──→ P0-3 → P0-4
+P0-4 ──→ P1-1..P1-4 → P1-5
+P0-4 ──→ P2-1 → P2-2 → P2-3 → P2-4 → P2-5
+P0-4 ──→ P3-1 → P3-2 → P3-3 → P3-4
+P2-3 ──→ P3（条款视图的完整谓词来源）
+```
+
+关键路径：P0-1 → P0-2 → P0-4 → P2-1 → P2-2 → P2-3 → P2-4。P1 不在关键路径上，但 P1 的字段决定 P2 迁移后 `cannot_evaluate` 的数量；若 P2 先于 P1 完成，需在差分报告中单列“因缺字段产生的 unknown”，不得算作 DSL 失败。
+
+## 7. 钉扎、复核与留痕总表
+
+| 文件/区段 | 是否受钉 | 变更流程 | 备注 |
+|---|---|---|---|
+| `spec/methods/deterministic-checker.md#A.2` | 是 | 非同源复核 + `--write --basis` + history | P0/P2 |
+| `spec/methods/deterministic-checker.md#A.1` | 是 | 同上 | 仅当增改样例 |
+| `validation/checker-prototype/coverage.json` | 是 | 同上 | P0/P1/P2 若改覆盖 |
+| `spec/CHECKER_INPUT_SCHEMA.md` | 是 | 同上 | P1 |
+| `runtime/artifacts/deviation-report.schema.json` | 是 | 同上 | 仅当触及 |
+| 其他 `runtime/artifacts/*.schema.json` | 否（spec-pins） | ADR-0019 纪律 + 打包指纹 + CHANGELOG | P1 |
+| `validation/pinned/checker.py` | 快照 | 先改原型，再同步快照，`check_checker_pins.py` rc=0 | P0/P2 |
+| `scripts/check_three_table.py` | 否 | 普通改动 + 负例 | P0 |
+| `scripts/predicate_dsl.py` / `scripts/predicate_lint.py`（待编写） | 否 | 新增，标准库 | P2 |
+| `spec/paraphrase/**` | 否（暂） | 生成 + 哈希校验 | P3；若被 A.2 引用需登记 |
+| `spec/PREDICATION_DESIGN.md` / `PREDICATION_PLAN.md` | 否 | 文档变更 | 本计划；后续若进入 A.2 引用再评估 |
+
+**禁止**：用 `--no-verify` 或“无复核声明”代替复核；用修改期望值掩盖差分失败；跳过 P0 直接改 schema/DSL；在 P1 未裁定时先改受钉 schema。
+
+## 8. 风险与回退
+
+| 风险 | 触发信号 | 回退 |
+|---|---|---|
+| A.2 两列与既有 `check_three_table` 解析不兼容 | A 表派生失败 | 保留旧表，新增列先只读校验；解析器回归后再启用 |
+| `G-F2#2` 降级导致既有正例变 `cannot_evaluate` | 68 样例回归差异 | 在覆盖表注明是有意的语义变化，补人类签收样例；不得改回布尔 |
+| P1 裁定延迟（G-025） | 枚举扩展未获准 | 先走 `category_mapping` 记录路径，保持可判但不扩枚举 |
+| DSL 求值器 bug | 差分不一致 | 回退该子句到 Python 算子；不得改期望 |
+| 受钉复核排期 | pins 无法 `--write` | 停在 P0 草稿，不提交；不以无复核声明放行 |
+| P3 视图手改 | 哈希不一致 | 重新生成；视图不入判定链 |
+
+## 9. 计划自身的 DoD
+
+- [ ] P0/P1/P2 各有独立 gate，且 gate 判据可执行（命令 + 期望 rc/差异数）。
+- [ ] 每个 gate 标明受钉区段与复核责任，不把复核写成执行方自签。
+- [ ] P2 迁移清单不早于 P0 完成；P1 不早于 P0。
+- [ ] 估算明确标注为推算；P0+P1 合计 530–970k 输入 / 48–95k 输出 / 3–6.5 h，对外换算 3.9–7.1 人日，与 ADR 的 4–7 人日区间一致。
+- [ ] 未触碰 `validation/d6/results/**` 与 `validation/d6/acceptance.json`；D6 仅作为回归读取方。
