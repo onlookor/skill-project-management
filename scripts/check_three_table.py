@@ -22,6 +22,25 @@
    “改 A.2 + 更新签收 → 通过”会结构性不可达。
    签收行只接受固定模板整行匹配：`> 复核签收：外部复核基线 `<7–40 hex>`；`
    `<YYYY-MM-DD>；A.2 指纹 `<12 hex>``，行内不得含自由文本（批次 0088 甲方案）。
+   A.2 登记为无复核声明时没有可比对的基线/日期，事实核验交 `check_spec_pins.py`；
+   本条仍要求签收行指纹与当前 A.2 同步。
+
+P0（ADR-0022）新增判定登记规则：
+
+9. 判定登记完整：A.2 每行 10 列，`判定类型` 属闭集
+   `{mechanical, proxy, human, computed}`；`代理依据` 非空，proxy 不得写 `—`，
+   其余类型必须写 `—`。
+10. mechanical 必须有承接实现：`check_id` 在原型 `CHECKS` 中，或在运行时
+    `CHECK_REGISTRY` 中且该算子有工件 `x-checks` 绑定。
+11. proxy 的代理依据必须是非空字段路径，每个路径根字段在 schema 第 2 节有定义。
+12. human 的判定条件必须以“判据：”开头（写判定人与封闭判据），不写代理依据。
+13. computed 不得直接出现在任何 `check_id` 的判定列（只能被 mechanical 消费）。
+14. 7 条名义谓词白名单固定：`G-C1#2`/`G-C2#1`/`G-D2#2`/`G-F1#2`/`G-F3#2`/
+    `G-G1#2` 为 proxy，`G-F2#2` 为 human；白名单外的 proxy/human 一律报错，
+    增删需 ADR。
+15. A 表绑定两列：含非 mechanical 子句的 A 表行，其子句指纹必须随判定类型/
+    代理依据变化（排除两列的指纹与文件指纹相同即报错）。A 表一行一 check，
+    无法容纳逐子句类型，故以指纹绑定实现设计稿“同步带出两列”的约束。
 
 用法：python3 scripts/check_three_table.py [--root DIR] [--method PATH] [--write]
 退出码：0 = 通过；1 = 存在错误；2 = 结构无法解析。
@@ -30,6 +49,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import importlib.util
 import json
@@ -53,6 +73,17 @@ CLAUSE_RANGE_RE = re.compile(r"`(G-[A-G]\d)#(\d+)`\s*[–\-]\s*`G-[A-G]\d#(\d+)`
 
 CHECK_HEADER = "| check_id | 规则 | 判定（子句 id） | 子句指纹 | 输入 | 原因码 | 规则状态 |"
 CHECK_SEPARATOR = "|---|---|---|---|---|---|---|"
+
+JUDGMENT_TYPES = {"mechanical", "proxy", "human", "computed"}
+NOMINAL_WHITELIST = {
+    "G-C1#2": "proxy",
+    "G-C2#1": "proxy",
+    "G-D2#2": "proxy",
+    "G-F1#2": "proxy",
+    "G-F2#2": "human",
+    "G-F3#2": "proxy",
+    "G-G1#2": "proxy",
+}
 
 
 def repo_root() -> Path:
@@ -107,7 +138,7 @@ def parse_method(text: str):
                 "reason": cells[5],
                 "status": cells[6],
             }
-        elif clause_match and len(cells) == 8:
+        elif clause_match and len(cells) == 10:
             clauses[clause_match.group(1)] = {
                 "rule": cells[1],
                 "clause": cells[2],
@@ -116,6 +147,8 @@ def parse_method(text: str):
                 "severity": cells[5],
                 "status": cells[6],
                 "rule_status": cells[7],
+                "judgment_type": cells[8].strip("`"),
+                "proxy_basis": cells[9],
             }
     return checks, clauses
 
@@ -133,7 +166,25 @@ def expand_clauses(cell: str) -> list[str]:
 
 
 def clause_fingerprint(clause_id: str, item: dict) -> str:
-    """子句语义指纹：覆盖文本、原因码、severity、规则状态、承接 check_id。"""
+    """子句语义指纹：覆盖文本、原因码、severity、规则状态、承接 check_id、判定类型与代理依据。"""
+    payload = "|".join(
+        [
+            clause_id,
+            item["rule"],
+            canonical(item["clause"]),
+            canonical(item["reason"]),
+            item["check"],
+            canonical(item["severity"]),
+            canonical(item["rule_status"]),
+            item["judgment_type"],
+            canonical(item["proxy_basis"]),
+        ]
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:12]
+
+
+def clause_fingerprint_without_judgment(clause_id: str, item: dict) -> str:
+    """排除判定类型与代理依据的指纹变体，用于核验 A 表是否真正绑定两列。"""
     payload = "|".join(
         [
             clause_id,
@@ -146,6 +197,54 @@ def clause_fingerprint(clause_id: str, item: dict) -> str:
         ]
     )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:12]
+
+
+def malformed_clause_rows(text: str) -> list[tuple[str, int]]:
+    """A.2 子句行必须是 10 列；返回 (clause, 实际列数)。"""
+    found: list[tuple[str, int]] = []
+    for line in text.splitlines():
+        cells = split_row(line)
+        if not cells:
+            continue
+        match = CLAUSE_RE.match(cells[0])
+        if match and len(cells) != 10:
+            found.append((match.group(1), len(cells)))
+    return found
+
+
+def load_runtime_check_names(root: Path) -> set[str]:
+    """读取 `scripts/pm_caps.py` 的 `CHECK_REGISTRY` 键（运行时算子命名空间）。"""
+    path = root / "scripts" / "pm_caps.py"
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError):
+        return set()
+    for node in tree.body:
+        targets = getattr(node, "targets", [])
+        if not any(isinstance(target, ast.Name) and target.id == "CHECK_REGISTRY" for target in targets):
+            continue
+        value = getattr(node, "value", None)
+        if isinstance(value, ast.Dict):
+            return {
+                key.value
+                for key in value.keys
+                if isinstance(key, ast.Constant) and isinstance(key.value, str)
+            }
+    return set()
+
+
+def load_artifact_checks(root: Path) -> set[str]:
+    """工件契约 `x-checks` 的并集（运行时算子到工件契约的绑定证据）。"""
+    names: set[str] = set()
+    for path in sorted((root / "runtime" / "artifacts").glob("*.schema.json")):
+        try:
+            schema = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        checks = schema.get("x-checks")
+        if isinstance(checks, list):
+            names.update(item for item in checks if isinstance(item, str))
+    return names
 
 
 A2_SIGNOFF_RE = re.compile(
@@ -194,11 +293,16 @@ def resolve_commit(root: Path, ref: str) -> str | None:
     return result.stdout.strip() or None if result.returncode == 0 else None
 
 
+NO_REVIEW_DECLARATION = "无复核声明（不构成认可，不放行）"
+
+
 def a2_signoff_fact_issues(root: Path, signoff: tuple[str, str, str]) -> list[str]:
     """签收行基线须与 A.2 basis 一致且存在；日期须等于登记日期（批次 0092）。
 
     日期证据（复核产物中的专用记号）由 `check_spec_pins.py` 单点核验；这里只做
     内部一致性：签收行日期 == `spec-pins.json` 同级字段 `review_date.value`。
+    无复核声明下没有可比对的复核基线，事实核验由 `check_spec_pins.py` 承接；
+    本条只保留指纹同步要求（见调用方）。
     """
     baseline, signed_at, _ = signoff
     pins_path = root / "scripts" / "spec-pins.json"
@@ -209,6 +313,8 @@ def a2_signoff_fact_issues(root: Path, signoff: tuple[str, str, str]) -> list[st
         basis = entry.get("basis") if isinstance(entry, dict) else None
     except (OSError, json.JSONDecodeError) as exc:
         return [f"无法读取 {pins_path.name} 核验 A.2 签收行：{exc}"]
+    if isinstance(basis, str) and basis.strip() == NO_REVIEW_DECLARATION:
+        return []
     if not basis:
         return [f"A.2 未登记 basis，签收行基线 `{baseline}` 与日期 `{signed_at}` 无法核验"]
     errors: list[str] = []
@@ -431,6 +537,25 @@ def parse_schema_fields(text: str) -> set[str]:
     return fields
 
 
+def parse_schema_objects(text: str) -> set[str]:
+    """Schema 第 2 节“对象”列声明的顶层集合名（`[]` 去掉后的根名）。"""
+    objects: set[str] = set()
+    in_section = False
+    for line in text.splitlines():
+        if line.startswith("## 2."):
+            in_section = True
+            continue
+        if in_section and line.startswith("## "):
+            break
+        if not in_section:
+            continue
+        cells = split_row(line)
+        if not cells or not cells[0].startswith("`"):
+            continue
+        objects |= set(re.findall(r"`([a-z][a-z0-9_]*)", cells[0]))
+    return objects
+
+
 def parse_reference_fields(text: str) -> tuple[set[str], set[str]]:
     """返回 (§2bis.1 引用字段, §2bis.2 非引用字段)。"""
     references: set[str] = set()
@@ -608,6 +733,129 @@ def main() -> int:
             )
         for issue in a2_signoff_fact_issues(root, signoff):
             errors.append(f"[错误] {issue}")
+
+    # 9. 判定登记：10 列完整、类型闭集、两列非空（ADR-0022 P0）
+    for clause, count in malformed_clause_rows(method_text):
+        errors.append(
+            f"[错误] A.2 子句 {clause} 有 {count} 列；判定登记要求 10 列，"
+            "判定类型与代理依据不得缺列"
+        )
+    for clause, item in clauses.items():
+        judgment = item["judgment_type"]
+        basis = canonical(item["proxy_basis"])
+        if not judgment:
+            errors.append(f"[错误] 子句 {clause} 的判定类型为空")
+        elif judgment not in JUDGMENT_TYPES:
+            errors.append(
+                f"[错误] 子句 {clause} 的判定类型 `{judgment}` 不在闭集 "
+                f"{sorted(JUDGMENT_TYPES)} 内"
+            )
+        if not basis:
+            errors.append(f"[错误] 子句 {clause} 的代理依据为空；非 proxy 行必须写 `—`")
+        elif judgment == "proxy" and basis == "—":
+            errors.append(f"[错误] 子句 {clause} 标为 proxy 但代理依据为 `—`")
+        elif judgment != "proxy" and basis != "—":
+            errors.append(
+                f"[错误] 子句 {clause} 的判定类型为 {judgment}，代理依据必须为 `—`"
+            )
+
+    # 10. mechanical 必须有承接算子；运行时算子还须有 x-checks 绑定
+    implementers = set(getattr(prototype, "CHECKS", {}))
+    runtime_checks = load_runtime_check_names(root)
+    artifact_checks = load_artifact_checks(root)
+    for clause, item in clauses.items():
+        if item["judgment_type"] != "mechanical":
+            continue
+        check_id = item["check"]
+        if check_id in implementers:
+            continue
+        if check_id in runtime_checks and check_id in artifact_checks:
+            continue
+        errors.append(
+            f"[错误] mechanical 子句 {clause} 的承接 check_id {check_id} "
+            "在原型 CHECKS 与运行时算子登记中都找不到实现（或缺少 x-checks 绑定）"
+        )
+
+    # 11. proxy 必须有非空代理依据，且每个路径根字段在 schema 第 2 节有定义
+    schema_objects = parse_schema_objects(schema_text)
+    for clause, item in clauses.items():
+        if item["judgment_type"] != "proxy":
+            continue
+        basis = canonical(item["proxy_basis"])
+        if basis in ("", "—"):
+            errors.append(f"[错误] proxy 子句 {clause} 缺少代理依据")
+            continue
+        for part in re.split(r"[,，、]", basis):
+            part = part.strip().strip("`")
+            if not part:
+                continue
+            root = re.match(r"([a-z][a-z0-9_]*)", part)
+            if root is None:
+                errors.append(f"[错误] proxy 子句 {clause} 的代理依据 `{part}` 不是字段路径")
+            elif root.group(1) not in schema_fields and root.group(1) not in schema_objects:
+                errors.append(
+                    f"[错误] proxy 子句 {clause} 的代理依据根字段 "
+                    f"`{root.group(1)}` 未在 schema 第 2 节定义"
+                )
+
+    # 12. human 必须有封闭判据（条件列以“判据：”开头），且不写代理依据
+    for clause, item in clauses.items():
+        if item["judgment_type"] != "human":
+            continue
+        if not canonical(item["clause"]).startswith("判据："):
+            errors.append(f"[错误] human 子句 {clause} 的判定条件未以“判据：”开头")
+
+    # 13. computed 不得直接出现在任何 check_id 的判定列
+    for clause, item in clauses.items():
+        if item["judgment_type"] != "computed":
+            continue
+        for check_id, row in checks.items():
+            if clause in expand_clauses(row["clauses"]):
+                errors.append(
+                    f"[错误] computed 子句 {clause} 直接出现在 {check_id} 的判定列；"
+                    "计算量只能被 mechanical 子句消费"
+                )
+
+    # 14. 7 条名义谓词白名单固定（新增/删除需 ADR）
+    for clause, expected in NOMINAL_WHITELIST.items():
+        item = clauses.get(clause)
+        if item is None:
+            errors.append(f"[错误] 名义谓词白名单中的 {clause} 不在 A.2")
+            continue
+        if item["judgment_type"] != expected:
+            errors.append(
+                f"[错误] 名义谓词 {clause} 的判定类型必须为 {expected}，"
+                f"实际 {item['judgment_type']}；变更白名单需 ADR"
+            )
+    for clause, item in clauses.items():
+        if item["judgment_type"] in ("proxy", "human") and clause not in NOMINAL_WHITELIST:
+            errors.append(
+                f"[错误] 子句 {clause} 标为 {item['judgment_type']} 但不在名义谓词白名单；"
+                "新增需 ADR"
+            )
+
+    # 15. A 表绑定两列：非 mechanical 子句所在行的指纹必须随判定登记变化
+    for check_id, row in checks.items():
+        ids = expand_clauses(row["clauses"])
+        present = [clause for clause in ids if clause in clauses]
+        typed = [
+            clause
+            for clause in present
+            if clauses[clause]["judgment_type"] != "mechanical"
+        ]
+        if not typed:
+            continue
+        without = hashlib.sha256(
+            "|".join(
+                clause_fingerprint_without_judgment(clause, clauses[clause])
+                for clause in present
+            ).encode("utf-8")
+        ).hexdigest()[:12]
+        if without == row["fingerprint"].strip("`"):
+            errors.append(
+                f"[错误] A 表 {check_id} 的子句指纹未绑定判定类型/代理依据；"
+                "手改 A 表或改 A.2 两列都会使派生不一致"
+            )
 
     print(
         f"三表对照：正文 {len(rules)} 条规则，判定列 {len(checks)} 个 check_id / "

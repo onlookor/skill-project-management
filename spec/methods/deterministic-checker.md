@@ -289,72 +289,72 @@
 
 | check_id | 规则 | 判定（子句 id） | 子句指纹 | 输入 | 原因码 | 规则状态 |
 |---|---|---|---|---|---|---|
-| `PROJECT_MINIMAL_EXISTENCE` | G-A1 | `G-A1#1`–`G-A1#6` | `6439a0484e74` | `project`, `actors`, `outcomes`, `commitments`, `constraints` | missing_actor / missing_input / undefined_enum_value / missing_outcome / missing_commitment / missing_constraint / broken_commitment_endpoint / constraint_not_applied | active |
-| `CONSTRAINT_ANCHOR_REQUIRED` | G-A2 | `G-A2#1`–`G-A2#2` | `92b655760009` | `commitments`, `deliverables`, `constraints` | unanchored_management_item / undefined_enum_value | active |
-| `DUAL_DIMENSION_ANNOTATION` | G-B1 | `G-B1#1`–`G-B1#2` | `2cde52fd3961` | `management_items` | missing_dimension | active |
-| `DIMENSION_VALUE_CLOSED` | G-B2 | `G-B2#1`–`G-B2#2` | `b50cfc085765` | `management_items` | dimension_value_out_of_enum / invalid_subject_group_extension / undefined_enum_value | active |
-| `DELIVERABLE_ASSERTION_LINK` | G-C1 | `G-C1#1`–`G-C1#3` | `f2a5638c6328` | `deliverables`, `assertions` | deliverable_without_assertion / dangling_reference / assertion_without_content / assertion_about_mismatch | active |
-| `ASSERTION_MUTUAL_EXCLUSION` | G-C2 | `G-C2#1`–`G-C2#2` | `e099e1ee877a` | `assertions`, `deliverables` | mutually_exclusive_active_assertions / missing_input / undefined_enum_value | active |
-| `CHANGE_CONSTRAINT_LINK` | G-D1 | `G-D1#1`–`G-D1#3` | `3e473f8ea1e8` | `changes`, `constraints`, `commitments`, `deliverables` | missing_change_target / invalid_change_target / missing_constraint_link / invalid_change_relation | active |
-| `ALL_IMPROVEMENT_ASSUMPTION` | G-D2 | `G-D2#1`–`G-D2#3` | `c1573c1eb236` | `changes`, `actors` | all_improvement_without_verification / approval_basis_before_verification / assumption_unclosed | active |
-| `ROLE_MINIMAL_COMPLETENESS` | G-E1 | `G-E1#1`–`G-E1#3` | `730b2ea83a30` | `actors`, `commitments` | missing_accountable / missing_input / multiple_accountable / unknown_accountable / accountable_not_human / undefined_enum_value / missing_responsible / missing_role_merge_declaration | active |
-| `AI_AUTONOMY_DELEGATION_AUDITABLE` | G-E2 | `G-E2#1`–`G-E2#3` | `abc4b12b6305` | `actors`, `autonomy_grants`, `assertions` | delegation_chain_not_accountable / accountable_not_human / invalid_path / dangling_reference / missing_input / undefined_enum_value / assertion_incomplete / assumption_unclosed | active |
-| `PROJECT_CHARTER_EXISTENCE` | G-F1 | `G-F1#1`–`G-F1#2` | `a40c88e331b9` | `projects`, `charters`, `outcomes`, `constraints`, `actors`, `assertions` | missing_charter / incomplete_charter | assumption |
-| `CLOSURE_ACCEPTANCE_LINK` | G-F2 | `G-F2#1`–`G-F2#2` | `1c157ebdf8ff` | `deliverables`, `actors` | missing_acceptance_assertion | assumption |
-| `PROCUREMENT_CONTRACT_ANCHOR` | G-F3 | `G-F3#1`–`G-F3#2` | `3b6f71eed103` | `commitments`, `contracts`, `constraints`, `actors` | missing_contract / incomplete_contract | assumption |
-| `SCHEDULE_EVIDENCE_LINK` | G-F4 | `G-F4#1` | `3a1c2ec19e7e` | `commitments` | missing_schedule_evidence | assumption |
-| `TAILORING_RECORD_EXISTENCE` | G-G1 | `G-G1#1`–`G-G1#2` | `3e7dc444affc` | `tailoring_actions`, `tailoring_records`, `actors` | missing_tailoring_record / incomplete_tailoring_record | assumption |
-| `TAILORING_NON_TRIMMABLE_SET` | G-G2 | `G-G2#1` | `76a53059e6a6` | `tailoring_records` | non_trimmable_rule | assumption |
-| `TAILORING_REASSESSMENT_CONDITION` | G-G3 | `G-G3#1`–`G-G3#2` | `c4a47f27fec9` | `tailoring_records` | missing_reassessment_condition | assumption |
+| `PROJECT_MINIMAL_EXISTENCE` | G-A1 | `G-A1#1`–`G-A1#6` | `80371323b5f8` | `project`, `actors`, `outcomes`, `commitments`, `constraints` | missing_actor / missing_input / undefined_enum_value / missing_outcome / missing_commitment / missing_constraint / broken_commitment_endpoint / constraint_not_applied | active |
+| `CONSTRAINT_ANCHOR_REQUIRED` | G-A2 | `G-A2#1`–`G-A2#2` | `0241c4ab6ff5` | `commitments`, `deliverables`, `constraints` | unanchored_management_item / undefined_enum_value | active |
+| `DUAL_DIMENSION_ANNOTATION` | G-B1 | `G-B1#1`–`G-B1#2` | `b621e731337d` | `management_items` | missing_dimension | active |
+| `DIMENSION_VALUE_CLOSED` | G-B2 | `G-B2#1`–`G-B2#2` | `235a4a8cc0d0` | `management_items` | dimension_value_out_of_enum / invalid_subject_group_extension / undefined_enum_value | active |
+| `DELIVERABLE_ASSERTION_LINK` | G-C1 | `G-C1#1`–`G-C1#3` | `d99432151d32` | `deliverables`, `assertions` | deliverable_without_assertion / dangling_reference / assertion_without_content / assertion_about_mismatch | active |
+| `ASSERTION_MUTUAL_EXCLUSION` | G-C2 | `G-C2#1`–`G-C2#2` | `57c2d6dcfc28` | `assertions`, `deliverables` | mutually_exclusive_active_assertions / missing_input / undefined_enum_value | active |
+| `CHANGE_CONSTRAINT_LINK` | G-D1 | `G-D1#1`–`G-D1#3` | `a71ff1d18ea6` | `changes`, `constraints`, `commitments`, `deliverables` | missing_change_target / invalid_change_target / missing_constraint_link / invalid_change_relation | active |
+| `ALL_IMPROVEMENT_ASSUMPTION` | G-D2 | `G-D2#1`–`G-D2#3` | `4877dc5c4cc2` | `changes`, `actors` | all_improvement_without_verification / approval_basis_before_verification / assumption_unclosed | active |
+| `ROLE_MINIMAL_COMPLETENESS` | G-E1 | `G-E1#1`–`G-E1#3` | `2ff54e5f2efb` | `actors`, `commitments` | missing_accountable / missing_input / multiple_accountable / unknown_accountable / accountable_not_human / undefined_enum_value / missing_responsible / missing_role_merge_declaration | active |
+| `AI_AUTONOMY_DELEGATION_AUDITABLE` | G-E2 | `G-E2#1`–`G-E2#3` | `decb3e22bee3` | `actors`, `autonomy_grants`, `assertions` | delegation_chain_not_accountable / accountable_not_human / invalid_path / dangling_reference / missing_input / undefined_enum_value / assertion_incomplete / assumption_unclosed | active |
+| `PROJECT_CHARTER_EXISTENCE` | G-F1 | `G-F1#1`–`G-F1#2` | `9d06ffd2ad1e` | `projects`, `charters`, `outcomes`, `constraints`, `actors`, `assertions` | missing_charter / incomplete_charter | assumption |
+| `CLOSURE_ACCEPTANCE_LINK` | G-F2 | `G-F2#1`–`G-F2#2` | `4a2a75651185` | `deliverables`, `actors` | missing_acceptance_assertion / pending_human | assumption |
+| `PROCUREMENT_CONTRACT_ANCHOR` | G-F3 | `G-F3#1`–`G-F3#2` | `6a75f9d125a7` | `commitments`, `contracts`, `constraints`, `actors` | missing_contract / incomplete_contract | assumption |
+| `SCHEDULE_EVIDENCE_LINK` | G-F4 | `G-F4#1` | `1fe03a9e1fba` | `commitments` | missing_schedule_evidence | assumption |
+| `TAILORING_RECORD_EXISTENCE` | G-G1 | `G-G1#1`–`G-G1#2` | `18261d4c8bd4` | `tailoring_actions`, `tailoring_records`, `actors` | missing_tailoring_record / incomplete_tailoring_record | assumption |
+| `TAILORING_NON_TRIMMABLE_SET` | G-G2 | `G-G2#1` | `01e6b1934672` | `tailoring_records` | non_trimmable_rule | assumption |
+| `TAILORING_REASSESSMENT_CONDITION` | G-G3 | `G-G3#1`–`G-G3#2` | `ed1f4c001d44` | `tailoring_records` | missing_reassessment_condition | assumption |
 
 ### A.2 子句表（规则正文 → 判定列的逐子句覆盖）
 
 > 用途：解决“一规则一句导致子条件被压缩”（ADR-0013 的问题 P1）。每条规则正文的规范性条件拆为 clause id；A 表每个 `check_id` 的“判定（子句 id）”列只列它覆盖的 clause，**不再写叙述性短语**；条件的自然语言表述与原因码统一放在本表。一个 `check_id` 可承载多个子句，逐子句独立求值、聚合为单一 verdict（任一 `fail` → `fail`；否则任一 `cannot_evaluate` → `cannot_evaluate`；否则 `pass`）。未覆盖的子句必须标 `not-checked` 并写理由，`scripts/check_three_table.py` 机械核对覆盖完整性与“A 表不含叙述性短语”。
 >
 
-| clause | 规则 | 子句（判定条件） | 原因码 | 承接 check_id | 子句 severity | 覆盖状态 | 规则状态 |
-|---|---|---|---|---|---|---|---|
-| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_actor / missing_input / undefined_enum_value` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active |
-| `G-A1#2` | G-A1 | 至少一个 `Outcome` | `missing_outcome` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active |
-| `G-A1#3` | G-A1 | 该 `Actor` 对 `Outcome` 的 `Commitment` 存在 | `missing_commitment` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active |
-| `G-A1#4` | G-A1 | 至少一个 `Constraint` | `missing_constraint` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active |
-| `G-A1#5` | G-A1 | `Commitment` 的 `by`/`to` 指向已登记的 `Actor`/`Outcome` | `broken_commitment_endpoint` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active |
-| `G-A1#6` | G-A1 | `Constraint` 作用于该 `Outcome` 或 `Commitment` | `constraint_not_applied` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active |
-| `G-A2#1` | G-A2 | 每个管理活动/产物至少一条 `constrained_by` 指向已登记 `Constraint` | `unanchored_management_item` | `CONSTRAINT_ANCHOR_REQUIRED` | `block` | checked | active |
-| `G-A2#2` | G-A2 | “管理活动/产物”为已定义节点类型 | `undefined_enum_value` | `CONSTRAINT_ANCHOR_REQUIRED` | `block` | checked（`node_type` 可选；提供时须 ∈ `management_node_type`） | active |
-| `G-B1#1` | G-B1 | 每个管理项有 `process_group` 标签 | `missing_dimension` | `DUAL_DIMENSION_ANNOTATION` | `advisory` | checked | active |
-| `G-B1#2` | G-B1 | 每个管理项有 `subject_group` 标签 | `missing_dimension` | `DUAL_DIMENSION_ANNOTATION` | `advisory` | checked | active |
-| `G-B2#1` | G-B2 | 标签值在锚定枚举或契约扩展内 | `dimension_value_out_of_enum` | `DIMENSION_VALUE_CLOSED` | `advisory` | checked | active |
-| `G-B2#2` | G-B2 | 扩展项声明 `relation ∈ subject_group_extension_relation`；`specializes`/`cross_cuts` 的 `base` ∈ 17 项基础枚举，`orthogonal_to` 可不声明 `base`；`value` 不与基础枚举重名 | `invalid_subject_group_extension / undefined_enum_value` | `DIMENSION_VALUE_CLOSED` | `advisory` | checked | active |
-| `G-C1#1` | G-C1 | 每个 `Deliverable` 至少一条见证断言（`asserted_by` 正向或 `about` 反向） | `deliverable_without_assertion / dangling_reference` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active |
-| `G-C1#2` | G-C1 | 断言内容是“是什么/什么状态/满足什么条件”的明确陈述 | `assertion_without_content` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active |
-| `G-C1#3` | G-C1 | 断言 `about` 指向该交付物 | `assertion_about_mismatch` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active |
-| `G-C2#1` | G-C2 | 同一 `Subject` 同一属性不得有不相容值 | `mutually_exclusive_active_assertions` | `ASSERTION_MUTUAL_EXCLUSION` | `warn` | checked | active |
-| `G-C2#2` | G-C2 | 只对 `active` 断言判不相容 | `mutually_exclusive_active_assertions` / `missing_input` / `undefined_enum_value` | `ASSERTION_MUTUAL_EXCLUSION` | `warn` | checked | active |
-| `G-D1#1` | G-D1 | 变更对象是 `Commitment` 或 `Deliverable` | `missing_change_target / invalid_change_target` | `CHANGE_CONSTRAINT_LINK` | `block` | checked | active |
-| `G-D1#2` | G-D1 | 变更提议至少一条边指向 `Constraint` | `missing_constraint_link` | `CHANGE_CONSTRAINT_LINK` | `block` | checked | active |
-| `G-D1#3` | G-D1 | 边类型 ∈ `relation` 枚举 | `invalid_change_relation` | `CHANGE_CONSTRAINT_LINK` | `block` | checked | active |
-| `G-D2#1` | G-D2 | 全部为 `mitigates` 时标 `assumption` 并附验证条件 | `all_improvement_without_verification` | `ALL_IMPROVEMENT_ASSUMPTION` | `warn` | checked | active |
-| `G-D2#2` | G-D2 | 验证条件满足前不得作为批准依据 | `approval_basis_before_verification` | `ALL_IMPROVEMENT_ASSUMPTION` | `warn` | checked（`approval_basis`） | active |
-| `G-D2#3` | G-D2 | `assumption` 为 `pending` 时须有 `approved_by`；`expired` 不得作为有效依据 | `assumption_unclosed` | `ALL_IMPROVEMENT_ASSUMPTION` | `warn` | checked（§1.9） | active |
-| `G-E1#1` | G-E1 | 唯一 `accountable_by` 且指向 `HumanActor`/`LegalEntity`；`actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_accountable / missing_input / multiple_accountable / unknown_accountable / accountable_not_human / undefined_enum_value` | `ROLE_MINIMAL_COMPLETENESS` | `block` | checked | active |
-| `G-E1#2` | G-E1 | 至少一个 `responsible_by` | `missing_responsible` | `ROLE_MINIMAL_COMPLETENESS` | `block` | checked | active |
-| `G-E1#3` | G-E1 | 角色重合时有 `role_merge_declaration` | `missing_role_merge_declaration` | `ROLE_MINIMAL_COMPLETENESS` | `warn` | checked | active |
-| `G-E2#1` | G-E2 | `delegated_from` 路径终至 `Accountable`，且终点类型为 `HumanActor`/`LegalEntity`；`actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `delegation_chain_not_accountable / accountable_not_human / invalid_path / dangling_reference / missing_input / undefined_enum_value` | `AI_AUTONOMY_DELEGATION_AUDITABLE` | `warn` | checked | active |
-| `G-E2#2` | G-E2 | 路径上断言覆盖范围/边界/撤销条件 | `assertion_incomplete` | `AI_AUTONOMY_DELEGATION_AUDITABLE` | `warn` | checked | active |
-| `G-E2#3` | G-E2 | 该断言以 `assumption` 形式存在并附验证条件 | `assertion_incomplete / assumption_unclosed / dangling_reference` | `AI_AUTONOMY_DELEGATION_AUDITABLE` | `warn` | checked | active |
-| `G-F1#1` | G-F1 | 执行阶段 `Project` 有 `ProjectCharter` | `missing_charter` | `PROJECT_CHARTER_EXISTENCE` | `advisory` | checked | assumption |
-| `G-F1#2` | G-F1 | 章程关联 Outcome 陈述、Constraint、Accountable、启动授权 | `incomplete_charter` | `PROJECT_CHARTER_EXISTENCE` | `advisory` | checked | assumption |
-| `G-F2#1` | G-F2 | 每个 `Deliverable` 有验收/移交断言 | `missing_acceptance_assertion` | `CLOSURE_ACCEPTANCE_LINK` | `advisory` | checked | assumption |
-| `G-F2#2` | G-F2 | 断言关联 `Accountable` 确认 | `missing_acceptance_assertion` | `CLOSURE_ACCEPTANCE_LINK` | `advisory` | checked | assumption |
-| `G-F3#1` | G-F3 | 外部采购承诺有 `Contract` 节点 | `missing_contract` | `PROCUREMENT_CONTRACT_ANCHOR` | `advisory` | checked | assumption |
-| `G-F3#2` | G-F3 | 契约声明四项内容 | `incomplete_contract` | `PROCUREMENT_CONTRACT_ANCHOR` | `advisory` | checked | assumption |
-| `G-F4#1` | G-F4 | 时间承诺关联依据断言 | `missing_schedule_evidence` | `SCHEDULE_EVIDENCE_LINK` | `advisory` | checked | assumption |
-| `G-G1#1` | G-G1 | 每次裁剪有 `TailoringRecord` | `missing_tailoring_record` | `TAILORING_RECORD_EXISTENCE` | `advisory` | checked | assumption |
-| `G-G1#2` | G-G1 | 记录声明四项内容 | `incomplete_tailoring_record` | `TAILORING_RECORD_EXISTENCE` | `advisory` | checked | assumption |
-| `G-G2#1` | G-G2 | 目标规则不在不可裁剪集 | `non_trimmable_rule` | `TAILORING_NON_TRIMMABLE_SET` | `advisory` | checked | assumption |
-| `G-G3#1` | G-G3 | 记录关联重新评估条件或声明“永久” | `missing_reassessment_condition` | `TAILORING_REASSESSMENT_CONDITION` | `advisory` | checked | assumption |
-| `G-G3#2` | G-G3 | 声明“永久”时附理由 | `missing_reassessment_condition` | `TAILORING_REASSESSMENT_CONDITION` | `advisory` | checked | assumption |
+| clause | 规则 | 子句（判定条件） | 原因码 | 承接 check_id | 子句 severity | 覆盖状态 | 规则状态 | 判定类型 | 代理依据 |
+|---|---|---|---|---|---|---|---|---|---|
+| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_actor / missing_input / undefined_enum_value` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | mechanical | — |
+| `G-A1#2` | G-A1 | 至少一个 `Outcome` | `missing_outcome` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | mechanical | — |
+| `G-A1#3` | G-A1 | 该 `Actor` 对 `Outcome` 的 `Commitment` 存在 | `missing_commitment` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | mechanical | — |
+| `G-A1#4` | G-A1 | 至少一个 `Constraint` | `missing_constraint` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | mechanical | — |
+| `G-A1#5` | G-A1 | `Commitment` 的 `by`/`to` 指向已登记的 `Actor`/`Outcome` | `broken_commitment_endpoint` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | mechanical | — |
+| `G-A1#6` | G-A1 | `Constraint` 作用于该 `Outcome` 或 `Commitment` | `constraint_not_applied` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | mechanical | — |
+| `G-A2#1` | G-A2 | 每个管理活动/产物至少一条 `constrained_by` 指向已登记 `Constraint` | `unanchored_management_item` | `CONSTRAINT_ANCHOR_REQUIRED` | `block` | checked | active | mechanical | — |
+| `G-A2#2` | G-A2 | “管理活动/产物”为已定义节点类型 | `undefined_enum_value` | `CONSTRAINT_ANCHOR_REQUIRED` | `block` | checked（`node_type` 可选；提供时须 ∈ `management_node_type`） | active | mechanical | — |
+| `G-B1#1` | G-B1 | 每个管理项有 `process_group` 标签 | `missing_dimension` | `DUAL_DIMENSION_ANNOTATION` | `advisory` | checked | active | mechanical | — |
+| `G-B1#2` | G-B1 | 每个管理项有 `subject_group` 标签 | `missing_dimension` | `DUAL_DIMENSION_ANNOTATION` | `advisory` | checked | active | mechanical | — |
+| `G-B2#1` | G-B2 | 标签值在锚定枚举或契约扩展内 | `dimension_value_out_of_enum` | `DIMENSION_VALUE_CLOSED` | `advisory` | checked | active | mechanical | — |
+| `G-B2#2` | G-B2 | 扩展项声明 `relation ∈ subject_group_extension_relation`；`specializes`/`cross_cuts` 的 `base` ∈ 17 项基础枚举，`orthogonal_to` 可不声明 `base`；`value` 不与基础枚举重名 | `invalid_subject_group_extension / undefined_enum_value` | `DIMENSION_VALUE_CLOSED` | `advisory` | checked | active | mechanical | — |
+| `G-C1#1` | G-C1 | 每个 `Deliverable` 至少一条见证断言（`asserted_by` 正向或 `about` 反向） | `deliverable_without_assertion / dangling_reference` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | mechanical | — |
+| `G-C1#2` | G-C1 | 断言内容是“是什么/什么状态/满足什么条件”的明确陈述 | `assertion_without_content` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | proxy | `assertions[].statement` |
+| `G-C1#3` | G-C1 | 断言 `about` 指向该交付物 | `assertion_about_mismatch` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | mechanical | — |
+| `G-C2#1` | G-C2 | 同一 `Subject` 同一属性不得有不相容值 | `mutually_exclusive_active_assertions` | `ASSERTION_MUTUAL_EXCLUSION` | `warn` | checked | active | proxy | `assertions[].subject`, `assertions[].property`, `assertions[].value` |
+| `G-C2#2` | G-C2 | 只对 `active` 断言判不相容 | `mutually_exclusive_active_assertions` / `missing_input` / `undefined_enum_value` | `ASSERTION_MUTUAL_EXCLUSION` | `warn` | checked | active | mechanical | — |
+| `G-D1#1` | G-D1 | 变更对象是 `Commitment` 或 `Deliverable` | `missing_change_target / invalid_change_target` | `CHANGE_CONSTRAINT_LINK` | `block` | checked | active | mechanical | — |
+| `G-D1#2` | G-D1 | 变更提议至少一条边指向 `Constraint` | `missing_constraint_link` | `CHANGE_CONSTRAINT_LINK` | `block` | checked | active | mechanical | — |
+| `G-D1#3` | G-D1 | 边类型 ∈ `relation` 枚举 | `invalid_change_relation` | `CHANGE_CONSTRAINT_LINK` | `block` | checked | active | mechanical | — |
+| `G-D2#1` | G-D2 | 全部为 `mitigates` 时标 `assumption` 并附验证条件 | `all_improvement_without_verification` | `ALL_IMPROVEMENT_ASSUMPTION` | `warn` | checked | active | mechanical | — |
+| `G-D2#2` | G-D2 | 验证条件满足前不得作为批准依据 | `approval_basis_before_verification` | `ALL_IMPROVEMENT_ASSUMPTION` | `warn` | checked（`approval_basis`） | active | proxy | `changes[].assumption.status`, `assertions[].assumption.status` |
+| `G-D2#3` | G-D2 | `assumption` 为 `pending` 时须有 `approved_by`；`expired` 不得作为有效依据 | `assumption_unclosed` | `ALL_IMPROVEMENT_ASSUMPTION` | `warn` | checked（§1.9） | active | mechanical | — |
+| `G-E1#1` | G-E1 | 唯一 `accountable_by` 且指向 `HumanActor`/`LegalEntity`；`actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_accountable / missing_input / multiple_accountable / unknown_accountable / accountable_not_human / undefined_enum_value` | `ROLE_MINIMAL_COMPLETENESS` | `block` | checked | active | mechanical | — |
+| `G-E1#2` | G-E1 | 至少一个 `responsible_by` | `missing_responsible` | `ROLE_MINIMAL_COMPLETENESS` | `block` | checked | active | mechanical | — |
+| `G-E1#3` | G-E1 | 角色重合时有 `role_merge_declaration` | `missing_role_merge_declaration` | `ROLE_MINIMAL_COMPLETENESS` | `warn` | checked | active | mechanical | — |
+| `G-E2#1` | G-E2 | `delegated_from` 路径终至 `Accountable`，且终点类型为 `HumanActor`/`LegalEntity`；`actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `delegation_chain_not_accountable / accountable_not_human / invalid_path / dangling_reference / missing_input / undefined_enum_value` | `AI_AUTONOMY_DELEGATION_AUDITABLE` | `warn` | checked | active | mechanical | — |
+| `G-E2#2` | G-E2 | 路径上断言覆盖范围/边界/撤销条件 | `assertion_incomplete` | `AI_AUTONOMY_DELEGATION_AUDITABLE` | `warn` | checked | active | mechanical | — |
+| `G-E2#3` | G-E2 | 该断言以 `assumption` 形式存在并附验证条件 | `assertion_incomplete / assumption_unclosed / dangling_reference` | `AI_AUTONOMY_DELEGATION_AUDITABLE` | `warn` | checked | active | mechanical | — |
+| `G-F1#1` | G-F1 | 执行阶段 `Project` 有 `ProjectCharter` | `missing_charter` | `PROJECT_CHARTER_EXISTENCE` | `advisory` | checked | assumption | mechanical | — |
+| `G-F1#2` | G-F1 | 章程关联 Outcome 陈述、Constraint、Accountable、启动授权 | `incomplete_charter` | `PROJECT_CHARTER_EXISTENCE` | `advisory` | checked | assumption | proxy | `charters[].outcomes`, `charters[].constraints`, `charters[].accountable`, `charters[].authorizing_assertion` |
+| `G-F2#1` | G-F2 | 每个 `Deliverable` 有验收/移交断言 | `missing_acceptance_assertion` | `CLOSURE_ACCEPTANCE_LINK` | `advisory` | checked | assumption | mechanical | — |
+| `G-F2#2` | G-F2 | 判据：存在“已验收”断言时，由具名 `Accountable` 引用签收；布尔 true 不构成签收 | `pending_human` | `CLOSURE_ACCEPTANCE_LINK` | `advisory` | checked | assumption | human | — |
+| `G-F3#1` | G-F3 | 外部采购承诺有 `Contract` 节点 | `missing_contract` | `PROCUREMENT_CONTRACT_ANCHOR` | `advisory` | checked | assumption | mechanical | — |
+| `G-F3#2` | G-F3 | 契约声明四项内容 | `incomplete_contract` | `PROCUREMENT_CONTRACT_ANCHOR` | `advisory` | checked | assumption | proxy | `contracts[].deliverable_form`, `contracts[].acceptance_criteria`, `contracts[].constrained_by`, `contracts[].accountable_signature` |
+| `G-F4#1` | G-F4 | 时间承诺关联依据断言 | `missing_schedule_evidence` | `SCHEDULE_EVIDENCE_LINK` | `advisory` | checked | assumption | mechanical | — |
+| `G-G1#1` | G-G1 | 每次裁剪有 `TailoringRecord` | `missing_tailoring_record` | `TAILORING_RECORD_EXISTENCE` | `advisory` | checked | assumption | mechanical | — |
+| `G-G1#2` | G-G1 | 记录声明四项内容 | `incomplete_tailoring_record` | `TAILORING_RECORD_EXISTENCE` | `advisory` | checked | assumption | proxy | `tailoring_records[].trimmed_rule`, `tailoring_records[].rationale`, `tailoring_records[].scope`, `tailoring_records[].approver` |
+| `G-G2#1` | G-G2 | 目标规则不在不可裁剪集 | `non_trimmable_rule` | `TAILORING_NON_TRIMMABLE_SET` | `advisory` | checked | assumption | mechanical | — |
+| `G-G3#1` | G-G3 | 记录关联重新评估条件或声明“永久” | `missing_reassessment_condition` | `TAILORING_REASSESSMENT_CONDITION` | `advisory` | checked | assumption | mechanical | — |
+| `G-G3#2` | G-G3 | 声明“永久”时附理由 | `missing_reassessment_condition` | `TAILORING_REASSESSMENT_CONDITION` | `advisory` | checked | assumption | mechanical | — |
 
 **原因码映射**：`原因码` 列是子句与稳定 `reason` 的唯一映射表。原型只能返回本列列出的原因码；`scripts/check_three_table.py` 校验每个原因码都在 schema 第 3 节或第 1.5/1.9/1.10 条有定义，且每个 checked 子句至少有一个原因码。`G-B1` 只负责两个标签是否存在；标签值闭合由 `G-B2#1` 承接，扩展项声明合法性由 `G-B2#2` 承接，两者不得互相写入。`G-B2` 按行序判定：先看标签值是否落在基础枚举或**合法**扩展的取值域，再看每个扩展项自身是否声明合法。非法扩展的 `value` 不计入合法取值域，因此被标签引用时先命中 `G-B2#1`（`dimension_value_out_of_enum`）；未被引用或与基础枚举重名时命中 `G-B2#2`（`invalid_subject_group_extension`）。
 
@@ -375,7 +375,7 @@
 
 **G-A2#2 可达性**：schema 第 2、3 节已为 `commitments[]` / `deliverables[]` 声明可选 `node_type`。提供且不在 `management_node_type` 内 → `cannot_evaluate` / `undefined_object_type`；未提供视为“未断言节点类型”，不触发本子句，也不影响 `G-A2#1`。这样该子句在声明输入域内可达，且不需要把 `node_type` 变成所有样例的必填键。
 
-> 复核签收：外部复核基线 `c6fa1cd`；2026-11-16；A.2 指纹 `b14854847668`
+> 复核签收：外部复核基线 `c6fa1cd`；2026-11-16；A.2 指纹 `48c926fb634d`
 
 ### A.1 参考样例（T-011）
 
@@ -1617,7 +1617,7 @@ verdict: pass
 reason: null
 ```
 
-**样例 3（触发 `G-F2#2` → `fail`）**：存在“已验收”断言，但没有 `Accountable` 确认。
+**样例 3（触发 `G-F2#2` → `cannot_evaluate`）**：存在“已验收”断言，但没有具名 `Accountable` 确认。
 
 ```yaml
 deliverables:
@@ -1635,8 +1635,30 @@ check_id: CLOSURE_ACCEPTANCE_LINK
 source_rule: G-F2
 severity: advisory
 rule_status: assumption
-verdict: fail
-reason: missing_acceptance_assertion
+verdict: cannot_evaluate
+reason: pending_human
+```
+
+**样例 4（布尔冒充签收 → `cannot_evaluate`）**：`accountable_confirmation` 为布尔 `true`，不构成具名签收。
+
+```yaml
+deliverables:
+  - id: "D-1"
+    assertions:
+      - { id: "S-1", statement: "已验收", accountable_confirmation: true }
+actors:
+  - { id: "A-1", type: "HumanActor" }
+```
+
+期望输出：
+
+```yaml
+check_id: CLOSURE_ACCEPTANCE_LINK
+source_rule: G-F2
+severity: advisory
+rule_status: assumption
+verdict: cannot_evaluate
+reason: pending_human
 ```
 
 #### A.1.13 `PROCUREMENT_CONTRACT_ANCHOR`（G-F3，`advisory` / `assumption`）

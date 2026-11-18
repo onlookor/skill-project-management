@@ -9,26 +9,62 @@
       "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：GRAMMAR.md；结论：认可"
     },
     "spec/methods/deterministic-checker.md#A.2": {
-      "sha256": "bc16ec2ada40983188a7d1672ac1c2771334dd6aa8927458033d47e75f78ff89",
+      "sha256": "7f2cf34fad63db1f1948ebdaf5e2a00722a085a5f91a90de469a62243eb41089",
       "path": "spec/methods/deterministic-checker.md",
       "anchor": "bc16ec2ada40983188a7d1672ac1c2771334dd6aa8927458033d47e75f78ff89",
-      "basis": "非同源复核：第五批（基线 c6fa1cd）只读外复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch5/REVIEW-RECORD.md；sha256：8b8581d37c58ee916672a0863b0598cb1317f811e4471ccb328161d66833a935；复核基线：c6fa1cd50955302c207402c454abf91db22e6082；区段：spec/methods/deterministic-checker.md#A.2；结论：认可",
+      "basis": "无复核声明（不构成认可，不放行）",
+      "history": [
+        {
+          "section": "spec/methods/deterministic-checker.md#A.2",
+          "path": "spec/methods/deterministic-checker.md",
+          "from": "bc16ec2ada40983188a7d1672ac1c2771334dd6aa8927458033d47e75f78ff89",
+          "to": "7f2cf34fad63db1f1948ebdaf5e2a00722a085a5f91a90de469a62243eb41089",
+          "reason": "批次 0117 按 ADR-0022 P0 增 A.2 判定登记两列、G-F2#2 降为 human 并同步 schema/覆盖/A.1 样例",
+          "at": "2026-11-18T13:21:26+00:00",
+          "commit": "d619645b073e5464cb16b7de49baee17ab94fe0d",
+          "summary": "2026-11-18T13:21:26+00:00（HEAD d619645 之后的工作区改动）：区段 spec/methods/deterministic-checker.md#A.2（spec/methods/deterministic-checker.md）指纹自 bc16ec2ada40 变为 7f2cf34fad63；理由：批次 0117 按 ADR-0022 P0 增 A.2 判定登记两列、G-F2#2 降为 human 并同步 schema/覆盖/A.1 样例"
+        }
+      ],
       "review_date": {
         "value": "2026-11-16",
         "origin": "executor"
       }
     },
     "spec/methods/deterministic-checker.md#A.1": {
-      "sha256": "1c7ef44a14dd2d7bc0e3ae279baade81c3b6d2a5ea6c221e644362337f23b3bc",
+      "sha256": "0af8b78b32245839e9734fecea11f6182f4d0f183faebd987295eff8999fc73e",
       "path": "spec/methods/deterministic-checker.md",
       "anchor": "1c7ef44a14dd2d7bc0e3ae279baade81c3b6d2a5ea6c221e644362337f23b3bc",
-      "basis": "非同源复核：G-018 r3（verify-g018-r3，基线 a9ff5bb） 复核产物：/home/wgz/projects/skills/2026-11-14/pm-governance-review/verify-g018-r3/REPORT.md sha256：2ce8107766068643d83a94bbbe1844c2c415d6e6c4f39f059f8a8851419602c6 复核基线：a9ff5bb 区段：spec/methods/deterministic-checker.md#A.1 结论：认可"
+      "basis": "无复核声明（不构成认可，不放行）",
+      "history": [
+        {
+          "section": "spec/methods/deterministic-checker.md#A.1",
+          "path": "spec/methods/deterministic-checker.md",
+          "from": "1c7ef44a14dd2d7bc0e3ae279baade81c3b6d2a5ea6c221e644362337f23b3bc",
+          "to": "0af8b78b32245839e9734fecea11f6182f4d0f183faebd987295eff8999fc73e",
+          "reason": "批次 0117 按 ADR-0022 P0 增 A.2 判定登记两列、G-F2#2 降为 human 并同步 schema/覆盖/A.1 样例",
+          "at": "2026-11-18T13:21:26+00:00",
+          "commit": "d619645b073e5464cb16b7de49baee17ab94fe0d",
+          "summary": "2026-11-18T13:21:26+00:00（HEAD d619645 之后的工作区改动）：区段 spec/methods/deterministic-checker.md#A.1（spec/methods/deterministic-checker.md）指纹自 1c7ef44a14dd 变为 0af8b78b3224；理由：批次 0117 按 ADR-0022 P0 增 A.2 判定登记两列、G-F2#2 降为 human 并同步 schema/覆盖/A.1 样例"
+        }
+      ]
     },
     "spec/CHECKER_INPUT_SCHEMA.md": {
-      "sha256": "8c068f1676962dcd55c54edeafd49f5da0b3280da007256d89ed441b970264e4",
+      "sha256": "e258e0003779d9a204362f3bd3ca28398cf7e11edb66e4cfc53ee2b79f872f44",
       "path": "spec/CHECKER_INPUT_SCHEMA.md",
       "anchor": "8c068f1676962dcd55c54edeafd49f5da0b3280da007256d89ed441b970264e4",
-      "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：spec/CHECKER_INPUT_SCHEMA.md；结论：认可"
+      "basis": "无复核声明（不构成认可，不放行）",
+      "history": [
+        {
+          "section": "spec/CHECKER_INPUT_SCHEMA.md",
+          "path": "spec/CHECKER_INPUT_SCHEMA.md",
+          "from": "8c068f1676962dcd55c54edeafd49f5da0b3280da007256d89ed441b970264e4",
+          "to": "e258e0003779d9a204362f3bd3ca28398cf7e11edb66e4cfc53ee2b79f872f44",
+          "reason": "批次 0117 按 ADR-0022 P0 增 A.2 判定登记两列、G-F2#2 降为 human 并同步 schema/覆盖/A.1 样例",
+          "at": "2026-11-18T13:21:26+00:00",
+          "commit": "d619645b073e5464cb16b7de49baee17ab94fe0d",
+          "summary": "2026-11-18T13:21:26+00:00（HEAD d619645 之后的工作区改动）：区段 spec/CHECKER_INPUT_SCHEMA.md（spec/CHECKER_INPUT_SCHEMA.md）指纹自 8c068f167696 变为 e258e0003779；理由：批次 0117 按 ADR-0022 P0 增 A.2 判定登记两列、G-F2#2 降为 human 并同步 schema/覆盖/A.1 样例"
+        }
+      ]
     },
     "AGENTS.md#3.5": {
       "sha256": "a1dd58513b30fa256e4d3ad4fdcb9f93ba6c401bbb7e4d8d3c29c23b32d1b7d1",
@@ -37,10 +73,22 @@
       "basis": "非同源复核：第五轮独立复核会话（非执行方）对 AGENTS.md §3.5 全文逐句复核；复核产物：/home/wgz/projects/skills/2026-11-16/pm-governance-review/d6f/probes/basis_agents35.txt；sha256：d6468d867c340d5ad970eb72e1ae33b3d5b2a69fe258310cad55db914b6d5fcd；复核基线：1dec4e8；区段：AGENTS.md#3.5；结论：认可"
     },
     "validation/checker-prototype/coverage.json": {
-      "sha256": "bda6c5da3e06790c5af0dab6a591020c3f9cf06ed394dd6b51b137f7010a5e7a",
+      "sha256": "e8c6da57f13fdfa3cb76044ecf057620bc5150066feef6edc960b48133a3309a",
       "path": "validation/checker-prototype/coverage.json",
       "anchor": "bda6c5da3e06790c5af0dab6a591020c3f9cf06ed394dd6b51b137f7010a5e7a",
-      "basis": "非同源复核：G-018 r3（verify-g018-r3，基线 a9ff5bb） 复核产物：/home/wgz/projects/skills/2026-11-14/pm-governance-review/verify-g018-r3/REPORT.md sha256：2ce8107766068643d83a94bbbe1844c2c415d6e6c4f39f059f8a8851419602c6 复核基线：a9ff5bb 区段：validation/checker-prototype/coverage.json 结论：认可"
+      "basis": "无复核声明（不构成认可，不放行）",
+      "history": [
+        {
+          "section": "validation/checker-prototype/coverage.json",
+          "path": "validation/checker-prototype/coverage.json",
+          "from": "bda6c5da3e06790c5af0dab6a591020c3f9cf06ed394dd6b51b137f7010a5e7a",
+          "to": "e8c6da57f13fdfa3cb76044ecf057620bc5150066feef6edc960b48133a3309a",
+          "reason": "批次 0117 按 ADR-0022 P0 增 A.2 判定登记两列、G-F2#2 降为 human 并同步 schema/覆盖/A.1 样例",
+          "at": "2026-11-18T13:21:26+00:00",
+          "commit": "d619645b073e5464cb16b7de49baee17ab94fe0d",
+          "summary": "2026-11-18T13:21:26+00:00（HEAD d619645 之后的工作区改动）：区段 validation/checker-prototype/coverage.json（validation/checker-prototype/coverage.json）指纹自 bda6c5da3e06 变为 e8c6da57f13f；理由：批次 0117 按 ADR-0022 P0 增 A.2 判定登记两列、G-F2#2 降为 human 并同步 schema/覆盖/A.1 样例"
+        }
+      ]
     },
     "contracts/schema/knowledge-entry.schema.json": {
       "sha256": "aa3e9dc79e205679a397bda8f165b71846c367c882375b7f12086cdf2e1369a0",

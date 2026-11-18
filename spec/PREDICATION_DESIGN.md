@@ -243,9 +243,9 @@ P0/P1 不引入新依赖；P2 只用标准库；P3 不参与运行期判定。
 
 1. A.2 41/41 行有 `判定类型`；7 条名义谓词的类型与处置符合第 6 节；无 `mechanical` 无实现、无 `proxy` 无依据、无 `human` 无判据。
 2. `check_three_table.py` 新增规则全部有正负例；删除类型、伪造 mechanical、proxy 缺依据、human 缺判据四类负例均 rc=1。
-3. 34 个检查算子的 finding 均带 `clause_id`/`judgment_type`/`proxy_basis`/`evidence_path`；聚合与退出码不变；68 个样例回归一致。
+3. 34 个检查算子的 finding 均带 `clause_id`/`judgment_type`/`proxy_basis`/`evidence_path`；聚合与退出码不变；69 个样例回归一致。
 4. G-023/024/025/029 在 P1 后要么关闭（有复核），要么显式降级并写明理由；不得以“已登记”代替“已判定”。
-5. P2 迁移的每条子句在 68 个样例上 verdict/reason/finding 三重一致；12 类拒绝规则各有负例；无第三方依赖；三值测试覆盖空集/缺键/类型错/未知传播。
+5. P2 迁移的每条子句在 69 个样例上 verdict/reason/finding 三重一致；12 类拒绝规则各有负例；无第三方依赖；三值测试覆盖空集/缺键/类型错/未知传播。
 6. 受钉区段（A.2、`CHECKER_INPUT_SCHEMA.md`、schema）改动均按 `AGENTS.md` 3.5/3.5.3 留痕：`spec-pins.json` history、合格非同源复核或显式无复核声明；**不得**把无复核声明当作认可。
 7. `G-017` 维持 `open`；`T-105` 不在本设计范围；权威方向未反转：`GRAMMAR.md` 未改、界面文本以母本为准、`check_spec_pins.py` 漂移检测仍在。
 

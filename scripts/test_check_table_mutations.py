@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -101,7 +102,7 @@ MUTATIONS: list[tuple[str, str, str, str, str, str]] = [
         "M10",
         "子句删除",
         "删除 G-E1#3 整行",
-        "| `G-E1#3` | G-E1 | 角色重合时有 `role_merge_declaration` | `missing_role_merge_declaration` | `ROLE_MINIMAL_COMPLETENESS` | `warn` | checked | active |\n",
+        "| `G-E1#3` | G-E1 | 角色重合时有 `role_merge_declaration` | `missing_role_merge_declaration` | `ROLE_MINIMAL_COMPLETENESS` | `warn` | checked | active | mechanical | — |\n",
         "",
         "ROLE_MINIMAL_COMPLETENESS 的子句 id 列",
     ),
@@ -112,6 +113,62 @@ MUTATIONS: list[tuple[str, str, str, str, str, str]] = [
         "| `G-D1#3` | G-D1 | 边类型 ∈ `relation` 枚举 | `invalid_change_relation` |",
         "| `G-D1#3` | G-D1 | 边类型 ∈ `relation` 枚举 | `invalid_relation` |",
         "CHANGE_CONSTRAINT_LINK 的子句指纹",
+    ),
+    (
+        "M12",
+        "判定类型缺列",
+        "G-A1#1 删除判定类型单元",
+        "| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_actor / missing_input / undefined_enum_value` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | mechanical | — |",
+        "| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_actor / missing_input / undefined_enum_value` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active |",
+        "判定登记要求 10 列",
+    ),
+    (
+        "M13",
+        "名义谓词伪造",
+        "G-C1#2 的判定类型由 proxy 改为 mechanical",
+        "| `G-C1#2` | G-C1 | 断言内容是“是什么/什么状态/满足什么条件”的明确陈述 | `assertion_without_content` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | proxy | `assertions[].statement` |",
+        "| `G-C1#2` | G-C1 | 断言内容是“是什么/什么状态/满足什么条件”的明确陈述 | `assertion_without_content` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | mechanical | — |",
+        "名义谓词 G-C1#2 的判定类型必须为 proxy",
+    ),
+    (
+        "M14",
+        "proxy 缺依据",
+        "G-C1#2 的代理依据改为 `—`",
+        "| `G-C1#2` | G-C1 | 断言内容是“是什么/什么状态/满足什么条件”的明确陈述 | `assertion_without_content` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | proxy | `assertions[].statement` |",
+        "| `G-C1#2` | G-C1 | 断言内容是“是什么/什么状态/满足什么条件”的明确陈述 | `assertion_without_content` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | proxy | — |",
+        "标为 proxy 但代理依据为",
+    ),
+    (
+        "M15",
+        "human 缺判据",
+        "G-F2#2 的判定条件去掉“判据：”前缀",
+        "| `G-F2#2` | G-F2 | 判据：存在“已验收”断言时，由具名 `Accountable` 引用签收；布尔 true 不构成签收 |",
+        "| `G-F2#2` | G-F2 | 存在“已验收”断言时，由具名 `Accountable` 引用签收；布尔 true 不构成签收 |",
+        "未以“判据：”开头",
+    ),
+    (
+        "M16",
+        "computed 直连判定列",
+        "G-A1#1 的判定类型改为 computed",
+        "| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_actor / missing_input / undefined_enum_value` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | mechanical | — |",
+        "| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_actor / missing_input / undefined_enum_value` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | computed | — |",
+        "computed 子句 G-A1#1 直接出现",
+    ),
+    (
+        "M17",
+        "proxy 路径未定义",
+        "G-C1#2 的代理依据根字段改为 `nonexistent`",
+        "| `G-C1#2` | G-C1 | 断言内容是“是什么/什么状态/满足什么条件”的明确陈述 | `assertion_without_content` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | proxy | `assertions[].statement` |",
+        "| `G-C1#2` | G-C1 | 断言内容是“是什么/什么状态/满足什么条件”的明确陈述 | `assertion_without_content` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | proxy | `nonexistent[].statement` |",
+        "未在 schema 第 2 节定义",
+    ),
+    (
+        "M18",
+        "白名单外 proxy",
+        "G-A1#1 的判定类型改为 proxy",
+        "| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_actor / missing_input / undefined_enum_value` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | mechanical | — |",
+        "| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_actor / missing_input / undefined_enum_value` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | proxy | `actors[].type` |",
+        "不在名义谓词白名单",
     ),
 ]
 
@@ -218,6 +275,14 @@ def main() -> int:
     # A.2 签收纪律正负例（AGENTS 3.6.7）：只改 A.2 + --write 必须被拦；更新签收后必须通过。
     signoff_failures = 0
     signoff_rows: list[tuple[str, str, str, str, str, str]] = []
+    try:
+        pins = json.loads((root / "scripts" / "spec-pins.json").read_text(encoding="utf-8"))
+        a2_basis = (pins.get("sections", {}).get(f"{METHOD}#A.2") or {}).get("basis", "")
+    except (OSError, json.JSONDecodeError):
+        a2_basis = ""
+    # 无复核声明下没有可比对的复核基线/日期；相关负例记“不适用”，债务由
+    # check_spec_pins.py 持续报错，不以签收正负例假装已复核。
+    declared = a2_basis.strip() == "无复核声明（不构成认可，不放行）"
     with tempfile.TemporaryDirectory(prefix="pm-signoff-") as tmp:
         anchor = "| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） |"
         replacement = "| `G-A1#1` | G-A1 | 至少有一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） |"
@@ -284,6 +349,18 @@ def main() -> int:
                         )
                     )
                     for case_id, forged in (("S03", "deadbee"), ("S04", "be974fe")):
+                        if declared:
+                            signoff_rows.append(
+                                (
+                                    case_id,
+                                    f"签收行基线改为 {forged}",
+                                    "不适用（无复核声明）",
+                                    "不适用",
+                                    "-",
+                                    "A.2 为无复核声明，无基线可比对；债务由 check_spec_pins 报错",
+                                )
+                            )
+                            continue
                         forged_text = re.sub(
                             r"(外部复核基线 `)[0-9a-f]{7,40}(`)",
                             rf"\g<1>{forged}\g<2>",
@@ -305,30 +382,42 @@ def main() -> int:
                             )
                         )
                     # S05：签收日期与 spec-pins.json 中 A.2 登记项的 `review_date` 不一致。
-                    date_drift_text = re.sub(
-                        r"(；)\d{4}-\d{2}-\d{2}(；A\.2 指纹)",
-                        r"\g<1>2000-01-01\g<2>",
-                        updated,
-                        count=1,
-                    )
-                    target.write_text(date_drift_text, encoding="utf-8")
-                    date_drift = run_checker(root, target)
-                    date_drift_ok = (
-                        date_drift_text != updated
-                        and date_drift.returncode == 1
-                        and "不一致" in date_drift.stdout
-                    )
-                    signoff_failures += 0 if date_drift_ok else 1
-                    signoff_rows.append(
-                        (
-                            "S05",
-                            "签收行日期与登记日期 `review_date` 不一致",
-                            "阻断",
-                            "阻断" if date_drift_ok else "未阻断",
-                            str(date_drift.returncode),
-                            evidence(date_drift.stdout, "不一致"),
+                    if declared:
+                        signoff_rows.append(
+                            (
+                                "S05",
+                                "签收行日期与登记日期 `review_date` 不一致",
+                                "不适用（无复核声明）",
+                                "不适用",
+                                "-",
+                                "A.2 为无复核声明，无登记日期可比对；债务由 check_spec_pins 报错",
+                            )
                         )
-                    )
+                    else:
+                        date_drift_text = re.sub(
+                            r"(；)\d{4}-\d{2}-\d{2}(；A\.2 指纹)",
+                            r"\g<1>2000-01-01\g<2>",
+                            updated,
+                            count=1,
+                        )
+                        target.write_text(date_drift_text, encoding="utf-8")
+                        date_drift = run_checker(root, target)
+                        date_drift_ok = (
+                            date_drift_text != updated
+                            and date_drift.returncode == 1
+                            and "不一致" in date_drift.stdout
+                        )
+                        signoff_failures += 0 if date_drift_ok else 1
+                        signoff_rows.append(
+                            (
+                                "S05",
+                                "签收行日期与登记日期 `review_date` 不一致",
+                                "阻断",
+                                "阻断" if date_drift_ok else "未阻断",
+                                str(date_drift.returncode),
+                                evidence(date_drift.stdout, "不一致"),
+                            )
+                        )
 
     print("| 编号 | 场景 | 预期 | 实际 | 退出码 | 证据 |")
     print("|---|---|---|---|---|---|")

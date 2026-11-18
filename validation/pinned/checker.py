@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T-107 最小原型：按附录 A 判定列执行 A.1 的 68 个样例。
+"""T-107 最小原型：按附录 A 判定列执行 A.1 的 69 个样例。
 
 只使用标准库。输入为 spec/methods/deterministic-checker.md 中 A.1 的
 YAML 谓词快照；输出 check_id / source_rule / severity / rule_status /
@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import json
 import re
 import sys
@@ -168,8 +169,8 @@ REFERENCE_RULES = parse_reference_rules(_SCHEMA_TEXT)
 _METHOD_TEXT = (ROOT / METHOD).read_text(encoding="utf-8")
 
 
-def parse_clauses(text: str) -> tuple[dict, dict, dict, dict]:
-    """按 A.2 行序登记子句：索引、所属 check_id、severity、原因码。
+def parse_clauses(text: str) -> tuple[dict, dict, dict, dict, dict, dict]:
+    """按 A.2 行序登记子句：索引、所属 check_id、severity、原因码、判定类型、代理依据。
 
     子句级结果是判定与覆盖闸门的共同依据：每条结果带 clause id，
     覆盖闸门据此判定“这条负例确实触发了声明的子句”，不再依赖共享 reason。
@@ -178,6 +179,8 @@ def parse_clauses(text: str) -> tuple[dict, dict, dict, dict]:
     check_of: dict[str, str] = {}
     severity: dict[str, str] = {}
     reasons: dict[str, list[str]] = {}
+    judgment: dict[str, str] = {}
+    basis: dict[str, str] = {}
     for line in text.splitlines():
         cells = split_row(line)
         if not cells or len(cells) < 8:
@@ -189,10 +192,19 @@ def parse_clauses(text: str) -> tuple[dict, dict, dict, dict]:
         check_of[clause] = cells[4].strip("`")
         severity[clause] = cells[5].strip("`")
         reasons[clause] = re.findall(r"[a-z][a-z0-9_]+", cells[3])
-    return index, check_of, severity, reasons
+        judgment[clause] = cells[8].strip("`") if len(cells) >= 10 else "mechanical"
+        basis[clause] = cells[9] if len(cells) >= 10 else "—"
+    return index, check_of, severity, reasons, judgment, basis
 
 
-CLAUSE_INDEX, CLAUSE_CHECK, CLAUSE_SEVERITY, CLAUSE_REASONS = parse_clauses(_METHOD_TEXT)
+(
+    CLAUSE_INDEX,
+    CLAUSE_CHECK,
+    CLAUSE_SEVERITY,
+    CLAUSE_REASONS,
+    CLAUSE_JUDGMENT,
+    CLAUSE_BASIS,
+) = parse_clauses(_METHOD_TEXT)
 
 
 def clause_of(check_id: str, reason: str | None) -> str | None:
@@ -249,8 +261,37 @@ def aggregate(
     return verdict, reason, severity
 
 
+def finding_fields(clause: str | None, reason: str | None) -> dict:
+    """finding 署名：clause、判定类型、代理依据、证据路径与稳定 finding_id。
+
+    `finding_id = sha256(clause_id|evidence_path|reason_code)[:12]`；排序与
+    聚合不变。mechanical 子句没有代理依据，evidence_path 为 `null`。
+    """
+    if clause is None:
+        return {
+            "finding_id": None,
+            "clause_id": None,
+            "judgment_type": None,
+            "proxy_basis": None,
+            "evidence_path": None,
+        }
+    judgment = CLAUSE_JUDGMENT.get(clause)
+    basis = CLAUSE_BASIS.get(clause, "—")
+    evidence = basis if judgment != "mechanical" and basis not in ("", "—") else None
+    digest = hashlib.sha256(
+        f"{clause}|{evidence or ''}|{reason or ''}".encode("utf-8")
+    ).hexdigest()[:12]
+    return {
+        "finding_id": digest,
+        "clause_id": clause,
+        "judgment_type": judgment,
+        "proxy_basis": evidence,
+        "evidence_path": evidence,
+    }
+
+
 def evaluate_trace(check_id: str, data: dict) -> dict:
-    """生产路径取证：返回 `evaluate()` 的结论及其子句归属。
+    """生产路径取证：返回 `evaluate()` 的结论及其子句归属与 finding 署名。
 
     与 `evaluate()` 共用同一执行路径，供覆盖闸门核对“样例声明的子句是否真的
     由生产路径触发”。入口归一化（必需键缺失、`null`、嵌套缺键）与适用性
@@ -262,35 +303,43 @@ def evaluate_trace(check_id: str, data: dict) -> dict:
     state = applicability.get("state") if isinstance(applicability, dict) else None
     if state == "inapplicable":
         return {
+            "check_id": check_id,
             "verdict": "not_applicable",
             "reason": None,
             "clause": None,
             "severity": severity,
             "stage": "applicability",
+            **finding_fields(None, None),
         }
     if state == "pending":
         return {
+            "check_id": check_id,
             "verdict": "cannot_evaluate",
             "reason": "applicability_pending",
             "clause": None,
             "severity": severity,
             "stage": "applicability",
+            **finding_fields(None, "applicability_pending"),
         }
     if any(key not in data for key in REQUIRED_KEYS.get(check_id, ())):
         return {
+            "check_id": check_id,
             "verdict": "cannot_evaluate",
             "reason": "missing_input",
             "clause": None,
             "severity": severity,
             "stage": "entry",
+            **finding_fields(None, "missing_input"),
         }
     if find_null(data) is not None or nested_missing(data) is not None:
         return {
+            "check_id": check_id,
             "verdict": "cannot_evaluate",
             "reason": "missing_input",
             "clause": None,
             "severity": severity,
             "stage": "entry",
+            **finding_fields(None, "missing_input"),
         }
     verdict, reason, clause, severity = _rank_results(
         check_id, enum_results(check_id, data) + CHECKS[check_id](data), SPEC[check_id][1]
@@ -303,11 +352,13 @@ def evaluate_trace(check_id: str, data: dict) -> dict:
             clause = None
             stage = "reference"
     return {
+        "check_id": check_id,
         "verdict": verdict,
         "reason": reason,
         "clause": clause,
         "severity": severity,
         "stage": stage,
+        **finding_fields(clause, reason),
     }
 
 
@@ -968,16 +1019,32 @@ def check_project_charter(data: dict) -> list[tuple]:
 
 
 def check_closure_acceptance(data: dict) -> list[tuple]:
+    """G-F2#2 为 human：具名 Accountable 引用签收；布尔 true 只记 pending_human。
+
+    布尔 `accountable_confirmation: true` 不是签收，机器无法据此判定问责确认；
+    只有字符串引用能解析到 `HumanActor` / `LegalEntity` 时才 pass。
+    """
     results = []
+    actors = {
+        item.get("id"): item
+        for item in data.get("actors") or []
+        if isinstance(item, dict)
+    }
     for deliverable in data["deliverables"]:
         assertions = deliverable.get("assertions") or []
         statements = [
-            item for item in assertions if item.get("statement") in ACCEPTANCE_STATEMENTS
+            item
+            for item in assertions
+            if isinstance(item, dict) and item.get("statement") in ACCEPTANCE_STATEMENTS
         ]
         if not statements:
             results.append(("fail", "missing_acceptance_assertion", "G-F2#1"))
-        elif not any(item.get("accountable_confirmation") for item in statements):
-            results.append(("fail", "missing_acceptance_assertion", "G-F2#2"))
+            continue
+        for item in statements:
+            confirmation = item.get("accountable_confirmation")
+            actor = actors.get(confirmation) if isinstance(confirmation, str) else None
+            if actor is None or actor.get("type") not in {"HumanActor", "LegalEntity"}:
+                results.append(("cannot_evaluate", "pending_human", "G-F2#2"))
     return results
 
 

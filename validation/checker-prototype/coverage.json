@@ -421,6 +421,10 @@
         {
           "sample": "A.1.12-3",
           "expected_clause": "G-F2#2"
+        },
+        {
+          "sample": "A.1.12-4",
+          "expected_clause": "G-F2#2"
         }
       ]
     },

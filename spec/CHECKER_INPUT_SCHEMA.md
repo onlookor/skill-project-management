@@ -192,7 +192,7 @@
 | `ROLE_MINIMAL_COMPLETENESS` | `actors`, `commitments` | `accountable_by`, `responsible_by`, `role_merge_declaration`、`actors[].type`（必填） | `missing_accountable` / `missing_input` / `multiple_accountable` / `unknown_accountable` / `accountable_not_human` / `missing_responsible` / `missing_role_merge_declaration` / `undefined_enum_value` |
 | `AI_AUTONOMY_DELEGATION_AUDITABLE` | `actors`, `autonomy_grants`, `assertions` | `delegated_from` 路径（第 1.10 条）、`actors[].type`（必填）、`accountable`、`covers`, `kind`, `verification_condition` | `delegation_chain_not_accountable` / `accountable_not_human` / `assertion_incomplete` / `assumption_unclosed` / `invalid_path` / `dangling_reference` / `missing_input` / `undefined_enum_value` |
 | `PROJECT_CHARTER_EXISTENCE` | `projects`, `charters`, `outcomes`, `constraints`, `actors`, `assertions` | `stage`, `project`, 四项声明 | `missing_charter` / `incomplete_charter` |
-| `CLOSURE_ACCEPTANCE_LINK` | `deliverables`, `actors` | 内嵌 `assertions[].statement/accountable_confirmation` | `missing_acceptance_assertion` |
+| `CLOSURE_ACCEPTANCE_LINK` | `deliverables`, `actors` | 内嵌 `assertions[].statement/accountable_confirmation` | `missing_acceptance_assertion` / `pending_human` |
 | `PROCUREMENT_CONTRACT_ANCHOR` | `commitments`, `contracts`, `constraints`, `actors` | `procurement`, `contract`, 四项声明 | `missing_contract` / `incomplete_contract` |
 | `SCHEDULE_EVIDENCE_LINK` | `commitments` | `deadline` / `milestone`, `evidence_assertions[].basis` | `missing_schedule_evidence` |
 | `TAILORING_RECORD_EXISTENCE` | `tailoring_actions`, `tailoring_records`, `actors` | `record`, 四项声明 | `missing_tailoring_record` / `incomplete_tailoring_record` |

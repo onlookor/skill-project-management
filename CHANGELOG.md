@@ -2005,3 +2005,27 @@
 - **钩子绕过**：`check_anchors.py` 因 `validation/d6/**` 既有运行记录引用缺失 rc=1，两个 pins 检查器为既有未复核声明 rc=1；本批未改受钉对象，按 3.5.3 携带 `Hook-Bypass: pin-review-debt`、`Hook-Bypass-Items: T-183` 提交。
 - **关联 ADR**：ADR-0023（accepted）
 - **状态**：生效（文档与数据；P0 实施未开始）
+
+---
+
+### 批次 0117 — 2026-11-18 — P0：A.2 判定登记两列、7 条强制规则与 finding 署名
+
+- **涉及文件**：
+  - 修改：`spec/methods/deterministic-checker.md`（A.2 扩为 10 列、41 行判定登记、`G-F2#2` 改 human、A.1.12-3 期望改判、新增 A.1.12-4）、`scripts/check_three_table.py`（规则 9–15 与两列指纹绑定）、`validation/checker-prototype/checker.py`（finding 署名与 `G-F2#2` 新语义）、`validation/pinned/checker.py`（快照同步）、`spec/CHECKER_INPUT_SCHEMA.md`（`pending_human` 原因码）、`validation/checker-prototype/coverage.json`（`G-F2#2` 负例）、`scripts/test_check_table_mutations.py`（M12–M18 与签收例的声明分支）、`scripts/spec-pins.json`、`scripts/checker-pins.json`、`scripts/no-review-declarations.json`、`spec/PREDICATION_PLAN.md`、`spec/PREDICATION_DESIGN.md`（样例数 68→69）、`knowledge/glossary-usage.json`、`CHANGELOG.md`
+- **变更摘要**：
+  - A.2 判定登记：41 行全部补 `判定类型`（34 mechanical / 6 proxy / 1 human）与 `代理依据`；6 条 proxy 的依据逐条落到 schema 字段路径，`G-F2#2` 改为 `human` 并写“判据：具名 `Accountable` 引用签收、布尔 true 不构成签收”。
+  - 规则 9–15：类型闭集与两列非空、mechanical 承接实现（原型 `CHECKS`，运行时算子另需 `CHECK_REGISTRY` + `x-checks`）、proxy 路径根字段在 schema 第 2 节、human 判据前缀、computed 不得直连判定列、7 条名义谓词白名单、A 表指纹绑定两列。
+  - finding 署名：`evaluate_trace` 产出携带 `finding_id`（`sha256(clause_id|evidence_path|reason)[:12]`）、`clause_id`、`judgment_type`、`proxy_basis`、`evidence_path`；聚合顺序与退出码不变。
+  - `G-F2#2` 语义：具名字符串解析到 `HumanActor`/`LegalEntity` 才 `pass`；缺失、布尔 `true`、不可解析引用一律 `cannot_evaluate/pending_human`；A.1 新增布尔样例，schema 登记新原因码。
+  - 设计/实现口径差异（已在代码注释与本节登记）：① 设计稿规则 2 指向 `CHECK_REGISTRY` 与 `x-checks`，A.2 承接的是治理 `check_id`，故以原型 `CHECKS` 为主、运行时命名空间为辅；② A 表一行一 `check_id`，无法逐子句带两列，规则 7 以“两列进入子句指纹”实现；③ `G-D2#2` 的 `assumptions[].status` 在 schema 无此载体，改为实际存在的 `changes[].assumption.status` 与 `assertions[].assumption.status`。
+- **实测**：
+  - `check_three_table.py` rc=0；`--write` 后 A 表与 A.2 逐格一致；
+  - 原型 69/69 样例一致；`check_coverage_gate.py` rc=0；
+  - 变异集 18/18 抓到，A.2 签收正负例 5/5（无复核声明下 S03–S05 记“不适用”，债务由 pins 检查器承接）；
+  - `check_state.py`、`check_gap_ledger.py`、`check_clause_basis.py`、`check_no_raw_material.py`、`check_glossary_usage.py` rc=0；
+  - `test_checker_pins.py`、`test_check_table_mutations.py`、`test_coverage_gate.py`、`test_pm_runtime.py`、`test_dependency_pins.py` 全部通过；`test_spec_pins.py` 提交前 40/42（SP03/SP33 以 HEAD 为复核基线，A.2 未提交时必然不一致），提交后复跑 42/42；
+  - `check_anchors.py` 剩余 `E-FILE-MISSING` 仍全部来自 `validation/d6/**`；`check_spec_pins.py`、`check_checker_pins.py` 为未复核声明导致的 rc=1。
+- **未做**：未改 `GRAMMAR.md`；未触碰 `validation/d6/results/**` 与 `validation/d6/acceptance.json`；未开始 P1。
+- **钩子绕过**：A.2、schema、覆盖矩阵与检查器均为受钉对象，本次只有未复核声明（T-184），`check_anchors.py` 的 `validation/d6/**` 缺失由另一路承接；按 3.5.3 携带 `Hook-Bypass: pin-review-debt`、`Hook-Bypass-Items: T-184` 提交。
+- **关联 ADR**：ADR-0022（accepted）
+- **状态**：生效（P0 实现完成；非同源复核欠账 T-184）

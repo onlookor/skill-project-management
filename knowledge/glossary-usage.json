@@ -1496,7 +1496,7 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1644,
+          "line": 1666,
           "form": "code"
         }
       ]
@@ -1796,7 +1796,7 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1644,
+          "line": 1666,
           "form": "code"
         }
       ]
@@ -1891,7 +1891,7 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1764,
+          "line": 1786,
           "form": "code"
         }
       ]
@@ -2636,32 +2636,32 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1642,
+          "line": 1664,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1719,
+          "line": 1741,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1762,
+          "line": 1784,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1835,
+          "line": 1857,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1875,
+          "line": 1897,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1947,
+          "line": 1969,
           "form": "code"
         },
         {
@@ -3946,6 +3946,16 @@
           "form": "code"
         },
         {
+          "file": "adr/0022-predication-scope-and-authority.md",
+          "line": 14,
+          "form": "code"
+        },
+        {
+          "file": "adr/0022-predication-scope-and-authority.md",
+          "line": 24,
+          "form": "code"
+        },
+        {
           "file": "ontology/README.md",
           "line": 61,
           "form": "code"
@@ -4063,6 +4073,16 @@
         {
           "file": "spec/ONTOLOGY_FEASIBILITY.md",
           "line": 171,
+          "form": "code"
+        },
+        {
+          "file": "spec/PREDICATION_DESIGN.md",
+          "line": 47,
+          "form": "code"
+        },
+        {
+          "file": "spec/PREDICATION_DESIGN.md",
+          "line": 215,
           "form": "code"
         },
         {

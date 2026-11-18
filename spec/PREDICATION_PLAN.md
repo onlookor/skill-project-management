@@ -104,7 +104,7 @@
 ### 4.2 验收判据（G2）
 
 1. 首批 10 条子句全部为 P0 标注的 `mechanical`，且均为单工件；7 个计算算子、7 条 proxy/human 未迁。
-2. 68 个样例的 verdict/reason_code/finding 集合逐条一致；任一不一致即回退该子句，不得修改期望来迁就实现。
+2. 69 个样例的 verdict/reason_code/finding 集合逐条一致；任一不一致即回退该子句，不得修改期望来迁就实现。
 3. R1–R12 各有负例，均被 linter 拒绝并给出编号；递归、跨工件 join、正则、运行期翻译四类必须覆盖。
 4. 三值测试覆盖：缺键、类型错、空数组 `forall`（vacuous）、`not unknown`、`unknown and false`、`unknown or true`。
 5. 零第三方依赖（仅标准库）；无时钟/随机/网络/环境变量读取；同一输入重复运行字节级一致。

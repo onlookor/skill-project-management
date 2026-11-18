@@ -2,6 +2,27 @@
   "version": 1,
   "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身受 checker-pins 保护。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
   "checker": {
+    "scripts/check_three_table.py": {
+      "reason": "批次 0117 按 ADR-0022 P0 新增规则 9–15（判定类型闭集、mechanical 承接算子、proxy 路径、human 判据、computed 隔离、名义谓词白名单、A 表绑定两列），并把两列并入子句指纹；改动无复核产物",
+      "missing_review": "对规则 9–15 做非同源复核：① mechanical 走原型 CHECKS、运行时算子走 CHECK_REGISTRY + x-checks 的两命名空间口径是否站得住；② 规则 15 的“排除两列的指纹必须与文件指纹不同”能否真正识别手改 A 表；③ 7 条白名单与 ADR-0022 第 6 节逐条一致",
+      "due": "M1 出口前",
+      "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
+      "todo": "T-184"
+    },
+    "validation/checker-prototype/checker.py": {
+      "reason": "批次 0117 按 ADR-0022 P0 为 finding 署名：解析 A.2 两列、evaluate_trace 增 finding_id/clause_id/judgment_type/proxy_basis/evidence_path，并把 G-F2#2 改为 human（布尔 true 记 pending_human）；改动无复核产物",
+      "missing_review": "对 finding 署名与 G-F2#2 新语义做非同源复核：① finding_id 是否稳定且不吞掉表格序；② evidence_path 对 proxy/human 取声明依据、mechanical 为 null 是否与设计一致；③ 布尔 true、未解析引用、缺字段是否都落 pending_human 而非 fail",
+      "due": "M1 出口前",
+      "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
+      "todo": "T-184"
+    },
+    "validation/pinned/checker.py": {
+      "reason": "批次 0117 与原型同步 finding 署名与 G-F2#2 语义，快照不得与工作区检查器分叉；同步动作无复核产物",
+      "missing_review": "对快照与 validation/checker-prototype/checker.py 的字节一致性、以及快照是否夹带未同步的旧判定做非同源复核",
+      "due": "M1 出口前",
+      "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
+      "todo": "T-184"
+    },
     ".githooks/pre-commit": {
       "reason": "批次 0098 接入 `scripts/check_clause_basis.py` 与其自测（新增两行），钩子内容改动未经复核；原第七批五要素 basis 因此失效，按 3.5.3 改为无复核声明",
       "missing_review": "对钩子新增两行（条款依据检查器与自测）的非同源复核；其余检查器顺序未变",
@@ -31,7 +52,7 @@
       "todo": "T-171"
     },
     "scripts/no-review-declarations.json": {
-      "reason": "0079 起新纳入钉扎面，纳入时无复核产物；0090/0091/0092 多次增删登记项；0093 移出已获复核的 `scripts/test_spec_pins.py` 登记项，本批改动尚未经外复核；批次 0099 按第三轮外复核修复本对象（见 CHANGELOG 0099），改动仍未取得非同源复核；批次 0100 落库第四轮复核 basis 时，本对象因删条目而改变内容（基线 8dfbb86 处的内容与当前不一致），其七条之一按“回灌失败即不落”未落库，仍保留本声明；批次 0102 为 `check_spec_pins.py` 与 `test_spec_pins.py` 各增一条登记并改写 `AGENTS.md#3.5` 说明；批次 0103 改写 `spec/ACCESS_ZONES.md` 条目的 `reason`/`missing_review`（D6 验收件归区），该批欠账单独记为 T-172，0095–0098 的欠账仍由 T-167/T-169 跟踪；批次 0112 增 `runtime/artifacts/deviation-report.schema.json` 条目、改写 `spec/ACCESS_ZONES.md` 与 `scripts/check_spec_pins.py` 条目并新增 `scripts/pm_caps.py` 条目，欠账见 T-182",
+      "reason": "0079 起新纳入钉扎面，纳入时无复核产物；0090/0091/0092 多次增删登记项；0093 移出已获复核的 `scripts/test_spec_pins.py` 登记项，本批改动尚未经外复核；批次 0099 按第三轮外复核修复本对象（见 CHANGELOG 0099），改动仍未取得非同源复核；批次 0100 落库第四轮复核 basis 时，本对象因删条目而改变内容（基线 8dfbb86 处的内容与当前不一致），其七条之一按“回灌失败即不落”未落库，仍保留本声明；批次 0102 为 `check_spec_pins.py` 与 `test_spec_pins.py` 各增一条登记并改写 `AGENTS.md#3.5` 说明；批次 0103 改写 `spec/ACCESS_ZONES.md` 条目的 `reason`/`missing_review`（D6 验收件归区），该批欠账单独记为 T-172，0095–0098 的欠账仍由 T-167/T-169 跟踪；批次 0112 增 `runtime/artifacts/deviation-report.schema.json` 条目、改写 `spec/ACCESS_ZONES.md` 与 `scripts/check_spec_pins.py` 条目并新增 `scripts/pm_caps.py` 条目，欠账见 T-182；批次 0117 新增 A.1/A.2/schema/coverage 四条 spec 登记与三条 checker 登记（check_three_table、原型与快照），欠账见 T-184",
       "missing_review": "对新增受保护对象的非同源复核；含 0090/0091/0092/0093 的登记表增删；批次 0100 删除条目后的当前内容需重新取证（原 basis 只对 8dfbb86 处内容负责）；批次 0112 需复核新增条目与宣称的改动范围一致",
       "due": "M1 出口前",
       "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
@@ -60,6 +81,34 @@
     }
   },
   "spec": {
+    "spec/methods/deterministic-checker.md#A.1": {
+      "reason": "批次 0117 按 ADR-0022 P0 把 G-F2#2 降为 human：A.1.12-3 的期望由 `fail` 改为 `cannot_evaluate/pending_human`，并新增 A.1.12-4（布尔 true 冒充签收）。样例改动无复核产物",
+      "missing_review": "对 A.1.12-3 期望改动与 A.1.12-4 布尔样例做非同源复核：确认布尔 true 只记 pending_human、具名字符串才触发 pass，且新样例不改变其余 16 条 check_id 的期望",
+      "due": "M1 出口前",
+      "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
+      "todo": "T-184"
+    },
+    "spec/methods/deterministic-checker.md#A.2": {
+      "reason": "批次 0117 按 ADR-0022 P0 为 A.2 增两列（判定类型/代理依据），G-F2#2 改为 human 与 `pending_human`，G-D2#2 代理依据改为 schema 实际路径。两列与改写的判定无复核产物",
+      "missing_review": "对 41 行判定登记做非同源复核：类型闭集、7 条名义谓词白名单与代理依据路径是否名副其实；特别复核 G-F2#2 的 human 判据与 G-D2#2 路径是否覆盖 schema 中的两种 assumption 载体",
+      "due": "M1 出口前",
+      "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
+      "todo": "T-184"
+    },
+    "spec/CHECKER_INPUT_SCHEMA.md": {
+      "reason": "批次 0117 在 CLOSURE_ACCEPTANCE_LINK 的原因码单元新增 `pending_human`，配合 G-F2#2 降为 human；改动无复核产物",
+      "missing_review": "对新增原因码做非同源复核：确认它是 G-F2#2 的专属原因、不与 `missing_acceptance_assertion` 混用，且 schema 第 3 节与 A.2 原因码列逐字一致",
+      "due": "M1 出口前",
+      "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
+      "todo": "T-184"
+    },
+    "validation/checker-prototype/coverage.json": {
+      "reason": "批次 0117 为 G-F2#2 的负例增列 A.1.12-4；覆盖矩阵内容无复核产物",
+      "missing_review": "对 G-F2#2 的正负例做非同源复核：正例仍由具名 Accountable 签收并通过，两个负例（无签收、布尔 true）都落在同一条子句",
+      "due": "M1 出口前",
+      "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
+      "todo": "T-184"
+    },
     "spec/ACCESS_ZONES.md": {
       "reason": "批次 0095 为新增的 `runtime/` 顶层目录登记归区（C 区 22 个 JSON、P/P2 10 个 Markdown），区段指纹已重冻；新增归区内容无复核产物。批次 0098 又为 `spec/clause-registry.json` 增加 D 区登记与生成器登记（第 1/2 节），同属未复核改动。批次 0103 为 D6 验收件登记 `validation/cases/`（C 区 JSON）与 `validation/d6/` 的 P/C 混合归区，仍无复核产物；批次 0104 增 `validation/d6/configs/` 与批次 2 运行记录两行 C 区归区，欠账见 T-173；批次 0105 增批次 3 运行记录一行，欠账见 T-174；批次 0106 增批次 4 运行记录一行，欠账见 T-175；批次 0107 增批次 5 运行记录一行，欠账见 T-176；批次 0109 增 `validation/d6/variants/` 与 6 条 S2 运行记录归区，欠账见 T-178；批次 0112 增 `runtime/artifacts/CONTRACTS.md` 的 P2 归区与批次 6 运行记录归区，欠账见 T-182；批次 0113 补登记 `validation/d6/results/phase6-contract-gaps/run.json` 归 C 区（修复 D4 的 RM-ZONE 回归），欠账见 T-183",
       "missing_review": "对 `runtime/` 归区、P2 分级与 0098 新增 D 区/生成器登记是否符合 `ACCESS_ZONES` 第 2/3/4 节的非同源复核；批次 0103 另需复核 D6 验收件把案例输入归 C 区、说明文档归 P 区是否成立，以及 `validation/d6/results/` 的 P2 口径；批次 0104 需复核变体配置目录与运行记录归 C 区是否成立；批次 0105 需复核逐批登记运行记录是否成立；批次 0106 需复核 G-023/G-024/G-025 的台账写法（含锚定首行与待裁定表述）；批次 0107 需复核批次 5 运行记录归区与 `acceptance.json` 的 `runtime_evidence` 字段表述；批次 0109 需复核 S2 变体工件副本（仅同步 config_ref）归 C 区、以及变体结果单列不进主运行的口径；批次 0112 需复核 `runtime/artifacts/CONTRACTS.md` 归 P2、以及 doc-only 声明是否越出契约说明的边界；批次 0113 需复核“逐个 `run.json` 登记为 C 区”是否比目录级 P2 更合适，以及漏登记如何被检查器发现",
