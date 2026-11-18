@@ -2052,3 +2052,19 @@
 - **钩子绕过**：A.2、检查器与登记表均为受钉对象，本次只有未复核声明（T-184）；按 3.5.3 携带 `Hook-Bypass: pin-review-debt`、`Hook-Bypass-Items: T-184` 提交。
 - **关联 ADR**：ADR-0022（accepted）
 - **状态**：生效（文档与规则收紧；P0 复核欠账 T-184 保持 open）
+
+---
+
+### 批次 0119 — 2026-11-18 — 待裁定项按下沉原则重做
+
+- **涉及文件**：
+  - 修改：`spec/PREDICATION_RULINGS.md`（全文重写为分层版）、`spec/PREDICATION_PLAN.md`（P1-1..P1-4 改为“契约定形状、配置定取值域与阈值、运行时定退化”）、`knowledge/glossary-usage.json`、`CHANGELOG.md`
+- **变更摘要**：
+  - 裁定请求改为下沉版：每条给“归属层”（契约 / 配置 / 运行时 / 需裁定）表，只有三行需要用户表态——R1 是否允许跨币种汇总、R3 是否允许项目扩展风险类别、R4 默认严格度；R2 整条下沉为运行时阈值配置（默认 36500），R5 标注为排期事项、非运行时项。
+  - 硬条件写进正文第 0 节：下沉项必须进 `config.lock.json` 的 `item_digests`；finding 必须携带 `config_ref`（现状 `_finding()` 只有 `check/status/detail/path`，P1 补）；默认值必须有出处（来源登记表、规约明文或 ADR 固定的项目参数）；判定性配置不设 schema 默认，所谓默认值是推荐配置值，缺失仍 `cannot_evaluate`。
+  - 明确后果：不满足上述条件，同一工件在两套配置下会得出不同结论且事后不可分辨。
+  - 配置编号 `CFG-16`–`CFG-19` 标为暂定，待 P1 扩位定稿。
+- **实测**：`check_anchors.py` 无 `E-LINE-LOCATOR`（仅剩 7 条 `validation/d6` 目标缺失，属另一路在途）；`check_three_table.py` rc=0；`check_glossary_usage.py` 重算后 rc=0；`check_state.py` rc=0。
+- **未做**：未改任何 schema、配置实例或检查器；未触碰 `validation/d6/**`；未 push。
+- **关联 ADR**：ADR-0022（accepted）
+- **状态**：生效（仅文档与计划对齐；P1 仍待三条裁定）

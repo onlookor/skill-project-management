@@ -1,160 +1,150 @@
-# 谓词化 P1 待裁定项
+# 谓词化 P1 待裁定项（下沉版）
 
-**用途**：这里只放“必须由人先定、机器不能替”的问题。每条给出可选项与后果，选定后写进 ADR 或 `GAP_LEDGER.md`，再由 P1 落 schema。未选定前，P1 只做只读盘点和草稿，不改受钉 schema。
+**一句话**：能下沉的已经按层下沉到契约、配置或运行时；这里只剩三件必须由人拍板的事。
 
-**怎么用**：在每条的“建议”后勾一个选项（或直接回复 `R1-A`、`R2-B`）。没有异议就按“缺省建议”执行。
+**分层口径**：**契约（schema）定形状；配置定本项目的取值域与阈值；运行时定缺失时怎么退化。**
 
-**与计划的关系**：P1 的四个字段工作（P1-1..P1-4）分别依赖 R1–R4；P1-5 的 D6 回归依赖 R5。`T-184`（P0 非同源复核）与本文件并行，不互相替代。
+**怎么读**：每条先看“归属层”表，只有标 **需裁定** 的行需要你表态；最后一张表把所有需要你批的项收在一列。
 
----
-
-## 速览
-
-| 编号 | 问题 | 缺省建议 | 是否阻塞 P1 |
-|---|---|---|---|
-| R1 / G-023 | 金额到底带不带币种、带在哪 | 必填 `currency`，封闭枚举起步 | 是（P1-1） |
-| R2 / G-024 | 工期/期限最多 10 年够不够 | 把 `duration_days` 与 `due_day` 上限一起提高 | 是（P1-2） |
-| R3 / G-025 | 五类风险装不下“治理”类风险 | 枚举增 `governance` | 是（P1-3） |
-| R4 / G-029 | 契约里两个可选字段能否继续省略 | 两个都改必填，`lag: 0` 必须显式 | 是（P1-4） |
-| R5 / D6 | P1 回归时 D6 目录被另一路占用 | 等释放后只读运行 | 是（P1-5） |
+**与计划的关系**：P1-1..P1-4 分别落 R1–R4 的契约与配置部分；P1-5 的 D6 回归依赖 R5。`T-184`（P0 非同源复核）与本文件并行，不互相替代。本文件不改变任何 schema，只定归属与默认值。
 
 ---
 
-## R1 / G-023：金额的币种口径
+## 0. 下沉的硬条件（对 P1 全部生效）
+
+1. **进配置锁**：凡下沉到配置的项，必须在 `config.lock.json` 的逐项摘要（`item_digests`）里有对应键；缺键按 `config_drift` 阻断。
+2. **finding 带 `config_ref`**：任何读取下沉配置的判定，其 finding 必须携带 `config_ref`（`config_digest` + 该判定实际用到的 `item_digests`）。工件级 `config_ref` 不够，它说明不了“这条 finding 用了哪套取值域”。现状是 `_finding()` 只有 `check/status/detail/path`（[pm_caps.py](file:///home/wgz/projects/skills/project-management/scripts/pm_caps.py)），P1 随第一个下沉项一并加入。
+3. **默认值必须有出处**：默认值只能来自三者之一——（a）`SOURCE_LEDGER.md` 的登记条目，（b）本仓规约的明文条款，（c）经 ADR 固定的项目参数。三处都指不出来，就不许有默认值，一律按“未配置”处理。
+4. **判定性配置不设 schema 默认**：`runtime-config.schema.json` 只允许 CFG-10/CFG-11 有 `default`。本文说的“默认值”是技能给出的**推荐配置值**，挂载时写进项目 config；缺失仍 `cannot_evaluate`，不得回落为通过。
+5. **后果**：不满足第 1–3 条，同一工件在两套配置下会得出不同结论，且事后不可分辨——报告不可比、复核不可复现。
+
+---
+
+## 1. 归属层总表
+
+| 编号 | 事项 | 契约（形状） | 配置（取值域/阈值） | 运行时（缺失退化） | 需裁定 |
+|---|---|---|---|---|---|
+| R1 / G-023 | 金额币种 | 金额工件增 `currency` 字段 | `CFG-16 currency_set`（与 `CFG-09` 共用），默认 5 币种 | 缺字段 → `cannot_evaluate`；不在集合 → `undefined_enum_value` | 是否允许跨币种汇总 |
+| R2 / G-024 | 工期与期限上限 | 整数“天”，从项目开始日计 | `CFG-17 duration_limit_days`，默认 36500 | 超限 → 违规；未配置 → `cannot_evaluate` | 无 |
+| R3 / G-025 | 风险类别 | 六类核心闭集 + 可选 `category_extension` | `CFG-18 risk_category_extensions` + 映射，默认空表 | 不在核心 ∪ 扩展 → `undefined_enum_value` | 是否允许项目自行扩展类别 |
+| R4 / G-029 | 契约必填 | `wbs_node_ids` / `lag` 字段与类型 | `CFG-19 artifact_strictness` ∈ `strict`/`lenient`，默认 `strict` | strict → 入口拒绝；lenient → `cannot_evaluate` | 默认档选哪边 |
+| R5 / D6 | 回归窗口 | — | — | — | **排期事项，非运行时项** |
+
+> 配置编号 `CFG-16`–`CFG-19` 为暂定：现行 `runtime-config.schema.json` 只允许 `CFG-01`–`CFG-15`，P1 扩位时定稿。四项都不进 schema 的 `default`，只以推荐配置值随技能发布。
+
+---
+
+## 2. R1 / G-023：金额的币种口径
 
 **一句话**：预算有币种，挣值没有；同一项目的钱可能被当成两种货币比较。
 
-**现状**：
-- 预算件 `cost-budget` 有 `currency`，但只是“三个大写字母”的格式约束，不是合法币种清单（[cost-budget.schema.json](file:///home/wgz/projects/skills/project-management/runtime/artifacts/cost-budget.schema.json) 的 `currency` 字段）。
-- 挣值件 `evm-record` 的 BAC/PV/EV/AC 都是纯数字，没有币种（[evm-record.schema.json](file:///home/wgz/projects/skills/project-management/runtime/artifacts/evm-record.schema.json)）。
-- 配置项 `CFG-09` 是项目货币，也只校验三字母格式（[runtime-config.schema.json](file:///home/wgz/projects/skills/project-management/contracts/schema/runtime-config.schema.json) 的 `CFG-09`）。
-- 现有检查 `budget.currency_match` 只比预算件与 `CFG-09`；状态件不含金额，不参与（[_check_budget_currency](file:///home/wgz/projects/skills/project-management/scripts/pm_caps.py)）。
+**现状**：预算件的 `currency` 只校验三个大写字母，不是合法币种表；挣值件 BAC/PV/EV/AC 没有币种；`CFG-09` 也只校验三字母，且只被 `budget.currency_match` 消费（[cost-budget.schema.json](file:///home/wgz/projects/skills/project-management/runtime/artifacts/cost-budget.schema.json)、[evm-record.schema.json](file:///home/wgz/projects/skills/project-management/runtime/artifacts/evm-record.schema.json)、[runtime-config.schema.json](file:///home/wgz/projects/skills/project-management/contracts/schema/runtime-config.schema.json)）。
 
-**卡在哪里**：挣值数字没有“单位”。同一个 `1000`，可能是人民币也可能是英镑；跨件比较和 EAC 复算都可能算错而不报错。
+| 部分 | 归属层 | 落点 | 默认值出处 |
+|---|---|---|---|
+| `currency` 字段 | 契约 | 预算、挣值与状态金额载体都增该字段；形状为三位大写代码 | — |
+| 允许币种集合 | 配置 | `CFG-16 currency_set`；`CFG-09` 必须是其中一员 | 现行 `CFG-09` 的 ISO 4217 语义 + 现有案例实际出现的币种；首批 CNY/USD/EUR/JPY/GBP，扩展走配置变更与锁更新 |
+| 缺失/越界退化 | 运行时 | 缺 `currency` → `cannot_evaluate`；不在 `CFG-16` → `undefined_enum_value` | — |
+| 是否允许跨币种汇总 | **需裁定** | 见 §7 决策表的 R1 行 | — |
 
-**选项**：
-
-| 选项 | 做法 | 对 schema 的影响 | 对检查器的影响 | 对既有数据的影响 |
-|---|---|---|---|---|
-| R1-A | 预算、挣值都必须写 `currency`；`CFG-09` 与工件都用封闭币种表（先收 CNY/USD/EUR/JPY/GBP，扩展走 ADR） | 3 个文件：预算从格式改枚举；挣值新增必填 `currency`；配置改枚举 | `budget.currency_match` 不变；新增“挣值币种 = CFG-09”；缺币种 → `cannot_evaluate` | 现有预算件都在表内；挣值样例需补字段，否则 schema 校验失败 |
-| R1-B | 三处都只做三字母格式，字段可选；有值时才比较 | 挣值加可选 `currency` | 需新增“两边都有才比”，缺失继续放行 | 不破坏现有数据，但“省略即合法”的洞还在，缺口不闭合 |
-| R1-C | 只在预算写币种，挣值通过“引用预算件”继承 | 挣值加预算引用 | 检查器要跨工件读取；P2 的受限 DSL 禁止跨工件连接，需额外通道 | 现有单件样例要改成成对提交，改动大 |
-| R1-D | 不写币种，默认人民币 | 无 | 无 | 最省事，但把“没写”当成“人民币”，属于静默假设，违反 P6，不建议 |
-
-**缺省建议：R1-A（先用 5 个常用币种的封闭表）**。
-理由：只有必填才能在“没写”时明确判“无法判定”，而不是猜；封闭表能挡住 `XXX`、`RMB` 这类看起来像但不是 ISO 代码的值；5 个币种覆盖现有样例，扩展成本低。全量 ISO 列表也可以，但会产生一张 180 项、需要长期维护的表，收益不大。
-
-**裁定后动作**：写入 ADR（币种闭集与扩展规则）；P1-1 改 3 个 schema + 2 个算子 + 样例；D6 侧只读重跑，不编辑。
+**卡点**：同一个 `1000` 可能是人民币也可能是英镑；跨件比较与 EAC 复算会算错而不报错。字段和集合下沉后，剩下的只是“要不要允许把两种币放在同一张表里加总”。
 
 ---
 
-## R2 / G-024：工期与期限的上限
+## 3. R2 / G-024：工期与期限的上限
 
-**一句话**：现在单个活动的工期和“第几天到期”都最多 3650 天（10 年），长周期项目会被 schema 直接拒绝。
+**一句话**：现在单个活动工期和“第几天到期”都最多 3650 天（10 年），长周期项目被 schema 直接拒绝。
 
-**现状**：
-- `duration_days` 上限 3650（[dependency-graph.schema.json](file:///home/wgz/projects/skills/project-management/runtime/artifacts/dependency-graph.schema.json) 的 `duration_days`）。
-- `due_day` 上限也是 3650（同文件的 `due_day`）。
-- 检查器用 `due_day` 比较最早完成时间，超出期限即报违规（[pm_caps.py](file:///home/wgz/projects/skills/project-management/scripts/pm_caps.py) 的 `check_dependency_graph`）。
+| 部分 | 归属层 | 落点 | 默认值出处 |
+|---|---|---|---|
+| 字段形状 | 契约 | `duration_days`、`due_day` 为整数 ≥1，单位天，`due_day` 从项目开始日计 | — |
+| 上限阈值 | 配置 | `CFG-17 duration_limit_days`，默认 36500 | 本文件 R2 的默认值条目 + 待建 ADR 固定；**无外部标准来源**，属项目参数，不得表述为规范要求 |
+| 超限/缺失退化 | 运行时 | 超限 → 违规并报实际值与阈值；未配置 → `cannot_evaluate` | — |
+| 需裁定 | 无 | 不同意 36500 时改配置即可，不需改契约 | — |
 
-**卡在哪里**：`GAP_LEDGER` 只记了 `due_day`，但 `duration_days` 是同一道墙；只抬一个没有用，长活动仍会在第一步被拒。另外 `due_day` 是“从项目开始算第几天”，不是日历日期，跨年项目读起来不直观。
+**下沉动作**：把两个 `maximum: 3650` 从 schema 移除，改由运行时按 `CFG-17` 比较。既有 ≤3650 的数据全部合法，无需迁移；>3650 的数据从“schema 拒绝”变为“按项目阈值判定”。
 
-**选项**：
-
-| 选项 | 做法 | 对 schema 的影响 | 对检查器的影响 | 对既有数据的影响 |
-|---|---|---|---|---|
-| R2-A | 把 `duration_days` 与 `due_day` 的上限一起抬到 36500（100 年），单位仍是“天” | 2 个 `maximum` 数字 | 无（比较逻辑不变） | 现有数据全部合法；无需迁移 |
-| R2-B | 新增 `due_date`（YYYY-MM-DD）表示长周期，`due_day` 保留 ≤3650 | 新增可选字段 + 二选一约束 | 需把日期换算成第几天，必须先有“项目开始日”配置；两套表示还要互相对账 | 现有数据合法；新增长周期样例要带项目开始日 |
-| R2-C | 不改 schema，只在文档写“最长 10 年” | 无 | 无 | 长周期项目被明确排除；等于承认能力边界 |
-
-**缺省建议：R2-A（两个上限一起抬到 36500）**。
-理由：这是最小、可逆、不引入第二套时间表示的改法；先把“能不能表达”解决，再谈“好不好读”。R2-B 看起来更正规，但依赖“项目开始日”这一新配置，还要处理 `due_date` 与 `due_day` 不一致时信谁，成本明显更高；如果以后确实需要日历日期，另立缺口，不在 P1 夹带。
-
-**裁定后动作**：更新缺口台账 G-024（同时登记 `duration_days`）；P1-2 改 2 个上限并加一条“单位是天、从项目开始日计”的说明；样例补一个 >3650 天的正例。
+**卡点**：原先把一个项目参数写死在受钉 schema 里，所有项目共用一道墙。下沉后长周期项目自己配阈值，短周期项目也不被放宽。
 
 ---
 
-## R3 / G-025：风险类别的闭集
+## 4. R3 / G-025：风险类别的闭集
 
-**一句话**：风险类别只有技术、资源、外部、组织、范围五类，“治理/合规/供应商管理”这类风险没有位置，只能硬塞进“组织”。
+**一句话**：风险类别只有技术、资源、外部、组织、范围五类，“治理/合规”没有位置，只能硬塞进“组织”。
 
-**现状**：`risk-register` 的 `category` 是五值枚举（[risk-register.schema.json](file:///home/wgz/projects/skills/project-management/runtime/artifacts/risk-register.schema.json) 的 `category`）；检查器只要求该字段存在，不解释取值（[pm_caps.py](file:///home/wgz/projects/skills/project-management/scripts/pm_caps.py) 的 `risk` 检查）。
+| 部分 | 归属层 | 落点 | 默认值出处 |
+|---|---|---|---|
+| 核心类别闭集 | 契约 + 术语表 | schema 增 `governance`，成为六类；`GLOSSARY.md` 同步定义 | 现行五类出自 `risk-register.schema.json`；第六类由本文件与待建 ADR 固定 |
+| 项目扩展与映射 | 配置 | `CFG-18 risk_category_extensions`：扩展名 → 核心类别的映射，默认空表 | 默认空表 = 不扩展，行为与今天一致 |
+| 未知类别退化 | 运行时 | 不在“核心六类 ∪ 配置扩展” → `undefined_enum_value` | — |
+| 是否允许扩展 | **需裁定** | 见 §7 决策表的 R3 行 | — |
 
-**卡在哪里**：闭集本身是好事（可枚举、可统计），但闭集不覆盖真实类别时，用户只有两个坏选择：塞进“组织”造成语义失真，或者不登记造成漏项。
-
-**选项**：
-
-| 选项 | 做法 | 对 schema 的影响 | 对检查器的影响 | 对既有数据的影响 |
-|---|---|---|---|---|
-| R3-A | 枚举增 `governance`（治理/合规/决策机制） | 1 个枚举值 | 无（仍只查存在） | 现有数据全部合法；无需迁移 |
-| R3-B | 保持五类，新增 `category_mapping` 与理由，要求写“按哪类就近归类” | 新增 2 个字段（可选或条件必填） | 新增“映射理由非空”检查 | 现有数据缺字段，要么补写要么放行，两种都不干净 |
-| R3-C | 改成自由字符串 | 删除枚举 | 无法做闭集校验 | 失去可统计性，不建议 |
-
-**缺省建议：R3-A（增加 `governance`）**。
-理由：这是唯一不要求用户“解释自己为什么被归错类”的方案；一个枚举值的变更可以完全向后兼容；如果担心类别继续膨胀，可在 ADR 里写明“新增类别需给出去重理由与映射示例”。
-
-**裁定后动作**：ADR 记录闭集变更；P1-3 改枚举 + 补一个治理类样例；文档同步“六类”表述。
+**卡点**：闭集本身可枚举、可统计，但不覆盖真实类别时，用户只能语义失真或漏项。核心闭集固定，项目扩展走配置，才能既不失去可统计性，又不逼用户硬塞。
 
 ---
 
-## R4 / G-029：采购/依赖契约的可选字段
+## 5. R4 / G-029：契约必填与严格度
 
-**一句话**：两个字段现在可以不写；不写时检查器只能判“无法判定”，等于合法地绕过检查。
+**一句话**：两个字段现在可以不写；不写时检查器只能判“无法判定”，等于合法绕过检查。
 
-**现状**：
-- 依赖图的 `wbs_node_ids` 可省略；省略时 `dep.wbs_mapping` 直接返回 `unknown`（[pm_caps.py](file:///home/wgz/projects/skills/project-management/scripts/pm_caps.py) 的 `dep` 检查）。
-- 依赖边的 `lag` 可省略；省略时 CPM 整体判 `cannot_evaluate`（[pm_caps.py](file:///home/wgz/projects/skills/project-management/scripts/pm_caps.py) 的 `schedule` 检查）。
-- schema 的 `required` 里没有这两项（[dependency-graph.schema.json](file:///home/wgz/projects/skills/project-management/runtime/artifacts/dependency-graph.schema.json) 的 `wbs_node_ids` 与 `lag`）。
-- 已做的一半：D6 的四道相关题卡已改为“必须显式给出非空 `wbs_node_ids` 与 `lag`”（`GAP_LEDGER.md` 的 G-029 记 2026-11-18 处置），但那只是出题侧约定，契约本身仍允许省略；本条要定的是**契约是否跟进出题侧**。
+| 部分 | 归属层 | 落点 | 默认值出处 |
+|---|---|---|---|
+| 字段形状与类型 | 契约 | `wbs_node_ids`（字符串数组）、`lag`（数字，可为 0）写进 schema；**不放进 `required`**，否则配置无法切换严格度 | — |
+| 严格度 | 配置 | `CFG-19 artifact_strictness` ∈ `strict`/`lenient`，默认 `strict` | `GAP_LEDGER` G-029 的处置（题卡已要求显式给出）+ `AGENTS.md` 1bis（不得回落为通过） |
+| 缺失退化 | 运行时 | `strict` → 入口拒绝；`lenient` → `cannot_evaluate` | — |
+| 默认档 | **需裁定** | 见 §7 决策表的 R4 行 | — |
 
-**卡在哪里**：契约允许“省略”，而检查器把“省略”判成“无法判定”。这在语义上没错，但在流程上等于允许提交一份永远无法通过的工件；问题应该前移到 schema，让它在入口就被拒绝。
+**卡点**：契约允许省略、检查器把省略判成“无法判定”，流程上等于允许提交一份永远无法通过的工件。把严格度做成配置后，严格档在入口堵住，宽松档保留“输入不足”与“判错”的区别。
 
-**选项**：
-
-| 选项 | 做法 | 对 schema 的影响 | 对检查器的影响 | 对既有数据的影响 |
-|---|---|---|---|---|
-| R4-A | `wbs_node_ids` 与 `lag` 都改必填；`lag` 允许 `0`，但必须显式写 | 2 处 `required` | 两个 `unknown` 分支可删或保留作防御 | 现有“无 lag”“无 WBS”样例会 schema 失败，需要改成显式 0 / 显式清单 |
-| R4-B | 保持可选，只把 `unknown` 文案写清楚 | 无 | 无 | 不改数据，但合法的省略口子仍在，缺口不闭合 |
-| R4-C | 只把 `wbs_node_ids` 改必填，`lag` 继续可选 | 1 处 `required` | WBS 的 unknown 分支移除；CPM 仍可整体无法判定 | 部分闭合；依赖图仍可合法缺 lag |
-
-**缺省建议：R4-A**。
-理由：两个字段都是“判定所需的最小上下文”，不是可选的装饰；允许显式 `lag: 0` 已经给出“没有滞后”的表达方式，不需要再靠省略表达。一次改齐可以避免“改了一个、另一个仍是洞”的半闭合状态。
-
-**裁定后动作**：P1-4 改两处 `required`、调整样例与负例；**不改 `validation/d6/**`**，D6 题卡如依赖省略，由另一路先行调整并在 R5 窗口重跑。
+**迁移影响**：
+- `strict`（默认）：既有缺字段工件在入口被拒，必须补显式值。已知 D6 的 `D6-PUB-02/07/12/13` 题卡已补明；其余样例由 P1 盘点后一次性补齐，清单随 P1-4 提交。
+- `lenient`：既有工件原样可提交，但相关结论仍是 `cannot_evaluate`，不能用于验收。
+- 两档都不改 `validation/d6/**`；D6 只读重跑。
 
 ---
 
-## R5 / D6 回归窗口（非字段类依赖）
+## 6. R5 / D6 回归窗口
 
-**现状**：`validation/d6/**` 正由另一路运行，本路只读；P1-5 需要 D6 34 题重跑才能证明字段改动没有改变判定。
+**归属层：排期事项，非运行时项。** 不涉及契约、配置或运行时改动，只决定什么时候、以什么方式读 `validation/d6/**`。
 
-**选项**：
 - **R5-A（建议）**：等另一路释放后只读运行，记录提交号与配置哈希；不复制、不编辑 D6 目录。
-- R5-B：现在复制一份快照到临时目录跑；结果可能落后于对方正在改的题卡，且复制本身有漂移风险。
-- R5-C：跳过 D6，只跑 69 个 A.1 样例；省时间，但 P1 的字段改动没有真实题集证据。
+- R5-B：现在复制快照到临时目录跑；结果可能落后于对方正在改的题卡，复制本身也有漂移风险。
+- R5-C：跳过 D6，只跑 69 个 A.1 样例；省时间，但字段改动没有真实题集证据。
 
-**建议 R5-A**：与“不碰 d6”的约束一致，也避免拿旧快照当验收依据。等待期间可完成 P1-1..P1-4 的 schema 草稿与 69 样例回归。
+建议 R5-A：与“不碰 d6”的约束一致，也避免拿旧快照当验收依据。
 
 ---
 
-## 不在本次裁决范围
+## 7. 只需你批的一列
+
+| # | 请拍板 | 选项 | 对 schema | 对检查器 | 对既有数据 | 缺省建议 |
+|---|---|---|---|---|---|---|
+| 1 | R1：是否允许跨币种汇总 | **不允许**（默认）/ 允许但必须显式写换算率与目标币种 | 不允许：无新字段；允许：增 `fx_rate`、`fx_date`、`target_currency` | 不允许：跨币种比较直接 `cannot_evaluate`；允许：新增换算一致性检查 | 现有数据都单币种，两选项都不破坏 | **不允许**——P1 不引入汇率来源，避免用猜测的汇率把错误藏进“通过” |
+| 2 | R3：是否允许项目自行扩展风险类别 | **允许，空表起步**（默认）/ 不允许 | 允许：核心闭集 + 可选 `category_extension`；不允许：只有六类枚举 | 允许：校验扩展名在 `CFG-18` 且有映射；不允许：未知值直接 `undefined_enum_value` | 默认空表下既有数据完全不受影响 | **允许，空表起步**——先把扩展通道留出来，但不默认放开 |
+| 3 | R4：严格度默认档 | **strict**（默认）/ lenient | 两者字段形状相同；区别只在运行时门槛 | strict：入口拒绝；lenient：`cannot_evaluate` | strict：缺字段工件需补值（D6 四题已补，其余 P1 盘点）；lenient：无迁移但结论不可用 | **strict**——与“缺失不得回落为通过”一致；迁移成本一次性且可列出清单 |
+
+R2 与 R5 不需要你裁：R2 的阈值已下沉为配置，R5 是排期。
+
+---
+
+## 8. 不在本次裁决范围
 
 | 项 | 原因 |
 |---|---|
-| G-017（语义闭合） | 属 P2 的语义判定机制，不影响 P1 字段；继续按 T-105/评审推进 |
-| G-026（模型分档） | 属 D6 运行配置，不改谓词 schema；已有 D6 方案承接 |
+| G-017（语义闭合） | 属 P2 的语义判定机制，不影响 P1 字段 |
+| G-026（模型分档） | 属 D6 运行配置，不改谓词 schema |
 | G-027 / G-028 | 台账已裁定为 B / 补题，只待复核，不重开 |
-| ADR-0021（来源准入） | 已 accepted，R1 只引用其币种语义，不重新裁定 |
-| T-184（P0 复核） | 见 `PREDICATION_PLAN.md` §2.4，与字段裁定并行 |
+| ADR-0021（来源准入） | 已 accepted，R1 只引用其币种语义 |
+| T-184（P0 复核） | 见 `PREDICATION_PLAN.md` §2.4 |
 
 ---
 
-## 裁定记录
+## 9. 裁定记录
 
-| 编号 | 裁定 | 日期 | 记录位置 |
-|---|---|---|---|
-| R1 | 待定 | — | ADR（待建） |
-| R2 | 待定 | — | GAP_LEDGER G-024 |
-| R3 | 待定 | — | ADR（待建） |
-| R4 | 待定 | — | GAP_LEDGER G-029 |
-| R5 | 待定 | — | PREDICATION_PLAN §3.1 |
+| 编号 | 归属层结论 | 需裁定内容 | 裁定 | 日期 | 记录位置 |
+|---|---|---|---|---|---|
+| R1 | 契约 + 配置 + 运行时 | 是否允许跨币种汇总 | 待定 | — | 待建 ADR + `config.lock.json` |
+| R2 | 契约 + 配置 + 运行时 | 无 | 已下沉 | 2026-11-18 | 本文件 §3；P1-2 |
+| R3 | 契约 + 配置 + 运行时 | 是否允许项目扩展类别 | 待定 | — | 待建 ADR + `config.lock.json` |
+| R4 | 契约 + 配置 + 运行时 | 默认严格度 | 待定 | — | 待建 ADR + `config.lock.json` |
+| R5 | 排期（非运行时） | 无 | 按 R5-A 排期 | — | `PREDICATION_PLAN.md` §3.1 |
