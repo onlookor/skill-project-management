@@ -3,8 +3,15 @@
   "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身受 checker-pins 保护。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
   "checker": {
     "scripts/check_three_table.py": {
-      "reason": "批次 0117 按 ADR-0022 P0 新增规则 9–15（判定类型闭集、mechanical 承接算子、proxy 路径、human 判据、computed 隔离、名义谓词白名单、A 表绑定两列），并把两列并入子句指纹；改动无复核产物",
+      "reason": "批次 0117 按 ADR-0022 P0 新增规则 9–15（判定类型闭集、mechanical 承接算子、proxy 路径、human 判据、computed 隔离、名义谓词白名单、A 表绑定两列），并把两列并入子句指纹；批次 0118 按设计 §11 D3 把规则 11 从“根字段有定义”收紧为“每个路径段（去掉 `[]`）都在 schema 第 2 节有定义”，代码注释改为引用设计 §11。两次改动均无复核产物",
       "missing_review": "对规则 9–15 做非同源复核：① mechanical 走原型 CHECKS、运行时算子走 CHECK_REGISTRY + x-checks 的两命名空间口径是否站得住；② 规则 15 的“排除两列的指纹必须与文件指纹不同”能否真正识别手改 A 表；③ 7 条白名单与 ADR-0022 第 6 节逐条一致",
+      "due": "M1 出口前",
+      "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
+      "todo": "T-184"
+    },
+    "scripts/test_check_table_mutations.py": {
+      "reason": "批次 0117 新增 M12–M18 变异（覆盖规则 11–15 与两列指纹绑定），并给签收正负例加无复核声明分支；批次 0118 按设计 §11 D3 校正 M12 的 proxy 路径锚点；改动均无复核产物",
+      "missing_review": "对 M12–M18 做非同源复核：确认每条变异只破坏目标规则、必被对应断言抓到，且无复核声明下 S03–S05 的“不适用”分支不会把欠账误记为通过",
       "due": "M1 出口前",
       "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
       "todo": "T-184"
@@ -52,7 +59,7 @@
       "todo": "T-171"
     },
     "scripts/no-review-declarations.json": {
-      "reason": "0079 起新纳入钉扎面，纳入时无复核产物；0090/0091/0092 多次增删登记项；0093 移出已获复核的 `scripts/test_spec_pins.py` 登记项，本批改动尚未经外复核；批次 0099 按第三轮外复核修复本对象（见 CHANGELOG 0099），改动仍未取得非同源复核；批次 0100 落库第四轮复核 basis 时，本对象因删条目而改变内容（基线 8dfbb86 处的内容与当前不一致），其七条之一按“回灌失败即不落”未落库，仍保留本声明；批次 0102 为 `check_spec_pins.py` 与 `test_spec_pins.py` 各增一条登记并改写 `AGENTS.md#3.5` 说明；批次 0103 改写 `spec/ACCESS_ZONES.md` 条目的 `reason`/`missing_review`（D6 验收件归区），该批欠账单独记为 T-172，0095–0098 的欠账仍由 T-167/T-169 跟踪；批次 0112 增 `runtime/artifacts/deviation-report.schema.json` 条目、改写 `spec/ACCESS_ZONES.md` 与 `scripts/check_spec_pins.py` 条目并新增 `scripts/pm_caps.py` 条目，欠账见 T-182；批次 0117 新增 A.1/A.2/schema/coverage 四条 spec 登记与三条 checker 登记（check_three_table、原型与快照），欠账见 T-184",
+      "reason": "0079 起新纳入钉扎面，纳入时无复核产物；0090/0091/0092 多次增删登记项；0093 移出已获复核的 `scripts/test_spec_pins.py` 登记项，本批改动尚未经外复核；批次 0099 按第三轮外复核修复本对象（见 CHANGELOG 0099），改动仍未取得非同源复核；批次 0100 落库第四轮复核 basis 时，本对象因删条目而改变内容（基线 8dfbb86 处的内容与当前不一致），其七条之一按“回灌失败即不落”未落库，仍保留本声明；批次 0102 为 `check_spec_pins.py` 与 `test_spec_pins.py` 各增一条登记并改写 `AGENTS.md#3.5` 说明；批次 0103 改写 `spec/ACCESS_ZONES.md` 条目的 `reason`/`missing_review`（D6 验收件归区），该批欠账单独记为 T-172，0095–0098 的欠账仍由 T-167/T-169 跟踪；批次 0112 增 `runtime/artifacts/deviation-report.schema.json` 条目、改写 `spec/ACCESS_ZONES.md` 与 `scripts/check_spec_pins.py` 条目并新增 `scripts/pm_caps.py` 条目，欠账见 T-182；批次 0117 新增 A.1/A.2/schema/coverage 四条 spec 登记与三条 checker 登记（check_three_table、原型与快照），欠账见 T-184；批次 0118 新增 `scripts/test_check_table_mutations.py` 登记并改写 check_three_table 与 A.2 的 reason，欠账仍见 T-184",
       "missing_review": "对新增受保护对象的非同源复核；含 0090/0091/0092/0093 的登记表增删；批次 0100 删除条目后的当前内容需重新取证（原 basis 只对 8dfbb86 处内容负责）；批次 0112 需复核新增条目与宣称的改动范围一致",
       "due": "M1 出口前",
       "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
@@ -89,7 +96,7 @@
       "todo": "T-184"
     },
     "spec/methods/deterministic-checker.md#A.2": {
-      "reason": "批次 0117 按 ADR-0022 P0 为 A.2 增两列（判定类型/代理依据），G-F2#2 改为 human 与 `pending_human`，G-D2#2 代理依据改为 schema 实际路径。两列与改写的判定无复核产物",
+      "reason": "批次 0117 按 ADR-0022 P0 为 A.2 增两列（判定类型/代理依据），G-F2#2 改为 human 与 `pending_human`，G-D2#2 代理依据改为 schema 实际路径。批次 0118 按设计 §11 D7/D9 校正 G-C1#2 的代理依据为 `assertions[].statement` 与 `assertions[].statement_kind`（与算子实际读取一致），并更新 A.2 指纹与签收行。两次改动均无复核产物",
       "missing_review": "对 41 行判定登记做非同源复核：类型闭集、7 条名义谓词白名单与代理依据路径是否名副其实；特别复核 G-F2#2 的 human 判据与 G-D2#2 路径是否覆盖 schema 中的两种 assumption 载体",
       "due": "M1 出口前",
       "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",

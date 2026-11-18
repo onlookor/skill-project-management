@@ -9,7 +9,7 @@
       "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：GRAMMAR.md；结论：认可"
     },
     "spec/methods/deterministic-checker.md#A.2": {
-      "sha256": "7f2cf34fad63db1f1948ebdaf5e2a00722a085a5f91a90de469a62243eb41089",
+      "sha256": "ec315c7b93fab4e493849ec03f3176763ee68fdf2003c0c34a48796014b11bab",
       "path": "spec/methods/deterministic-checker.md",
       "anchor": "bc16ec2ada40983188a7d1672ac1c2771334dd6aa8927458033d47e75f78ff89",
       "basis": "无复核声明（不构成认可，不放行）",
@@ -23,6 +23,16 @@
           "at": "2026-11-18T13:21:26+00:00",
           "commit": "d619645b073e5464cb16b7de49baee17ab94fe0d",
           "summary": "2026-11-18T13:21:26+00:00（HEAD d619645 之后的工作区改动）：区段 spec/methods/deterministic-checker.md#A.2（spec/methods/deterministic-checker.md）指纹自 bc16ec2ada40 变为 7f2cf34fad63；理由：批次 0117 按 ADR-0022 P0 增 A.2 判定登记两列、G-F2#2 降为 human 并同步 schema/覆盖/A.1 样例"
+        },
+        {
+          "section": "spec/methods/deterministic-checker.md#A.2",
+          "path": "spec/methods/deterministic-checker.md",
+          "from": "7f2cf34fad63db1f1948ebdaf5e2a00722a085a5f91a90de469a62243eb41089",
+          "to": "ec315c7b93fab4e493849ec03f3176763ee68fdf2003c0c34a48796014b11bab",
+          "reason": "批次 0118 按设计 §11 D3/D9 校正 G-C1#2 代理依据与路径段校验口径；A.2 指纹更新",
+          "at": "2026-11-18T13:48:02+00:00",
+          "commit": "cc17f362db316c626cdc42860221d709adf74cf6",
+          "summary": "2026-11-18T13:48:02+00:00（HEAD cc17f36 之后的工作区改动）：区段 spec/methods/deterministic-checker.md#A.2（spec/methods/deterministic-checker.md）指纹自 7f2cf34fad63 变为 ec315c7b93fa；理由：批次 0118 按设计 §11 D3/D9 校正 G-C1#2 代理依据与路径段校验口径；A.2 指纹更新"
         }
       ],
       "review_date": {

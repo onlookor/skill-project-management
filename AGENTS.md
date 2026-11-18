@@ -242,7 +242,7 @@ Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 仅 pin-review-debt，
 - **验收快照**：`validation/pinned/checker.py` 是工作区 `validation/checker-prototype/checker.py` 的只读快照；`check_checker_pins.py` 检测两者是否漂移。**这是漂移检测，不是权限分离**：两份文件仍在同一工作区，同一方可以同改；真正的分离需要 CI/受保护分支，本机无 CI 时做不到，ADR-0014 已记录该限制与残余风险。
 - **不可机械化部分**：签收人身份、签收人与改动人是否同源、复核记录是否真实执行，机器都无法验证；只能靠 3.6.6/3.6.7 的评审流程与提交评审约束。**残余风险明确外置**：伪造复核记录、同一方持有写权限，均由外部控制（真 CI + 受保护分支 + 复核方独立持有工具链）承接，不以“打不穿”作为关闭条件。
 - **正负例**：`scripts/test_checker_pins.py`（CP01–CP21：含无复核字面量、结论词括号补充、无关基线、基线内容已变、新增 helper 未登记、登记表被改）与 `scripts/test_spec_pins.py`（每个规格区段至少一条，条数与清单以该文件为准：含自我声明、结论词括号补充、无关基线、基线区段内容已变、schema 末尾追加、登记表冲突、伪签收行、多行签收、签收行内注入叙述、签收行不在区段尾部）固定验证阻断与放行；SP37–SP40 覆盖内容锚与变更历史（未变可刷新、已变无理由拒绝、已变给理由追加、二次变更链完整）。
-- **pre-commit 额外执行**：A.1 全部 68 条样例、聚合顺序无关性、缺键快检（43 键）、`null` 快检子集、嵌套缺键快检（53 项）、封闭枚举快检（5 项）。改 `aggregate()` 或入口归一化后，仅靠原有十个检查器无法全绿。
+- **pre-commit 额外执行**：A.1 全部 69 条样例、聚合顺序无关性、缺键快检（43 键）、`null` 快检子集、嵌套缺键快检（53 项）、封闭枚举快检（5 项）。改 `aggregate()` 或入口归一化后，仅靠原有十个检查器无法全绿。
 
 ### 4. 目录结构（唯一权威）
 
@@ -276,6 +276,9 @@ project-management-grounding/
 │   ├── GROUNDING_CRITERIA.md       # 接地完成判据：六条判据、状态语义、判据记录
 │   ├── ANCHOR_SPEC.md              # 锚点与引用规范：稳定 ID、标题路径、指纹、失效语义
 │   ├── ESTIMATION_METHOD.md        # 本仓计划估算：token 预算 / 墙钟区间 / 闸门数、校准锚、回填、人日换算
+│   ├── PREDICATION_DESIGN.md       # 谓词化设计稿：A.2 判定登记、强制规则、受限 DSL、设计与实现差异登记（ADR-0022）
+│   ├── PREDICATION_PLAN.md         # 谓词化实施计划：P0–P3 阶段、各阶段闸门、T-184 非同源复核
+│   ├── PREDICATION_RULINGS.md      # P1 待裁定项：币种、期限上限、风险类别闭集、契约必填字段
 │   ├── ACCESS_ZONES.md             # 原始资料分区准入：路径归区表与数据区准入登记（唯一归区来源）
 │   ├── ONTOLOGY_FEASIBILITY.md     # 自建本体的可行性评估与方案对比（评估报告，非规范）
 │   ├── CHECKER_INPUT_SCHEMA.md      # 确定性校验器的谓词快照输入 schema（T-107 起的新样例必须遵循）
@@ -374,7 +377,7 @@ project-management-grounding/
     ├── CHECKLIST.md                # CM-DET-CHECKER 的产物：检查清单（生成依据见正文）
     ├── independent-review-package.md  # T-133 只读验收包（不含原型源码）
     ├── checker-prototype/
-    │   ├── checker.py              # T-107 最小原型：执行附录 A 的 68 个样例（纯标准库）
+    │   ├── checker.py              # T-107 最小原型：执行附录 A 的 69 个样例（纯标准库）
     │   └── coverage.json           # 41 子句 × 正负例的覆盖矩阵（check_coverage_gate.py 核对）
     ├── pinned/
     │   └── checker.py              # 验收检查器的只读快照（漂移检测，不等于权限分离）

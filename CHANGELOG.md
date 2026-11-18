@@ -2014,10 +2014,10 @@
   - 修改：`spec/methods/deterministic-checker.md`（A.2 扩为 10 列、41 行判定登记、`G-F2#2` 改 human、A.1.12-3 期望改判、新增 A.1.12-4）、`scripts/check_three_table.py`（规则 9–15 与两列指纹绑定）、`validation/checker-prototype/checker.py`（finding 署名与 `G-F2#2` 新语义）、`validation/pinned/checker.py`（快照同步）、`spec/CHECKER_INPUT_SCHEMA.md`（`pending_human` 原因码）、`validation/checker-prototype/coverage.json`（`G-F2#2` 负例）、`scripts/test_check_table_mutations.py`（M12–M18 与签收例的声明分支）、`scripts/spec-pins.json`、`scripts/checker-pins.json`、`scripts/no-review-declarations.json`、`spec/PREDICATION_PLAN.md`、`spec/PREDICATION_DESIGN.md`（样例数 68→69）、`knowledge/glossary-usage.json`、`CHANGELOG.md`
 - **变更摘要**：
   - A.2 判定登记：41 行全部补 `判定类型`（34 mechanical / 6 proxy / 1 human）与 `代理依据`；6 条 proxy 的依据逐条落到 schema 字段路径，`G-F2#2` 改为 `human` 并写“判据：具名 `Accountable` 引用签收、布尔 true 不构成签收”。
-  - 规则 9–15：类型闭集与两列非空、mechanical 承接实现（原型 `CHECKS`，运行时算子另需 `CHECK_REGISTRY` + `x-checks`）、proxy 路径根字段在 schema 第 2 节、human 判据前缀、computed 不得直连判定列、7 条名义谓词白名单、A 表指纹绑定两列。
+  - 规则 9–15：类型闭集与两列非空、mechanical 承接实现（原型 `CHECKS`，运行时算子另需 `CHECK_REGISTRY` + `x-checks`）、proxy 路径每个段在 schema 第 2 节有定义、human 判据前缀、computed 不得直连判定列、7 条名义谓词白名单、A 表指纹绑定两列。
   - finding 署名：`evaluate_trace` 产出携带 `finding_id`（`sha256(clause_id|evidence_path|reason)[:12]`）、`clause_id`、`judgment_type`、`proxy_basis`、`evidence_path`；聚合顺序与退出码不变。
   - `G-F2#2` 语义：具名字符串解析到 `HumanActor`/`LegalEntity` 才 `pass`；缺失、布尔 `true`、不可解析引用一律 `cannot_evaluate/pending_human`；A.1 新增布尔样例，schema 登记新原因码。
-  - 设计/实现口径差异（已在代码注释与本节登记）：① 设计稿规则 2 指向 `CHECK_REGISTRY` 与 `x-checks`，A.2 承接的是治理 `check_id`，故以原型 `CHECKS` 为主、运行时命名空间为辅；② A 表一行一 `check_id`，无法逐子句带两列，规则 7 以“两列进入子句指纹”实现；③ `G-D2#2` 的 `assumptions[].status` 在 schema 无此载体，改为实际存在的 `changes[].assumption.status` 与 `assertions[].assumption.status`。
+  - 设计/实现口径差异：唯一登记与裁决见 `spec/PREDICATION_DESIGN.md` §11（D1–D11）；本节不再复述定义。批次 0117 的原始三处（D2/D6/D9）与后续补登的八处同表管理。
 - **实测**：
   - `check_three_table.py` rc=0；`--write` 后 A 表与 A.2 逐格一致；
   - 原型 69/69 样例一致；`check_coverage_gate.py` rc=0；
@@ -2029,3 +2029,26 @@
 - **钩子绕过**：A.2、schema、覆盖矩阵与检查器均为受钉对象，本次只有未复核声明（T-184），`check_anchors.py` 的 `validation/d6/**` 缺失由另一路承接；按 3.5.3 携带 `Hook-Bypass: pin-review-debt`、`Hook-Bypass-Items: T-184` 提交。
 - **关联 ADR**：ADR-0022（accepted）
 - **状态**：生效（P0 实现完成；非同源复核欠账 T-184）
+
+---
+
+### 批次 0118 — 2026-11-18 — 口径差异单一真相、T-184 入闸门、P1 裁定请求
+
+- **涉及文件**：
+  - 修改：`spec/PREDICATION_DESIGN.md`（§1 计数、§2.1 列位置裁决、§2.2 规则 2/3/5/6/7、§2.3 finding 字段裁决、§6 代理依据、§9 DoD、§10 风险、新增 §11 差异登记 D1–D11）、`spec/PREDICATION_PLAN.md`（§2.3 复核范围、新增 §2.4 T-184 闸门、P1-1..P1-5 与裁定对齐、§7 受钉表）、`scripts/check_three_table.py`（规则 11 逐段校验、规则 13 措辞、文件头指向设计 §11）、`spec/methods/deterministic-checker.md`（`G-C1#2` 代理依据补 `assertions[].statement_kind`、A.2 签收指纹）、`scripts/test_check_table_mutations.py`（M12 锚点）、`AGENTS.md`（§3.6.8 与 §4 目录树样例数 68→69、目录树登记谓词化三文件）、`README.md`（文件地图登记谓词化三文件）、`GAP_LEDGER.md`（仅纳入已存在的 G-029 处置行，以满足 A.2 判定列同批更新规则）、`scripts/spec-pins.json`、`scripts/checker-pins.json`、`scripts/no-review-declarations.json`、`knowledge/glossary-usage.json`、`CHANGELOG.md`
+  - 新建：`spec/PREDICATION_RULINGS.md`
+- **变更摘要**：
+  - **差异单一真相**：设计与实现的全部口径差异收敛到 `spec/PREDICATION_DESIGN.md` §11（D1–D11），代码注释与 `CHANGELOG.md` 只引用、不复述。方向逐条裁决：D1/D8/D10/D11 以实现为准；D2/D4/D5 改设计；D3/D6/D7/D9 实现与设计同时收紧。
+  - 规则 11 由“根字段有定义”改为“每个路径段（去掉 `[]`）都在 schema 第 2 节有定义”，与设计一致；`G-C1#2` 代理依据补 `assertions[].statement_kind`，避免声明与算子实际读取不一致。
+  - 设计原句改写点：§2.1“位置在子句之后”改为“行尾”并新增列位置裁决；§2.2 规则 2 改为原型 `CHECKS` 为主、运行时命名空间不互换；规则 5 把 computed 的消费校验推迟到 P2；规则 6 改为 6 proxy + 1 human 精确映射；§2.3 用 `reason`/声明路径/无 witness 替代 `reason_code`/实例路径/witness。
+  - **T-184 入计划**：`spec/PREDICATION_PLAN.md` 新增 §2.4，写明闸门位置（G0 第 6 条落地项）、复核人（父会话指派的未参与实现者）、7 个复核对象、复核流程与 basis 格式、驳回后的重做规则，以及“阻塞 P1 受钉落盘与 G1 签收、不阻塞只读盘点与裁定消费、截止于 M1 出口前”。
+  - **裁定请求**：新建 `spec/PREDICATION_RULINGS.md`，列 R1 币种（G-023）、R2 期限上限（G-024）、R3 风险类别（G-025）、R4 契约必填字段（G-029）、R5 D6 回归窗口；每条给现状、卡点、选项、对 schema/检查器/既有数据的影响、缺省建议与理由。
+- **实测**：
+  - `check_three_table.py` rc=0（17 规则 / 41 子句，A.2 指纹 `599889ae8c0e`）；`check_coverage_gate.py` 问题 0（41 子句、样例 69）；原型 `69/69`；
+  - `test_check_table_mutations.py` 18/18 变异被抓、签收正负例 5/5；`test_checker_pins.py` 21/21；
+  - `check_gap_ledger.py` rc=0（29 条，open 8 / closed 21）；`check_state.py` rc=0；`check_glossary_usage.py --write` 后 rc=0；
+  - `check_spec_pins.py` 与 `check_checker_pins.py` 为未复核声明导致的 rc=1（T-184 欠账），哈希与 A.2 指纹已重冻。
+- **未做**：未改任何 artifact schema；未触碰 `validation/d6/**`；未开始 P1；未 push。
+- **钩子绕过**：A.2、检查器与登记表均为受钉对象，本次只有未复核声明（T-184）；按 3.5.3 携带 `Hook-Bypass: pin-review-debt`、`Hook-Bypass-Items: T-184` 提交。
+- **关联 ADR**：ADR-0022（accepted）
+- **状态**：生效（文档与规则收紧；P0 复核欠账 T-184 保持 open）

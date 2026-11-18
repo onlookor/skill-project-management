@@ -13,8 +13,8 @@
 | A.2 子句 | 41 | 同文件 §A.2（34 真谓词 / 7 名义谓词） |
 | 运行时算子 | 41（34 检查 + 7 计算） | `scripts/pm_caps.py` 的 `CHECK_REGISTRY` / `COMPUTE_REGISTRY` |
 | 工件 schema | 7 | `runtime/artifacts/*.schema.json`，`x-checks` 并集 34 |
-| 覆盖样例 | 68 个唯一 A.1 样例；90 条子句级正/负例引用 | `validation/checker-prototype/coverage.json` |
-| 元检查 | 8 条三表规则、38 条 clause-basis、spec pins 等 | `scripts/check_three_table.py` 等 |
+| 覆盖样例 | 69 个唯一 A.1 样例；91 条子句级正/负例引用 | `validation/checker-prototype/coverage.json` |
+| 元检查 | 15 条三表规则、38 条 clause-basis、spec pins 等 | `scripts/check_three_table.py` 等 |
 
 设计只改“判定如何被登记、表达、求值、署名”，不改上述数量所代表的规则语义。
 
@@ -22,12 +22,14 @@
 
 ### 2.1 A.2 增列
 
-在 A.2 表增加两列（位置在“子句（判定条件）”之后，保持其余列语义不变）：
+在 A.2 表**行尾**增加两列，保持其余列语义与列序不变：
 
 | 列 | 取值 | 约束 |
 |---|---|---|
 | `判定类型` | `mechanical` / `proxy` / `human` / `computed` | 41/41 必填，不得空 |
 | `代理依据` | 字段路径或 `—` | `proxy` 必填；其他必须为 `—` |
+
+**列位置裁决**：两列放在行尾，不插在“子句（判定条件）”之后。理由是 A.2 现有消费者按固定下标读取第 3–7 列（`check_coverage_gate.py`、原型 `parse_clauses`、`check_three_table.py` 的 A 表派生），中途插列会同时移动所有后续下标，并迫使 41 行与 4 个消费者在同批改写；行尾追加保持既有下标与差异最小，且判定登记是与“覆盖/规则状态”并列的元数据，放在尾部语义上也成立。设计稿原句“位置在子句之后”已按此裁决改写。
 
 四种类型的定义：
 
@@ -41,12 +43,12 @@
 新增规则（编号续 9）：
 
 1. A.2 每行两列均非空；`判定类型` ∈ 四值闭集。
-2. `mechanical` 行必须在 `CHECK_REGISTRY` 中找到承接算子，且该算子的 `x-checks` 绑定存在；否则 rc=1。
-3. `proxy` 行必须写非空 `代理依据`，且该路径在 `spec/CHECKER_INPUT_SCHEMA.md` 有定义；否则 rc=1。
+2. `mechanical` 行必须有承接实现：A.2 承接的是**治理 `check_id`**，在原型 `CHECKS` 中查找；若某个 `check_id` 改用**运行时算子命名空间**（`scripts/pm_caps.py` 的 `CHECK_REGISTRY`），则还须在该算子的工件 `x-checks` 绑定中存在。两个命名空间不共用名称，不能互相替代；两处都找不到即 rc=1。
+3. `proxy` 行必须写非空 `代理依据`，路径的**每个段**（去掉 `[]`）都能在 `spec/CHECKER_INPUT_SCHEMA.md` 第 2 节的对象名或键名中找到；找不到即 rc=1。路径的实例存在性不在此规则内（空数组合法）。
 4. `human` 行必须写判定人与封闭判据（A.2 条件列内以“判据：”开头）；否则 rc=1。
-5. `computed` 行不得直接出现在 `check_id` 的判定列，只能被 mechanical 行引用。
-6. 7 条名义谓词的行必须为 `proxy` 或 `human`，不得标 `mechanical`；白名单写死在检查器内，新增/删除需 ADR。
-7. A 表由 A.2 `--write` 派生时，同步带出两列；手改 A 表仍按既有规则失败。
+5. `computed` 行不得直接出现在任何 `check_id` 的判定列；P0 只强制这一条。A.2 尚无“消费方”列，“只能被 mechanical 消费”在 P2 引入 computed 行时随消费列一起校验。
+6. 7 条名义谓词白名单固定为：`G-C1#2`/`G-C2#1`/`G-D2#2`/`G-F1#2`/`G-F3#2`/`G-G1#2` 为 `proxy`，`G-F2#2` 为 `human`；白名单外的 proxy/human 一律 rc=1，新增/删除需 ADR。
+7. A 表由 A.2 `--write` 派生时，判定类型与代理依据进入**子句指纹**：手改 A 表、或只改 A.2 两列而不重建 A 表，都会使指纹不一致而失败。A 表一行一 `check_id`，无法逐子句容纳两列，故“同步带出两列”由指纹绑定实现，而不是新增 A 表列。
 
 ### 2.3 finding 署名
 
@@ -54,24 +56,27 @@
 
 ```json
 {
-  "finding_id": "sha256(clause_id|evidence_path|reason_code)[:12]",
+  "finding_id": "sha256(clause_id|evidence_path|reason)[:12]",
   "clause_id": "G-D2#2",
   "check_id": "ALL_IMPROVEMENT_ASSUMPTION",
   "judgment_type": "proxy",
-  "proxy_basis": "assumptions[].status",
+  "proxy_basis": "changes[].assumption.status",
   "verdict": "pass|fail|cannot_evaluate|not_applicable",
-  "reason_code": "approval_basis_before_verification",
-  "evidence_path": "$.assumptions[3].status",
-  "witness": {"actual": "pending", "expected": "satisfied"}
+  "reason": "approval_basis_before_verification",
+  "evidence_path": "changes[].assumption.status"
 }
 ```
 
 约束：
 
-- 排序固定为 `clause_id`、`evidence_path`、`reason_code`，保证同一输入输出稳定；
-- 聚合规则不变：任一 `fail` → `fail`；否则任一 `cannot_evaluate` → `cannot_evaluate`；否则 `pass`；`not_applicable` 只在 applicability 为假时出现；
-- `judgment_type=proxy` 的 finding 必须在人类可读输出中带 `[proxy]` 标记，禁止与 mechanical 混排为同一置信度；
-- `judgment_type=human` 的 finding 不产生机器 verdict，只产生 `pending_human` 记录，最终由人工签收写入 `verdict`。
+- 排序固定为 `clause_id`、`evidence_path`、`reason`，保证同一输入输出稳定；该排序由 P1 的 finding 输出层落实，P0 的聚合仍取 A.2 行序。
+- 聚合规则不变：任一 `fail` → `fail`；否则任一 `cannot_evaluate` → `cannot_evaluate`；否则 `pass`；`not_applicable` 只在 applicability 为假时出现。
+- `evidence_path` 在 P0 是**声明路径**（保留 `[]`，表示“该子句检查的字段位置”），不是具体实例下标。具体实例路径（如 `$.changes[3].assumption.status`）需要逐算子记录命中元素，留给 P1/P2 的 DSL 求值器；P0 不为此改造 34 个算子。
+- `witness`（`actual`/`expected`）不在 P0 finding 内。P0 的算子只返回 verdict/reason/子句，没有统一的“实际值/期望值”出口；P1 迁移到受限 DSL 后由求值器生成 witness，届时再写入 finding。
+- `judgment_type=human` 的 finding 不伪装成人类已判定：机器输出 `verdict=cannot_evaluate`、`reason=pending_human`，人工签收后才由签收方把最终结论写入记录；不得输出 `pass`。
+- `[proxy]` 标记属于人类可读输出层（P1 的 finding 列表/报告）；P0 的 JSON/接口以 `judgment_type` 字段区分，原型自测输出不含逐条 finding 列表，故不打印该标记。
+
+**finding 字段裁决**：设计稿原写法用 `reason_code`、`witness` 和具体 `$.…[3]…` 示例，实现使用检查器既有的 `reason` 字段、P0 不产出 witness、`evidence_path` 为声明路径。选择“实现方向”是因为 `reason` 已由 `CHECKER_INPUT_SCHEMA.md` §1.13 与 A.2 原因码列定义，另造 `reason_code` 会形成第二套原因码真相；`witness` 与实例路径需要改造全部算子，超出 P0 的“finding 署名”范围，且 P1 的 DSL 求值器天然具备这两项。设计稿已按此改写，不再保留旧写法。
 
 ## 3. 受限 DSL 目标形态（P2）
 
@@ -142,7 +147,7 @@ literal    := string | number | "true" | "false" | "null" | date
 - 只迁 **mechanical** 且**单工件、无跨工件 join** 的 34 条结构子句；
 - 7 个计算算子（`schedule.cpm`、`budget.rollup`、`risk.ranking`、`status.collect`、`deviation.map`、`evm.metrics`、`audit.append`）留在 Python；
 - 7 条 proxy/human 子句不迁 DSL；
-- 差分验收：同一 68 个 A.1 样例，旧算子与新 DSL 的 verdict/reason_code/finding 集合必须逐条一致；不一致即回退，不得以“新实现更合理”为由改期望。
+- 差分验收：同一 69 个 A.1 样例，旧算子与新 DSL 的 verdict/reason/finding 集合必须逐条一致；不一致即回退，不得以“新实现更合理”为由改期望。
 
 ## 4. 翻译供给与词项闭集
 
@@ -160,7 +165,7 @@ literal    := string | number | "true" | "false" | "null" | date
 
 - 谓词名、关系词：必须在既有登记表（`GRAMMAR.md` 术语、`spec/clause-registry.json`、`SOURCE_LEDGER.md` 派生词项）中出现；
 - 枚举值：必须等于 schema 的封闭枚举；
-- 字段路径：必须能在 `spec/CHECKER_INPUT_SCHEMA.md` 解析；
+- 字段路径：每个段（去掉 `[]`）必须能在 `spec/CHECKER_INPUT_SCHEMA.md` 第 2 节找到；
 - 未登记词项在编写期拒绝（R1），**不得**在运行期做同义词映射或模型猜测。
 
 ## 5. 反述机制与三视图
@@ -172,7 +177,7 @@ literal    := string | number | "true" | "false" | "null" | date
 ```json
 {
   "clause_id": "G-D2#2",
-  "predicate": "assumptions[].status = \"satisfied\"",
+  "predicate": "changes[].assumption.status = \"satisfied\"",
   "paraphrase": "验证条件满足前不得作为批准依据；当前实现只读取 status 声明。",
   "judgment_type": "proxy",
   "view": "clause",
@@ -205,12 +210,12 @@ literal    := string | number | "true" | "false" | "null" | date
 | 子句 | 代理现状 | 处置 | 目标判据 | 阶段 |
 |---|---|---|---|---|
 | `G-C2#1` | 同 `subject`/`property` 比较，但两者可缺失（当前会落入 `(None,None)` 分组） | **升格** | P1 令 `subject`/`property`/`value` 必填且为非空标量；显式三元组冲突判 `mechanical`；身份无法确定时 `cannot_evaluate`，不猜 | P1 |
-| `G-C1#2` | `statement` 非空 + `statement_kind` 枚举 | **明标代理** | `proxy_basis=statement/statement_kind`；语义准确性人判 | P0 |
-| `G-D2#2` | `assumption.status == satisfied` | **明标代理** | `proxy_basis=assumptions[].status`；P1 增 `verification_evidence_ref`，仍为声明 | P0/P1 |
-| `G-F1#2` | 四个键非空（`outcomes`/`constraints`/`accountable`/`authorizing_assertion`） | **明标代理** | `proxy_basis=charters[].{outcomes,constraints,accountable,authorizing_assertion}` | P0 |
+| `G-C1#2` | `statement` 非空 + `statement_kind` 枚举 | **明标代理** | `proxy_basis=assertions[].statement, assertions[].statement_kind`；语义准确性人判 | P0 |
+| `G-D2#2` | `assumption.status == satisfied` | **明标代理** | `proxy_basis=changes[].assumption.status, assertions[].assumption.status`；P1 增 `verification_evidence_ref`，仍为声明 | P0/P1 |
+| `G-F1#2` | 四个键非空（`outcomes`/`constraints`/`accountable`/`authorizing_assertion`） | **明标代理** | `proxy_basis=charters[].outcomes, charters[].constraints, charters[].accountable, charters[].authorizing_assertion` | P0 |
 | `G-F2#2` | `accountable_confirmation` 布尔 | **降级为 human** | 布尔无法代理“问责确认”；机器只记 `pending_human`，由具名人类签收 | P0 |
-| `G-F3#2` | 四个键非空（`deliverable_form`/`acceptance_criteria`/`constrained_by`/`accountable_signature`） | **明标代理** | `proxy_basis=contracts[].{deliverable_form,acceptance_criteria,constrained_by,accountable_signature}` | P0 |
-| `G-G1#2` | 四个键非空（`trimmed_rule`/`rationale`/`scope`/`approver`） | **明标代理** | `proxy_basis=tailoring_records[].{trimmed_rule,rationale,scope,approver}` | P0 |
+| `G-F3#2` | 四个键非空（`deliverable_form`/`acceptance_criteria`/`constrained_by`/`accountable_signature`） | **明标代理** | `proxy_basis=contracts[].deliverable_form, contracts[].acceptance_criteria, contracts[].constrained_by, contracts[].accountable_signature` | P0 |
+| `G-G1#2` | 四个键非空（`trimmed_rule`/`rationale`/`scope`/`approver`） | **明标代理** | `proxy_basis=tailoring_records[].trimmed_rule, tailoring_records[].rationale, tailoring_records[].scope, tailoring_records[].approver` | P0 |
 
 约束：`G-F2#2` 降级后，其 `check_id` 的聚合结论在无人类签收时为 `cannot_evaluate`，不得为 `pass`；不得用布尔 `true` 冒充签收。其余 6 条保留现 severity，不因标注而改变阻断力。
 
@@ -232,9 +237,9 @@ literal    := string | number | "true" | "false" | "null" | date
 
 | 阶段 | 层 | 改动 | 产物 |
 |---|---|---|---|
-| P0 | 规约 + 检查器 | A.2 加两列；`check_three_table.py` 增 7 条规则；finding 增字段 | 判定登记 41/41；负例 6 组 |
+| P0 | 规约 + 检查器 | A.2 加两列；`check_three_table.py` 增 7 条规则；finding 增字段 | 判定登记 41/41；负例 7 组 |
 | P1 | 运行时 schema + 检查器 | 4 个 schema 增字段/收紧必填；`pm_caps.py` 调整对应算子；`CHECKER_INPUT_SCHEMA.md` 同步 | G-023/024/025/029 可判或显式出界 |
-| P2 | 检查器（DSL） | 新增 `scripts/predicate_dsl.py`（待编写；解析/求值/三值）；首批 10 条结构子句迁移 | 68 样例差分一致；12 类拒绝负例 |
+| P2 | 检查器（DSL） | 新增 `scripts/predicate_dsl.py`（待编写；解析/求值/三值）；首批 10 条结构子句迁移 | 69 样例差分一致；12 类拒绝负例 |
 | P3 | 规约（视图） | `spec/paraphrase/` 资产 + 渲染器 | 三视图；损失标注 |
 
 P0/P1 不引入新依赖；P2 只用标准库；P3 不参与运行期判定。
@@ -242,7 +247,7 @@ P0/P1 不引入新依赖；P2 只用标准库；P3 不参与运行期判定。
 ## 9. DoD
 
 1. A.2 41/41 行有 `判定类型`；7 条名义谓词的类型与处置符合第 6 节；无 `mechanical` 无实现、无 `proxy` 无依据、无 `human` 无判据。
-2. `check_three_table.py` 新增规则全部有正负例；删除类型、伪造 mechanical、proxy 缺依据、human 缺判据四类负例均 rc=1。
+2. `check_three_table.py` 新增规则全部有正负例；缺失类型、伪造 mechanical、proxy 缺依据、human 缺判据、computed 直连、proxy 路径未定义、白名单外 proxy 七类负例均 rc=1。
 3. 34 个检查算子的 finding 均带 `clause_id`/`judgment_type`/`proxy_basis`/`evidence_path`；聚合与退出码不变；69 个样例回归一致。
 4. G-023/024/025/029 在 P1 后要么关闭（有复核），要么显式降级并写明理由；不得以“已登记”代替“已判定”。
 5. P2 迁移的每条子句在 69 个样例上 verdict/reason/finding 三重一致；12 类拒绝规则各有负例；无第三方依赖；三值测试覆盖空集/缺键/类型错/未知传播。
@@ -252,6 +257,24 @@ P0/P1 不引入新依赖；P2 只用标准库；P3 不参与运行期判定。
 ## 10. 风险
 
 - **P2 求值器 bug 被当成语义结论**：用差分测试 + 负例 + 三值覆盖，不接受“新实现更合理”式改期望。
-- **proxy 标注被误读为“已解决”**：finding 输出强制 `[proxy]`，A.2 与文档均写明“语义仍须人判”。
+- **proxy 标注被误读为“已解决”**：A.2 与文档均写明“语义仍须人判”；finding 输出层（P1）强制 `[proxy]` 标记，P0 以 `judgment_type` 字段区分。
 - **P1 改受钉 schema 触发长流程**：预算中不含裁定等待；未获裁定不得先改 schema。
 - **反述视图被手改后失真**：`do_not_edit` + 生成覆盖 + 哈希比对；视图永远不是判定依据。
+
+## 11. 设计与实现的口径差异登记（唯一真相）
+
+本节是差异的唯一登记处；代码注释与 `CHANGELOG.md` 只引用本节，不再单独定义。每条只保留一个方向，两个方向不并存。
+
+| # | 差异 | 采用方向 | 设计落点 | 理由 |
+|---|---|---|---|---|
+| D1 | 两列插在“子句”之后 vs 追加在行尾 | **实现**（行尾） | §2.1 列位置裁决 | 保持既有 3–7 列下标不变，避免 41 行与 4 个消费者同批错位 |
+| D2 | mechanical 查 `CHECK_REGISTRY`+`x-checks` vs 原型 `CHECKS` | **设计改写** | §2.2 规则 2 | A.2 承接治理 `check_id`，与运行时算子不同命名空间；`CHECKS` 才是实际实现者 |
+| D3 | 代理路径“有定义” vs 仅查根字段 | **实现加强 + 设计改写** | §2.2 规则 3 | 改为逐段核对第 2 节对象/键，既保留可读路径又排除拼写错误 |
+| D4 | computed“只能被 mechanical 消费” vs 仅禁止直连 | **设计收窄** | §2.2 规则 5 | A.2 无消费方列，P0 无法机械校验消费关系；P2 随消费列引入 |
+| D5 | 名义谓词“proxy 或 human” vs 精确映射 | **设计改写** | §2.2 规则 6 | 精确映射才能防“把 human 写成 proxy”这类降格漂移 |
+| D6 | A 表“同步带出两列” vs 指纹绑定 | **实现 + 设计改写** | §2.2 规则 7 | A 表一行一 `check_id`，逐子句两列无处安放；指纹绑定达到同等防篡改效果 |
+| D7 | finding `reason_code`/`witness`/实例路径/`[proxy]` vs `reason`/无 witness/声明路径/`judgment_type` | **实现方向 + 设计改写** | §2.3 字段裁决、§10 | `reason` 已有单一定义；witness 与实例路径需改造 34 个算子，超出 P0；`[proxy]` 属 P1 输出层 |
+| D8 | human“不产生 verdict” vs `cannot_evaluate/pending_human` | **实现** | §2.3 约束 | 四值封闭集不允许空 verdict；`cannot_evaluate` 明示机器不可判，不冒充人类结论 |
+| D9 | `G-D2#2` 依据 `assumptions[].status` vs 两个实际载体 | **实现 + 设计改写** | §6 表、§2.3 示例 | schema 无 `assumptions[]`；实际载体是 `changes[].assumption.status` 与 `assertions[].assumption.status` |
+| D10 | 样例/覆盖/规则数 68/90/8 vs 69/91/15 | **实现** | §1、§3.5、§9 | 新增 A.1.12-4 与规则 9–15 后的实际数量 |
+| D11 | `AGENTS.md` 两处写“68 条样例” vs 实现 69 条 | **实现**（69） | `AGENTS.md` §3.6.8、§4 目录树 | A.1 增补后计数未同步；该两处是操作指令与索引注释，必须写实际数 |

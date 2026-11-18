@@ -45,6 +45,9 @@
 | **`spec/GROUNDING_CRITERIA.md`** | **执行** | **接地完成判据：六条判据、状态语义、判据记录** |
 | **`spec/ANCHOR_SPEC.md`** | **规范** | **锚点与引用规范：稳定 ID、标题路径、指纹基线、失效显式报错** |
 | **`spec/ESTIMATION_METHOD.md`** | **执行** | **本仓计划估算：token 预算、墙钟区间、闸门数、折算公式、校准锚、回填与人日换算** |
+| **`spec/PREDICATION_DESIGN.md`** | **设计** | **谓词化设计稿：A.2 判定登记、强制规则、受限 DSL、设计与实现差异登记（ADR-0022）** |
+| **`spec/PREDICATION_PLAN.md`** | **计划** | **谓词化实施计划：P0–P3 阶段、各阶段闸门、T-184 非同源复核** |
+| **`spec/PREDICATION_RULINGS.md`** | **裁定请求** | **P1 待裁定项：币种、期限上限、风险类别闭集、契约必填字段** |
 | `spec/ONTOLOGY_FEASIBILITY.md` | 评估 | 自建本体的可行性评估与方案对比（非规范，不改变规则） |
 | **`spec/methods/deterministic-checker.md`** | **具体编译方法** | **确定性校验器方法的声明：覆盖范围、P1–P6 论证、check_id 注册表、翻译规范** |
 | `spec/ASSUMPTION_PROTOCOL.md` | 执行 | `assumption` 区块的格式与验证条件规范（方法无关） |

@@ -39,45 +39,75 @@
 | 编号 | 工作 | 产物 | 输入 token | 输出 token | 墙钟 | 依赖 |
 |---|---|---|---|---|---|---|
 | P0-1 | 盘点 41 条 A.2 行，逐行给出 `判定类型` 与 `代理依据`；7 条名义谓词按设计 §6 定稿 | A.2 增两列（草稿） | 80–130k | 8–14k | 0.5–1 h | — |
-| P0-2 | 在 `scripts/check_three_table.py` 增 7 条规则（设计 §2.2）与白名单 | 检查器改动 + 6 组负例 fixture | 50–90k | 5–9k | 0.3–0.8 h | P0-1 |
+| P0-2 | 在 `scripts/check_three_table.py` 增 7 条规则（设计 §2.2）与白名单 | 检查器改动 + 7 组负例 fixture | 50–90k | 5–9k | 0.3–0.8 h | P0-1 |
 | P0-3 | finding 增 `clause_id`/`judgment_type`/`proxy_basis`/`evidence_path`；`G-F2#2` 改 `pending_human` | `validation/checker-prototype/checker.py` + `validation/pinned/checker.py` 同步 | 35–60k | 4–8k | 0.2–0.5 h | P0-1 |
-| P0-4 | 回归与留痕：68 个 A.1 样例、三表检查、checker pins、spec pins | 回归记录 + `spec-pins.json` history | 15–40k | 1–4k | 0.2–0.5 h | P0-1..P0-3 |
+| P0-4 | 回归与留痕：69 个 A.1 样例、三表检查、checker pins、spec pins | 回归记录 + `spec-pins.json` history | 15–40k | 1–4k | 0.2–0.5 h | P0-1..P0-3 |
 
 ### 2.2 验收判据（G0）
 
 1. A.2 41/41 行两列非空；`判定类型` 全部在四值闭集内。
 2. 7 条名义谓词：`G-C2#1` 标 `proxy` 且注明 P1 升格条件；`G-F2#2` 标 `human`；其余 5 条标 `proxy` 且 `代理依据` 指向真实字段。
-3. `check_three_table.py` 六类负例均 rc=1：缺类型、类型越界、mechanical 无算子、proxy 无依据、human 无判据、proxy 白名单被改成 mechanical。
-4. 68 个 A.1 样例的 verdict/reason_code 与 P0 前逐条一致（`G-F2#2` 相关样例除外，其期望改为 `cannot_evaluate`/`pending_human`，并在覆盖表中注明）。
+3. `check_three_table.py` 七类负例均 rc=1：缺类型、类型越界、mechanical 无算子、proxy 无依据、human 无判据、proxy 白名单被改成 mechanical、proxy 路径段未定义。
+4. 69 个 A.1 样例的 verdict/reason 与 P0 前逐条一致（`G-F2#2` 相关样例除外，其期望改为 `cannot_evaluate`/`pending_human`，并在覆盖表中注明）。
 5. `validation/pinned/checker.py` 与原型字节一致（`check_checker_pins.py` rc=0）。
-6. A.2 变更完成非同源复核与 `spec-pins.json --write --basis`；不得用无复核声明充当认可。
+6. A.2 变更的**非同源复核**已按 §2.4 完成：复核产物、复核基线、结论三要素齐备，`spec-pins.json --write --basis` 写回认可记录；无复核声明只可作为欠账标记，不得关闭 G0。
 7. `G-017` 仍为 `open`；`T-041` 不因 P0 关闭。
 
 ### 2.3 钉扎与复核范围
 
-- **A.2**：受钉区段（`spec/methods/deterministic-checker.md#A.2`）。改动前记录基线；改动后 `--write --basis`，basis 必须是合格非同源复核；`history` 追加，不删旧指纹。
+- **A.2**：受钉区段（`spec/methods/deterministic-checker.md#A.2`）。改动前记录基线；改动后 `--write --basis`。基准目标是合格非同源复核；复核未完成时允许按 AGENTS 3.5.3 写“无复核声明”标记欠账，但不得据此关闭 G0，也不得把它写成“认可”。
 - **A.1**：若为 `G-F2#2` 增改样例，`#A.1` 同时受钉，同流程。
 - **coverage.json**：若新增/改样例覆盖，受钉，需复核。
 - **checker.py 快照**：`validation/pinned/checker.py` 是 `validation/checker-prototype/checker.py` 的只读快照；先改原型，再同步快照并跑 `check_checker_pins.py`。这是漂移检测，不是权限分离（AGENTS.md:242）。
 - **`check_three_table.py`**：不在 spec-pins；按普通脚本改动 + 自测。
 
+### 2.4 P0 非同源复核（T-184）
+
+**闸门位置**：G0 第 6 条的落地项，是 P0 关闭的最后一道闸。当前状态：P0 实现已提交，复核未完成，`spec-pins.json` / `checker-pins.json` 中四条 spec 区段与三个 checker 对象为“无复核声明”；T-184 保持 `open`。
+
+**谁复核**：由父会话指派**未参与 P0 实现**的独立会话或人类复核者，署名写入复核产物；实现方不得自评。复核产物放在 `work/` 之外、可长期引用的位置（路径写入 basis）。
+
+**复核对象**（缺一不可）：
+
+| # | 对象 | 复核重点 |
+|---|---|---|
+| 1 | `spec/methods/deterministic-checker.md#A.2`（41 行两列） | 类型是否名副其实；7 条白名单映射；proxy 依据是否指向真实代理字段；human 判据是否封闭 |
+| 2 | 同文件 `#A.1`（A.1.12-3 改判、A.1.12-4 新增） | 布尔 true 只记 `pending_human`；具名引用才 pass；不影响其余 16 个 check_id 的期望 |
+| 3 | `spec/CHECKER_INPUT_SCHEMA.md` §3 `pending_human` | 新原因码是否专属、与 `missing_acceptance_assertion` 不混用 |
+| 4 | `validation/checker-prototype/coverage.json`（`G-F2#2`） | 一个正例、两个负例都落在同一子句 |
+| 5 | `scripts/check_three_table.py` 规则 9–15 + `test_check_table_mutations.py` | 两列口径（设计 §11 D1–D11）；七类负例是否都能阻断 |
+| 6 | `validation/checker-prototype/checker.py` | finding 字段与稳定 id；`G-F2#2` 四值语义 |
+| 7 | `validation/pinned/checker.py` | 与原型字节一致 |
+
+**复核流程**：复核者对每个对象给“认可/驳回 + 证据（读到的原文、运行的命令、哈希）”，产物记 `复核基线：<commit>`、`复核产物：<path>`、`sha256：<64 hex>`、`结论`。通过后按现有格式 `check_spec_pins.py --write --basis "非同源复核：……复核基线：…；区段：…；结论：认可"`，`check_checker_pins.py` 同理；随后关闭 T-184。
+
+**复核不过怎么办**：任一对象驳回 → 在该对象上登记缺陷并只重做该对象；A.2/schema/checker 在缺陷关闭前不得再叠加新改动；不得用“已提交”或“无复核声明”代替修复；修复后整对象重审，不复用驳回前的结论。
+
+**是否阻塞 P1**：
+
+- **阻塞** P1 的受钉落盘与 G1 签收：P1-1..P1-4 触碰 `CHECKER_INPUT_SCHEMA.md`、artifact schema、A.2/coverage，P1-5 回归依赖这些产物；T-184 未关闭时不得改这些受钉对象，也不得关闭 G1。
+- **不阻塞** P1 的只读盘点、方案草稿与裁定消费：读 schema、写 `spec/PREDICATION_RULINGS.md`、试算字段影响可以在复核期间进行，但不得落盘为受钉改动。
+- **截止点**：G1 第 5 条之前必须关闭；T-184 的 due 为“M1 出口前”。
+
 ## 3. P1：表示层字段（输入 350–650k / 输出 30–60k / 2–4 h）
 
 ### 3.1 工作分解
 
+P1 的四个字段方向以待裁定项为准，选项、后果与缺省建议见 `spec/PREDICATION_RULINGS.md`；裁定前只做只读盘点与草稿，不落受钉 schema。
+
 | 编号 | 缺口 | 工作 | 输入 token | 输出 token | 墙钟 | 依赖 |
 |---|---|---|---|---|---|---|
-| P1-1 | G-023 | 为金额字段增 `currency`（ISO-4217 封闭枚举），并在状态/挣值检查中核对币种一致；缺币种 → `cannot_evaluate` | 90–160k | 8–15k | 0.5–1 h | P0 |
-| P1-2 | G-024 | 长周期改用 `due_date`（ISO-8601）为主表示；`due_day` 仅保留 ≤5475 的兼容区，超出必须用 `due_date` | 70–130k | 6–12k | 0.4–0.8 h | P0 |
-| P1-3 | G-025 | 风险类别：优先扩展枚举增 `governance`；若不扩展，则强制写 `category_mapping` 记录“按五类就近归类”及理由 | 80–150k | 6–12k | 0.4–0.8 h + 裁定等待 | P0 + 裁定 |
-| P1-4 | G-029 | `wbs_node_ids` 与 `lag` 改必填（`lag` 允许 0），缺失时显式 `insufficient_input`，不再静默跳过 | 80–150k | 7–13k | 0.4–0.8 h | P0 |
-| P1-5 | 回归 | 68 个 A.1 样例 + D6 题集重跑；覆盖表更新 | 30–60k | 3–8k | 0.3–0.6 h | P1-1..P1-4 |
+| P1-1 | G-023 | 按裁定 R1 为金额字段统一币种：默认 R1-A（预算、挣值都必填 `currency`，`CFG-09` 与工件共用封闭币种表；缺失 → `cannot_evaluate`） | 90–160k | 8–15k | 0.5–1 h | P0 + 裁定 R1 |
+| P1-2 | G-024 | 按裁定 R2 处理长周期：默认 R2-A（`duration_days` 与 `due_day` 上限一起抬到 36500，单位仍为天）；R2-B（新增 `due_date`）需先有“项目开始日”配置 | 70–130k | 6–12k | 0.4–0.8 h | P0 + 裁定 R2 |
+| P1-3 | G-025 | 按裁定 R3 处理风险类别：默认 R3-A（枚举增 `governance`）；R3-B 则强制写 `category_mapping` 与理由 | 80–150k | 6–12k | 0.4–0.8 h + 裁定等待 | P0 + 裁定 R3 |
+| P1-4 | G-029 | 按裁定 R4 处理契约必填：默认 R4-A（`wbs_node_ids` 与 `lag` 都改必填，`lag` 允许显式 `0`；缺字段由 schema 在入口拒绝） | 80–150k | 7–13k | 0.4–0.8 h | P0 + 裁定 R4 |
+| P1-5 | 回归 | 69 个 A.1 样例 + D6 题集重跑；覆盖表更新。D6 目录由另一路占用，只读运行、协调后再跑，不编辑 `validation/d6/**` | 30–60k | 3–8k | 0.3–0.6 h | P1-1..P1-4、T-184 关闭 |
 
 ### 3.2 验收判据（G1）
 
 1. G-023/024/025/029 各自：要么关闭（有复核记录），要么显式降级并写明“为什么仍不可判”；不得只改文档不改 schema。
 2. 四个缺口对应的检查在正例上不再 `cannot_evaluate`；在缺字段的负例上稳定给 `missing_input`/`insufficient_input`，不得空真通过。
-3. 68 个 A.1 样例、D6 34 题回归结果与 P0 基线可比；新增差异逐条解释。
+3. 69 个 A.1 样例、D6 34 题回归结果与 P0 基线可比；新增差异逐条解释。
 4. `spec/CHECKER_INPUT_SCHEMA.md` 与 schema 的字段/枚举一致；`scripts/pm_check.py` 的五值退出码语义不变。
 5. 受钉 schema/输入契约完成复核与 `spec-pins.json` 更新。
 
@@ -145,7 +175,7 @@ P2-3 ──→ P3（条款视图的完整谓词来源）
 
 | 文件/区段 | 是否受钉 | 变更流程 | 备注 |
 |---|---|---|---|
-| `spec/methods/deterministic-checker.md#A.2` | 是 | 非同源复核 + `--write --basis` + history | P0/P2 |
+| `spec/methods/deterministic-checker.md#A.2` | 是 | 非同源复核 + `--write --basis` + history | P0/P2；当前欠账 T-184，按 §2.4 |
 | `spec/methods/deterministic-checker.md#A.1` | 是 | 同上 | 仅当增改样例 |
 | `validation/checker-prototype/coverage.json` | 是 | 同上 | P0/P1/P2 若改覆盖 |
 | `spec/CHECKER_INPUT_SCHEMA.md` | 是 | 同上 | P1 |
@@ -155,19 +185,20 @@ P2-3 ──→ P3（条款视图的完整谓词来源）
 | `scripts/check_three_table.py` | 否 | 普通改动 + 负例 | P0 |
 | `scripts/predicate_dsl.py` / `scripts/predicate_lint.py`（待编写） | 否 | 新增，标准库 | P2 |
 | `spec/paraphrase/**` | 否（暂） | 生成 + 哈希校验 | P3；若被 A.2 引用需登记 |
+| `spec/PREDICATION_RULINGS.md` | 否 | 文档变更；裁定结果写入 ADR/本计划 | P1 前置 |
 | `spec/PREDICATION_DESIGN.md` / `PREDICATION_PLAN.md` | 否 | 文档变更 | 本计划；后续若进入 A.2 引用再评估 |
 
-**禁止**：用 `--no-verify` 或“无复核声明”代替复核；用修改期望值掩盖差分失败；跳过 P0 直接改 schema/DSL；在 P1 未裁定时先改受钉 schema。
+**禁止**：把“无复核声明”写成“认可”或据此关闭 G0；用修改期望值掩盖差分失败；跳过 P0 直接改 schema/DSL；在 P1 未裁定时先改受钉 schema。复核未完成时按 AGENTS 3.5.3 以 `Hook-Bypass: pin-review-debt` 提交，并在 T-184 记账；这允许提交，不允许放行。
 
 ## 8. 风险与回退
 
 | 风险 | 触发信号 | 回退 |
 |---|---|---|
 | A.2 两列与既有 `check_three_table` 解析不兼容 | A 表派生失败 | 保留旧表，新增列先只读校验；解析器回归后再启用 |
-| `G-F2#2` 降级导致既有正例变 `cannot_evaluate` | 68 样例回归差异 | 在覆盖表注明是有意的语义变化，补人类签收样例；不得改回布尔 |
+| `G-F2#2` 降级导致既有正例变 `cannot_evaluate` | 69 样例回归差异 | 在覆盖表注明是有意的语义变化，补人类签收样例；不得改回布尔 |
 | P1 裁定延迟（G-025） | 枚举扩展未获准 | 先走 `category_mapping` 记录路径，保持可判但不扩枚举 |
 | DSL 求值器 bug | 差分不一致 | 回退该子句到 Python 算子；不得改期望 |
-| 受钉复核排期 | pins 无法 `--write` | 停在 P0 草稿，不提交；不以无复核声明放行 |
+| 受钉复核排期 | pins 无法 `--write` 或复核人未指派 | 可提交但标记欠账（T-184），不关闭 G0；不以声明当认可；受钉改动冻结直至复核完成 |
 | P3 视图手改 | 哈希不一致 | 重新生成；视图不入判定链 |
 
 ## 9. 计划自身的 DoD

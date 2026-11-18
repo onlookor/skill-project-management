@@ -25,22 +25,23 @@
    A.2 登记为无复核声明时没有可比对的基线/日期，事实核验交 `check_spec_pins.py`；
    本条仍要求签收行指纹与当前 A.2 同步。
 
-P0（ADR-0022）新增判定登记规则：
+P0（ADR-0022）新增判定登记规则。设计与实现的口径差异只在
+`spec/PREDICATION_DESIGN.md` §11 登记，本文件不另立第二份：
 
 9. 判定登记完整：A.2 每行 10 列，`判定类型` 属闭集
    `{mechanical, proxy, human, computed}`；`代理依据` 非空，proxy 不得写 `—`，
    其余类型必须写 `—`。
 10. mechanical 必须有承接实现：`check_id` 在原型 `CHECKS` 中，或在运行时
     `CHECK_REGISTRY` 中且该算子有工件 `x-checks` 绑定。
-11. proxy 的代理依据必须是非空字段路径，每个路径根字段在 schema 第 2 节有定义。
+11. proxy 的代理依据必须是非空字段路径，每个路径段（去掉 `[]`）在 schema 第 2 节有定义。
 12. human 的判定条件必须以“判据：”开头（写判定人与封闭判据），不写代理依据。
-13. computed 不得直接出现在任何 `check_id` 的判定列（只能被 mechanical 消费）。
+13. computed 不得直接出现在任何 `check_id` 的判定列；消费关系待 P2 增列后校验。
 14. 7 条名义谓词白名单固定：`G-C1#2`/`G-C2#1`/`G-D2#2`/`G-F1#2`/`G-F3#2`/
     `G-G1#2` 为 proxy，`G-F2#2` 为 human；白名单外的 proxy/human 一律报错，
     增删需 ADR。
 15. A 表绑定两列：含非 mechanical 子句的 A 表行，其子句指纹必须随判定类型/
-    代理依据变化（排除两列的指纹与文件指纹相同即报错）。A 表一行一 check，
-    无法容纳逐子句类型，故以指纹绑定实现设计稿“同步带出两列”的约束。
+    代理依据变化（排除两列的指纹与文件指纹相同即报错）。口径依据见
+    `spec/PREDICATION_DESIGN.md` §11（D6）。
 
 用法：python3 scripts/check_three_table.py [--root DIR] [--method PATH] [--write]
 退出码：0 = 通过；1 = 存在错误；2 = 结构无法解析。
@@ -776,8 +777,9 @@ def main() -> int:
             "在原型 CHECKS 与运行时算子登记中都找不到实现（或缺少 x-checks 绑定）"
         )
 
-    # 11. proxy 必须有非空代理依据，且每个路径根字段在 schema 第 2 节有定义
+    # 11. proxy 必须有非空代理依据，且每个路径段的字段在 schema 第 2 节有定义
     schema_objects = parse_schema_objects(schema_text)
+    schema_names = schema_fields | schema_objects
     for clause, item in clauses.items():
         if item["judgment_type"] != "proxy":
             continue
@@ -789,14 +791,20 @@ def main() -> int:
             part = part.strip().strip("`")
             if not part:
                 continue
-            root = re.match(r"([a-z][a-z0-9_]*)", part)
-            if root is None:
+            segments = [seg for seg in part.replace("[]", "").split(".") if seg]
+            if not segments:
                 errors.append(f"[错误] proxy 子句 {clause} 的代理依据 `{part}` 不是字段路径")
-            elif root.group(1) not in schema_fields and root.group(1) not in schema_objects:
-                errors.append(
-                    f"[错误] proxy 子句 {clause} 的代理依据根字段 "
-                    f"`{root.group(1)}` 未在 schema 第 2 节定义"
-                )
+                continue
+            for segment in segments:
+                if not re.fullmatch(r"[a-z][a-z0-9_]*", segment):
+                    errors.append(
+                        f"[错误] proxy 子句 {clause} 的代理依据 `{part}` 含非字段段 `{segment}`"
+                    )
+                elif segment not in schema_names:
+                    errors.append(
+                        f"[错误] proxy 子句 {clause} 的代理依据段 `{segment}` "
+                        "未在 schema 第 2 节定义"
+                    )
 
     # 12. human 必须有封闭判据（条件列以“判据：”开头），且不写代理依据
     for clause, item in clauses.items():

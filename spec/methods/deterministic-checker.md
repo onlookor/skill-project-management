@@ -293,7 +293,7 @@
 | `CONSTRAINT_ANCHOR_REQUIRED` | G-A2 | `G-A2#1`–`G-A2#2` | `0241c4ab6ff5` | `commitments`, `deliverables`, `constraints` | unanchored_management_item / undefined_enum_value | active |
 | `DUAL_DIMENSION_ANNOTATION` | G-B1 | `G-B1#1`–`G-B1#2` | `b621e731337d` | `management_items` | missing_dimension | active |
 | `DIMENSION_VALUE_CLOSED` | G-B2 | `G-B2#1`–`G-B2#2` | `235a4a8cc0d0` | `management_items` | dimension_value_out_of_enum / invalid_subject_group_extension / undefined_enum_value | active |
-| `DELIVERABLE_ASSERTION_LINK` | G-C1 | `G-C1#1`–`G-C1#3` | `d99432151d32` | `deliverables`, `assertions` | deliverable_without_assertion / dangling_reference / assertion_without_content / assertion_about_mismatch | active |
+| `DELIVERABLE_ASSERTION_LINK` | G-C1 | `G-C1#1`–`G-C1#3` | `e4c5623e8ce7` | `deliverables`, `assertions` | deliverable_without_assertion / dangling_reference / assertion_without_content / assertion_about_mismatch | active |
 | `ASSERTION_MUTUAL_EXCLUSION` | G-C2 | `G-C2#1`–`G-C2#2` | `57c2d6dcfc28` | `assertions`, `deliverables` | mutually_exclusive_active_assertions / missing_input / undefined_enum_value | active |
 | `CHANGE_CONSTRAINT_LINK` | G-D1 | `G-D1#1`–`G-D1#3` | `a71ff1d18ea6` | `changes`, `constraints`, `commitments`, `deliverables` | missing_change_target / invalid_change_target / missing_constraint_link / invalid_change_relation | active |
 | `ALL_IMPROVEMENT_ASSUMPTION` | G-D2 | `G-D2#1`–`G-D2#3` | `4877dc5c4cc2` | `changes`, `actors` | all_improvement_without_verification / approval_basis_before_verification / assumption_unclosed | active |
@@ -327,7 +327,7 @@
 | `G-B2#1` | G-B2 | 标签值在锚定枚举或契约扩展内 | `dimension_value_out_of_enum` | `DIMENSION_VALUE_CLOSED` | `advisory` | checked | active | mechanical | — |
 | `G-B2#2` | G-B2 | 扩展项声明 `relation ∈ subject_group_extension_relation`；`specializes`/`cross_cuts` 的 `base` ∈ 17 项基础枚举，`orthogonal_to` 可不声明 `base`；`value` 不与基础枚举重名 | `invalid_subject_group_extension / undefined_enum_value` | `DIMENSION_VALUE_CLOSED` | `advisory` | checked | active | mechanical | — |
 | `G-C1#1` | G-C1 | 每个 `Deliverable` 至少一条见证断言（`asserted_by` 正向或 `about` 反向） | `deliverable_without_assertion / dangling_reference` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | mechanical | — |
-| `G-C1#2` | G-C1 | 断言内容是“是什么/什么状态/满足什么条件”的明确陈述 | `assertion_without_content` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | proxy | `assertions[].statement` |
+| `G-C1#2` | G-C1 | 断言内容是“是什么/什么状态/满足什么条件”的明确陈述 | `assertion_without_content` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | proxy | `assertions[].statement`, `assertions[].statement_kind` |
 | `G-C1#3` | G-C1 | 断言 `about` 指向该交付物 | `assertion_about_mismatch` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | mechanical | — |
 | `G-C2#1` | G-C2 | 同一 `Subject` 同一属性不得有不相容值 | `mutually_exclusive_active_assertions` | `ASSERTION_MUTUAL_EXCLUSION` | `warn` | checked | active | proxy | `assertions[].subject`, `assertions[].property`, `assertions[].value` |
 | `G-C2#2` | G-C2 | 只对 `active` 断言判不相容 | `mutually_exclusive_active_assertions` / `missing_input` / `undefined_enum_value` | `ASSERTION_MUTUAL_EXCLUSION` | `warn` | checked | active | mechanical | — |
@@ -375,7 +375,7 @@
 
 **G-A2#2 可达性**：schema 第 2、3 节已为 `commitments[]` / `deliverables[]` 声明可选 `node_type`。提供且不在 `management_node_type` 内 → `cannot_evaluate` / `undefined_object_type`；未提供视为“未断言节点类型”，不触发本子句，也不影响 `G-A2#1`。这样该子句在声明输入域内可达，且不需要把 `node_type` 变成所有样例的必填键。
 
-> 复核签收：外部复核基线 `c6fa1cd`；2026-11-16；A.2 指纹 `48c926fb634d`
+> 复核签收：外部复核基线 `c6fa1cd`；2026-11-16；A.2 指纹 `599889ae8c0e`
 
 ### A.1 参考样例（T-011）
 
