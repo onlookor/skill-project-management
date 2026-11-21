@@ -2129,3 +2129,14 @@
 - **未做**：未动 A.2 正文、未改其余钉扎对象 basis、未跑任何 `--write`、未触碰 `validation/d6/**`、未改版本号与里程碑出口判据、未 push；P1 在制品（currency、CFG-16～CFG-19 等约 24 项未提交改动）未进本批提交。
 - **关联 ADR**：ADR-0022（accepted）；无新增 ADR。
 - **状态**：生效（A.2 basis 已落；其余钉扎对象欠账与定向 `--write` 裁定见队列表交付）
+
+## 批次 0126 — 2026-11-21
+
+- **涉及文件**：`.githooks/pre-commit`（新增 1 行）、`TODO.md`（T-168 追记）、`CHANGELOG.md`（本批次）。
+- **变更摘要**：把 `scripts/test_pm_runtime.py`（73 项运行期测试）接入 `.githooks/pre-commit`，沿用既有 `run_check` 写法与失败语义（非零退出即中断提交、打印检查名与输出）。插入点：`scripts/check_coverage_gate.py 负例`（`test_coverage_gate.py`）之后、`原型样例 A.1（69 条）` 之前（新 L27）。选位理由：基线钩子的首个失败点是 `check_checker_pins.py`（存量钉扎欠账 24 项问题），运行期检查必须在其之前才能被执行并归因；该位置与执行单指定的 `test_coverage_gate` 相邻。
+- **耗时实测**：`time python3 scripts/test_pm_runtime.py` → real 0.144s（user 0.123s / sys 0.019s），73 项通过、0 失败；远低于 60 秒阈值，无需快集或开关。
+- **三步自证（摘掉它会红）**：① 接线后基线跑 `bash .githooks/pre-commit`：运行期检查执行且「通过 73 项；失败 0 项」，钩子仍被存量 `check_checker_pins.py` 阻断（rc=1，24 项问题/14 对象，属已知钉扎欠账，非本批引入）——「全绿」在存量欠账清偿前不可达，如实报告；② 临时把「齐备配置退出码」断言期望 0 改为 99：钩子 rc=1，输出「FAIL 齐备配置退出码：期望 99，实得 0」「通过 72 项；失败 1 项」，阻断行为「[pre-commit] 阻断：scripts/test_pm_runtime.py 未通过，提交已取消。」，归因正确且阻断点从 checker_pins 前移到运行期测试；③ 恢复原文件：sha256 `f01c78827bbcccfbadd8fd15f20ccd8bd16d704792e30e092e3ed0c196b7a934` 与改前逐字一致，重跑回到基线（73 项通过；与 step1 日志 diff 仅剩内存地址与临时目录名两类非确定性输出，结论行逐字一致）。三步日志留证于 /tmp/b4-hook-step1.log、/tmp/b4-hook-step2.log、/tmp/b4-hook-step3.log。
+- **钩子绕过**：`git commit --no-verify`（AGENTS §3.5.3 钉扎面未复核例外）。trailer：`Hook-Bypass: pin-review-debt`；`Hook-Bypass-Reason:` pre-commit 受钉扎，本批接线改动无合格非同源复核 basis，两 pins 检查器 rc≠0（存量欠账）；`Hook-Bypass-Items: T-184,T-168`（沿用既有折抵项，未新建；pre-commit 在 `no-review-declarations.json` 的既有登记在 T-168 名下，本批未改登记表）。
+- **未做**：未改 `test_pm_runtime.py` 测试内容（改坏仅为自证、已恢复且哈希核验）；未改 `checker-pins.json`/`spec-pins.json`/`no-review-declarations.json`（本批不写 pin，pre-commit 哈希漂移属预期）；未触碰 `validation/d6/**`；未改版本号与里程碑出口判据；未 push；P1 在制品（约 24 项未提交改动）未进本批提交。
+- **关联 ADR**：ADR-0022（accepted）；无新增 ADR。
+- **状态**：生效（运行期测试已接入门禁；新 pre-commit 的复核产物由复核腿以本提交为基线产出）
