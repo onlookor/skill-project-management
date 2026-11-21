@@ -242,6 +242,15 @@ def validate_artifact(instance: object, config_state: pm_config.ConfigState | No
         }
 
     config_results = config_findings(config_state)
+    if config_state.unavailable:
+        # 配置不可读时快照为空：不得拿空快照去做摘要/逐项比对
+        # （否则工件全部键会被误判“加塞”成 2），直接以不可判定出具。
+        return {
+            "exit_code": 3,
+            "artifact_type": artifact_type,
+            "digest": digest(instance),
+            "findings": findings + config_results,
+        }
     if config_state.exit_code == pm_config.EXIT_INVALID:
         return {
             "exit_code": 2,
@@ -300,7 +309,12 @@ def validate_artifact(instance: object, config_state: pm_config.ConfigState | No
 
     ctx = {
         "config": config_state.config,
-        "artifacts": {artifact_type: instance["data"]},
+        "artifacts": {
+            artifact_type: instance["data"],
+            # 与 procedure 路径一致的下划线别名：跨工件检查（如 budget.total_conserved
+            # 对照 EVM bac）按下划线名取件，单工件路径同样必须建立（第八批复核 §3.1）。
+            artifact_type.replace("-", "_"): instance["data"],
+        },
         # 凡结论依赖配置项的检查，finding 必须能指回当时的配置摘要与所依据项，
         # 否则事后无法分辨两套配置下的不同结论（RULINGS §0 硬条件）。
         "config_ref": {
@@ -725,6 +739,11 @@ def main(argv: list[str] | None = None) -> int:
         if config_state is not None:
             _emit({"exit_code": config_state.exit_code, "findings": config_state.findings})
             return config_state.exit_code
+    except pm_config.ConfigUnavailable as exc:
+        # 兜底：配置不可用不得未捕获抛栈退出 1（与 violation 混淆）。
+        # 与 pm_config CLI 的 4 存在口径差异，已登记 PREDICATION_RULINGS §10。
+        _emit({"exit_code": 3, "findings": [{"detail": f"配置不可用，无法判定：{exc}"}]})
+        return 3
     except RuntimeBroken as exc:
         _emit({"exit_code": 4, "findings": [{"detail": f"解释器不可用：{exc}"}]})
         return 4

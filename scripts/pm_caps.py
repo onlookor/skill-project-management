@@ -456,36 +456,7 @@ def _check_budget_periods(data: dict, ctx: dict) -> list[dict]:
 
 
 def _check_budget_currency(data: dict, ctx: dict) -> list[dict]:
-    name = "budget.currency_match"
-    blocked = _require_config(name, ctx["config"], ("CFG-09", "CFG-16"), "货币核对")
-    if blocked:
-        return [blocked]
-    settings = ctx["config"]["CFG-16"]
-    allowed = settings.get("currencies") if isinstance(settings, dict) else None
-    if not isinstance(allowed, list) or not allowed:
-        return [_unknown(name, "CFG-16.currencies 未给出有效币种集合")]
-    code = data.get("currency")
-    if not isinstance(code, str) or not code:
-        return [_unknown(name, "工件未给出 currency，无法核对币种", "data.currency")]
-    if code not in allowed:
-        return [
-            _bad(
-                name,
-                f"工件货币 {code} 不在 CFG-16.currencies {allowed} 内",
-                "data.currency",
-            )
-        ]
-    project_currency = ctx["config"]["CFG-09"]
-    if code != project_currency:
-        return [
-            _unknown(
-                name,
-                f"工件货币 {code} 与 CFG-09={project_currency} 不同："
-                "跨币种不汇总、不比较（不引入汇率来源）",
-                "data.currency",
-            )
-        ]
-    return [_ok(name, f"货币 {code} 属于 CFG-16 且与 CFG-09 一致", "data.currency")]
+    return _check_currency("budget.currency_match", data, ctx)
 
 
 def _check_currency(name: str, data: dict, ctx: dict) -> list[dict]:
@@ -633,7 +604,12 @@ def _risk_extensions(config: dict) -> dict[str, str]:
 
 
 def _check_risk_category(data: dict, ctx: dict) -> list[dict]:
-    """风险类别必须在“核心六类 ∪ CFG-18 扩展”内（G-025 裁定，批次 0123）。"""
+    """风险类别必须在“核心六类 ∪ CFG-18 扩展”内（G-025 裁定，批次 0123）。
+
+    登记外的类别判 cannot_evaluate（`undefined_enum_value` 语义，R3 裁定，
+    `spec/PREDICATION_RULINGS.md` §4）：取值域由配置定义，越界表示
+    “该取值域判不了这条风险”，不是已证实的违规。
+    """
     name = "risk.category_registered"
     extensions = _risk_extensions(ctx["config"])
     allowed = set(CORE_RISK_CATEGORIES) | set(extensions)
@@ -644,9 +620,9 @@ def _check_risk_category(data: dict, ctx: dict) -> list[dict]:
     ]
     if unknown:
         return [
-            _bad(
+            _unknown(
                 name,
-                f"未登记的风险类别（核心六类 ∪ CFG-18 扩展）：{unknown}",
+                f"未登记的风险类别（核心六类 ∪ CFG-18 扩展），无法判定：{unknown}",
                 "risks",
             )
         ]

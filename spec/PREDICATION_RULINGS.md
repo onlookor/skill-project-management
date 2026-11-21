@@ -32,6 +32,15 @@
 
 > 配置编号 `CFG-16`–`CFG-19` 为暂定：现行 `runtime-config.schema.json` 只允许 `CFG-01`–`CFG-15`，P1 扩位时定稿。四项都不进 schema 的 `default`，只以推荐配置值随技能发布。
 
+**schema 上限的项目参数登记（2026-11-21 用户裁定，批次 0132）**：以下上限为**项目参数、非外部标准、需 ADR 固定**（§0 原则 3(c)；ADR 建立前以本表为承认依据，不得表述为规范要求）。CONSTITUTION 第 13 条的 RM-SCHEMA-LINT 强制数组/字符串有界且无豁免，故不能移除；每个值必须写得出推导：
+
+| 位置 | 值 | 推导 | 状态 |
+|---|---|---|---|
+| CFG-17 `maximum` | 365000 | 约 1000 年（365000 天 ≈ 1000×365）：schema 外墙只防荒谬值，实际阈值由各项目 CFG-17 取值决定（R2 下沉） | 项目参数，待 ADR 固定 |
+| CFG-16 `currencies.maxItems` | 20 | 单项目允许登记的币种上限，超出即配置无效；覆盖常用结算币种（主流流通币种约 10～15 个）并留扩展余量，5 过窄、50 无实际结算场景 | 项目参数，待 ADR 固定 |
+| CFG-18 `extensions.maxItems` | 50 | 项目扩展类别上限，超出即配置无效；≈核心六类的 8 倍，覆盖大型项目扩展需要并防取值域失控 | 项目参数，待 ADR 固定 |
+| CFG-18 扩展 `category.maxLength` | 20 | 核心六类名最长 `governance`＝10 字符，20＝核心名最长长度＋余量；契约只约束非空与长度，取值域归配置（`pattern` 已按第八批执行单移除） | 项目参数，待 ADR 固定 |
+
 ---
 
 ## 2. R1 / G-023：金额的币种口径
@@ -170,3 +179,17 @@
 | D-4 | §7.4 首句与例外并存 | `CHECKER_INPUT_SCHEMA.md` §7.4 首句"判定性项（CFG-01～CFG-09、CFG-13～CFG-19）无默认值，缺失即 cannot_evaluate" | 同节随后给出 CFG-18 缺失=空表、CFG-19 缺失=strict 两个例外（与 §0-4 及 R3/R4 裁定一致），但首句未除外，文字自相矛盾 | `spec/CHECKER_INPUT_SCHEMA.md` §7.4 |
 
 **处置建议（待裁）**：D-1 需裁定"越界=违规还是不可判定"，裁定后统一改实现或改设计稿（含 schema description）；D-2 需裁定补术语表词条还是正式撤销该要求（若撤销，PLAN P1-3 文字须同步）；D-3 需给 365000/20/50/pattern 补出处或移除；D-4 属文字修订，随 D-1 裁定一并收口。
+
+**批次 0132 处置结果（第八批 C 追记，只追记、不改写上文）**：
+
+- **D-1 部分处置**：未知风险类别按 R3 裁定改判 `cannot_evaluate`（`undefined_enum_value` 语义），`risk-register.schema.json` description 同步；**不在 CFG-16 集合的币种仍判 1**，不在第八批执行单授权内，留待裁定（若裁 3，须同改 `pm_caps._check_currency` 与相关测试）。
+- **D-2 已处置**：`GLOSSARY.md` 补 T-F-016～T-F-021 六词条，定义与 `config_codes.CORE_RISK_CATEGORIES` 逐项一致；`check_glossary_usage.py` 仍绿。
+- **D-3 已处置（2026-11-21 用户裁定）**：四值经 `SOURCE_LEDGER.md` 核对均无外部来源。初按执行单移除，被 CONSTITUTION 第 13 条 RM-SCHEMA-LINT 阻断（数组/字符串强制有界、无豁免）；经用户裁定改为**恢复上限＋逐值写推导＋进 §1 项目参数登记（项目参数、非外部标准、需 ADR 固定）**：CFG-17 `maximum: 365000`（约 1000 年）、CFG-16 `maxItems: 20`（常用结算币种＋余量）、CFG-18 `maxItems: 50`（≈核心 8 倍）、类别 `maxLength: 20`（核心名最长 governance 10 字符＋余量）。扩展类别 `pattern` 按执行单移除（lint 不强制 pattern），保留 `minLength: 1`。币种元素 `^[A-Z]{3}$` 为 ISO 4217 形状（§8 引 ADR-0021），保留。「进配置锁」对 schema 常量不可行（锁只收 CFG 项摘要），以本登记＋schema description 推导替代，ADR 待立。
+- **D-4 已处置**：§7.4 首句改按各条 `absent` 标注分述（CFG-18/19 显式除外）；补 `currency` 段（进契约、不进 `required`、缺失由运行时判 3，引 R1 与本文件 `:54`）。
+
+**批次 0132 新登记（只登记、不裁定）**：
+
+| 编号 | 差异 | 一侧口径 | 另一侧现状 | 涉及对象 |
+|---|---|---|---|---|
+| D-5 | 配置不可用的退出码 | `pm_config` CLI 对 `ConfigUnavailable` 返回 4（解释器不可用语义） | `pm_check` 按第八批执行单 §2.4 兜底返回 3（无法判定）；`evaluate` 把配置路径 `OSError` 映射为 `cannot_evaluate`(3)，并以 `unavailable` 标记短路摘要比对（避免空快照把工件键误判"加塞"成 2） | `scripts/pm_config.py`；`scripts/pm_check.py` |
+| D-6 | enum/minItems 残余双报 | 同一结构错误应只报一条 | 类型错误已按归一化键去重（CFG-17='abc' 收敛为一条）；enum（"取值不在 […] 内" vs "不在允许取值 […] 内"）与 minItems（"至少 N 项" vs "至少 N 项，实得 M"）两路措辞仍异、各余一条。不为去重改写已认可对象 `config_codes` 的措辞 | `scripts/pm_config.py`；`scripts/config_codes.py`；`scripts/pm_schema.py` |

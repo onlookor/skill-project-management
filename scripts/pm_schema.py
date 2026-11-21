@@ -40,6 +40,10 @@ TYPE_NAMES = {
 }
 
 # 明确不参与实例校验的注释/元数据关键字。
+# 长期约定：注解的内容校验归 pm_check，不归本内核——pm_schema 只认关键字
+# 闭集（防未知关键字被静默跳过），不解释注解语义；x-core-categories 与
+# config_codes.CORE_RISK_CATEGORIES 的一致性属运行时自检（pm_check._schema_cache），
+# 因为该一致性依赖运行期注册表，schema 内核不应耦合具体业务常量。
 ANNOTATIONS = {
     "$schema",
     "$id",

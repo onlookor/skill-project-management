@@ -665,6 +665,7 @@
               "type": "array",
               "minItems": 1,
               "maxItems": 20,
+              "description": "单项目允许登记的币种上限，超出即配置无效。20＝覆盖常用结算币种（主流流通币种约 10～15 个）并留扩展余量；5 过窄、50 无实际结算场景。项目参数、非外部标准，见 PREDICATION_RULINGS.md §1 项目参数登记，待 ADR 固定。",
               "items": {
                 "type": "string",
                 "pattern": "^[A-Z]{3}$",
@@ -676,7 +677,7 @@
         "CFG-17": {
           "$comment": "cfg=CFG-17; class=project_parameter; defaultable=false; absent=cannot_evaluate",
           "title": "工期与期限上限（天）",
-          "description": "单个活动 duration_days 与 due_day 的项目上限（G-024 裁定，批次 0122）。默认推荐 36500，属项目参数、无外部标准来源，不写进 schema default。判定性：缺失即 cannot_evaluate（退出码 3）；超限由运行时判违规并报实际值与阈值。",
+          "description": "单个活动 duration_days 与 due_day 的项目上限（G-024 裁定，批次 0122）。默认推荐 36500，属项目参数、无外部标准来源，不写进 schema default。判定性：缺失即 cannot_evaluate（退出码 3）；超限由运行时判违规并报实际值与阈值。上限 365000 亦为项目参数（约 1000 年＝1000×365 天），非外部标准，只防荒谬值；实际阈值由各项目的 CFG-17 取值决定（R2 下沉）。推导与归属见 PREDICATION_RULINGS.md §1 项目参数登记，待 ADR 固定。",
           "type": "integer",
           "minimum": 1,
           "maximum": 365000
@@ -694,6 +695,7 @@
             "extensions": {
               "type": "array",
               "maxItems": 50,
+              "description": "项目扩展类别上限，超出即配置无效。50≈核心六类的 8 倍，覆盖大型项目扩展需要并防取值域失控。项目参数、非外部标准，见 PREDICATION_RULINGS.md §1 项目参数登记，待 ADR 固定。",
               "items": {
                 "type": "object",
                 "additionalProperties": false,
@@ -705,8 +707,9 @@
                 "properties": {
                   "category": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9_]{0,19}$",
-                    "maxLength": 20
+                    "minLength": 1,
+                    "maxLength": 20,
+                    "description": "20＝核心名最长长度＋余量（核心六类最长 governance＝10 字符）。项目参数、非外部标准，见 PREDICATION_RULINGS.md §1 项目参数登记，待 ADR 固定。契约只约束非空与长度，取值域归配置（原 pattern 已移除）。"
                   },
                   "maps_to": {
                     "type": "string",

@@ -35,7 +35,7 @@
         "maxLength": 8
       },
       "maxProperties": 19,
-      "description": "逐项摘要，用于诊断“是哪一项变了导致不可比”。",
+      "description": "逐项摘要，用于诊断“是哪一项变了导致不可比”。本表与配置实例的键集合及取值相等性由运行时判（config_drift，含锁多项/配置缺项的反向差集）；schema 只约束形状，不表达相等性。",
       "properties": {
         "CFG-01": {
           "$ref": "#/$defs/item_digest"

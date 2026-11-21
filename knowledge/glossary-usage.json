@@ -5311,6 +5311,16 @@
           "form": "term_id"
         },
         {
+          "file": "CHANGELOG.md",
+          "line": 2215,
+          "form": "glossary_link"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 2215,
+          "form": "term_id"
+        },
+        {
           "file": "GAP_LEDGER.md",
           "line": 238,
           "form": "glossary_link"
@@ -5322,8 +5332,88 @@
         },
         {
           "file": "TODO.md",
+          "line": 50,
+          "form": "term_id"
+        },
+        {
+          "file": "TODO.md",
           "line": 170,
           "form": "glossary_link"
+        }
+      ]
+    },
+    "T-F-016": {
+      "term": "technical（技术风险类别）",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 2211,
+          "form": "term_id"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 2215,
+          "form": "term_id"
+        },
+        {
+          "file": "spec/PREDICATION_RULINGS.md",
+          "line": 186,
+          "form": "term_id"
+        }
+      ]
+    },
+    "T-F-017": {
+      "term": "resource（资源风险类别）",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 2211,
+          "form": "term_id"
+        }
+      ]
+    },
+    "T-F-018": {
+      "term": "external（外部风险类别）",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 2211,
+          "form": "term_id"
+        }
+      ]
+    },
+    "T-F-019": {
+      "term": "organizational（组织风险类别）",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 2211,
+          "form": "term_id"
+        }
+      ]
+    },
+    "T-F-020": {
+      "term": "scope（范围风险类别）",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 2211,
+          "form": "term_id"
+        }
+      ]
+    },
+    "T-F-021": {
+      "term": "governance（治理风险类别）",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 2211,
+          "form": "term_id"
+        },
+        {
+          "file": "spec/PREDICATION_RULINGS.md",
+          "line": 186,
+          "form": "term_id"
         }
       ]
     }

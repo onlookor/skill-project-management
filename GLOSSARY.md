@@ -586,6 +586,36 @@
 - `first_used_in`：`scripts/pm_check.py`
 - `status`：`active`
 
+**T-F-016 technical（技术风险类别）**
+- 定义：核心六类风险类别之一：源于技术方案、实现、集成或质量属性的风险。核心六类以 `scripts/config_codes.py` 的 `CORE_RISK_CATEGORIES` 为单一登记处，工件契约 `x-core-categories` 须与之逐项一致；项目扩展类别只走 CFG-18，不得改核心六类。
+- `first_used_in`：`CHANGELOG.md`（批次 0132）
+- `status`：`active`
+
+**T-F-017 resource（资源风险类别）**
+- 定义：核心六类风险类别之一：源于人力、设备、材料或资金等资源供给的风险。核心六类以 `scripts/config_codes.py` 的 `CORE_RISK_CATEGORIES` 为单一登记处，工件契约 `x-core-categories` 须与之逐项一致；项目扩展类别只走 CFG-18，不得改核心六类。
+- `first_used_in`：`CHANGELOG.md`（批次 0132）
+- `status`：`active`
+
+**T-F-018 external（外部风险类别）**
+- 定义：核心六类风险类别之一：源于项目边界外的市场、政策、供方或自然条件等因素的风险。核心六类以 `scripts/config_codes.py` 的 `CORE_RISK_CATEGORIES` 为单一登记处，工件契约 `x-core-categories` 须与之逐项一致；项目扩展类别只走 CFG-18，不得改核心六类。
+- `first_used_in`：`CHANGELOG.md`（批次 0132）
+- `status`：`active`
+
+**T-F-019 organizational（组织风险类别）**
+- 定义：核心六类风险类别之一：源于组织内部的优先级、决策、协调或流程安排的风险。核心六类以 `scripts/config_codes.py` 的 `CORE_RISK_CATEGORIES` 为单一登记处，工件契约 `x-core-categories` 须与之逐项一致；项目扩展类别只走 CFG-18，不得改核心六类。
+- `first_used_in`：`CHANGELOG.md`（批次 0132）
+- `status`：`active`
+
+**T-F-020 scope（范围风险类别）**
+- 定义：核心六类风险类别之一：源于范围界定、需求变更或交付边界不清的风险。核心六类以 `scripts/config_codes.py` 的 `CORE_RISK_CATEGORIES` 为单一登记处，工件契约 `x-core-categories` 须与之逐项一致；项目扩展类别只走 CFG-18，不得改核心六类。
+- `first_used_in`：`CHANGELOG.md`（批次 0132）
+- `status`：`active`
+
+**T-F-021 governance（治理风险类别）**
+- 定义：核心六类风险类别之一：源于治理、合规、审批或权责安排的风险。核心六类以 `scripts/config_codes.py` 的 `CORE_RISK_CATEGORIES` 为单一登记处，工件契约 `x-core-categories` 须与之逐项一致；项目扩展类别只走 CFG-18，不得改核心六类。
+- `first_used_in`：`CHANGELOG.md`（批次 0132）
+- `status`：`active`
+
 ### 4. 与 `knowledge/anchored-entries.jsonl` 的同步规则
 
 - **A 类条目**（领域无关核心概念）必须与 `anchored-entries.jsonl` 中的对应条目**定义一致**。本文件 A 类条目的 `anchored_entry` 字段指向 JSONL 条目名。
@@ -712,4 +742,10 @@
 | T-F-013 | 算子闭集（operator closed set） | [`CHANGELOG.md`](CHANGELOG.md) |
 | T-F-014 | 配置摘要（config digest） | [`CHANGELOG.md`](CHANGELOG.md) |
 | T-F-015 | 五值退出码 | [`CHANGELOG.md`](CHANGELOG.md)、[`GAP_LEDGER.md`](GAP_LEDGER.md)、[`TODO.md`](TODO.md) |
+| T-F-016 | technical（技术风险类别） | [`CHANGELOG.md`](CHANGELOG.md)、[`spec/PREDICATION_RULINGS.md`](spec/PREDICATION_RULINGS.md) |
+| T-F-017 | resource（资源风险类别） | [`CHANGELOG.md`](CHANGELOG.md) |
+| T-F-018 | external（外部风险类别） | [`CHANGELOG.md`](CHANGELOG.md) |
+| T-F-019 | organizational（组织风险类别） | [`CHANGELOG.md`](CHANGELOG.md) |
+| T-F-020 | scope（范围风险类别） | [`CHANGELOG.md`](CHANGELOG.md) |
+| T-F-021 | governance（治理风险类别） | [`CHANGELOG.md`](CHANGELOG.md)、[`spec/PREDICATION_RULINGS.md`](spec/PREDICATION_RULINGS.md) |
 <!-- END GLOSSARY USAGE -->

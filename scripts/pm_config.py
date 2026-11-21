@@ -65,6 +65,7 @@ class ConfigState:
     snapshot: dict
     findings: list[dict] = field(default_factory=list)
     defaulted: tuple[str, ...] = ()
+    unavailable: bool = False
 
     @property
     def exit_code(self) -> int:
@@ -326,6 +327,13 @@ def _lock_item_findings(lock: object, config: dict) -> list[dict]:
         findings.append(
             _finding("config_drift", f"config.lock 缺少逐项摘要：{missing}")
         )
+    # 反向差集：锁里有、配置里没有的项同样是漂移（配置删项或锁加塞），
+    # 只做单向校验会让“锁多一项”静默通过（第八批复核 §2.2）。
+    extra = sorted(key for key in digests if key not in config)
+    if extra:
+        findings.append(
+            _finding("config_drift", f"config.lock 逐项摘要含配置没有的项：{extra}")
+        )
     return findings
 
 
@@ -336,7 +344,24 @@ def evaluate(
 ) -> ConfigState:
     """加载并求值配置；结构性失败也返回状态，由调用方按退出码分流。"""
     schema = load_schema(schema_path)
-    raw = load_json(config_path)
+    try:
+        raw = load_json(config_path)
+    except ConfigUnavailable as exc:
+        # 配置路径不可读（OSError）：本轮没有可求值的输入，判 cannot_evaluate（3），
+        # 不抛栈与违规混淆（第八批复核 §2.4）。其余原因（不可解析等）仍上抛。
+        if isinstance(exc.__cause__, OSError):
+            return ConfigState(
+                path=str(config_path),
+                raw={},
+                config={},
+                schema=schema,
+                snapshot=config_codes.build_snapshot({}, ()),
+                findings=[
+                    _finding("cannot_evaluate", f"配置路径不可读取，本轮无法判定：{exc}")
+                ],
+                unavailable=True,
+            )
+        raise
     lock = load_json(lock_path) if lock_path is not None else None
     findings: list[dict] = []
 
@@ -360,7 +385,13 @@ def evaluate(
     unique: list[dict] = []
     seen: set[tuple[str, str]] = set()
     for item in findings:
-        key = (item.get("code"), item.get("detail"))
+        detail = str(item.get("detail", ""))
+        # schema 内核与结构分类对同一类型错误措辞略异
+        # （“$.config.X：应为…” vs “config.X 应为…”），归一化后再去重
+        # （第八批复核 §3.2：CFG-17='abc' 曾被两条路径各报一条）。
+        if detail.startswith("$."):
+            detail = detail[2:].replace("：", " ", 1)
+        key = (item.get("code"), detail)
         if key in seen:
             continue
         seen.add(key)

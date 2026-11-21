@@ -22,6 +22,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import config_codes
 import pm_caps
 import pm_check
 import pm_config
@@ -767,6 +768,217 @@ def main() -> int:
             "EAC 三法显式",
             pm_caps.compute_evm({**read(INPUTS / "evm.json")["data"], "eac_method": "cpi_spi"}, state.config)["status"],
             "pass",
+        )
+
+        # ---- 第八批复核修复（§2.2/2.3/2.4/2.5/2.7/3.1/3.2）----
+        print("[第八批：锁的反向差集]")
+        lock_extra = mutate(
+            LOCK,
+            temp / "lock-extra.json",
+            lambda b: b["item_digests"].update({"CFG-07": b["item_digests"]["CFG-05"]}),
+        )
+        check("锁多 CFG-07 → 1", pm_config.evaluate(CONFIG, lock_extra).exit_code, 1)
+        cfg_missing = mutate(
+            CONFIG, temp / "cfg-missing.json", lambda b: b["config"].pop("CFG-17")
+        )
+        st_missing = pm_config.evaluate(cfg_missing, LOCK)
+        check("配置删 CFG-17（锁不动）→ 1", st_missing.exit_code, 1)
+        check(
+            "反向差集 finding 点名多余项",
+            any(
+                "含配置没有的项" in f["detail"] and "CFG-17" in f["detail"]
+                for f in st_missing.findings
+            ),
+            True,
+        )
+
+        print("[第八批：币种类别判据]")
+        risk_alien = copy.deepcopy(read(INPUTS / "risk.json"))
+        risk_alien["data"]["risks"][0]["category"] = "alien"
+        check(
+            "未登记风险类别 → cannot_evaluate（R3）",
+            [
+                f["status"]
+                for f in pm_caps.run_checks(
+                    ["risk.category_registered"],
+                    risk_alien["data"],
+                    {"config": state.config, "artifacts": {}},
+                )
+            ],
+            ["cannot_evaluate"],
+        )
+        budget_data = read(INPUTS / "budget.json")["data"]
+        ctx_budget = {"config": state.config, "artifacts": {}}
+        check(
+            "budget.currency_match 委托唯一实现",
+            pm_caps._check_budget_currency(budget_data, ctx_budget),
+            pm_caps._check_currency("budget.currency_match", budget_data, ctx_budget),
+        )
+
+        print("[第八批：配置不可用]")
+        check(
+            "配置路径不存在 → 3",
+            pm_config.evaluate(temp / "no-such-config.json", LOCK).exit_code,
+            3,
+        )
+        check("配置路径为目录 → 3", pm_config.evaluate(temp, LOCK).exit_code, 3)
+        check(
+            "pm_check 配置路径不存在 → 3（不抛栈）",
+            pm_check.main(
+                [
+                    "--artifact",
+                    str(INPUTS / "budget.json"),
+                    "--config",
+                    str(temp / "no-such-config.json"),
+                    "--lock",
+                    str(LOCK),
+                ]
+            ),
+            3,
+        )
+        check(
+            "pm_check 配置路径为目录 → 3",
+            pm_check.main(
+                [
+                    "--artifact",
+                    str(INPUTS / "budget.json"),
+                    "--config",
+                    str(temp),
+                    "--lock",
+                    str(LOCK),
+                ]
+            ),
+            3,
+        )
+        check(
+            "pm_check 锁路径不存在 → 3（兜底，不抛栈）",
+            pm_check.main(
+                [
+                    "--artifact",
+                    str(INPUTS / "budget.json"),
+                    "--config",
+                    str(CONFIG),
+                    "--lock",
+                    str(temp / "no-such-lock.json"),
+                ]
+            ),
+            3,
+        )
+
+        print("[第八批：x-core-categories 注解]")
+        original_artifact_dir = pm_check.ARTIFACT_DIR
+        variant_dir = temp / "artifact-variants"
+        shutil.copytree(original_artifact_dir, variant_dir)
+        risk_schema_path = variant_dir / "risk-register.schema.json"
+        try:
+            pm_check.ARTIFACT_DIR = variant_dir
+            check(
+                "合法 x-core-categories 不误报",
+                isinstance(pm_check._schema_cache(), dict),
+                True,
+            )
+            variant = read(risk_schema_path)
+            variant["x-core-categories"] = list(config_codes.CORE_RISK_CATEGORIES) + ["alien"]
+            write(risk_schema_path, variant)
+            try:
+                pm_check._schema_cache()
+                drifted = False
+            except pm_check.RuntimeBroken:
+                drifted = True
+            check("x-core-categories 漂移 → RuntimeBroken", drifted, True)
+            variant = read(risk_schema_path)
+            variant.pop("x-core-categories")
+            variant["x-unknown-annotation"] = True
+            write(risk_schema_path, variant)
+            try:
+                pm_schema.validate({}, variant)
+                unknown_rejected = False
+            except pm_schema.SchemaError:
+                unknown_rejected = True
+            check("未知 x-* → SchemaError", unknown_rejected, True)
+        finally:
+            pm_check.ARTIFACT_DIR = original_artifact_dir
+
+        # 上限经用户裁定恢复为「项目参数＋推导」（PREDICATION_RULINGS §1），
+        # 边界正反例证明上限生效；pattern 已移除，非旧 pattern 形状但非空≤20 的类别合法。
+        print("[第八批：项目参数上限边界]")
+
+        def cfg18(category):
+            return {
+                "CFG-18": {
+                    "extensions": [
+                        {"category": category, "maps_to": "technical", "reason": "项目参数，取值域归配置"}
+                    ]
+                }
+            }
+
+        big = mutate(
+            CONFIG, temp / "cfg-big.json", lambda b: b["config"].update({"CFG-17": 365000})
+        )
+        check("CFG-17=365000 合法（上限边界）", pm_config.evaluate(big, None).exit_code, 0)
+        over = mutate(
+            CONFIG, temp / "cfg-over.json", lambda b: b["config"].update({"CFG-17": 365001})
+        )
+        check("CFG-17=365001 → 2（上限生效）", pm_config.evaluate(over, None).exit_code, 2)
+        many = mutate(
+            CONFIG,
+            temp / "cfg-many.json",
+            lambda b: b["config"]["CFG-16"].update(
+                {"currencies": ["CNY"] + [f"X{c}{d}" for c in "AB" for d in "ABCDEFGHIJ"]}
+            ),
+        )
+        check("CFG-16 21 个币种 → 2（上限生效）", pm_config.evaluate(many, None).exit_code, 2)
+        ext20 = mutate(
+            CONFIG, temp / "cfg-ext20.json", lambda b: b["config"].update(cfg18("cat_twenty_chars_abc"))
+        )
+        check("CFG-18 类别 20 字符合法（上限边界）", pm_config.evaluate(ext20, None).exit_code, 0)
+        ext21 = mutate(
+            CONFIG, temp / "cfg-ext21.json", lambda b: b["config"].update(cfg18("cat_twenty_chars_abcd"))
+        )
+        check("CFG-18 类别 21 字符 → 2（上限生效）", pm_config.evaluate(ext21, None).exit_code, 2)
+        extpat = mutate(
+            CONFIG, temp / "cfg-extpat.json", lambda b: b["config"].update(cfg18("Bad-Name!"))
+        )
+        check("CFG-18 类别 pattern 已移除（非旧形状合法）", pm_config.evaluate(extpat, None).exit_code, 0)
+
+        print("[第八批：单工件别名与去重]")
+        evm_bad = copy.deepcopy(read(INPUTS / "evm.json"))
+        evm_bad["data"]["bac"] = evm_bad["data"]["bac"] + 1000
+        captured: dict = {}
+        original_run_checks = pm_caps.run_checks
+
+        def capture(checks, data, ctx):
+            captured.update(ctx)
+            return original_run_checks(checks, data, ctx)
+
+        pm_caps.run_checks = capture
+        try:
+            pm_check.validate_artifact(evm_bad, state)
+        finally:
+            pm_caps.run_checks = original_run_checks
+        check(
+            "单工件 ctx 建立下划线别名",
+            "evm_record" in captured.get("artifacts", {}),
+            True,
+        )
+        bac_findings = original_run_checks(
+            ["budget.total_conserved"], budget_data, captured
+        )
+        check(
+            "单工件 ctx 跑到 EVM bac 对照分支",
+            any(
+                f["status"] == "violation" and "BAC" in f["detail"] for f in bac_findings
+            ),
+            True,
+        )
+        bad17 = mutate(
+            CONFIG, temp / "cfg-bad17.json", lambda b: b["config"].update({"CFG-17": "abc"})
+        )
+        st17 = pm_config.evaluate(bad17, LOCK)
+        check(
+            "CFG-17='abc' 类型错误只报一条",
+            sum(1 for f in st17.findings if "应为 integer" in f["detail"]),
+            1,
         )
     finally:
         shutil.rmtree(temp, ignore_errors=True)
