@@ -95,13 +95,6 @@
       "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
       "todo": "T-184"
     },
-    "spec/methods/deterministic-checker.md#A.2": {
-      "reason": "批次 0117 按 ADR-0022 P0 为 A.2 增两列（判定类型/代理依据），G-F2#2 改为 human 与 `pending_human`，G-D2#2 代理依据改为 schema 实际路径。批次 0118 按设计 §11 D7/D9 校正 G-C1#2 的代理依据为 `assertions[].statement` 与 `assertions[].statement_kind`（与算子实际读取一致），并更新 A.2 指纹与签收行。两次改动均无复核产物",
-      "missing_review": "对 41 行判定登记做非同源复核：类型闭集、7 条名义谓词白名单与代理依据路径是否名副其实；特别复核 G-F2#2 的 human 判据与 G-D2#2 路径是否覆盖 schema 中的两种 assumption 载体",
-      "due": "M1 出口前",
-      "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
-      "todo": "T-184"
-    },
     "spec/CHECKER_INPUT_SCHEMA.md": {
       "reason": "批次 0117 在 CLOSURE_ACCEPTANCE_LINK 的原因码单元新增 `pending_human`，配合 G-F2#2 降为 human；改动无复核产物",
       "missing_review": "对新增原因码做非同源复核：确认它是 G-F2#2 的专属原因、不与 `missing_acceptance_assertion` 混用，且 schema 第 3 节与 A.2 原因码列逐字一致",
@@ -152,13 +145,5 @@
       "todo": "T-169"
     }
   },
-  "date_unverified": {
-    "spec/methods/deterministic-checker.md#A.2": {
-      "reason": "签收行日期 2026-11-16 与登记项 review_date（origin: executor）一致，但复核产物 batch5/REVIEW-RECORD.md 中无专用记号 `<!-- 复核日期：2026-11-16 -->`。批次 0092 起不再接受独立日期记录或任意位置的同日子串，故 check_spec_pins 报“日期未核验”；该产物不可改字节（其复核记录被少数已登记 basis 引用，改字节会连带使这些 basis 失效）。",
-      "missing_review": "一次轻量复核：由复核方对当前 A.2 出具含专用记号的复核产物（或书面确认日期）；在此之前该项不计为合规。",
-      "due": "M1 出口前",
-      "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
-      "todo": "T-166"
-    }
-  }
+  "date_unverified": {}
 }

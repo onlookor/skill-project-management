@@ -9,10 +9,10 @@
       "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：GRAMMAR.md；结论：认可"
     },
     "spec/methods/deterministic-checker.md#A.2": {
-      "sha256": "ec315c7b93fab4e493849ec03f3176763ee68fdf2003c0c34a48796014b11bab",
+      "sha256": "be100ccaa2859b3a4692e828a31c4f5feda17605494c82113499f54260da6abf",
       "path": "spec/methods/deterministic-checker.md",
       "anchor": "bc16ec2ada40983188a7d1672ac1c2771334dd6aa8927458033d47e75f78ff89",
-      "basis": "无复核声明（不构成认可，不放行）",
+      "basis": "非同源复核：批次 0125 复核腿（非执行方）只读复核 A.2 全表 41 行判定登记，基线 c3632d7（批次 0124）；复核产物：/home/wgz/projects/skills/2026-11-21/review-a2/A2-review.md；sha256：891cd2739cc37be27fe3b1f07e249f5b6d189b069733537cea4f3abe84e27119；复核基线：c3632d73cf8fef7a7d515ded7ba2645232b69abe；区段：spec/methods/deterministic-checker.md#A.2；结论：通过",
       "history": [
         {
           "section": "spec/methods/deterministic-checker.md#A.2",
@@ -33,10 +33,20 @@
           "at": "2026-11-18T13:48:02+00:00",
           "commit": "cc17f362db316c626cdc42860221d709adf74cf6",
           "summary": "2026-11-18T13:48:02+00:00（HEAD cc17f36 之后的工作区改动）：区段 spec/methods/deterministic-checker.md#A.2（spec/methods/deterministic-checker.md）指纹自 7f2cf34fad63 变为 ec315c7b93fa；理由：批次 0118 按设计 §11 D3/D9 校正 G-C1#2 代理依据与路径段校验口径；A.2 指纹更新"
+        },
+        {
+          "section": "spec/methods/deterministic-checker.md#A.2",
+          "path": "spec/methods/deterministic-checker.md",
+          "from": "ec315c7b93fab4e493849ec03f3176763ee68fdf2003c0c34a48796014b11bab",
+          "to": "be100ccaa2859b3a4692e828a31c4f5feda17605494c82113499f54260da6abf",
+          "reason": "批次 0125 落 A.2 复核 basis：签收行基线 c6fa1cd→c3632d7、日期 2026-11-16→2026-11-21，A.2 正文未动（语义指纹 599889ae8c0e 不变）；全仓 --write 因首败即弃不可达，按第三批执行单手工落盘并追加本记录",
+          "at": "2026-11-21T08:51:23+00:00",
+          "commit": "c3632d73cf8fef7a7d515ded7ba2645232b69abe",
+          "summary": "2026-11-21T08:51:23+00:00（HEAD c3632d7 之后的工作区改动）：区段 spec/methods/deterministic-checker.md#A.2（spec/methods/deterministic-checker.md）指纹自 ec315c7b93fa 变为 be100ccaa285；理由：批次 0125 落 A.2 复核 basis：签收行基线 c6fa1cd→c3632d7、日期 2026-11-16→2026-11-21，A.2 正文未动（语义指纹 599889ae8c0e 不变）；全仓 --write 因首败即弃不可达，按第三批执行单手工落盘并追加本记录"
         }
       ],
       "review_date": {
-        "value": "2026-11-16",
+        "value": "2026-11-21",
         "origin": "executor"
       }
     },

@@ -2116,3 +2116,16 @@
 - **遗留待裁**：① clause-registry 在 `no-review-declarations.json` 无折抵条目（旧 basis 为合格复核、改字后失效），是否补登记待上层裁定（见 T-168 追记）；② D11 表中 PLAN 行号按全量工作区计，部分暂存后提交内行号有少量漂移，P1 批合并后自然对齐；③ AGENTS 其余状态性表述清单待裁。
 - **关联 ADR**：ADR-0022（accepted）；无新增 ADR。
 - **状态**：生效（提交基线已建立；A.2 basis 与两 pin 关闭待复核腿以新提交为基线产出复核产物后，由下一批执行单落盘）
+
+## 批次 0125 — 2026-11-21
+
+- **涉及文件**：`spec/methods/deterministic-checker.md`（仅 A.2 签收行 L378）、`scripts/spec-pins.json`（仅 A.2 项）、`scripts/no-review-declarations.json`（删 A.2 两条登记）、`validation/reviews/2026-11-21-a2-basis.md`（新增转录件）、`TODO.md`、`CHANGELOG.md`。
+- **A.2 basis 落盘**（先改签收行、后写 pin）：签收行按固定整行模板改为基线 `c3632d7`、日期 `2026-11-21`、A.2 指纹 `599889ae8c0e`（不变）；**A.2 正文未动任何字符**，语义指纹不变，区段 sha256 由 `ec315c7b93fa…` 变为 `be100ccaa285…`。spec-pins A.2 写入五要素合格 basis：复核腿（非执行方）产物 `/home/wgz/projects/skills/2026-11-21/review-a2/A2-review.md`（sha256 `891cd2739cc37be27fe3b1f07e249f5b6d189b069733537cea4f3abe84e27119`，实测与侧车一致，含唯一专用记号 `<!-- 复核日期：2026-11-21 -->`）、复核基线 `c3632d73cf8fef7a7d515ded7ba2645232b69abe`（批次 0124）、区段唯一等值、结论「通过」；history 追加第 3 条（anchor 不变），`review_date` 同步 `2026-11-21`（origin: executor）。
+- **为何手工落盘而非 `--write`**：实测全仓 `--write` 双重不可达——① 结构门以 pins 旧 basis（无复核声明）核验签收行即 rc=2（`check_spec_pins.py` L589–602）；② 即便过门，CHECKER_INPUT_SCHEMA 因 P1 在制品指纹漂移无合格 basis，首败即弃零写入（L631–639，落盘在 L705）。按第三批执行单 §1 步骤 2 手工写入，anchor→history→登记 sha 审计链完整。
+- **登记表同步**：删除 `no-review-declarations.json` 中 A.2 的 spec 登记（T-184 名下）与 `date_unverified` 唯一条目（T-166 名下，删后留空字典）；T-166 日期欠账随新产物专用记号消解，标 `done`。仓内转录件只作索引、不作 basis 本体，供 `staged_reviews()` 消费。
+- **实测**：`check_spec_pins.py` 对 A.2 **零报错**（「无复核声明」「签收基线 ≠ basis 复核基线」「日期未核验」均消失）；`check_three_table.py` RC=0（三表一致、41 子句、69 样例）。存量欠账：spec 侧 11 对象 22 项问题、checker 侧 14 对象 24 项问题（含本批登记表改动引发的新哈希漂移，预期）。
+- **剩余阻塞测量（只测不改工具）**：产出 spec-pins / checker-pins 两张阻塞队列表与分类计数；A.1、CHECKER_INPUT_SCHEMA、coverage.json 确认仍阻断钩子全绿；两检查器 `--write` 均为首败即弃、全量落盘（spec L631–639＋L705；checker L227–235＋L256），且内容未变区段原样保留旧登记（spec L666–674）→ 未变更的无复核声明对象只能手工换 basis（A.2 即先例）。定向 `--write` 可行性与代价已评估，改造不在本批，待上层裁定。
+- **钩子绕过**：`git commit --no-verify`（AGENTS §3.5.3）。trailer：`Hook-Bypass: pin-review-debt`；`Hook-Bypass-Reason:` 本批改动受钉扎的 `spec-pins.json` 与 `no-review-declarations.json` 自身，后者在 checker-pins 的旧 basis 因本批改动失效、新复核须以本提交为基线由复核腿产出，两 pins 检查器 rc≠0；`Hook-Bypass-Items: T-184,T-168`（沿用既有折抵项，未新建）。
+- **未做**：未动 A.2 正文、未改其余钉扎对象 basis、未跑任何 `--write`、未触碰 `validation/d6/**`、未改版本号与里程碑出口判据、未 push；P1 在制品（currency、CFG-16～CFG-19 等约 24 项未提交改动）未进本批提交。
+- **关联 ADR**：ADR-0022（accepted）；无新增 ADR。
+- **状态**：生效（A.2 basis 已落；其余钉扎对象欠账与定向 `--write` 裁定见队列表交付）
