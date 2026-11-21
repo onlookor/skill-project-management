@@ -7,7 +7,8 @@
     "status.dictionary_fields",
     "status.no_implicit_zero",
     "status.sample_grid",
-    "status.account_registered"
+    "status.account_registered",
+    "status.currency_match"
   ],
   "x-provenance": {
     "requires": [
@@ -106,6 +107,12 @@
         "samples"
       ],
       "properties": {
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "maxLength": 3,
+          "description": "本快照金额的 ISO 4217 币种码。必须属于 CFG-16 允许集合且等于 CFG-09；跨币种不比较、不汇总，判 cannot_evaluate（G-023 裁定）。"
+        },
         "period": {
           "type": "object",
           "additionalProperties": false,

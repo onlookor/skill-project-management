@@ -145,6 +145,20 @@
           "parent_code": "1000"
         }
       ]
-    }
+    },
+    "CFG-16": {
+      "currencies": [
+        "CNY",
+        "USD",
+        "EUR",
+        "JPY",
+        "GBP"
+      ]
+    },
+    "CFG-17": 36500,
+    "CFG-18": {
+      "extensions": []
+    },
+    "CFG-19": "strict"
   }
 }

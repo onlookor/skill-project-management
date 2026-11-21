@@ -31,10 +31,10 @@
       "additionalProperties": false,
       "propertyNames": {
         "type": "string",
-        "pattern": "^CFG-(0[1-9]|1[0-5])$",
+        "pattern": "^CFG-(0[1-9]|1[0-9])$",
         "maxLength": 8
       },
-      "maxProperties": 15,
+      "maxProperties": 19,
       "description": "逐项摘要，用于诊断“是哪一项变了导致不可比”。",
       "properties": {
         "CFG-01": {
@@ -80,6 +80,18 @@
           "$ref": "#/$defs/item_digest"
         },
         "CFG-15": {
+          "$ref": "#/$defs/item_digest"
+        },
+        "CFG-16": {
+          "$ref": "#/$defs/item_digest"
+        },
+        "CFG-17": {
+          "$ref": "#/$defs/item_digest"
+        },
+        "CFG-18": {
+          "$ref": "#/$defs/item_digest"
+        },
+        "CFG-19": {
           "$ref": "#/$defs/item_digest"
         }
       }

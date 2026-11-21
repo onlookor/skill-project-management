@@ -8,7 +8,8 @@
     "evm.ev_measurement",
     "evm.eac_method",
     "evm.budget_consistent",
-    "evm.term_aliases"
+    "evm.term_aliases",
+    "evm.currency_match"
   ],
   "x-provenance": {
     "requires": [
@@ -108,6 +109,12 @@
         "work_packages"
       ],
       "properties": {
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "maxLength": 3,
+          "description": "本工件金额的 ISO 4217 币种码。必须属于 CFG-16 允许集合且等于 CFG-09；跨币种不比较、不汇总，判 cannot_evaluate（G-023 裁定）。"
+        },
         "bac": {
           "type": "number",
           "minimum": 0,

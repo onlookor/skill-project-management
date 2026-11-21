@@ -28,7 +28,7 @@
       "additionalProperties": false,
       "propertyNames": {
         "type": "string",
-        "pattern": "^CFG-(0[1-9]|1[0-5])$",
+        "pattern": "^CFG-(0[1-9]|1[0-9])$",
         "maxLength": 8
       },
       "required": [
@@ -38,7 +38,7 @@
         "CFG-04",
         "CFG-09"
       ],
-      "description": "配置项集合。键只允许 CFG-01～CFG-15；任何未注册键（含 SKILL-*、ACCEPT-*、SWITCH-* 前缀）按 config_invalid（退出码 2）处理，防止拼写错误被当成新参数。",
+      "description": "配置项集合。键只允许 CFG-01～CFG-19；任何未注册键（含 SKILL-*、ACCEPT-*、SWITCH-* 前缀）按 config_invalid（退出码 2）处理，防止拼写错误被当成新参数。",
       "properties": {
         "CFG-01": {
           "$comment": "cfg=CFG-01; class=project_parameter; defaultable=false; absent=cannot_evaluate",
@@ -650,6 +650,96 @@
               }
             }
           }
+        },
+        "CFG-16": {
+          "$comment": "cfg=CFG-16; class=project_parameter; defaultable=false; absent=cannot_evaluate",
+          "title": "允许币种集合",
+          "description": "项目允许的 ISO 4217 三位币种码集合（G-023 裁定，批次 0121）。CFG-09 必须是本集合成员，集合内不得重复；跨币种金额不汇总、不比较，一律 cannot_evaluate。判定性：缺失即 cannot_evaluate（退出码 3）。",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "currencies"
+          ],
+          "properties": {
+            "currencies": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$",
+                "maxLength": 3
+              }
+            }
+          }
+        },
+        "CFG-17": {
+          "$comment": "cfg=CFG-17; class=project_parameter; defaultable=false; absent=cannot_evaluate",
+          "title": "工期与期限上限（天）",
+          "description": "单个活动 duration_days 与 due_day 的项目上限（G-024 裁定，批次 0122）。默认推荐 36500，属项目参数、无外部标准来源，不写进 schema default。判定性：缺失即 cannot_evaluate（退出码 3）；超限由运行时判违规并报实际值与阈值。",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365000
+        },
+        "CFG-18": {
+          "$comment": "cfg=CFG-18; class=project_parameter; defaultable=false; absent=empty_table",
+          "title": "风险类别扩展",
+          "description": "项目自定义风险类别到核心六类的映射（G-025 裁定，批次 0123）。默认推荐空表，等于不扩展；每条必须有非空归并理由，缺理由或映射目标不在核心六类即配置无效（退出码 2）。扩展名不得与核心类别或彼此重复。",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "extensions"
+          ],
+          "properties": {
+            "extensions": {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "category",
+                  "maps_to",
+                  "reason"
+                ],
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{0,19}$",
+                    "maxLength": 20
+                  },
+                  "maps_to": {
+                    "type": "string",
+                    "enum": [
+                      "technical",
+                      "resource",
+                      "external",
+                      "organizational",
+                      "scope",
+                      "governance"
+                    ],
+                    "maxLength": 20
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                }
+              }
+            }
+          }
+        },
+        "CFG-19": {
+          "$comment": "cfg=CFG-19; class=project_parameter; defaultable=false; absent=conservative_no_relaxation",
+          "title": "工件契约严格度",
+          "description": "缺失字段在入口的处理档位（G-029 裁定，批次 0124）。strict：缺 wbs_node_ids / lag 入口拒绝（退出码 2）；lenient：判 cannot_evaluate（退出码 3）。缺失等价于 strict，不额外放宽。",
+          "type": "string",
+          "enum": [
+            "strict",
+            "lenient"
+          ],
+          "maxLength": 7
         }
       }
     }

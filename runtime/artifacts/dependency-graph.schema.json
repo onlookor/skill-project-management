@@ -9,6 +9,7 @@
     "dep.acyclic",
     "dep.types_valid",
     "dep.wbs_mapping",
+    "schedule.duration_limit",
     "schedule.critical_path"
   ],
   "x-provenance": {
@@ -131,17 +132,17 @@
                 "maxLength": 32
               },
               "duration_days": {
-                "type": "number",
+                "type": "integer",
                 "minimum": 0,
-                "maximum": 3650
+                "description": "工期，整数天；0 表示里程碑。上限由 CFG-17 在运行时比较（G-024 裁定），契约不再写死。"
               },
               "milestone": {
                 "type": "boolean"
               },
               "due_day": {
-                "type": "number",
+                "type": "integer",
                 "minimum": 0,
-                "maximum": 3650
+                "description": "期限，整数天，从项目开始日计；上限由 CFG-17 在运行时比较（G-024 裁定）。"
               }
             }
           }

@@ -1,6 +1,6 @@
 {
   "schema_version": "config.schema/1",
-  "config_digest": "sha256:5c04f1f7e229b2b76aca9bf6ed876a14a796b9f325c59ee77faef64730669db8",
+  "config_digest": "sha256:9d17098fcacc9725807f9c2b6a3f89993971efd61e9db952b65cb4382b1755e7",
   "item_digests": {
     "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
     "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
@@ -15,7 +15,11 @@
     "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
     "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
     "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
-    "CFG-15": "4c0b5dbdc3c8b66a6b84e61381d85110a3c18c16647c702694efa48419952089"
+    "CFG-15": "4c0b5dbdc3c8b66a6b84e61381d85110a3c18c16647c702694efa48419952089",
+    "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+    "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66",
+    "CFG-18": "11485d4388b516e0b5b02121941cb7b9d7f9c144de90bfb1fa8a039e86d9ca07",
+    "CFG-19": "eff4de313d407ce043152fe4e47b90c07a40fd69e060faef88306b653c2df7ca"
   },
   "defaulted": [],
   "history": [
@@ -26,6 +30,38 @@
       "before_digest": "genesis",
       "after_digest": "sha256:5c04f1f7e229b2b76aca9bf6ed876a14a796b9f325c59ee77faef64730669db8",
       "ts": "2026-11-16T20:00:00+08:00"
+    },
+    {
+      "ts": "2026-11-18T14:52:06Z",
+      "actor": "p1-implementer",
+      "role": "实现（未落盘）",
+      "reason": "批次 0121 P1-1：引入 CFG-16 允许币种集合（G-023 裁定）",
+      "before_digest": "sha256:5c04f1f7e229b2b76aca9bf6ed876a14a796b9f325c59ee77faef64730669db8",
+      "after_digest": "sha256:65c7ed394ebe94970f87586b46203e7e82eb960fd46ffb31477b787401393682"
+    },
+    {
+      "ts": "2026-11-18T14:58:58Z",
+      "actor": "p1-implementer",
+      "role": "实现（未落盘）",
+      "reason": "批次 0122 P1-2：引入 CFG-17 工期与期限上限（G-024 裁定）",
+      "before_digest": "sha256:65c7ed394ebe94970f87586b46203e7e82eb960fd46ffb31477b787401393682",
+      "after_digest": "sha256:de9613ae2fb1a2c6677c204ba1020fa5dd6c5065f862ccaf079293f16d154ace"
+    },
+    {
+      "ts": "2026-11-18T15:02:40Z",
+      "actor": "p1-implementer",
+      "role": "实现（未落盘）",
+      "reason": "批次 0123 P1-3：引入 CFG-18 风险类别扩展（G-025 裁定）",
+      "before_digest": "sha256:de9613ae2fb1a2c6677c204ba1020fa5dd6c5065f862ccaf079293f16d154ace",
+      "after_digest": "sha256:892072d1ce0b70635a3205677653a69afde0affc5e9ce560551cd55cf42ab4aa"
+    },
+    {
+      "ts": "2026-11-18T15:38:00Z",
+      "actor": "p1-implementer",
+      "role": "实现（未落盘）",
+      "reason": "批次 0124 P1-4：引入 CFG-19 工件契约严格度（G-029 裁定）",
+      "before_digest": "sha256:892072d1ce0b70635a3205677653a69afde0affc5e9ce560551cd55cf42ab4aa",
+      "after_digest": "sha256:9d17098fcacc9725807f9c2b6a3f89993971efd61e9db952b65cb4382b1755e7"
     }
   ]
 }

@@ -95,6 +95,8 @@
 
 P1 的四个字段方向按“契约定形状、配置定取值域与阈值、运行时定退化”分层，见 `spec/PREDICATION_RULINGS.md`。R1/R3/R4 已于 2026-11-18 裁定，P1 可开工；受钉落盘仍由 T-184 阻塞，实现与只读盘点先行。
 
+**验收基准隔离**：P1 的 `currency` / `strict` 收紧以 P1 之后的契约与配置为验收基准；`validation/d6` 的现有三臂实测、题卡与期望值绑定的是 P0 契约，P1-5 不得用新口径回收或改写这批数据，契约版本与摘要由 D6 那一路在收工后另行登记。
+
 | 编号 | 缺口 | 工作 | 输入 token | 输出 token | 墙钟 | 依赖 |
 |---|---|---|---|---|---|---|
 | P1-1 | G-023 | `currency` 进预算/挣值/状态金额工件的契约；允许币种集合进 `CFG-16`（与 `CFG-09` 共用，默认 5 币种）；缺/越界由运行时退化；跨币种汇总一律 `cannot_evaluate` | 90–160k | 8–15k | 0.5–1 h | P0 + R1 已裁 |
@@ -102,14 +104,6 @@ P1 的四个字段方向按“契约定形状、配置定取值域与阈值、�
 | P1-3 | G-025 | 核心六类进 schema 与术语表；项目扩展与归并理由进 `CFG-18`（默认空表，缺理由即配置无效）；未知类别由运行时判 `undefined_enum_value` | 80–150k | 6–12k | 0.4–0.8 h | P0 + R3 已裁 |
 | P1-4 | G-029 | `wbs_node_ids` 与 `lag` 的形状进契约但不进 `required`；严格度进 `CFG-19`（默认 `strict`），strict 入口拒绝、lenient 判 `cannot_evaluate` | 80–150k | 7–13k | 0.4–0.8 h | P0 + R4 已裁 |
 | P1-5 | 回归 | 69 个 A.1 样例 + D6 题集重跑；覆盖表更新。D6 目录由另一路占用，只读运行、协调后再跑，不编辑 `validation/d6/**` | 30–60k | 3–8k | 0.3–0.6 h | P1-1..P1-4、T-184 关闭 |
-
-### 3.3 验收判据（G1）
-
-1. G-023/024/025/029 各自：要么关闭（有复核记录），要么显式降级并写明“为什么仍不可判”；不得只改文档不改 schema。
-2. 四个缺口对应的检查在正例上不再 `cannot_evaluate`；缺字段的负例在 `strict` 下入口拒绝（2），在 `lenient` 下稳定给 `missing_input`/`insufficient_input`（3），不得空真通过。
-3. 69 个 A.1 样例、D6 34 题回归结果与 P0 基线可比；新增差异逐条解释。
-4. `spec/CHECKER_INPUT_SCHEMA.md` 与 schema 的字段/枚举一致；`scripts/pm_check.py` 的五值退出码语义不变。
-5. 受钉 schema/输入契约完成复核与 `spec-pins.json` 更新。
 
 ### 3.2 迁移影响盘点（2026-11-18，只读）
 
@@ -120,13 +114,21 @@ P1 的四个字段方向按“契约定形状、配置定取值域与阈值、�
 | `validation/cases/synthetic/SYN-DEP-NOWBS/inputs/dependency-graph.json` | `data.wbs_node_ids` | 3 | 2 | D6-SYN-03 |
 | `validation/cases/NAO-UNIVERSAL-CREDIT/inputs/dependency-graph-no-lag.json` | 4 条依赖的 `lag` | 3 | 2 | D6-PUB-08 |
 
-两者都是负例，断言需随 P1-4 从“码 3”改为“码 2”；其余 8 个实例（含 `runtime/demo/inputs/schedule.json`）不受影响。
+两者都是负例。P1 只登记该差异，不改 D6 题卡与期望值：D6 这批数据绑定 P0 契约，从码 3 到码 2 的口径留作下一轮验收基准，不回收本次实测。其余 8 个实例（含 `runtime/demo/inputs/schedule.json`）不受影响。
 
-**R1 / currency（金额工件）**：4 个 `evm-record` 与 6 个 `status-snapshot` 没有 `currency`，`currency` 进契约后会在入口变红（2）。涉及 D6 题：`D6-PUB-04/05/06/11/17/19`、`D6-SYN-08/09`；`runtime/demo` 的 `evm.json`、`status.json` 也缺。8 个 `cost-budget` 已有 `currency`（CNY/GBP），不受影响。
+**R1 / currency（金额工件）**：4 个 `evm-record` 与 6 个 `status-snapshot` 没有 `currency`；该字段进契约但不进 `required`，缺失由运行时判 `cannot_evaluate`（3），不在入口报错。涉及 D6 题：`D6-PUB-04/05/06/11/17/19`、`D6-SYN-08/09`；`runtime/demo` 的 `evm.json`、`status.json` 也缺。8 个 `cost-budget` 已有 `currency`（CNY/GBP）：与 `CFG-09` 同币种者不受影响，异币种者从违规（1）改为不可判定（3）。
 
 **R3 / 风险类别**：现有类别都在五类核心内，扩为六类不产生迁移；`CFG-18` 默认空表，行为不变。
 
 **R2 / 期限**：现有 `duration_days` 最大 3200、`due_day` 最大 3280，均低于 36500；上限下沉不产生迁移。Universal Credit 的 2028 目标此前因 3650 上限没有表达，P1-2 后可补。
+
+### 3.3 验收判据（G1）
+
+1. G-023/024/025/029 各自：要么关闭（有复核记录），要么显式降级并写明“为什么仍不可判”；不得只改文档不改 schema。
+2. 四个缺口对应的检查在正例上不再 `cannot_evaluate`；缺字段的负例在 `strict` 下入口拒绝（2），在 `lenient` 下稳定给 `missing_input`/`insufficient_input`（3），不得空真通过。
+3. 69 个 A.1 样例、D6 34 题回归结果与 P0 基线可比；新增差异逐条解释。
+4. `spec/CHECKER_INPUT_SCHEMA.md` 与 schema 的字段/枚举一致；`scripts/pm_check.py` 的五值退出码语义不变。
+5. 受钉 schema/输入契约完成复核与 `spec-pins.json` 更新。
 
 ### 3.4 钉扎与复核范围
 

@@ -270,7 +270,7 @@
 ### 7.2 固定入口与常量
 
 - 分类与摘要：`scripts/config_codes.py`（`EXIT_BY_CLASS`、`classify()`、`config_findings()`、`overall_exit_code()`）。
-- 配置实例 schema：`contracts/schema/runtime-config.schema.json`（CFG-01～CFG-15）。
+- 配置实例 schema：`contracts/schema/runtime-config.schema.json`（CFG-01～CFG-19）。
 - 配置摘要与历史 schema：`contracts/schema/runtime-config-lock.schema.json`（`config_digest`、`item_digests`、`defaulted`、`schema_version`、`history`）。
 - 自检：`python3 scripts/config_codes.py --self-check`（约束一至约束四的机械核验）。
 - 结构分类：`python3 scripts/config_codes.py --check <项目配置实例路径> [--lock <项目配置锁路径>]`。
@@ -281,5 +281,5 @@
 
 ### 7.4 不得回落为通过
 
-判定性项（CFG-01～CFG-09、CFG-13～CFG-15）无默认值，缺失即 `cannot_evaluate`（退出码 3）；只有非判定性项（CFG-10、CFG-11）允许默认值，取默认时把项编号登记进 `defaulted`。CFG-12 缺失等价于“不额外放宽”，任务卡声明的 mandatory gate 仍全量启用，因此也不构成通过。CFG-14（风险刻度）与 CFG-15（成本科目表）由责任方于批次 0084 裁定补号：前者在执行风险方法时必填，后者在按 `cost_account` 分档或汇总时必填。
+判定性项（CFG-01～CFG-09、CFG-13～CFG-19）无默认值，缺失即 `cannot_evaluate`（退出码 3）；只有非判定性项（CFG-10、CFG-11）允许默认值，取默认时把项编号登记进 `defaulted`。CFG-12 缺失等价于“不额外放宽”，任务卡声明的 mandatory gate 仍全量启用，因此也不构成通过。CFG-14（风险刻度）与 CFG-15（成本科目表）由责任方于批次 0084 裁定补号：前者在执行风险方法时必填，后者在按 `cost_account` 分档或汇总时必填。CFG-16（允许币种集合）由 G-023 裁定于批次 0121 补号：金额类工件核对币种时必填，且 CFG-09 必须是集合成员。CFG-17（工期与期限上限）由 G-024 裁定于批次 0122 补号：核对 `duration_days`/`due_day` 时必填，默认推荐 36500，超限判违规。CFG-18（风险类别扩展）由 G-025 裁定于批次 0123 补号：缺失等价于空表（不扩展），每条扩展必须有归并理由与核心映射，缺理由、撞核心或重复均判配置无效。CFG-19（工件契约严格度）由 G-029 裁定于批次 0124 补号：缺失等价于 `strict`；strict 下缺 `wbs_node_ids`/`lag` 入口拒绝（2），lenient 下判 `cannot_evaluate`（3）。
 

@@ -8,7 +8,16 @@
     "risk.scale_in_range",
     "risk.residual_le_initial",
     "risk.owner_registered",
+    "risk.category_registered",
     "risk.band_consistent"
+  ],
+  "x-core-categories": [
+    "technical",
+    "resource",
+    "external",
+    "organizational",
+    "scope",
+    "governance"
   ],
   "x-provenance": {
     "requires": [
@@ -143,14 +152,9 @@
               },
               "category": {
                 "type": "string",
-                "enum": [
-                  "technical",
-                  "resource",
-                  "external",
-                  "organizational",
-                  "scope"
-                ],
-                "maxLength": 20
+                "pattern": "^[a-z][a-z0-9_]{0,19}$",
+                "maxLength": 20,
+                "description": "核心六类见 x-core-categories；项目扩展只走 CFG-18，且每条必须带归并理由。不在核心 ∪ 扩展内由 risk.category_registered 判违规（G-025 裁定）。"
               },
               "probability": {
                 "type": "integer",

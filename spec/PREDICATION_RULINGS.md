@@ -51,7 +51,7 @@
 
 **裁定后果**：不允许跨币种汇总。跨币种比较一律 `cannot_evaluate`，不引入汇率字段，也不引入汇率来源；同一项目的预算、挣值、状态金额必须同币种，否则判不可判定。
 
-**迁移影响（2026-11-18 已盘点，详见 `PREDICATION_PLAN.md` §3.2）**：4 个 `evm-record` 与 6 个 `status-snapshot` 没有 `currency`，契约加必填后会在入口变红（2）；8 个 `cost-budget` 已有 `currency`，不受影响。
+**迁移影响（2026-11-18 已盘点，详见 `PREDICATION_PLAN.md` §3.2）**：4 个 `evm-record` 与 6 个 `status-snapshot` 没有 `currency`；该字段进契约但不进 `required`，缺失由运行时判 `cannot_evaluate`（3），不在入口报错（2）。8 个 `cost-budget` 已有 `currency`：与 `CFG-09` 同币种者不受影响，异币种者从违规（1）改为不可判定（3）。
 
 ---
 
@@ -61,7 +61,7 @@
 
 | 部分 | 归属层 | 落点 | 默认值出处 |
 |---|---|---|---|
-| 字段形状 | 契约 | `duration_days`、`due_day` 为整数 ≥1，单位天，`due_day` 从项目开始日计 | — |
+| 字段形状 | 契约 | `duration_days`、`due_day` 为整数 ≥0（0 仅用于里程碑），单位天，`due_day` 从项目开始日计 | — |
 | 上限阈值 | 配置 | `CFG-17 duration_limit_days`，默认 36500 | 本文件 R2 的默认值条目 + 待建 ADR 固定；**无外部标准来源**，属项目参数，不得表述为规范要求 |
 | 超限/缺失退化 | 运行时 | 超限 → 违规并报实际值与阈值；未配置 → `cannot_evaluate` | — |
 | 需裁定 | 无 | 不同意 36500 时改配置即可，不需改契约 | — |
@@ -78,8 +78,8 @@
 
 | 部分 | 归属层 | 落点 | 默认值出处 |
 |---|---|---|---|
-| 核心类别闭集 | 契约 + 术语表 | schema 增 `governance`，成为六类；`GLOSSARY.md` 同步定义 | 现行五类出自 `risk-register.schema.json`；第六类由本文件与待建 ADR 固定 |
-| 项目扩展与映射 | 配置 | `CFG-18 risk_category_extensions`：扩展名 → 核心类别 + **归并理由**；默认空表；缺理由即配置无效（`config_invalid`，退出码 2） | 默认空表 = 不扩展，行为与今天一致 |
+| 核心类别闭集 | 契约 + 术语表 | schema 增 `governance`，成为六类；核心表以 `config_codes.CORE_RISK_CATEGORIES` 为单一来源，schema 与 `CFG-18.maps_to` 枚举由自检比对 | 现行五类出自 `risk-register.schema.json`；第六类由本文件与待建 ADR 固定 |
+| 项目扩展与映射 | 配置 | `CFG-18 risk_category_extensions`：扩展名 → 核心类别 + **归并理由**；默认空表，缺失等价于空表；缺理由、扩展名撞核心或彼此重复即配置无效（`config_invalid`，退出码 2） | 默认空表 = 不扩展，行为与今天一致 |
 | 未知类别退化 | 运行时 | 不在“核心六类 ∪ 配置扩展” → `undefined_enum_value` | — |
 | 是否允许扩展 | **已裁** | 允许，空表起步；每条扩展必须带归并理由 | — |
 
@@ -94,14 +94,14 @@
 | 部分 | 归属层 | 落点 | 默认值出处 |
 |---|---|---|---|
 | 字段形状与类型 | 契约 | `wbs_node_ids`（字符串数组）、`lag`（数字，可为 0）写进 schema；**不放进 `required`**，否则配置无法切换严格度 | — |
-| 严格度 | 配置 | `CFG-19 artifact_strictness` ∈ `strict`/`lenient`，默认 `strict` | `GAP_LEDGER` G-029 的处置（题卡已要求显式给出）+ `AGENTS.md` 1bis（不得回落为通过） |
+| 严格度 | 配置 | `CFG-19 artifact_strictness` ∈ `strict`/`lenient`，默认 `strict`；缺失等价于 `strict`（不额外放宽） | `GAP_LEDGER` G-029 的处置（题卡已要求显式给出）+ `AGENTS.md` 1bis（不得回落为通过） |
 | 缺失退化 | 运行时 | `strict` → 入口拒绝；`lenient` → `cannot_evaluate` | — |
 | 默认档 | **已裁** | `strict`；需要宽松时由项目在 `CFG-19` 显式切 `lenient` | — |
 
 **卡点**：契约允许省略、检查器把省略判成“无法判定”，流程上等于允许提交一份永远无法通过的工件。把严格度做成配置后，严格档在入口堵住，宽松档保留“输入不足”与“判错”的区别。
 
 **迁移影响（2026-11-18 已盘点，详见 `PREDICATION_PLAN.md` §3.2）**：
-- `strict`（默认）：2 个依赖图实例缺字段，会从 `cannot_evaluate`（3）改为入口拒绝（2）——`SYN-DEP-NOWBS`（D6-SYN-03）与 `NAO-UNIVERSAL-CREDIT/dependency-graph-no-lag`（D6-PUB-08）。两者本就是负例，断言需随 P1-4 从“码 3”改为“码 2”。
+- `strict`（默认）：2 个依赖图实例缺字段，会从 `cannot_evaluate`（3）改为入口拒绝（2）——`SYN-DEP-NOWBS`（D6-SYN-03）与 `NAO-UNIVERSAL-CREDIT/dependency-graph-no-lag`（D6-PUB-08）。两者本就是负例；D6 题卡与期望值绑定 P0 契约，P1 只登记该差异，不在本轮回收，从码 3 到码 2 的口径留作下一轮验收基准。
 - 其余 8 个依赖图实例字段齐全，不受影响。
 - `lenient`：既有工件原样可提交，但相关结论仍是 `cannot_evaluate`，不能用于验收。
 - 两档都不改 `validation/d6/**`；D6 只读重跑。
@@ -155,3 +155,18 @@
 | R3 | 契约 + 配置 + 运行时 | 是否允许项目扩展类别 | 允许，空表起步；扩展须带理由 | 2026-11-18 | 本文件 §4、§7；待建 ADR + `config.lock.json` |
 | R4 | 契约 + 配置 + 运行时 | 默认严格度 | strict | 2026-11-18 | 本文件 §5、§7；待建 ADR + `config.lock.json` |
 | R5 | 排期（非运行时） | 无 | 按 R5-A 排期 | — | `PREDICATION_PLAN.md` §3.1 |
+
+---
+
+## 10. 实现与设计稿口径差异登记（批次 0129，P1-5 回归时发现）
+
+**性质**：只登记、不裁定。以下差异在 P1 在制品实现与本文件/计划稿之间发现，按执行单纪律"先登记再继续"，不为使检查器变绿而改判据，也不擅自改实现。复核与上层裁定前，实现按现状提交（bypass 留痕，T-185）。
+
+| 编号 | 差异 | 设计稿口径 | 实现现状 | 涉及对象 |
+|---|---|---|---|---|
+| D-1 | 越界取值的判定状态 | 本文件 §1/§2 表：币种"不在集合 → `undefined_enum_value`"；§4 表：未知类别"→ `undefined_enum_value`"（检查器语汇，对应不可判定）；`PREDICATION_DESIGN.md` §7 G-023 行同 | `pm_caps._check_currency`/`_check_budget_currency` 对不在 CFG-16 的币种判 **VIOLATION（1）**；`_check_risk_category` 对核心∪扩展外的类别判 **VIOLATION（1）**。仅"缺字段/跨币种"判 cannot_evaluate（3）。risk-register schema 的 description 亦写"判违规"，与本文件 §4 表不一致 | `scripts/pm_caps.py`；`runtime/artifacts/risk-register.schema.json`；本文件 §1/§2/§4 |
+| D-2 | 核心六类进术语表 | `PREDICATION_PLAN.md` §3.1 P1-3："核心六类进 schema **与术语表**"；本文件 §4 原文"GLOSSARY.md 同步定义" | `GLOSSARY.md` 未新增任何风险类别词条（六类均无）；本文件 §4 该句在 P1 在制品中被改写为"核心表以 `config_codes.CORE_RISK_CATEGORIES` 为单一来源"，等于改设计要求而非落实术语表 | `GLOSSARY.md`；`PREDICATION_PLAN.md` §3.1；本文件 §4 |
+| D-3 | CFG-17 配置值自身的上限 | 本文件 §3："不同意 36500 时改配置即可，不需改契约"；上限属项目参数，无外部标准来源 | `runtime-config.schema.json` 给 `CFG-17.value` 加了 `maximum: 365000`（新硬墙，设计稿无出处）；同类还有 CFG-16 `maxItems: 20`、CFG-18 `maxItems: 50`、扩展名 pattern `^[a-z][a-z0-9_]{0,19}$` | `contracts/schema/runtime-config.schema.json` |
+| D-4 | §7.4 首句与例外并存 | `CHECKER_INPUT_SCHEMA.md` §7.4 首句"判定性项（CFG-01～CFG-09、CFG-13～CFG-19）无默认值，缺失即 cannot_evaluate" | 同节随后给出 CFG-18 缺失=空表、CFG-19 缺失=strict 两个例外（与 §0-4 及 R3/R4 裁定一致），但首句未除外，文字自相矛盾 | `spec/CHECKER_INPUT_SCHEMA.md` §7.4 |
+
+**处置建议（待裁）**：D-1 需裁定"越界=违规还是不可判定"，裁定后统一改实现或改设计稿（含 schema description）；D-2 需裁定补术语表词条还是正式撤销该要求（若撤销，PLAN P1-3 文字须同步）；D-3 需给 365000/20/50/pattern 补出处或移除；D-4 属文字修订，随 D-1 裁定一并收口。
