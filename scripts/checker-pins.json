@@ -86,16 +86,16 @@
       "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/pinned-checker.md；sha256：adc5614672e45e54a9c5223f9308cbf6b2fb074e01ab9c4dd6ea15c42f0953da；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：validation/pinned/checker.py；结论：通过"
     },
     "scripts/config_codes.py": {
-      "sha256": "6cd5abaf685f98aa468a63f868bba6fdf4d1aee8d51dbf5bd137be1365fbef37",
-      "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：scripts/config_codes.py；结论：认可"
+      "sha256": "5eadc52c709daf08b58b678b848e1abd4ee4523e3e253516ecafe220777a13db",
+      "basis": "非同源复核：P1 表示层复核（非执行方，2026-11-21），只依据原文、命令与哈希独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-p1/config-codes.md；sha256：8b0e270389d3c1077c8e6f8eadc4ef026c965d46f23b19f8f94717d1a48bdd9b；复核基线：c03a435d4e89d9451a7515e1e73f607474798a2e；区段：scripts/config_codes.py；结论：认可"
     },
     "scripts/pm_caps.py": {
       "sha256": "e2d05a8f58eb0cdf6c22d05f3e894913a218e1fd1692b7ab598cf073bca4f6fd",
       "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/pm_check.py": {
-      "sha256": "0963773cf2e567420c4e6919427c88c244615c78c8345987de2d9eba0aee78fc",
-      "basis": "非同源复核：d6c/d6d 独立复核会话（非执行方）；复核产物：/home/wgz/projects/skills/2026-11-16/pm-governance-review/d6d/probes/basis_c5_hardlink.txt；sha256：ccc19b4b183121c6b42d9e113491c34e8e4d6f25f399afdb6a000264e193d86e；复核基线：8dfbb86；区段：scripts/pm_check.py；结论：认可"
+      "sha256": "3af3ba9de7b525c2bcd6b4a454dbdaee381d3bc3e137e1e6d2170027a47a5315",
+      "basis": "非同源复核：P1 表示层复核（非执行方，2026-11-21），只依据原文、命令与哈希独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-p1/pm-check.md；sha256：6d7ce93dfa3547767078e62dea164a0198e65f7fb89261a9131d8c2bcb62c941；复核基线：c03a435d4e89d9451a7515e1e73f607474798a2e；区段：scripts/pm_check.py；结论：认可"
     },
     "scripts/pm_config.py": {
       "sha256": "22432042a06d3faf9e2f19be6ab36cbc14361bea146b46acd21c2d837ba2f3ec",

@@ -153,10 +153,22 @@
       "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：contracts/schema/pilot-id-map.schema.json；结论：认可"
     },
     "contracts/schema/runtime-config.schema.json": {
-      "sha256": "f9f675fdf97b42d2dc119fb58a63f32d580a676111c3429c100421c52778cf9c",
+      "sha256": "82701aeeb4c45e54cfd10d6ede929d059987ce9ad8354693ff16eac002d8bd8a",
       "path": "contracts/schema/runtime-config.schema.json",
       "anchor": "f9f675fdf97b42d2dc119fb58a63f32d580a676111c3429c100421c52778cf9c",
-      "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：contracts/schema/runtime-config.schema.json；结论：认可"
+      "basis": "非同源复核：P1 表示层复核（非执行方，2026-11-21），只依据原文、命令与哈希独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-p1/runtime-config-schema.md；sha256：f3bcedb5b109b7c9bafcf8dcb9329fc36d3d5863a1d73cd9e58e42e93a061b3b；复核基线：c03a435d4e89d9451a7515e1e73f607474798a2e；区段：contracts/schema/runtime-config.schema.json；结论：认可",
+      "history": [
+        {
+          "section": "contracts/schema/runtime-config.schema.json",
+          "path": "contracts/schema/runtime-config.schema.json",
+          "from": "f9f675fdf97b42d2dc119fb58a63f32d580a676111c3429c100421c52778cf9c",
+          "to": "82701aeeb4c45e54cfd10d6ede929d059987ce9ad8354693ff16eac002d8bd8a",
+          "reason": "批次 0131 落 P1 复核 basis：第七批提交 A（64707ef）增 CFG-16..19（币种集合/期限上限/扩展表/strict 形状）经复核认可（基线 c03a435）；全量 --write 因首败即弃不可达，按第八批执行单手工落盘并追加本记录",
+          "at": "2026-11-21T11:18:47+00:00",
+          "commit": "c03a435d4e89d9451a7515e1e73f607474798a2e",
+          "summary": "2026-11-21T11:18:47+00:00（HEAD c03a435 之后的工作区改动）：区段 contracts/schema/runtime-config.schema.json（contracts/schema/runtime-config.schema.json）指纹自 f9f675fdf97b 变为 82701aeeb4c4；理由：批次 0131 落 P1 复核 basis：第七批提交 A（64707ef）增 CFG-16..19（币种集合/期限上限/扩展表/strict 形状）经复核认可（基线 c03a435）；全量 --write 因首败即弃不可达，按第八批执行单手工落盘并追加本记录"
+        }
+      ]
     },
     "contracts/schema/runtime-config-lock.schema.json": {
       "sha256": "49816c0a2c7bf26d29f5811dfed1d16cb6daeba81c4e73ff6621a932519c2c0e",

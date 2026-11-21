@@ -2186,3 +2186,14 @@
 - **未做**：不落 basis、不更新 pins、不改台账、不动 d6、不 push、不改判据。
 - **关联**：T-185、T-184、T-190；复核交接清单见本批交付报告（逐对象：提交归属/改动一句话/复核要点/检查器状态/口径差异）。
 - **状态**：生效（P1 实现基线建立；G1 签收仍待复核与 T-184 关闭）
+
+### 批次 0131 — 2026-11-21（第八批执行单·提交 D：3 份认可 basis 落盘）
+
+- **提交**：本提交（接 `c03a435`/0130；第八批采用 **D→C 反序**：basis 内容一致性检查要求「复核基线处字节＝当前工作区字节」，而修复提交 C 必改 `pm_check.py` 与 `runtime-config.schema.json`，先修则这两份 basis 落盘即失败；故先落 D，C 随后穿过并在 0132 披露）
+- **涉及文件**（4 项）：`scripts/spec-pins.json`、`scripts/checker-pins.json`、`CHANGELOG.md`（本条）、`TODO.md`（T-185 追记）
+- **变更摘要**：P1 复核（基线 `c03a435`，产物 `/home/wgz/projects/skills/2026-11-21/review-p1/`）结论 3 认可 5 驳回；本批先落 3 份认可对象的五要素 basis：① `contracts/schema/runtime-config.schema.json`（spec-pins：sha256 `f9f675fd…`→`82701aee…`，anchor 保留，追加 history 一条，产物 `runtime-config-schema.md` 整文件 sha256 `f3bcedb5…`）；② `scripts/config_codes.py`（checker-pins：`6cd5abaf…`→`5eadc52c…`，产物 `config-codes.md` sha256 `8b0e2703…`）；③ `scripts/pm_check.py`（checker-pins：`0963773c…`→`3af3ba9d…`，产物 `pm-check.md` sha256 `6d7ce93d…`）。手工落盘（其余对象仍红，全量 `--write` 首败即弃不可达），未跑 `--write`。**台账空操作披露**：`no-review-declarations.json` 中这 3 个对象本无登记（checker 侧只有 pm_schema/pm_config/pm_caps，spec 侧只有 CHECKER_INPUT_SCHEMA.md），故「删台账对应条」为空操作，D 不动台账。
+- **落盘后两 pins 逐对象对比**：spec 7 项/3 对象→**5 项/2 对象**（消失的恰为 runtime-config.schema 2 条；CHECKER_INPUT_SCHEMA.md 3 条、lock 2 条逐字不变）；checker 11 项/6 对象→**7 项/5 对象**（消失的恰为 config_codes、pm_check 各 2 条；pm_caps/pm_config/pm_schema 各 2 条＋台账 1 条逐字不变）。3 个落盘对象零报错。
+- **钩子绕过**：`git commit --no-verify`；`Hook-Bypass: pin-review-debt`；Reason＝5 个驳回对象待修（提交 C）＋既有欠账（CHECKER_INPUT_SCHEMA.md/lock/pm_caps/pm_config/pm_schema/台账 T-190），本提交只落已认可 basis；`Hook-Bypass-Items: T-185`。
+- **未做**：不跑全量 `--write`、不动台账、不动 `validation/d6/**`、不改版本号与里程碑出口判据、不 push。
+- **关联**：T-185、T-184、T-190；驳回项修复见批次 0132
+- **状态**：生效（3 份 basis 落盘；C 将穿过 runtime-config.schema/pm_check，届时披露）
