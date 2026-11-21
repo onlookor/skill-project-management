@@ -39,6 +39,16 @@ SP38 内容已变、basis 为无复核声明且无 `--change-reason` → 必须�
 SP39 内容已变且给出理由 → 放行，history 追加一条，旧指纹保留；
 SP40 第二次变更继续追加，链首仍是原锚，无复核声明下的变更持续报错。
 
+按条钉扎（批次 0134/T-191，GLOSSARY 接口契约术语区段）：
+SP41 新增词条 T-F-099 → 恰好 1 条 finding（未登记），既有词条零报错；
+SP42 改 T-F-003 一个字 → 恰好 1 条 finding，且指向 T-F-003；
+SP43 删 T-F-007 → 恰好 1 条 finding（已登记但区段中缺失）；
+SP44 改残余段（组标题后加一句说明）→ 恰好 1 条 finding，指向 __residual__；
+SP45 重复词条 id → 报错（切分层拦截）；
+SP46 登记仍是旧区段形状 → 明确报“须显式迁移”，不静默当作空；--write 同样拒写；
+SP47 --write 条目粒度：无理由拒写且不落盘；带理由只更新该条并追加 history，
+     未变条目逐字保留；已登记条目缺失拒写；新增条目建立内容锚。
+
 外部复核产物在系统临时目录中生成，不写入仓库。用法：
   python3 scripts/test_spec_pins.py [--root DIR]
 退出码：0 = 全部符合预期；1 = 至少一例不符。
@@ -64,6 +74,7 @@ from check_spec_pins import (  # noqa: E402
     comparable_text,
     evaluate,
     fingerprint,
+    split_entries,
     valid_basis,
     write_sections,
 )
@@ -126,6 +137,20 @@ def main() -> int:
         failures += 0 if ok else 1
         print(f"| {case_id} | {label} | {'通过' if expected is None else '阻断'} | {actual} | {evidence} |")
 
+    def run_exact(case_id, label, cur, head, pin_map, reviews, needle, count=1):
+        """精确计数：全部 finding 恰好 count 条且都命中 needle（隔离其它区段）。"""
+        nonlocal failures, total
+        total += 1
+        errors = evaluate(root, cur, head, pin_map, reviews, {})
+        hits = [error for error in errors if needle in error]
+        ok = len(errors) == count and len(hits) == count
+        failures += 0 if ok else 1
+        evidence = "；".join(errors) if errors else "无问题"
+        print(
+            f"| {case_id} | {label} | 恰好 {count} 条阻断 | "
+            f"{'符合' if ok else f'不符（{len(errors)} 条）'} | {evidence} |"
+        )
+
     with tempfile.TemporaryDirectory() as tmp:
         artifact = Path(tmp) / "REPORT.md"
         artifact.write_text(
@@ -165,13 +190,34 @@ def main() -> int:
                 "review_date": {"value": signed_at, "origin": "executor"},
             }
 
-        pins = {
-            item["key"]: reviewed_pin(
-                item["key"],
-                fingerprint(current[item["key"]], item["start"], item["end"]),
-            )
-            for item in SECTIONS
-        }
+        def entries_pin(item: dict, text: str) -> dict:
+            bodies, split_errors = split_entries(text, item["start"], item["end"])
+            if split_errors:
+                raise AssertionError(f"测试构造失败：{split_errors}")
+            return {
+                "mode": "entries",
+                "path": item["path"],
+                "basis": RECORD.format(
+                    key=item["key"], artifact=artifact, sha=sha, baseline=baseline
+                ),
+                "entries": {
+                    eid: {
+                        "sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
+                        "anchor": hashlib.sha256(body.encode("utf-8")).hexdigest(),
+                    }
+                    for eid, body in bodies.items()
+                },
+            }
+
+        pins = {}
+        for item in SECTIONS:
+            if item.get("mode") == "entries":
+                pins[item["key"]] = entries_pin(item, current[item["key"]])
+            else:
+                pins[item["key"]] = reviewed_pin(
+                    item["key"],
+                    fingerprint(current[item["key"]], item["start"], item["end"]),
+                )
         mutated_pins = dict(pins)
         mutated_pins[TARGET] = reviewed_pin(
             TARGET, fingerprint(mutated[TARGET], spec["start"], spec["end"])
@@ -750,6 +796,156 @@ def main() -> int:
                     "owner": "x", "todo": "T-000",
                 }
             },
+        )
+
+        # SP41–SP47：按条钉扎（GLOSSARY 接口契约术语区段，批次 0134/T-191）。
+        # 精确计数用例把 head 传为变异后文本，隔离“相对 HEAD 改动须附复核记录”
+        # 这一独立检查，只考察条目级比对本身。
+        gkey = "GLOSSARY.md#T-F-015"
+        gspec = next(item for item in SECTIONS if item["key"] == gkey)
+        gtext = current[gkey]
+
+        added = dict(current)
+        added[gkey] = gtext.replace(
+            "### 4. 与",
+            "**T-F-099 测试词条（负例用）**\n- 定义：新增词条负例。\n"
+            "- `status`：`active`\n\n### 4. 与",
+            1,
+        )
+        if added[gkey] == gtext:
+            print("[错误] SP41 变异锚点未命中，测试无意义。")
+            return 1
+        run_exact("SP41", "新增 T-F-099 只报一条未登记", added, added, pins, [], "T-F-099")
+
+        changed003 = dict(current)
+        changed003[gkey] = gtext.replace("通用约束分类", "通用约束分级", 1)
+        if changed003[gkey] == gtext or gtext.count("通用约束分类") != 1:
+            print("[错误] SP42 变异锚点不唯一或未命中，测试无意义。")
+            return 1
+        run_exact("SP42", "改 T-F-003 一个字只红那一条", changed003, changed003, pins, [], "T-F-003")
+
+        i7, i8 = gtext.index("**T-F-007 "), gtext.index("**T-F-008 ")
+        deleted007 = dict(current)
+        deleted007[gkey] = gtext[:i7] + gtext[i8:]
+        run_exact(
+            "SP43", "删 T-F-007 报已登记但缺失", deleted007, deleted007, pins, [],
+            "T-F-007：已登记但区段中缺失",
+        )
+
+        residual_changed = dict(current)
+        residual_changed[gkey] = gtext.replace(
+            "#### F. 接口契约术语\n",
+            "#### F. 接口契约术语\n\n本组术语供接口契约引用（测试新增说明）。\n",
+            1,
+        )
+        if residual_changed[gkey] == gtext:
+            print("[错误] SP44 变异锚点未命中，测试无意义。")
+            return 1
+        run_exact(
+            "SP44", "改残余段只红 __residual__", residual_changed, residual_changed,
+            pins, [], "__residual__",
+        )
+
+        duplicated = dict(current)
+        duplicated[gkey] = gtext.replace(
+            "### 4. 与",
+            "**T-F-003 输入槽位（重复 id 负例）**\n- 定义：重复标题。\n\n### 4. 与",
+            1,
+        )
+        run("SP45", "重复词条 id 报错", duplicated, duplicated, pins, [], "词条 id 重复：T-F-003")
+
+        flat_pins = dict(pins)
+        flat_pins[gkey] = reviewed_pin(
+            gkey, fingerprint(gtext, gspec["start"], gspec["end"])
+        )
+        run("SP46", "旧区段形状须显式迁移（不静默当作空）", current, current, flat_pins, [], "旧区段形状")
+        sp46_path = Path(tmp) / "sp46-pins.json"
+        rc46, problems46 = write_sections(root, sp46_path, current, flat_pins, [], "")
+        total += 1
+        ok46 = rc46 == 2 and not sp46_path.exists() and any("形状迁移" in p for p in problems46)
+        failures += 0 if ok46 else 1
+        print(
+            f"| SP46b | --write 对旧形状拒写（不做形状迁移） | 阻断 | "
+            f"{'阻断' if ok46 else '不符'} | rc={rc46}；{'；'.join(problems46[:1])} |"
+        )
+
+        # SP47：--write 的条目粒度。区段 basis 换成无复核声明以考察变更理由门。
+        gdecl = entries_pin(gspec, gtext)
+        gdecl["basis"] = DECLARATION
+        pins47 = dict(pins)
+        pins47[gkey] = gdecl
+        old_entries47 = gdecl["entries"]
+
+        sp47a_path = Path(tmp) / "sp47a-pins.json"
+        rc47a, problems47a = write_sections(
+            root, sp47a_path, changed003, pins47, [DECLARATION], ""
+        )
+        total += 1
+        ok47a = rc47a == 2 and not sp47a_path.exists() and any(
+            "--change-reason" in problem for problem in problems47a
+        )
+        failures += 0 if ok47a else 1
+        print(
+            f"| SP47a | 改词条、无复核声明且无理由 → 拒写且不落盘 | 阻断 | "
+            f"{'阻断' if ok47a else '不符'} | rc={rc47a} |"
+        )
+
+        sp47b_path = Path(tmp) / "sp47b-pins.json"
+        rc47b, _ = write_sections(
+            root, sp47b_path, changed003, pins47, [DECLARATION], "测试：改 T-F-003 一个字"
+        )
+        written47b = json.loads(sp47b_path.read_text(encoding="utf-8"))["sections"][gkey]
+        new_entries47b = written47b["entries"]
+        h47b = new_entries47b["T-F-003"].get("history", [])
+        total += 1
+        ok47b = (
+            rc47b == 0
+            and len(h47b) == 1
+            and h47b[0]["section"] == f"{gkey}#T-F-003"
+            and h47b[0]["from"] == old_entries47["T-F-003"]["sha256"]
+            and new_entries47b["T-F-003"]["anchor"] == old_entries47["T-F-003"]["anchor"]
+            and all(
+                new_entries47b[eid] == old_entries47[eid]
+                for eid in old_entries47
+                if eid != "T-F-003"
+            )
+        )
+        failures += 0 if ok47b else 1
+        print(
+            f"| SP47b | 带理由只更新该条、追加 history、未变条目逐字保留 | 通过 | "
+            f"{'通过' if ok47b else '不符'} | history {len(h47b)} 条，"
+            f"其余 {len(old_entries47) - 1} 条逐字不变 |"
+        )
+
+        sp47c_path = Path(tmp) / "sp47c-pins.json"
+        rc47c, problems47c = write_sections(
+            root, sp47c_path, deleted007, pins47, [DECLARATION], "测试：删词条"
+        )
+        total += 1
+        ok47c = rc47c == 2 and not sp47c_path.exists() and any(
+            "缺失" in problem for problem in problems47c
+        )
+        failures += 0 if ok47c else 1
+        print(
+            f"| SP47c | 已登记条目缺失 → 拒写（删除须显式重迁移） | 阻断 | "
+            f"{'阻断' if ok47c else '不符'} | rc={rc47c}；{'；'.join(problems47c[:1])} |"
+        )
+
+        sp47d_path = Path(tmp) / "sp47d-pins.json"
+        rc47d, _ = write_sections(root, sp47d_path, added, pins47, [DECLARATION], "")
+        written47d = json.loads(sp47d_path.read_text(encoding="utf-8"))["sections"][gkey]
+        new_entries47d = written47d["entries"]
+        total += 1
+        ok47d = (
+            rc47d == 0
+            and new_entries47d["T-F-099"]["anchor"] == new_entries47d["T-F-099"]["sha256"]
+            and "history" not in new_entries47d["T-F-099"]
+            and all(new_entries47d[eid] == old_entries47[eid] for eid in old_entries47)
+        )
+        failures += 0 if ok47d else 1
+        print(
+            f"| SP47d | 新增条目建立内容锚、既有登记逐字保留 | 通过 | "
+            f"{'通过' if ok47d else '不符'} | rc={rc47d}，T-F-099 anchor=sha256 |"
         )
 
     print()

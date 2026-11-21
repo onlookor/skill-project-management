@@ -45,6 +45,17 @@
      `--change-reason`，否则 rc=2。`history` 只追加不覆盖，`evaluate()` 核对
      `anchor → history[].to` 的链与登记指纹首尾相接；无复核声明下的变更会作为**持续
      报错**保留（“已变更 N 次”），使“改动后重冻”与“未改动”可被区分。
+  9. 按条钉扎（`mode: "entries"`，批次 0134/T-191，现仅 GLOSSARY 接口契约术语区段）：
+     词条以标题行 `**T-F-0xx …**` 识别，每条指纹取“标题起至下一个词条标题前”
+     （尾空行剥离，条间空行不参与指纹）；去掉全部词条后的剩余文字（组标题、
+     前言、说明）单独登记为 `__residual__`，否则非词条文字成为钉扎盲区。
+     登记形状为 `{mode, path, basis, entries: {id: {sha256, anchor, history?}}}`，
+     不带区段级 sha256；旧区段形状一律明确报错、须显式迁移，不得静默当作空。
+     id 重复报错；id 词法与编号连续性属内容检查，不在钉扎强制。basis 为区段级
+     （继承原区段登记），基线比对逐条进行：基线处无此词条或内容不一致 → 该条
+     basis 失效。`--write` 落盘单位为条目：内容未变的条目原样保留旧登记；
+     已登记条目在区段中缺失时拒写（删除须显式重迁移）；`--write` 不做形状迁移；
+     首败即弃、一次全量落盘保持不变。
 
 记录文件放在 validation/reviews/ 下并在同一提交暂存；也可用 --review 指定。
 这不是“签收人身份验证”：机器只能核对记录的存在与字段，不能验证复核者是谁。
@@ -173,10 +184,13 @@ SECTIONS = (
         "end": "### 2. ",
     },
     {
+        # 按条钉扎（批次 0134/T-191）：key 保留原区段名以匹配既有 basis 的 `区段：`；
+        # 起点扩至组标题，使前言/组标题落入残余段而非盲区。
         "key": "GLOSSARY.md#T-F-015",
         "path": "GLOSSARY.md",
-        "start": "**T-F-015 ",
+        "start": "#### F. 接口契约术语",
         "end": "### 4. ",
+        "mode": "entries",
     },
     {
         "key": "spec/clause-registry.json",
@@ -222,6 +236,9 @@ A2_MARKER_RE = re.compile(
     r"^[ \t]*<!--\s*复核日期：\s*(\d{4}-\d{2}-\d{2})\s*-->[ \t]*$"
 )
 FENCE_OPEN_RE = re.compile(r"^(```+|~~~+)")
+# 按条钉扎（批次 0134/T-191）：词条以标题行识别；残余段承载非词条文字。
+ENTRY_TITLE_RE = re.compile(r"^\*\*(T-F-[0-9]+)\b")
+RESIDUAL = "__residual__"
 
 
 def a2_marker_dates(text: str) -> list[str]:
@@ -481,6 +498,9 @@ def valid_basis(root: Path, text: str, key: str) -> tuple[bool, str]:
     spec = SECTION_BY_KEY.get(key)
     if spec is None:
         return False, f"未登记的区段：{key}"
+    if spec.get("mode") == "entries":
+        # 按条钉扎：内容比对逐条进行（evaluate_entries），区段整体不再比对。
+        return True, ""
     base_text = baseline_section(root, sha, spec)
     if base_text is None:
         return False, f"复核基线 {sha} 中不存在区段 {key} 的源文件或起点"
@@ -526,7 +546,9 @@ def head_commit(root: Path) -> str:
     return result.stdout.strip() if result.returncode == 0 else ""
 
 
-def history_errors(key: str, registered: str | None, entry: dict) -> list[str]:
+def history_errors(
+    key: str, registered: str | None, entry: dict, basis: str | None = None
+) -> list[str]:
     """内容锚与变更历史：`anchor → history[].to` 必须与登记指纹首尾相接。
 
     这一项解决“改动后 --write 重冻”与“未改动”错误集合逐字相同的问题：无复核
@@ -567,13 +589,135 @@ def history_errors(key: str, registered: str | None, entry: dict) -> list[str]:
             f"{key}：变更历史末条到 {expected[:12]}，与登记指纹 "
             f"{registered[:12]} 不一致（历史被改写或指纹被单独重冻）"
         )
-    if history and entry.get("basis") == DECLARATION:
+    effective_basis = basis if basis is not None else entry.get("basis")
+    if history and effective_basis == DECLARATION:
         errors.append(
             f"{key}：无复核声明下区段内容已变更 {len(history)} 次"
             f"（锚 {anchor[:12]} → 当前 {str(registered)[:12]}；"
             f"最近理由：{history[-1].get('reason')}）；旧内容未经复核，须重新取证"
         )
     return errors
+
+
+def write_entries_section(
+    root: Path,
+    spec: dict,
+    text: str,
+    old: dict | str | None,
+    bases: list[str],
+    reason: str,
+    stamp: str,
+    commit: str,
+) -> tuple[dict | None, list[str], int, str | None]:
+    """按条落盘：未变条目原样保留旧登记；新增/变更须 writable basis；缺失拒写。
+
+    `--write` 不做形状迁移：旧区段形状（含未登记）一律 rc=2，须显式迁移。
+    已登记条目在区段中缺失同样拒写：登记不得被静默丢弃，删除须显式重迁移。
+    返回（新登记项, 问题列表, 新增或变更条目数, 首个无复核变更条目的旧指纹）。
+    """
+    key = spec["key"]
+    try:
+        actual_entries, split_errors = split_entries(text, spec["start"], spec["end"])
+    except ValueError as exc:
+        return None, [f"区段 {key}：{exc}"], 0, None
+    if split_errors:
+        return None, [f"区段 {key}：{problem}" for problem in split_errors], 0, None
+    if (
+        not isinstance(old, dict)
+        or old.get("mode") != "entries"
+        or not isinstance(old.get("entries"), dict)
+        or "sha256" in old
+    ):
+        return None, [
+            f"区段 {key}：登记仍是旧区段形状（或未登记）；--write 不做形状迁移，"
+            "须先显式迁移为 entries 形状"
+        ], 0, None
+    old_entries = old["entries"]
+    missing = [eid for eid in old_entries if eid not in actual_entries]
+    if missing:
+        return None, [
+            f"区段 {key}：已登记条目在区段中缺失（{', '.join(missing)}）；"
+            "--write 不静默丢弃登记，删除须显式重迁移"
+        ], 0, None
+    new_entries: dict[str, dict] = {}
+    changed_count = 0
+    decl_old_sha: str | None = None
+    chosen: str | None = None
+    for eid, body in actual_entries.items():
+        actual = hashlib.sha256(body.encode("utf-8")).hexdigest()
+        item = old_entries.get(eid)
+        if isinstance(item, dict) and item.get("sha256") == actual:
+            # 内容未变：原样保留旧登记（含 anchor/history/invalidated 等字段）。
+            new_entries[eid] = item
+            continue
+        if chosen is None:
+            match = next((t for t in bases if writable(root, t, key)[0]), None)
+            if match is None:
+                why = writable(root, bases[0], key)[1] if bases else "缺少 --basis"
+                verb = (
+                    "新增"
+                    if not isinstance(item, dict) or item.get("sha256") is None
+                    else "有变更"
+                )
+                return None, [
+                    f"区段 {key} 词条 {eid} {verb}，但 --basis 不合格：{why}"
+                ], 0, None
+            chosen = match.strip()
+        changed_count += 1
+        old_sha = item.get("sha256") if isinstance(item, dict) else None
+        if old_sha is None:
+            # 首次登记该条目：建立内容锚，不产生变更记录。
+            new_entries[eid] = {"sha256": actual, "anchor": actual}
+            continue
+        old_anchor = item.get("anchor")
+        history = list(item.get("history") or [])
+        if chosen == DECLARATION:
+            if decl_old_sha is None:
+                decl_old_sha = old_sha
+            record_reason = reason
+        else:
+            baseline = re.search(r"复核基线：`?([0-9a-f]{7,40})`?", chosen)
+            record_reason = (
+                f"合格复核记录：{baseline.group(1)}" if baseline else "合格复核记录"
+            )
+        item_key = f"{key}#{eid}"
+        history.append(
+            {
+                "section": item_key,
+                "path": spec["path"],
+                "from": old_sha,
+                "to": actual,
+                "reason": record_reason,
+                "at": stamp,
+                "commit": commit,
+                "summary": history_summary(
+                    item_key, spec["path"], old_sha, actual, record_reason, stamp, commit
+                ),
+            }
+        )
+        updated = {
+            "sha256": actual,
+            "anchor": old_anchor if isinstance(old_anchor, str) else old_sha,
+            "history": history,
+        }
+        if item.get("invalidated"):
+            updated["invalidated"] = item["invalidated"]
+        if item.get("review_date"):
+            updated["review_date"] = item["review_date"]
+        new_entries[eid] = updated
+    result = {
+        "mode": "entries",
+        "path": spec["path"],
+        "basis": chosen or old.get("basis") or DECLARATION,
+        "entries": new_entries,
+    }
+    if old.get("migrated_from"):
+        result["migrated_from"] = old["migrated_from"]
+    if old.get("invalidated"):
+        result["invalidated"] = old["invalidated"]
+    if old.get("review_date"):
+        result["review_date"] = old["review_date"]
+    return result, [], changed_count, decl_old_sha
 
 
 def write_sections(
@@ -611,6 +755,19 @@ def write_sections(
     old_sha_by_key: dict[str, str] = {}
     for spec in SECTIONS:
         key = spec["key"]
+        if spec.get("mode") == "entries":
+            built, problems, entry_changed, decl_sha = write_entries_section(
+                root, spec, current[key], previous.get(key), bases, reason, stamp, commit
+            )
+            if problems:
+                return 2, problems
+            sections[key] = built
+            if entry_changed:
+                changed.append(key)
+            if decl_sha is not None:
+                declaration_changes.append(key)
+                old_sha_by_key[key] = decl_sha
+            continue
         actual = fingerprint(current[key], spec["start"], spec["end"])
         old = previous.get(key)
         if isinstance(old, str):
@@ -734,6 +891,61 @@ def fingerprint(text: str, start: str | None, end: str | None) -> str:
     return hashlib.sha256(section_text(text, start, end).encode("utf-8")).hexdigest()
 
 
+def split_entries(
+    text: str, start: str | None, end: str | None
+) -> tuple[dict[str, str], list[str]]:
+    """按条切分：词条=标题行至下一词条标题前；残余段=其余文字（均去尾空行）。
+
+    条间空行归属前一条但被尾空行剥离，不参与指纹——在末尾新增词条不会改动
+    前一条的指纹。id 重复报错（保留首条）；id 词法（`T-F-\\d{3}`）与编号连续性
+    属内容检查，不在钉扎强制。
+    """
+    body = section_text(text, start, end)
+    lines = body.splitlines()
+    titles: list[tuple[int, str]] = []
+    errors: list[str] = []
+    seen: set[str] = set()
+    for index, line in enumerate(lines):
+        match = ENTRY_TITLE_RE.match(line)
+        if match is None:
+            continue
+        eid = match.group(1)
+        if eid in seen:
+            errors.append(f"词条 id 重复：{eid}（同一区段内 id 必须唯一）")
+            continue
+        seen.add(eid)
+        titles.append((index, eid))
+    entries: dict[str, str] = {}
+    covered: set[int] = set()
+    for position, (begin, eid) in enumerate(titles):
+        finish = titles[position + 1][0] if position + 1 < len(titles) else len(lines)
+        covered.update(range(begin, finish))
+        chunk = lines[begin:finish]
+        while chunk and not chunk[-1]:
+            chunk.pop()
+        entries[eid] = "\n".join(chunk)
+    residual = [line for index, line in enumerate(lines) if index not in covered]
+    while residual and not residual[-1]:
+        residual.pop()
+    return {RESIDUAL: "\n".join(residual), **entries}, errors
+
+
+def baseline_entries(root: Path, sha: str, spec: dict) -> dict[str, str] | None:
+    """复核基线处的同一区段按同一切分规则取词条；不可取或切分报错返回 None。"""
+    shown = subprocess.run(
+        ["git", "show", f"{sha}:{spec['path']}"], cwd=root, capture_output=True
+    )
+    if shown.returncode != 0:
+        return None
+    try:
+        entries, errors = split_entries(
+            shown.stdout.decode("utf-8"), spec["start"], spec["end"]
+        )
+    except (UnicodeDecodeError, ValueError):
+        return None
+    return None if errors else entries
+
+
 def load_pins(path: Path) -> dict:
     if not path.exists():
         return {"version": 1, "sections": {}}
@@ -753,6 +965,119 @@ def valid_review(root: Path, reviews: list[str], key: str) -> bool:
     return False
 
 
+def evaluate_entries(
+    root: Path,
+    spec: dict,
+    text: str,
+    head_text: str | None,
+    entry: dict | str | None,
+    reviews: list[str],
+) -> list[str]:
+    """按条判定：逐条指纹、残余段、逐条基线比对、按条的 HEAD 改动检查。
+
+    切分失败或 id 重复只报该类错；旧区段形状明确报错，不静默当作空。
+    basis 为区段级：合格时对指纹相符的条目逐条做基线比对（基线处无此词条
+    或内容不一致 → 该条 basis 失效）；无复核声明永不放行。
+    """
+    key = spec["key"]
+    try:
+        actual_entries, split_errors = split_entries(text, spec["start"], spec["end"])
+    except ValueError as exc:
+        return [f"{key}：{exc}"]
+    if split_errors:
+        return [f"{key}：{problem}" for problem in split_errors]
+    if (
+        not isinstance(entry, dict)
+        or entry.get("mode") != "entries"
+        or not isinstance(entry.get("entries"), dict)
+        or "sha256" in entry
+    ):
+        return [
+            f"{key}：登记仍是旧区段形状（或缺少 entries 映射）；按条钉扎须显式迁移，"
+            "不得静默当作空（--write 不做形状迁移）"
+        ]
+    errors: list[str] = []
+    basis = entry.get("basis")
+    basis_ok = False
+    if not basis:
+        errors.append(f"{key}：登记项缺少 basis 裁定依据")
+    else:
+        ok, why = valid_basis(root, basis, key)
+        if not ok:
+            marked = entry.get("invalidated")
+            suffix = f"；存储层已显式标记失效：{marked}" if marked else ""
+            errors.append(f"{key}：basis 不合格：{why}{suffix}")
+        elif entry.get("invalidated"):
+            errors.append(
+                f"{key}：存储层标记 basis 失效（{entry['invalidated']}），"
+                "但当前 basis 可验证通过；须人工核实后移除该标记（--write 不自动清除）"
+            )
+        else:
+            basis_ok = True
+    baseline_map: dict[str, str] | None = None
+    if basis_ok:
+        recorded = re.search(r"复核基线：`?([0-9a-f]{7,40})`?", basis)
+        if recorded is not None:
+            baseline_map = baseline_entries(root, recorded.group(1), spec)
+    registered_entries = entry["entries"]
+    for eid, body in actual_entries.items():
+        item_key = f"{key}#{eid}"
+        actual = hashlib.sha256(body.encode("utf-8")).hexdigest()
+        item = registered_entries.get(eid)
+        if not isinstance(item, dict) or item.get("sha256") is None:
+            label = "残余段尚未登记" if eid == RESIDUAL else "词条未登记"
+            errors.append(f"{item_key}：{label}（运行 --write 登记）")
+            continue
+        registered = item["sha256"]
+        if registered != actual:
+            label = "残余段指纹未更新" if eid == RESIDUAL else "词条指纹未更新"
+            errors.append(
+                f"{item_key}：{label}（当前 {actual[:12]}，登记 {registered[:12]}）"
+            )
+            continue
+        errors.extend(history_errors(item_key, registered, item, basis=basis))
+        if basis_ok:
+            if baseline_map is None:
+                errors.append(f"{item_key}：basis 失效：无法取复核基线处的区段内容")
+            elif eid not in baseline_map:
+                errors.append(
+                    f"{item_key}：basis 失效：复核基线处无此词条（新增内容未经复核）"
+                )
+            elif baseline_map[eid] != body:
+                errors.append(
+                    f"{item_key}：basis 失效：基线处内容与当前不一致，需重新取证"
+                )
+    for eid in registered_entries:
+        if eid not in actual_entries:
+            errors.append(f"{key}#{eid}：已登记但区段中缺失")
+    head_entries: dict[str, str] = {}
+    head_comparable = False
+    if head_text is not None:
+        try:
+            head_entries, head_split_errors = split_entries(
+                head_text, spec["start"], spec["end"]
+            )
+            head_comparable = not head_split_errors
+        except ValueError:
+            head_comparable = False
+    if head_comparable:
+        changed_ids = [
+            eid
+            for eid in dict.fromkeys([*actual_entries, *head_entries])
+            if actual_entries.get(eid) != head_entries.get(eid)
+        ]
+    else:
+        changed_ids = list(actual_entries)
+    if changed_ids and not valid_review(root, reviews, key):
+        errors.append(
+            f"{key}：词条已改动（{', '.join(changed_ids)}）但同一提交缺少合格的"
+            f"非同源复核记录（需含且仅含一条 `区段：{key}`、结论词 "
+            f"{'/'.join(CONCLUSIONS)}，且 `复核产物：` 指向仓库外文件、`sha256：` "
+            "与之一致、`复核基线：` 指向仓库内存在的提交；区段改动后须重新取证）"
+        )
+    return errors
+
+
 def evaluate(
     root: Path,
     current: dict[str, str],
@@ -766,6 +1091,13 @@ def evaluate(
         key = spec["key"]
         if key not in current:
             errors.append(f"{key}：当前文件缺失")
+            continue
+        if spec.get("mode") == "entries":
+            errors.extend(
+                evaluate_entries(
+                    root, spec, current[key], head.get(key), pins.get(key), reviews
+                )
+            )
             continue
         actual = fingerprint(current[key], spec["start"], spec["end"])
         entry = pins.get(key)
