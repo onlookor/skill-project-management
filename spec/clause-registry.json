@@ -416,7 +416,7 @@
       "section": "1.",
       "anchor": "**缺键即不可判定**",
       "kind": "external",
-      "why": "本条约束校验器原型（validation/checker-prototype/checker.py）的入口归一化；运行期解释器不消费该 schema，其机械用例由原型 68 条样例承接，不在运行期用例的覆盖面内。",
+      "why": "本条约束校验器原型（validation/checker-prototype/checker.py）的入口归一化；运行期解释器不消费该 schema，其机械用例由原型 69 条样例承接，不在运行期用例的覆盖面内。",
       "witness": "validation/checker-prototype/checker.py",
       "quote": "2. **缺键即不可判定**：判定所需的顶层键缺失，或键的值为 `null`，原型输出 `cannot_evaluate` / `missing_input`，不得当作 `pass`。归一化在 `run_case` 入口一次完成，覆盖**顶层键、嵌套对象键、数组元素**三种 `null` 情形；各 `check` 函数不再单独兜底。嵌套归一化规则：第 3 节登记的实体集合（`actors`、`outcomes`、`commitments`、`constraints`、`deliverables`、`assertions`、`changes`、`projects`、`charters`、`contracts`、`tailoring_actions`、`tailoring_records`、`management_items`、`autonomy_grants`）中，每个元素必须带 `id`；缺 `id` 与顶层缺键同出口。内嵌对象（如 `deliverables[].assertions[]`、`evidence_assertions[]`）不要求 `id`。",
       "section_digest": "a66da93f9206db4ce88254e25bdde7b100c71264878a2b9f1b793dcfc7284abe"

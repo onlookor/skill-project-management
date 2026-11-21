@@ -2085,3 +2085,34 @@
 - **未做**：未改任何 schema、配置实例或检查器；未落受钉改动；未触碰 `validation/d6/**`；未 push。
 - **关联 ADR**：ADR-0022（accepted）；R1/R3/R4 的配置落点待 P1 时建 ADR。
 - **状态**：生效（P1 可开工；受钉落盘仍待 T-184）
+
+### 批次 0123 — 2026-11-21 — T-184 第三轮复核收尾：两处 68→69、N1/N2/N4 补齐；pin `--write` 被结构门阻断，如实报告
+
+- **批次号说明**：主工作区已有未提交的批次 0121（T-189）与 0122（真相源收口），本 worktree 跳号取 0123 避免合并撞号。
+- **涉及文件**：
+  - 修改：`.githooks/pre-commit`（L27 标签 68→69）、`spec/clause-registry.json`（L419 `why` 字段 68→69）、`spec/PREDICATION_DESIGN.md`（§11 D11 表：补 T-151 R2 一行〔N1〕、§8 行号更正〔N2〕、两行受钉项状态更新）、`validation/checker-prototype/checker.py` 与 `validation/pinned/checker.py`（`finding_fields` docstring 补 human〔N4〕，两份保持逐字节一致）、`TODO.md`（T-184 追记）、`CHANGELOG.md`
+- **变更摘要**：
+  - 依据第三轮非同源复核（产物 `/home/wgz/projects/skills/2026-11-21/p0-review-round3/P0-review-round3.md`，sha256 `7fc620c1da03ec5310578de01192fb667e21138eef07bf4192992387312b7318`，基线 `656df96`，四项全过，结论“T-184 可以关闭”）执行收尾。
+  - **B1**：两处“68 条”改 69（实测 A.1 样例 69 条，两处标签过时）。
+  - **B2（受阻，按执行单停止条款如实报告）**：以复核产物构造五要素 basis（复核产物路径 + sha256 + 复核基线 656df96 + 区段 + 结论：通过）分别执行两个 `--write`，均 rc=2 拒绝，未写入任何内容：① **内容一致性门**（AGENTS 3.6.8）——`git show 656df96:<对象>` 仍为 68，与改后工作区（69）不一致；仓内不存在含新内容的提交，而提交权在上层，故任何基线都无法通过该门；② **checker-pins 全量门**——`--write` 要求全部已改对象（另 8 个 P0/P1 对象）均有有效 basis，无法只写单个对象；③ **spec-pins A.2 结构门**——A.2 basis 为“无复核声明”，签收行基线/日期无法核验，先于一切 `--write` 阻断。另：复核产物自身未记录复核日期（无 `<!-- 复核日期：YYYY-MM-DD -->` 专用标记，全文无日期），“日期取产物自身记录”无来源；两对象均非 A.2 区段，机械上不要求签收行与日期。未发明格式、未改用 `--no-verify`、未以“无复核声明”冒充。
+  - **B3**：N1 补 D11 表 T-151 R2 行（已改 69/已关闭）；N2 §8 行号更正为“L240 起，文字 L244”；N4 docstring 末句改“mechanical 与 human 子句没有代理依据故均为 `null`”，两份 checker 同步。实测两份 checker 在 N4 之前已逐字节一致（P0 已同步镜像；复核所记“20 行 diff”系对 HEAD 快照而言），N4 后仍一致（sha256 `a1e794d41a1c…`）。
+  - **B4（部分）**：T-184 追记复核结论与受阻原因，状态保持 `open`（复核已过，pin 收尾受阻）——两个 pin 对象仍红，按“不得把出口条件未满足的事项写成完成”不标 `done`；D11 两行改“文字已改 69，pin 未关闭”并写明关闭条件。**与执行单 B4 字面（转“已关闭”）的偏差在此明示，待上层裁定。**
+- **实测**：原型 `checker.py --quiet` rc=0、A.1 69 例全过；两份 checker 逐字节一致。`check_three_table.py` rc=0；`check_glossary_usage.py --write` 重算后 rc=0（N1 插行致设计文件行号漂移），`check_state.py` rc=0。**红项归属**：`check_clause_basis.py` 的 2 项缺陷均为 P1 在制改动 `runtime-config.schema.json`（CFG-15→CFG-19）的既有欠账，非本批引入。`check_checker_pins.py` 改动前 rc=1（22 问题，pre-commit 为“无复核声明”欠账）→ 改字后 rc=1（23 问题，pre-commit 转“哈希不一致”）；`check_spec_pins.py` 改动前 rc=1（26 问题，clause-registry 旧 basis 有效）→ 改字后 rc=1（27 问题，clause-registry 旧 basis 因内容一致性门失效）。两次 `--write` 尝试 rc=2，`checker-pins.json`/`spec-pins.json` 零写入（git status 为空）。
+- **未做**：未提交、未 push；未改两个 pins 登记文件；未触碰其余 P0/P1 在制对象与 `validation/d6/**`；未使用 `--no-verify`；未改 A.2 签收行。
+- **关联 ADR**：ADR-0022（accepted）；无新增 ADR。
+- **状态**：生效（T-184 复核结论已落档；pin 关闭与 T-184 终态待上层裁定提交基线）
+
+### 批次 0124 — 2026-11-21 — 状态值清理（AGENTS/ontology）＋ A.2/P0 收口提交基线（pin-review-debt 折抵提交）
+
+- **涉及文件**：
+  - 修改：`AGENTS.md`（L321 目录树注释去状态词、L511 改“状态以 `STATE.md` 为准”；0123 的 §7bis.4 68→69 一并入库）、`ontology/README.md`（L3 不写状态值，改为指向 `STATE.md`）、`.githooks/pre-commit`（L27 68→69，0123 改动入库）、`spec/clause-registry.json`（L419 68→69，0123 改动入库）、`validation/checker-prototype/checker.py` 与 `validation/pinned/checker.py`（N4 docstring，0123 改动入库，两份逐字节一致）、`scripts/test_check_table_mutations.py`（M17 按代理依据分级改写、新增 M19–M21，21/21 全抓）、`spec/PREDICATION_DESIGN.md` 与 `spec/PREDICATION_PLAN.md`（**仅 P0 收口 hunk 部分暂存**：§2.3 finding 示例、§8/§9-2 七类负例定义、§11 D11 逐条去向、§2.4 对象 5、§4.2 `reason_code`→`reason`；P1 的“验收基准隔离”段、§3.2/3.3 调整与 R1 措辞不入本提交）、`GLOSSARY.md`（T-A-008 补 `TODO.md` 引用）、`knowledge/glossary-usage.json`（按提交树重算）、`TODO.md`（T-184/T-168 注明本批折抵）、`CHANGELOG.md`（本条）
+- **变更摘要**：
+  - **阶段一（上层裁定：AGENTS 不写状态值，状态以 `STATE.md` 为唯一落点）**：清掉三处 active 残留——`ontology/README.md:3`、`AGENTS.md:321` 目录树注释、`AGENTS.md:511`。全仓 active/dormant 清单与 AGENTS 其余状态性表述已列清单待裁，未自行修改。
+  - **阶段二（为 A.2 解门建立提交基线）**：只读诊断确认 A.2 区段（deterministic-checker.md L310–378，指纹 `599889ae8c0e` 无漂移）被三道门阻断：spec-pins A.2 结构门（旧 basis 为无复核声明→签收行无法核验，先于一切 `--write`）、内容一致性门（基线区段须与当前逐字一致）、日期证据门。受钉对象工作区≠HEAD，仓内不存在可用基线，**必须先有一次提交**——本提交即该基线。A.2 文件本身未改，提交后 `git show HEAD:` 与工作区逐字节一致。
+  - **提交范围纪律**：P1 在制品（`spec/CHECKER_INPUT_SCHEMA.md` CFG-16~19、`spec/PREDICATION_RULINGS.md`、`contracts/schema/runtime-config*.json`、`scripts/config_codes.py`、`pm_caps/pm_check/pm_config/pm_schema.py`、`runtime/demo/**`、`runtime/artifacts/*.schema.json`）与两处 pins json、`validation/d6/**` 均未入提交。
+- **钩子绕过**：`git commit --no-verify`（AGENTS §3.5.3 钉扎面未复核例外）。trailer：`Hook-Bypass: pin-review-debt`；`Hook-Bypass-Reason:` 受钉对象（pre-commit、clause-registry、两份 checker、变异测试）改动尚无合格非同源复核 basis，pre-commit 两 pins 检查器 rc≠0；`Hook-Bypass-Items: T-184,T-168`（沿用既有折抵项，未新建；T-183 经核不覆盖本批对象，故未列入）。
+- **实测**：`test_check_table_mutations.py` 21/21 变异全抓、A.2 签收 5 场景符合预期；提交树导出后 `check_glossary_usage.py --write` 重算 rc=0；提交后 `git show HEAD:spec/methods/deterministic-checker.md` 与工作区 `cmp` 逐字节一致。
+- **未做**：未写 A.2 basis、未跑任何 `--write`、未改 `checker-pins.json`/`spec-pins.json`/`no-review-declarations.json`、未触碰 `validation/d6/**`、未改版本号与里程碑出口判据、未 push。
+- **遗留待裁**：① clause-registry 在 `no-review-declarations.json` 无折抵条目（旧 basis 为合格复核、改字后失效），是否补登记待上层裁定（见 T-168 追记）；② D11 表中 PLAN 行号按全量工作区计，部分暂存后提交内行号有少量漂移，P1 批合并后自然对齐；③ AGENTS 其余状态性表述清单待裁。
+- **关联 ADR**：ADR-0022（accepted）；无新增 ADR。
+- **状态**：生效（提交基线已建立；A.2 basis 与两 pin 关闭待复核腿以新提交为基线产出复核产物后，由下一批执行单落盘）

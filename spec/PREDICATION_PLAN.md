@@ -47,7 +47,7 @@
 
 1. A.2 41/41 行两列非空；`判定类型` 全部在四值闭集内。
 2. 7 条名义谓词：`G-C2#1` 标 `proxy` 且注明 P1 升格条件；`G-F2#2` 标 `human`；其余 5 条标 `proxy` 且 `代理依据` 指向真实字段。
-3. `check_three_table.py` 七类负例均 rc=1：缺类型、类型越界、mechanical 无算子、proxy 无依据、human 无判据、proxy 白名单被改成 mechanical、proxy 路径段未定义。
+3. `check_three_table.py` 的七类负例（单一定义见设计 §9-2，规则 9–15 各一类）均 rc=1，且逐条验证“摘掉对应规则即转红”。
 4. 69 个 A.1 样例的 verdict/reason 与 P0 前逐条一致（`G-F2#2` 相关样例除外，其期望改为 `cannot_evaluate`/`pending_human`，并在覆盖表中注明）。
 5. `validation/pinned/checker.py` 与原型字节一致（`check_checker_pins.py` rc=0）。
 6. A.2 变更的**非同源复核**已按 §2.4 完成：复核产物、复核基线、结论三要素齐备，`spec-pins.json --write --basis` 写回认可记录；无复核声明只可作为欠账标记，不得关闭 G0。
@@ -75,7 +75,7 @@
 | 2 | 同文件 `#A.1`（A.1.12-3 改判、A.1.12-4 新增） | 布尔 true 只记 `pending_human`；具名引用才 pass；不影响其余 16 个 check_id 的期望 |
 | 3 | `spec/CHECKER_INPUT_SCHEMA.md` §3 `pending_human` | 新原因码是否专属、与 `missing_acceptance_assertion` 不混用 |
 | 4 | `validation/checker-prototype/coverage.json`（`G-F2#2`） | 一个正例、两个负例都落在同一子句 |
-| 5 | `scripts/check_three_table.py` 规则 9–15 + `test_check_table_mutations.py` | 两列口径（设计 §11 D1–D11）；七类负例是否都能阻断 |
+| 5 | `scripts/check_three_table.py` 规则 9–15 + `test_check_table_mutations.py` | 两列口径（设计 §11 D1–D11）；七类负例（设计 §9-2）是否都能阻断，摘掉对应规则是否转红 |
 | 6 | `validation/checker-prototype/checker.py` | finding 字段与稳定 id；`G-F2#2` 四值语义 |
 | 7 | `validation/pinned/checker.py` | 与原型字节一致 |
 
@@ -151,7 +151,7 @@ P1 的四个字段方向按“契约定形状、配置定取值域与阈值、�
 ### 4.2 验收判据（G2）
 
 1. 首批 10 条子句全部为 P0 标注的 `mechanical`，且均为单工件；7 个计算算子、7 条 proxy/human 未迁。
-2. 69 个样例的 verdict/reason_code/finding 集合逐条一致；任一不一致即回退该子句，不得修改期望来迁就实现。
+2. 69 个样例的 verdict/reason/finding 集合逐条一致；任一不一致即回退该子句，不得修改期望来迁就实现。
 3. R1–R12 各有负例，均被 linter 拒绝并给出编号；递归、跨工件 join、正则、运行期翻译四类必须覆盖。
 4. 三值测试覆盖：缺键、类型错、空数组 `forall`（vacuous）、`not unknown`、`unknown and false`、`unknown or true`。
 5. 零第三方依赖（仅标准库）；无时钟/随机/网络/环境变量读取；同一输入重复运行字节级一致。

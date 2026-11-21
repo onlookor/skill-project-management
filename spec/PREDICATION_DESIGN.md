@@ -60,12 +60,16 @@
   "clause_id": "G-D2#2",
   "check_id": "ALL_IMPROVEMENT_ASSUMPTION",
   "judgment_type": "proxy",
-  "proxy_basis": "changes[].assumption.status",
+  "proxy_basis": "`changes[].assumption.status`, `assertions[].assumption.status`",
   "verdict": "pass|fail|cannot_evaluate|not_applicable",
   "reason": "approval_basis_before_verification",
-  "evidence_path": "changes[].assumption.status"
+  "evidence_path": ["changes[].assumption.status", "assertions[].assumption.status"]
 }
 ```
+
+示例即 `G-D2#2` 的实际形态：两条代理依据（`changes[].assumption.status` 与
+`assertions[].assumption.status`），`proxy_basis` 保留 A.2 声明原文，
+`evidence_path` 为去装饰的路径数组（见下方字段裁决）。
 
 约束：
 
@@ -76,7 +80,7 @@
 - `judgment_type=human` 的 finding 不伪装成人类已判定：机器输出 `verdict=cannot_evaluate`、`reason=pending_human`，人工签收后才由签收方把最终结论写入记录；不得输出 `pass`。
 - `[proxy]` 标记属于人类可读输出层（P1 的 finding 列表/报告）；P0 的 JSON/接口以 `judgment_type` 字段区分，原型自测输出不含逐条 finding 列表，故不打印该标记。
 
-**finding 字段裁决**：设计稿原写法用 `reason_code`、`witness` 和具体 `$.…[3]…` 示例，实现使用检查器既有的 `reason` 字段、P0 不产出 witness、`evidence_path` 为声明路径。选择“实现方向”是因为 `reason` 已由 `CHECKER_INPUT_SCHEMA.md` §1.13 与 A.2 原因码列定义，另造 `reason_code` 会形成第二套原因码真相；`witness` 与实例路径需要改造全部算子，超出 P0 的“finding 署名”范围，且 P1 的 DSL 求值器天然具备这两项。设计稿已按此改写，不再保留旧写法。
+**finding 字段裁决**：设计稿原写法用 `reason_code`、`witness` 和具体 `$.…[3]…` 示例，实现使用检查器既有的 `reason` 字段、P0 不产出 witness、`evidence_path` 为去装饰的字段路径（单条为字符串、多条为数组，`mechanical`/`human` 为 `null`）。选择“实现方向”是因为 `reason` 已由 `CHECKER_INPUT_SCHEMA.md` §1.13 与 A.2 原因码列定义，另造 `reason_code` 会形成第二套原因码真相；`witness` 与实例路径需要改造全部算子，超出 P0 的“finding 署名”范围，且 P1 的 DSL 求值器天然具备这两项。设计稿已按此改写，不再保留旧写法。
 
 ## 3. 受限 DSL 目标形态（P2）
 
@@ -237,7 +241,7 @@ literal    := string | number | "true" | "false" | "null" | date
 
 | 阶段 | 层 | 改动 | 产物 |
 |---|---|---|---|
-| P0 | 规约 + 检查器 | A.2 加两列；`check_three_table.py` 增 7 条规则；finding 增字段 | 判定登记 41/41；负例 7 组 |
+| P0 | 规约 + 检查器 | A.2 加两列；`check_three_table.py` 增 7 条规则；finding 增字段 | 判定登记 41/41；七类负例（§9-2） |
 | P1 | 运行时 schema + 检查器 | 4 个 schema 增字段/收紧必填；`pm_caps.py` 调整对应算子；`CHECKER_INPUT_SCHEMA.md` 同步 | G-023/024/025/029 可判或显式出界 |
 | P2 | 检查器（DSL） | 新增 `scripts/predicate_dsl.py`（待编写；解析/求值/三值）；首批 10 条结构子句迁移 | 69 样例差分一致；12 类拒绝负例 |
 | P3 | 规约（视图） | `spec/paraphrase/` 资产 + 渲染器 | 三视图；损失标注 |
@@ -247,7 +251,15 @@ P0/P1 不引入新依赖；P2 只用标准库；P3 不参与运行期判定。
 ## 9. DoD
 
 1. A.2 41/41 行有 `判定类型`；7 条名义谓词的类型与处置符合第 6 节；无 `mechanical` 无实现、无 `proxy` 无依据、无 `human` 无判据。
-2. `check_three_table.py` 新增规则全部有正负例；缺失类型、伪造 mechanical、proxy 缺依据、human 缺判据、computed 直连、proxy 路径未定义、白名单外 proxy 七类负例均 rc=1。
+2. `check_three_table.py` 新增规则全部有正负例。**负例清单的唯一定义**为下列七类（规则 9–15 各一类，均 rc=1；实现与逐条自证见 `scripts/test_check_table_mutations.py` 的 M12–M21）：
+   1. 规则 9：A.2 行少于 10 列（M12），或 `判定类型` 越出四值闭集（M21）；
+   2. 规则 10：`mechanical` 子句的承接 `check_id` 无实现（原型 `CHECKS` 与运行时算子登记都没有）；
+   3. 规则 11：`proxy` 代理依据的某个路径段未在 schema 第 2 节定义（必须打到深层段：根字段有定义时也要红）；
+   4. 规则 12：`human` 判定条件未以“判据：”开头；
+   5. 规则 13：`computed` 子句直接出现在某个 `check_id` 的判定列；
+   6. 规则 14：名义谓词被降格/升格到白名单外，或白名单外的子句标成 `proxy`/`human`；
+   7. 规则 15：含非 `mechanical` 子句的 A 表行，其子句指纹等于“排除判定类型/代理依据”的变体。
+   其他文件引用时只写“设计 §9-2 的七类负例”，不再另列清单。
 3. 34 个检查算子的 finding 均带 `clause_id`/`judgment_type`/`proxy_basis`/`evidence_path`；聚合与退出码不变；69 个样例回归一致。
 4. G-023/024/025/029 在 P1 后要么关闭（有复核），要么显式降级并写明理由；不得以“已登记”代替“已判定”。
 5. P2 迁移的每条子句在 69 个样例上 verdict/reason/finding 三重一致；12 类拒绝规则各有负例；无第三方依赖；三值测试覆盖空集/缺键/类型错/未知传播。
@@ -261,9 +273,9 @@ P0/P1 不引入新依赖；P2 只用标准库；P3 不参与运行期判定。
 - **P1 改受钉 schema 触发长流程**：预算中不含裁定等待；未获裁定不得先改 schema。
 - **反述视图被手改后失真**：`do_not_edit` + 生成覆盖 + 哈希比对；视图永远不是判定依据。
 
-## 11. 设计与实现的口径差异登记（唯一真相）
+## 11. 设计与实现的口径差异登记（逐条核过；未关闭项写明关闭条件）
 
-本节是差异的唯一登记处；代码注释与 `CHANGELOG.md` 只引用本节，不再单独定义。每条只保留一个方向，两个方向不并存。
+本节是差异的登记处，不宣称“已收敛”。每条只保留一个方向；标“已关闭”的表示对应文件已按采用方向改完，标“未关闭”的必须写明阻塞原因与关闭条件。代码注释与 `CHANGELOG.md` 只引用本节，不再单独定义。
 
 | # | 差异 | 采用方向 | 设计落点 | 理由 |
 |---|---|---|---|---|
@@ -277,4 +289,21 @@ P0/P1 不引入新依赖；P2 只用标准库；P3 不参与运行期判定。
 | D8 | human“不产生 verdict” vs `cannot_evaluate/pending_human` | **实现** | §2.3 约束 | 四值封闭集不允许空 verdict；`cannot_evaluate` 明示机器不可判，不冒充人类结论 |
 | D9 | `G-D2#2` 依据 `assumptions[].status` vs 两个实际载体 | **实现 + 设计改写** | §6 表、§2.3 示例 | schema 无 `assumptions[]`；实际载体是 `changes[].assumption.status` 与 `assertions[].assumption.status` |
 | D10 | 样例/覆盖/规则数 68/90/8 vs 69/91/15 | **实现** | §1、§3.5、§9 | 新增 A.1.12-4 与规则 9–15 后的实际数量 |
-| D11 | `AGENTS.md` 两处、`PREDICATION_PLAN.md` P2-4 写“68 条/68 个样例” vs 实现 69 条；P2-4 用 `reason_code` vs 实现字段 `reason` | **实现**（69；`reason`） | `AGENTS.md` §3.6.8、§4 目录树；`PREDICATION_PLAN.md` P2-4 | A.1 增补与 finding 字段定稿后计数/字段名未同步；P2-4 的“三重一致”必须比实际字段名，否则差分脚本会永远对不上 |
+| D11 | 计数 68/69 与旧字段名 `reason_code` 的残留（逐条清单见下） | **实现**（69；`reason`） | `AGENTS.md` §7bis.4；`PREDICATION_PLAN.md` §4.2；`TODO.md`；`validation/checker-prototype/checker.py` | A.1 增补与 finding 字段定稿后未同步；下列每条单独给去向，不再用一句“已收敛”概括 |
+
+**D11 残留逐条去向**（2026-11-18 核过；2026-11-21 复核行号，修正 AGENTS 改动位置误记）：
+
+| 位置 | 原文 | 去向 | 状态 / 关闭条件 |
+|---|---|---|---|
+| `AGENTS.md` §7bis.4 第 4 项（原 L504，现 L504） | “68 条样例” | 改为 69 | 已关闭（本批唯一实际改动处，`git diff` 仅此一行） |
+| `AGENTS.md` §3.6.8（L245） | “A.1 全部 69 条样例” | 无需改动 | HEAD 时已是 69，从未写 68；此前台账把改动位置误记为这里，现更正 |
+| `TODO.md` T-185（L50）/ T-186（L51） | “68 个 / 68 样例” | 改为 69 | 已关闭（现为“69 个 A.1 样例”/“69 样例差分一致”） |
+| `TODO.md` T-151（L151）R2 出口 | “68 个既有样例” | 改为 69 | 已关闭（现为“69 个既有样例零退化”；同行批次 0095 追记的“68 样例”为历史记录，见下方“不回改”行） |
+| `PREDICATION_PLAN.md` §4.2-2（L156） | `reason_code` | 改为 `reason` | 已关闭（现为 verdict/reason/finding，全文件无 `reason_code`） |
+| `validation/checker-prototype/checker.py` 模块 docstring（L2–L6） | `reason_code` | 改为 `reason` | 已关闭（docstring 现写 verdict / reason） |
+| `PREDICATION_PLAN.md` §2.2-3（L50）、§2.4 对象 5（L78）；`TODO.md` T-184（L49）；本文 §8（L240 起，文字 L244） | “七类 / 6 组”三种口径 | 统一引用 §9-2 的七类负例 | 已关闭（四处均引“设计 §9-2”） |
+| `.githooks/pre-commit` L27 | “原型样例 A.1（68 条）” | 改 69 | **文字已改 69，pin 未关闭**（批次 0123）：第三轮非同源复核通过，但 `--write` 被结构门拒绝——复核基线 `656df96` 处内容仍为 68，与改后工作区不一致（AGENTS 3.6.8 内容一致性门），且 `checker-pins --write` 要求全部已改对象均有有效 basis。关闭条件 = 上层提交含本改动的基线后重新取证并 `--write` |
+| `spec/clause-registry.json` L419（`why` 字段） | “原型 68 条样例” | 改 69 | **文字已改 69，pin 未关闭**（批次 0123）：同上内容一致性门；另 `spec-pins --write` 先被 A.2 签收结构门阻断（A.2 basis 为无复核声明，签收基线/日期无法核验）。关闭条件 = A.2 结构门解除 + 含本改动的提交基线后重新取证并 `--write` |
+| `TODO.md` T-151 批次 0095 追记（L151） | “68 样例未受影响” | 不回改 | **不回改**：历史批次记录，当时计数确为 68（A.1 增补发生在后续批次）；现行以 69 为准 |
+| `adr/0022-predication-scope-and-authority.md` L109 | “68 个 A.1 唯一样例” | 不回改 | **不回改**：ADR 是决策时点记录，68 在当时成立；现行计数以 D10/本节为准 |
+| `spec/D6_REBASELINE_PROPOSAL.md` L23、L28、L402、L443、L462、L463、L809、L874、L892 | 68 个样例 | 不回改 | **不回改**：历史提案快照且受 `spec-pins` 钉扎；如确需改，随该区段复审一并 `--write` |

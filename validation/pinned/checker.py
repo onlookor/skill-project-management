@@ -261,11 +261,29 @@ def aggregate(
     return verdict, reason, severity
 
 
+def evidence_paths(basis: str) -> list[str]:
+    """把 A.2 的代理依据拆成纯字段路径；去掉 Markdown 反引号与空白。
+
+    代理依据的书写形如 `` `assertions[].statement`, `assertions[].statement_kind` ``；
+    浏览器/报告层需要的是路径本身，不是带装饰的声明文本。
+    """
+    paths: list[str] = []
+    for part in re.split(r"[,，、]", basis or ""):
+        cleaned = part.strip().strip("`").strip()
+        if cleaned and cleaned != "—":
+            paths.append(cleaned)
+    return paths
+
+
 def finding_fields(clause: str | None, reason: str | None) -> dict:
     """finding 署名：clause、判定类型、代理依据、证据路径与稳定 finding_id。
 
-    `finding_id = sha256(clause_id|evidence_path|reason_code)[:12]`；排序与
-    聚合不变。mechanical 子句没有代理依据，evidence_path 为 `null`。
+    `finding_id = sha256(clause_id|evidence_path|reason)[:12]`。哈希输入是竖线
+    拼接的字符串 `f"{clause}|{'|'.join(paths)}|{reason or ''}"`：多条证据路径
+    以 `|` 逐条连接后参与哈希（展开为多个竖线分段，不做 JSON 数组序列化）；
+    无路径时（mechanical/human）该段为空串；`reason` 为 `None` 时序列化为空串。
+    排序与聚合不变。`evidence_path` 是纯路径表达：单条为字符串，多条为字符串
+    数组，mechanical 与 human 子句没有代理依据故均为 `null`。
     """
     if clause is None:
         return {
@@ -277,16 +295,20 @@ def finding_fields(clause: str | None, reason: str | None) -> dict:
         }
     judgment = CLAUSE_JUDGMENT.get(clause)
     basis = CLAUSE_BASIS.get(clause, "—")
+    paths = evidence_paths(basis) if judgment != "mechanical" else []
     evidence = basis if judgment != "mechanical" and basis not in ("", "—") else None
+    path_value: str | list[str] | None = None
+    if paths:
+        path_value = paths[0] if len(paths) == 1 else paths
     digest = hashlib.sha256(
-        f"{clause}|{evidence or ''}|{reason or ''}".encode("utf-8")
+        f"{clause}|{'|'.join(paths)}|{reason or ''}".encode("utf-8")
     ).hexdigest()[:12]
     return {
         "finding_id": digest,
         "clause_id": clause,
         "judgment_type": judgment,
         "proxy_basis": evidence,
-        "evidence_path": evidence,
+        "evidence_path": path_value,
     }
 
 

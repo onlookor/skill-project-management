@@ -157,10 +157,10 @@ MUTATIONS: list[tuple[str, str, str, str, str, str]] = [
     (
         "M17",
         "proxy 路径未定义",
-        "G-C1#2 的代理依据根字段改为 `nonexistent`",
+        "G-C1#2 的代理依据改成“根字段有定义、深层段未定义”（`assertions[].nonexistent`），只有逐段校验才会红",
         "| `G-C1#2` | G-C1 | 断言内容是“是什么/什么状态/满足什么条件”的明确陈述 | `assertion_without_content` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | proxy | `assertions[].statement`, `assertions[].statement_kind` |",
-        "| `G-C1#2` | G-C1 | 断言内容是“是什么/什么状态/满足什么条件”的明确陈述 | `assertion_without_content` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | proxy | `nonexistent[].statement` |",
-        "未在 schema 第 2 节定义",
+        "| `G-C1#2` | G-C1 | 断言内容是“是什么/什么状态/满足什么条件”的明确陈述 | `assertion_without_content` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | proxy | `assertions[].nonexistent` |",
+        "代理依据段 `nonexistent` 未在 schema 第 2 节定义",
     ),
     (
         "M18",
@@ -169,6 +169,30 @@ MUTATIONS: list[tuple[str, str, str, str, str, str]] = [
         "| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_actor / missing_input / undefined_enum_value` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | mechanical | — |",
         "| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_actor / missing_input / undefined_enum_value` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | proxy | `actors[].type` |",
         "不在名义谓词白名单",
+    ),
+    (
+        "M19",
+        "mechanical 无承接算子",
+        "G-A1#1 的承接 check_id 改为未实现的 `NONEXISTENT_OPERATOR`",
+        "| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_actor / missing_input / undefined_enum_value` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | mechanical | — |",
+        "| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_actor / missing_input / undefined_enum_value` | `NONEXISTENT_OPERATOR` | `block` | checked | active | mechanical | — |",
+        "在原型 CHECKS 与运行时算子登记中都找不到实现",
+    ),
+    (
+        "M20",
+        "A 表未绑定两列",
+        "把 CLOSURE_ACCEPTANCE_LINK 的 A 表指纹改成“排除判定类型/代理依据”的变体（旧口径）",
+        "| `CLOSURE_ACCEPTANCE_LINK` | G-F2 | `G-F2#1`–`G-F2#2` | `4a2a75651185` | `deliverables`, `actors` | missing_acceptance_assertion / pending_human | assumption |",
+        "| `CLOSURE_ACCEPTANCE_LINK` | G-F2 | `G-F2#1`–`G-F2#2` | `60e828e623ce` | `deliverables`, `actors` | missing_acceptance_assertion / pending_human | assumption |",
+        "未绑定判定类型/代理依据",
+    ),
+    (
+        "M21",
+        "判定类型越界",
+        "G-A1#1 的判定类型改为四值闭集外的 `auto`（M12 只测缺列，本条测类型越界分支）",
+        "| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_actor / missing_input / undefined_enum_value` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | mechanical | — |",
+        "| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） | `missing_actor / missing_input / undefined_enum_value` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | auto | — |",
+        "的判定类型 `auto` 不在闭集",
     ),
 ]
 
