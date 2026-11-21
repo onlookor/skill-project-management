@@ -277,10 +277,105 @@
       "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/agents-1bis.md；sha256：22f0b9fb7cbff139c372a6f342675ac795c8c7ac9c56a17d5fd774242f8af0a1；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：AGENTS.md#1bis；结论：通过"
     },
     "GLOSSARY.md#T-F-015": {
-      "sha256": "08b9661c3bedd942870ddfb079b243bf67628605edb74bfea232ee939a55fdfa",
+      "mode": "entries",
       "path": "GLOSSARY.md",
-      "anchor": "08b9661c3bedd942870ddfb079b243bf67628605edb74bfea232ee939a55fdfa",
-      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/glossary-tf015.md；sha256：7883e74ad65fe388f3639cd0b447549fd85331d77875918fb08ccb6f2783da96；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：GLOSSARY.md#T-F-015；结论：通过"
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/glossary-tf015.md；sha256：7883e74ad65fe388f3639cd0b447549fd85331d77875918fb08ccb6f2783da96；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：GLOSSARY.md#T-F-015；结论：通过",
+      "entries": {
+        "__residual__": {
+          "sha256": "6d9ea7882f857be26ee15e78962e42456d13eaec1034278e6eb959a8429264d3",
+          "anchor": "6d9ea7882f857be26ee15e78962e42456d13eaec1034278e6eb959a8429264d3"
+        },
+        "T-F-001": {
+          "sha256": "ad3110598782736feacb3705b55accf5ff5fbfcf788e316cb2c19aaad3af38e4",
+          "anchor": "ad3110598782736feacb3705b55accf5ff5fbfcf788e316cb2c19aaad3af38e4"
+        },
+        "T-F-002": {
+          "sha256": "7236efe3326c666ac4b4b0c696cd3400e24aa1cfd3f7a716a13efd6c82fbc73d",
+          "anchor": "7236efe3326c666ac4b4b0c696cd3400e24aa1cfd3f7a716a13efd6c82fbc73d"
+        },
+        "T-F-003": {
+          "sha256": "13366094b893ea8a88f8cc8557c3372cd6cbe8b28070cac49ae05501ab81c12a",
+          "anchor": "13366094b893ea8a88f8cc8557c3372cd6cbe8b28070cac49ae05501ab81c12a"
+        },
+        "T-F-004": {
+          "sha256": "affcbcc91f1612958d853e85c18c50a82b2885fb0bb1a294c0fe86aa41e78e1a",
+          "anchor": "affcbcc91f1612958d853e85c18c50a82b2885fb0bb1a294c0fe86aa41e78e1a"
+        },
+        "T-F-005": {
+          "sha256": "255902c5e27b979d662d04f1a3ee53a4cf24e90208320f79338f9e507c3bd146",
+          "anchor": "255902c5e27b979d662d04f1a3ee53a4cf24e90208320f79338f9e507c3bd146"
+        },
+        "T-F-006": {
+          "sha256": "72e3a61736d8f0669734a97251a883d63d0335b73cb256e33357541ec8b4277d",
+          "anchor": "72e3a61736d8f0669734a97251a883d63d0335b73cb256e33357541ec8b4277d"
+        },
+        "T-F-007": {
+          "sha256": "58bfe7d0993deed0a59f2f4c0a78d49063b1654f7cfd1682ed777cf97bab121c",
+          "anchor": "58bfe7d0993deed0a59f2f4c0a78d49063b1654f7cfd1682ed777cf97bab121c"
+        },
+        "T-F-008": {
+          "sha256": "a394018308aa43b834d59c251aeae820f3dda1f997fb053d42618d382b56b7b2",
+          "anchor": "a394018308aa43b834d59c251aeae820f3dda1f997fb053d42618d382b56b7b2"
+        },
+        "T-F-009": {
+          "sha256": "359e4c4b29a95c86215273c6a2080b8094cad5d22b7d9b741f8e9c3cf2c239a1",
+          "anchor": "359e4c4b29a95c86215273c6a2080b8094cad5d22b7d9b741f8e9c3cf2c239a1"
+        },
+        "T-F-010": {
+          "sha256": "fd709968d46d3f3ef1249e3e5b54d840003780466fa99424c681563f2b13e4ee",
+          "anchor": "fd709968d46d3f3ef1249e3e5b54d840003780466fa99424c681563f2b13e4ee"
+        },
+        "T-F-011": {
+          "sha256": "ad0402c94772fe499d05c4caf1841406057591e98517ca4d29526d675b0a930e",
+          "anchor": "ad0402c94772fe499d05c4caf1841406057591e98517ca4d29526d675b0a930e"
+        },
+        "T-F-012": {
+          "sha256": "9206da4201a55ee8a0c329898b9656808a7c354e9fd9c8415acaf09ecd3f21a6",
+          "anchor": "9206da4201a55ee8a0c329898b9656808a7c354e9fd9c8415acaf09ecd3f21a6"
+        },
+        "T-F-013": {
+          "sha256": "2960c6710c101b02f6021369bc39bd369d2fc5e932902e35759f51910ce32e28",
+          "anchor": "2960c6710c101b02f6021369bc39bd369d2fc5e932902e35759f51910ce32e28"
+        },
+        "T-F-014": {
+          "sha256": "1783faec3adcbbdd05a82b808994057ebad7a9b3600eaa535552ad82472063fc",
+          "anchor": "1783faec3adcbbdd05a82b808994057ebad7a9b3600eaa535552ad82472063fc"
+        },
+        "T-F-015": {
+          "sha256": "08b9661c3bedd942870ddfb079b243bf67628605edb74bfea232ee939a55fdfa",
+          "anchor": "08b9661c3bedd942870ddfb079b243bf67628605edb74bfea232ee939a55fdfa"
+        },
+        "T-F-016": {
+          "sha256": "252dc0d45c3ddb8053632d6179bc0f4c6915b9a5c64c87308492873517b1d684",
+          "anchor": "252dc0d45c3ddb8053632d6179bc0f4c6915b9a5c64c87308492873517b1d684"
+        },
+        "T-F-017": {
+          "sha256": "b11efc91dcfeb2806c3fc0abe24d81473e3a3ce04c0d1ffc778cf37394b7f27b",
+          "anchor": "b11efc91dcfeb2806c3fc0abe24d81473e3a3ce04c0d1ffc778cf37394b7f27b"
+        },
+        "T-F-018": {
+          "sha256": "9f231307e9db0928493d64eb2ec6a2b91b6c3e70873646c7a20833bb8939abe8",
+          "anchor": "9f231307e9db0928493d64eb2ec6a2b91b6c3e70873646c7a20833bb8939abe8"
+        },
+        "T-F-019": {
+          "sha256": "553b7a3efc55381473703cadf751158ee41342b76aa54649d0e2c892d6c08a61",
+          "anchor": "553b7a3efc55381473703cadf751158ee41342b76aa54649d0e2c892d6c08a61"
+        },
+        "T-F-020": {
+          "sha256": "90b8950ab12eacc6d5027c88398816d1d37d5a37b27af40099c30034be94fa27",
+          "anchor": "90b8950ab12eacc6d5027c88398816d1d37d5a37b27af40099c30034be94fa27"
+        },
+        "T-F-021": {
+          "sha256": "2634714cea095a27e28333effb297bf56ea3c4ae6060a5ef9a0c8dfeabaa61d7",
+          "anchor": "2634714cea095a27e28333effb297bf56ea3c4ae6060a5ef9a0c8dfeabaa61d7"
+        }
+      },
+      "migrated_from": {
+        "sha256": "08b9661c3bedd942870ddfb079b243bf67628605edb74bfea232ee939a55fdfa",
+        "anchor": "08b9661c3bedd942870ddfb079b243bf67628605edb74bfea232ee939a55fdfa",
+        "start": "**T-F-015 ",
+        "end": "### 4. "
+      }
     },
     "spec/clause-registry.json": {
       "sha256": "27344b7373c32da0016b72e6ce192b5e1a77df89231b5039c56e68a20e74557c",

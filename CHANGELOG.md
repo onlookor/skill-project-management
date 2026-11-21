@@ -2244,3 +2244,31 @@
 - **遗留**：T-185 保持 open（P1 关闭待复核与上层裁定）；T-191 已登记未实现；复核腿以本提交为基线，重点＝三档边界用例、去重键选取理由、GLOSSARY 登记项（见交付清单）。
 - **钩子绕过**：`git commit --no-verify`，trailer `Hook-Bypass: pin-review-debt` / `Hook-Bypass-Reason: 判定语义统一穿过 config_codes 既有认可 basis 与五个既有红对象，复核债未清` / `Hook-Bypass-Items: T-185`。spec 9 项全既有；checker 新增 2 项为 config_codes basis 失效（本批改动所致，如实登记），其余 11 项既有。
 - **状态**：生效（判定语义三档统一收口；P1 关闭仍待复核与上层裁定）
+
+---
+
+### 批次 0134 — 2026-11-21（第十批执行单：术语表钉扎按区段改按条）
+
+- **提交**：两个——实现 `9e9b248`（`check_spec_pins.py`＋`test_spec_pins.py`）；迁移＝本提交（`spec-pins.json`＋TODO/CHANGELOG 留痕）。父链 `8bb60b2`（0133）→`9e9b248`→本提交；分离头指针 worktree `.pm-worktrees/p1-1`。实现与迁移分开，便于复核方分辨「工具改了」与「登记重排了」。
+- **涉及文件**（5 项）：`scripts/check_spec_pins.py`、`scripts/test_spec_pins.py`（实现提交）；`scripts/spec-pins.json`、`TODO.md`（T-191 追记）、`CHANGELOG.md`（本条）（迁移提交）。`GLOSSARY.md` **内容零改动**（`git diff 8bb60b2 -- GLOSSARY.md` 为空）。
+- **变更摘要（实现）**：
+  - `SECTIONS` 的 GLOSSARY 项改 `mode: "entries"`，start 改 `#### F. 接口契约术语`（覆盖 F 区段全部词条），key 保留原区段键不变（与 basis 的「区段：」精确等值约束一致，不改 key 即不破坏既有复核记录的指向；键名见 `spec-pins.json`）。
+  - **切分规则**：词条以标题行 `^\*\*(T-F-[0-9]+)\b` 识别；每条指纹取「标题起至下一词条标题前」，末条至区段尾；**尾空行剥离**——条间空行不参与指纹，故新增词条不漂移前条。未被任何词条 span 覆盖的行（前言、组标题、说明）去尾空行后单独登记为 `__residual__`，钉扎无盲区。
+  - **重复 id 报错**（切分层拦截，保留首条）；id 词法（`T-F-\d{3}`）与编号连续性**不强制**——那是内容检查，不属钉扎，钉扎只保证「登记过的字节没变、没登记的字节可见」。
+  - **旧形状明确报错**：登记项带 `mode: "entries"` 却仍是平铺 sha256 形状（或反之）→ 报「须显式迁移」，不静默当作空；`--write` 同样拒写（rc=2），不做自动形状迁移。
+  - **逐条基线比对**：对 basis 的复核基线 `git show` 取同区段文本同法切分；基线无此条 →「basis 失效：复核基线处无此词条（新增内容未经复核）」；内容不同 →「基线处内容与当前不一致」。HEAD 改动检查按条聚合，finding 列出改动条目 ids。
+  - **`--write` 语义**：落盘单位由区段改**条目**；一次全量落盘、首败即弃保持；内容未变条目 dict **逐字保留**（含 history/anchor）；新增/变更条目须 writable basis，DECLARATION 变更须 `--change-reason` 并按条追加 history；**已登记条目在文本中缺失 → 拒写**（删除词条须显式重迁移，防 `--write` 静默丢条目）。
+- **变更摘要（迁移）**：GLOSSARY 登记由 1 个区段改为 **22 条**＝`__residual__`＋词条 001–021（T-F 系列），逐条 sha256=anchor（初始登记无 history）；basis **区段级原样继承**（一份，不为 21 条各造）；旧区段指纹/anchor/边界存 `migrated_from`（sha256 `08b9661c3bed…`，start/end 为原区段边界字面量，见该字段），迁移可逆、旧登记可追溯。迁移由脚本按当前文本生成，未跑全量 `--write`。
+- **差异登记（执行单假设 vs 实测，三处）**：
+  1. 执行单称原区段 basis「当前为无复核声明」；实测为**合格复核记录**（第五批钉扎专项复核，基线 `ca31aea`，产物 `2026-11-21/review-pins/glossary-tf015.md`）。按「继承原 basis」指令原样继承，不改写、不降级。
+  2. 旧边界（第 15 条词条标题前缀 → `### 4. `，字面量见 `migrated_from`）实际只覆盖词条 015–021 共 **7 条**（非全部 21 条）；词条 001–014 此前不在钉扎面内。按条迁移后 22 条全部入钉，其中 001…014 属**新纳入钉扎**（基线 `ca31aea` 处内容一致，逐条比对通过），016…021 为 0132 新增、基线处无此词条 → 6 条「basis 失效」如实报错。
+  3. `no-review-declarations.json` **不改**：其 spec 段无 GLOSSARY 条目（该对象 basis 非 DECLARATION，不属无复核例外登记面），迁移不产生新的无复核声明；按执行单 §3.2「写明选择理由」在此登记。
+- **测试**：`test_spec_pins.py` 40→**53**（SP41 新增只 1 条、SP42 改一条只红那条且含 id、SP43 删条报缺失、SP44 残余段单独红、SP45 重复 id、SP46/a 旧形状 evaluate 与 --write 双拒、SP47a–d --write 条目粒度：无理由拒写不落盘／带理由只更新该条＋history＋其余 21 条逐字不变／缺失拒写／新增建锚）。**摘除即红自证**：临时将 `evaluate_entries` 首行改 `return []` → 53 条中 6 条变红（SP41–44 计数归零、SP45/46 未命中；SP46b 走 write 路径独立仍阻断），恢复后 53/53 全绿。
+- **回归（迁移后实测）**：五治理检查器 `check_three_table`/`check_coverage_gate`/`check_state`/`check_gap_ledger`/`check_glossary_usage` 全 rc=0；原型 69/69＋17/17 check_id；`test_pm_runtime` 112/112；`test_spec_pins` 53/53；`test_checker_pins` 21/21。
+- **两 pins（逐对象分列：本批引入 vs 既有）**：
+  - **spec：9 项/4 对象（基线 `8bb60b2`）→ 13 项**——既有 7 项（CHECKER_INPUT_SCHEMA.md 3、runtime-config.schema 2、lock 2）逐字不变；GLOSSARY 原 2 项（指纹漂移＋区段 basis 失效）被 **6 条精确 per-entry finding** 取代（词条 016–021「复核基线处无此词条」），新增词条不再连坐既有词条。
+  - **checker：13 项/7 对象（基线）→ 17 项**——本批新增 4 项＝`check_spec_pins.py`（哈希 `9548b091`→`b34cd6c6`＋basis `ca31aea` 失效）与 `test_spec_pins.py`（`c1eb292b`→`46bd2072`＋basis 失效）各 2，**如实报 basis 失效，不落新 basis**；其余 13 项既有（config_codes/pm_caps/pm_check/pm_config/pm_schema/test_pm_runtime/台账 T-190）逐字不变。
+- **钩子绕过**：两提交均 `git commit --no-verify`，trailer `Hook-Bypass: pin-review-debt` / `Hook-Bypass-Reason: 按条钉改造穿过 check_spec_pins/test_spec_pins 既有登记且 GLOSSARY 新增词条无基线覆盖，复核债未清` / `Hook-Bypass-Items: T-191`。
+- **未做**：不动 `validation/d6/**`、不改版本号与里程碑出口判据、不 push、不 amend、不跑全量 `--write`、不落新 basis；SECTIONS 其余区段仍按区间钉（未发现连带破坏，无先登记再停事项）；id 词法与连续性不强制（理由见上）。
+- **关联**：T-191（保持 open，待非同源复核）；T-190/ADR-0026 钉扎范围评估可统筹。复核腿交接要点见本批交付报告（切分边界、残余段定义、迁移可逆性、--write 漏写风险、id 重复报错而词法顺序不强制的理由）。
+- **状态**：生效（按条钉实现＋迁移落地；GLOSSARY 钉扎粒度收口，复核待做）
