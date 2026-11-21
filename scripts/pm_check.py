@@ -30,6 +30,7 @@ import json
 import sys
 from pathlib import Path
 
+import config_codes
 import pm_caps
 import pm_config
 from pm_schema import SchemaError, contract_errors, digest, validate
@@ -123,6 +124,11 @@ def _schema_cache() -> dict[str, dict]:
         defects = contract_errors(schema)
         if defects:
             raise RuntimeBroken(f"{path.name}：{'；'.join(defects)}")
+        core = schema.get("x-core-categories")
+        if core is not None and list(core) != list(config_codes.CORE_RISK_CATEGORIES):
+            raise RuntimeBroken(
+                f"{path.name}：x-core-categories 与 config_codes.CORE_RISK_CATEGORIES 不一致"
+            )
         unknown = [name for name in schema["x-checks"] if name not in pm_caps.CHECK_REGISTRY]
         if unknown:
             raise RuntimeBroken(f"{path.name}：x-checks 未注册：{unknown}")
@@ -130,6 +136,46 @@ def _schema_cache() -> dict[str, dict]:
     if not schemas:
         raise RuntimeBroken(f"{ARTIFACT_DIR} 下没有工件契约")
     return schemas
+
+
+def _strict_contract_findings(
+    artifact_type: str, data: dict, config_state: pm_config.ConfigState
+) -> list[dict]:
+    """CFG-19 的入口拒绝：strict 档要求显式给出 G-029 字段（批次 0124）。
+
+    契约不把这些字段放进 `required`，否则 lenient 档无法生效；严格度由
+    配置决定。缺失等价于 strict（不额外放宽），finding 携带 CFG-19 摘要。
+    """
+    if config_state.config.get("CFG-19", "strict") != "strict":
+        return []
+    missing: list[str] = []
+    if artifact_type == "dependency-graph":
+        if not data.get("wbs_node_ids"):
+            missing.append("data.wbs_node_ids")
+        for index, dependency in enumerate(data.get("dependencies", [])):
+            if "lag" not in dependency:
+                missing.append(f"data.dependencies[{index}].lag")
+    if not missing:
+        return []
+    snapshot = config_state.snapshot
+    return [
+        {
+            "check": "artifact.strict_required",
+            "status": "invalid",
+            "detail": (
+                f"strict 档要求显式给出：{missing}；"
+                "若项目接受宽松，请在 CFG-19 显式切 lenient"
+            ),
+            "config_ref": {
+                "config_digest": snapshot.get("config_digest"),
+                "item_digests": {
+                    key: value
+                    for key, value in snapshot.get("item_digests", {}).items()
+                    if key == "CFG-19"
+                },
+            },
+        }
+    ]
 
 
 def validate_artifact(instance: object, config_state: pm_config.ConfigState | None) -> dict:
@@ -250,10 +296,17 @@ def validate_artifact(instance: object, config_state: pm_config.ConfigState | No
             }
         )
     findings.extend(item_findings)
+    findings.extend(_strict_contract_findings(artifact_type, instance["data"], config_state))
 
     ctx = {
         "config": config_state.config,
         "artifacts": {artifact_type: instance["data"]},
+        # 凡结论依赖配置项的检查，finding 必须能指回当时的配置摘要与所依据项，
+        # 否则事后无法分辨两套配置下的不同结论（RULINGS §0 硬条件）。
+        "config_ref": {
+            "config_digest": config_state.snapshot.get("config_digest"),
+            "item_digests": config_state.snapshot.get("item_digests", {}),
+        },
     }
     results = pm_caps.run_checks(schema["x-checks"], instance["data"], ctx)
     findings.extend(results)

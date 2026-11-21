@@ -31,6 +31,7 @@ import hashlib
 import json
 from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal
 
+from config_codes import CORE_RISK_CATEGORIES
 from pm_config import band_for, sample_points
 from pm_schema import canonical_bytes
 
@@ -230,6 +231,40 @@ def _check_dep_wbs(data: dict, ctx: dict) -> list[dict]:
     return [_ok("dep.wbs_mapping", "活动↔工作包映射完整")]
 
 
+def _check_duration_limit(data: dict, ctx: dict) -> list[dict]:
+    """工期与期限上限核对（G-024 裁定，批次 0122）。
+
+    契约只定“整数天”的形状；上限由 CFG-17 定为本项目阈值。缺失即
+    `cannot_evaluate`，超限判违规并报实际值与阈值，不静默截断。
+    """
+    name = "schedule.duration_limit"
+    blocked = _require_config(name, ctx["config"], ("CFG-17",), "工期与期限上限核对")
+    if blocked:
+        return [blocked]
+    limit = ctx["config"]["CFG-17"]
+    if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
+        return [_unknown(name, "CFG-17 未给出正整数上限")]
+    over: list[str] = []
+    for activity in data.get("activities", []):
+        for field in ("duration_days", "due_day"):
+            value = activity.get(field)
+            if (
+                isinstance(value, (int, float))
+                and not isinstance(value, bool)
+                and value > limit
+            ):
+                over.append(f"{activity.get('id', '?')}.{field}={value}")
+    if over:
+        return [
+            _bad(
+                name,
+                f"超过 CFG-17={limit} 天：{over}",
+                "activities",
+            )
+        ]
+    return [_ok(name, f"工期与期限均不超过 CFG-17={limit} 天", "activities")]
+
+
 def _check_schedule_critical(data: dict, ctx: dict) -> list[dict]:
     result = compute_cpm(data)
     if result["status"] != PASS:
@@ -421,17 +456,81 @@ def _check_budget_periods(data: dict, ctx: dict) -> list[dict]:
 
 
 def _check_budget_currency(data: dict, ctx: dict) -> list[dict]:
-    blocked = _require_config("budget.currency_match", ctx["config"], ("CFG-09",), "货币核对")
+    name = "budget.currency_match"
+    blocked = _require_config(name, ctx["config"], ("CFG-09", "CFG-16"), "货币核对")
     if blocked:
         return [blocked]
-    if data.get("currency") != ctx["config"]["CFG-09"]:
+    settings = ctx["config"]["CFG-16"]
+    allowed = settings.get("currencies") if isinstance(settings, dict) else None
+    if not isinstance(allowed, list) or not allowed:
+        return [_unknown(name, "CFG-16.currencies 未给出有效币种集合")]
+    code = data.get("currency")
+    if not isinstance(code, str) or not code:
+        return [_unknown(name, "工件未给出 currency，无法核对币种", "data.currency")]
+    if code not in allowed:
         return [
             _bad(
-                "budget.currency_match",
-                f"工件货币 {data.get('currency')} 与 CFG-09={ctx['config']['CFG-09']} 不一致",
+                name,
+                f"工件货币 {code} 不在 CFG-16.currencies {allowed} 内",
+                "data.currency",
             )
         ]
-    return [_ok("budget.currency_match", "货币与 CFG-09 一致")]
+    project_currency = ctx["config"]["CFG-09"]
+    if code != project_currency:
+        return [
+            _unknown(
+                name,
+                f"工件货币 {code} 与 CFG-09={project_currency} 不同："
+                "跨币种不汇总、不比较（不引入汇率来源）",
+                "data.currency",
+            )
+        ]
+    return [_ok(name, f"货币 {code} 属于 CFG-16 且与 CFG-09 一致", "data.currency")]
+
+
+def _check_currency(name: str, data: dict, ctx: dict) -> list[dict]:
+    """金额类工件的币种核对（G-023 裁定，批次 0121）。
+
+    三层口径：`currency` 由契约定形状；允许集合由 CFG-16 定取值域；
+    运行时按“不在集合=违规、跨币种=不可判定”退化，不引入汇率来源。
+    """
+    blocked = _require_config(name, ctx["config"], ("CFG-09", "CFG-16"), "货币核对")
+    if blocked:
+        return [blocked]
+    settings = ctx["config"]["CFG-16"]
+    allowed = settings.get("currencies") if isinstance(settings, dict) else None
+    if not isinstance(allowed, list) or not allowed:
+        return [_unknown(name, "CFG-16.currencies 未给出有效币种集合")]
+    code = data.get("currency")
+    if not isinstance(code, str) or not code:
+        return [_unknown(name, "工件未给出 currency，无法核对币种", "data.currency")]
+    if code not in allowed:
+        return [
+            _bad(
+                name,
+                f"工件货币 {code} 不在 CFG-16.currencies {allowed} 内",
+                "data.currency",
+            )
+        ]
+    project_currency = ctx["config"]["CFG-09"]
+    if code != project_currency:
+        return [
+            _unknown(
+                name,
+                f"工件货币 {code} 与 CFG-09={project_currency} 不同："
+                "跨币种不汇总、不比较（不引入汇率来源）",
+                "data.currency",
+            )
+        ]
+    return [_ok(name, f"货币 {code} 属于 CFG-16 且与 CFG-09 一致", "data.currency")]
+
+
+def _check_evm_currency(data: dict, ctx: dict) -> list[dict]:
+    return _check_currency("evm.currency_match", data, ctx)
+
+
+def _check_status_currency(data: dict, ctx: dict) -> list[dict]:
+    return _check_currency("status.currency_match", data, ctx)
 
 
 # ---------------------------------------------------------------- 风险登记册
@@ -518,6 +617,46 @@ def _check_risk_owner(data: dict, ctx: dict) -> list[dict]:
     if missing:
         return [_bad("risk.owner_registered", f"责任人角色未登记：{missing}")]
     return [_ok("risk.owner_registered", "风险责任人角色均已登记")]
+
+
+def _risk_extensions(config: dict) -> dict[str, str]:
+    """CFG-18 扩展名 → 核心类别；缺失等价于空表（R3 裁定）。"""
+    settings = config.get("CFG-18")
+    rows = settings.get("extensions") if isinstance(settings, dict) else None
+    if not isinstance(rows, list):
+        return {}
+    return {
+        row["category"]: row.get("maps_to", "")
+        for row in rows
+        if isinstance(row, dict) and isinstance(row.get("category"), str)
+    }
+
+
+def _check_risk_category(data: dict, ctx: dict) -> list[dict]:
+    """风险类别必须在“核心六类 ∪ CFG-18 扩展”内（G-025 裁定，批次 0123）。"""
+    name = "risk.category_registered"
+    extensions = _risk_extensions(ctx["config"])
+    allowed = set(CORE_RISK_CATEGORIES) | set(extensions)
+    unknown = [
+        f"{risk.get('id', '?')}.category={risk.get('category')}"
+        for risk in data.get("risks", [])
+        if risk.get("category") not in allowed
+    ]
+    if unknown:
+        return [
+            _bad(
+                name,
+                f"未登记的风险类别（核心六类 ∪ CFG-18 扩展）：{unknown}",
+                "risks",
+            )
+        ]
+    return [
+        _ok(
+            name,
+            f"{len(data.get('risks', []))} 条风险类别均已登记（扩展 {sorted(extensions)}）",
+            "risks",
+        )
+    ]
 
 
 def _check_risk_band(data: dict, ctx: dict) -> list[dict]:
@@ -1090,6 +1229,7 @@ CHECK_REGISTRY = {
     "dep.acyclic": _check_dep_acyclic,
     "dep.types_valid": _check_dep_types,
     "dep.wbs_mapping": _check_dep_wbs,
+    "schedule.duration_limit": _check_duration_limit,
     "schedule.critical_path": _check_schedule_critical,
     "budget.accounts_registered": _check_budget_accounts,
     "budget.package_unique": _check_budget_unique,
@@ -1100,11 +1240,13 @@ CHECK_REGISTRY = {
     "risk.scale_in_range": _check_risk_scale,
     "risk.residual_le_initial": _check_risk_residual,
     "risk.owner_registered": _check_risk_owner,
+    "risk.category_registered": _check_risk_category,
     "risk.band_consistent": _check_risk_band,
     "status.dictionary_fields": _check_status_dictionary,
     "status.no_implicit_zero": _check_status_no_zero,
     "status.sample_grid": _check_status_grid,
     "status.account_registered": _check_status_account,
+    "status.currency_match": _check_status_currency,
     "deviation.thresholds_configured": _check_deviation_config,
     "deviation.dimensions": _check_deviation_dimensions,
     "deviation.custom_metric": _check_deviation_unsupported,
@@ -1114,6 +1256,7 @@ CHECK_REGISTRY = {
     "evm.eac_method": _check_evm_eac,
     "evm.budget_consistent": _check_evm_budget,
     "evm.term_aliases": _check_evm_aliases,
+    "evm.currency_match": _check_evm_currency,
     "audit.required_fields": _check_audit_fields,
     "audit.chain_digest": _check_audit_chain,
     "audit.sequence_strict": _check_audit_sequence,
@@ -1137,6 +1280,31 @@ COMPUTE_REGISTRY = {
 }
 
 
+# 检查项 → 其结论所依据的配置项。凡下沉到配置的判定，finding 必须携带
+# `config_ref`（配置摘要 + 所依据项的逐项摘要），否则同一工件在两套配置下
+# 会得出不同结论且事后不可分辨（`spec/PREDICATION_RULINGS.md` §0）。
+CHECK_CONFIG_KEYS = {
+    "budget.currency_match": ("CFG-09", "CFG-16"),
+    "evm.currency_match": ("CFG-09", "CFG-16"),
+    "status.currency_match": ("CFG-09", "CFG-16"),
+    "schedule.duration_limit": ("CFG-17",),
+    "risk.category_registered": ("CFG-18",),
+}
+
+
+def _attach_config_ref(finding: dict, ctx: dict, keys: tuple[str, ...]) -> dict:
+    ref = ctx.get("config_ref")
+    if not keys or not isinstance(ref, dict):
+        return finding
+    items = ref.get("item_digests", {})
+    enriched = dict(finding)
+    enriched["config_ref"] = {
+        "config_digest": ref.get("config_digest"),
+        "item_digests": {key: items[key] for key in keys if key in items},
+    }
+    return enriched
+
+
 def run_checks(names: list[str], data: dict, ctx: dict) -> list[dict]:
     """按契约声明的 `x-checks` 顺序执行检查；未注册名称由调用方先行拒绝。"""
     findings: list[dict] = []
@@ -1145,5 +1313,8 @@ def run_checks(names: list[str], data: dict, ctx: dict) -> list[dict]:
         if handler is None:
             findings.append(_unknown(name, "检查未注册"))
             continue
-        findings.extend(handler(data, ctx))
+        keys = CHECK_CONFIG_KEYS.get(name, ())
+        findings.extend(
+            _attach_config_ref(item, ctx, keys) for item in handler(data, ctx)
+        )
     return findings

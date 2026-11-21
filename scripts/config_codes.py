@@ -36,7 +36,7 @@ from pathlib import Path
 SCHEMA_PATH = Path("contracts/schema/runtime-config.schema.json")
 LOCK_SCHEMA_PATH = Path("contracts/schema/runtime-config-lock.schema.json")
 SCHEMA_VERSION = "config.schema/1"
-CONFIG_KEY_PATTERN = "^CFG-(0[1-9]|1[0-5])$"
+CONFIG_KEY_PATTERN = "^CFG-(0[1-9]|1[0-9])$"
 
 # 四类归属（9.1）。只有 project_parameter 能出现在 config.json：
 # 判据、验收参数与能力开关分别由 ADR、验收装置与技能级开关承载。
@@ -48,9 +48,14 @@ CLASSES = (
 )
 PRESENT_CLASS = "project_parameter"
 
-# 缺失时的三种语义：判定性缺失不可判定；非判定性取默认；
-# 人审关口缺失等价于“不额外放宽”（mandatory gate 仍全量启用）。
-ABSENT_BEHAVIORS = ("cannot_evaluate", "use_default", "conservative_no_relaxation")
+# 缺失语义：判定性缺失不可判定；非判定性取默认；人审关口缺失等价于
+# “不额外放宽”（mandatory gate 仍全量启用）；空表项缺失等价于空表。
+ABSENT_BEHAVIORS = (
+    "cannot_evaluate",
+    "use_default",
+    "conservative_no_relaxation",
+    "empty_table",
+)
 
 EXIT_OK = 0
 EXIT_CONFIG_DRIFT = 1
@@ -83,16 +88,27 @@ OFF_SWITCH = re.compile(
     r"(?i)(disable|enable|skip|ignore|waive|bypass|toggle|turn_?off)"
 )
 
-CFG_IDS = tuple(f"CFG-{index:02d}" for index in range(1, 16))
+CFG_IDS = tuple(f"CFG-{index:02d}" for index in range(1, 20))
 # 仅这两项是非判定性项，允许有默认值；其余一律判定性、无默认。
 NON_JUDGMENTAL = ("CFG-10", "CFG-11")
 JUDGMENTAL = tuple(key for key in CFG_IDS if key not in NON_JUDGMENTAL)
 JUDGMENTAL_REQUIRED = ("CFG-01", "CFG-02", "CFG-03", "CFG-04", "CFG-09")
 # 条件必填的判定性项：CFG-15 在按 cost_account 分档/汇总时必填；
 # CFG-14 的触发条件在任务卡（是否执行风险方法），不在配置内部，故无结构规则。
-JUDGMENTAL_CONDITIONAL = ("CFG-05", "CFG-06", "CFG-07", "CFG-08", "CFG-13", "CFG-14", "CFG-15")
+JUDGMENTAL_CONDITIONAL = ("CFG-05", "CFG-06", "CFG-07", "CFG-08", "CFG-13", "CFG-14", "CFG-15", "CFG-16", "CFG-17", "CFG-18", "CFG-19")
 
 COMMENT_KEYS = ("cfg", "class", "defaultable", "absent")
+
+# 风险核心六类（G-025 裁定）。schema 的 x-core-categories 与 CFG-18.maps_to
+# 必须与这张表一致；运行时按“核心 ∪ CFG-18 扩展”判定。
+CORE_RISK_CATEGORIES = (
+    "technical",
+    "resource",
+    "external",
+    "organizational",
+    "scope",
+    "governance",
+)
 
 
 class ConfigError(Exception):
@@ -338,6 +354,22 @@ def policy_errors(schema: dict) -> list[str]:
         if subschema.get("type") == "object" and "additionalProperties" not in subschema:
             errors.append(f"{key}：对象必须显式声明 additionalProperties")
 
+    # CFG-18.maps_to 必须与核心六类保持同一份真相。
+    maps = (
+        properties.get("CFG-18", {})
+        .get("properties", {})
+        .get("extensions", {})
+        .get("items", {})
+        .get("properties", {})
+        .get("maps_to", {})
+        .get("enum")
+    )
+    if maps != list(CORE_RISK_CATEGORIES):
+        errors.append(
+            f"CFG-18.maps_to.enum={maps} 与 CORE_RISK_CATEGORIES "
+            f"{list(CORE_RISK_CATEGORIES)} 不一致"
+        )
+
     # 约束三：不得关闭检查——无关闭开关字段，且每层对象封闭。
     for name, subschema in _iter_properties(schema):
         if OFF_SWITCH.search(name):
@@ -483,6 +515,53 @@ def config_findings(
                             "detail": f"CFG-14.scale={risk.get('scale')} 时 {field} 应为 {expected} 个标签，实得 {len(labels)}",
                         }
                     )
+
+    # CFG-09 与 CFG-16 共用一张表（R1 裁定）：项目货币必须在允许集合内，集合不得重复。
+    currencies = config.get("CFG-16")
+    if isinstance(currencies, dict):
+        allowed = currencies.get("currencies")
+        if isinstance(allowed, list):
+            duplicates = sorted({code for code in allowed if allowed.count(code) > 1})
+            if duplicates:
+                findings.append(
+                    {
+                        "code": "config_invalid",
+                        "detail": f"CFG-16.currencies 含重复币种：{duplicates}",
+                    }
+                )
+            project_currency = config.get("CFG-09")
+            if isinstance(project_currency, str) and project_currency not in allowed:
+                findings.append(
+                    {
+                        "code": "config_incomplete",
+                        "detail": (
+                            f"CFG-09={project_currency} 不在 CFG-16.currencies "
+                            f"{allowed} 内（项目货币必须是允许集合成员）"
+                        ),
+                    }
+                )
+
+    # CFG-18：扩展名不得与核心类别或彼此重复（理由与映射目标由 schema 约束）。
+    extensions = config.get("CFG-18")
+    if isinstance(extensions, dict) and isinstance(extensions.get("extensions"), list):
+        rows = [row for row in extensions["extensions"] if isinstance(row, dict)]
+        codes = [row.get("category") for row in rows if isinstance(row.get("category"), str)]
+        duplicates = sorted({code for code in codes if codes.count(code) > 1})
+        if duplicates:
+            findings.append(
+                {
+                    "code": "config_invalid",
+                    "detail": f"CFG-18 扩展类别重复：{duplicates}",
+                }
+            )
+        collisions = sorted(set(codes) & set(CORE_RISK_CATEGORIES))
+        if collisions:
+            findings.append(
+                {
+                    "code": "config_invalid",
+                    "detail": f"CFG-18 扩展名与核心类别重名：{collisions}",
+                }
+            )
 
     dimensions = config.get("CFG-01")
     if isinstance(dimensions, list) and "cost_account" in dimensions:

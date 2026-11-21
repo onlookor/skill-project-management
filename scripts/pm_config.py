@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""配置解释器：按 CFG-01～CFG-15 求值，不设默认、不关闭检查（批次 0095）。
+"""配置解释器：按 CFG-01～CFG-19 求值，不设默认、不关闭检查（批次 0095）。
 
 职责边界（`spec/D6_REBASELINE_PROPOSAL.md` 9.1–9.4）：
 
@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = ROOT / "contracts/schema/runtime-config.schema.json"
 LOCK_SCHEMA_PATH = ROOT / "contracts/schema/runtime-config-lock.schema.json"
 
-CFG_IDS = tuple(f"CFG-{index:02d}" for index in range(1, 16))
+CFG_IDS = tuple(f"CFG-{index:02d}" for index in range(1, 20))
 NON_JUDGMENTAL = ("CFG-10", "CFG-11")
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 

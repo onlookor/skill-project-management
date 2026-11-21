@@ -2161,3 +2161,28 @@
 - **未做**：不改 `scripts/no-review-declarations.json`、两个 pins json、任何检查器；不动 `validation/d6/**`、P1 在制品（工作区 24 项未暂存改动原样）、版本号与里程碑出口判据；不 push；除 T-190 外不改任何 TODO 条目；不新建 ADR（ADR-0026 待立）。
 - **关联 ADR**：ADR-0026（待立，上层已指定编号；本批为其候选输入，不构成裁定）
 - **状态**：生效（TODO 口径变更，不改变规范语义；不变量校验修法落地待 ADR-0026）
+
+### 批次 0129 — 2026-11-21（第七批执行单·提交 A：P1 契约与配置基线）
+
+- **提交**：`64707ef`（p1-1 worktree，接 `b8ccbb0`/0128；本批两个提交顺序不可倒，B=0130 随后）
+- **涉及文件**（18 项）：`contracts/schema/runtime-config.schema.json`、`contracts/schema/runtime-config-lock.schema.json`、`runtime/artifacts/{evm-record,status-snapshot,dependency-graph,risk-register}.schema.json`、`runtime/demo/config.json`、`runtime/demo/config.lock.json`、`runtime/demo/inputs/{audit,budget,evm,risk,schedule,status}.json`、`spec/CHECKER_INPUT_SCHEMA.md`、`spec/PREDICATION_DESIGN.md`、`spec/PREDICATION_PLAN.md`、`spec/PREDICATION_RULINGS.md`
+- **变更摘要**：P1-1..P1-4 的契约与配置半部落盘为提交 A。① G-023：`currency`（三位大写代码，**非必填**）进 evm-record/status-snapshot；CFG-16 `currency_set`（与 CFG-09 共用，推荐 CNY/USD/EUR/JPY/GBP）；② G-024：dependency-graph 的 `duration_days`/`due_day` 移除 `maximum: 3650`，只留整数天形状，上限由 CFG-17（推荐 36500）运行时比较，新检查 `schedule.duration_limit`；③ G-025：risk-register 核心六类（`x-core-categories`，与 `config_codes.CORE_RISK_CATEGORIES` 由 `pm_check._schema_cache`/`config_codes.policy_errors` 双向自检），CFG-18 扩展表（absent=空表，缺理由/撞核心/重复=config_invalid）；④ G-029：`wbs_node_ids`/`lag` 形状进契约不进 required，CFG-19（absent=strict）；⑤ demo config/lock 落推荐值，`config_digest` `5c04f1f7…`→`9d17098f…`，lock history 追加 4 条（0121–0124），6 工件摘要同步、evm/status 补 `currency=CNY`；⑥ CHECKER_INPUT_SCHEMA §7 扩至 19 项、DESIGN §7 与 PLAN/RULINGS 口径回写。**RULINGS 新增 §10 口径差异登记（D-1..D-4，只登记不裁定）**：D-1 越界币种/未知类别实现判 VIOLATION(1) 而设计稿写 `undefined_enum_value`；D-2 PLAN P1-3 要求六类进术语表但 GLOSSARY 未落、RULINGS 原句被改写；D-3 CFG-17 `maximum:365000`、CFG-16 `maxItems:20`、CFG-18 `maxItems:50`/pattern 无设计出处；D-4 §7.4 首句与 CFG-18/19 例外文字矛盾。
+- **P1-5 回归实测（提交前）**：`test_pm_runtime.py` **73/73 rc=0**；原型 **69/69 rc=0**（样例与期望文件未改，与 P0 基线逐条一致，`G-F2#2` 无变化）；demo 6 工件 `--artifact` 全 **rc=0**（approval/audit/budget/evm/risk/schedule/status 中 approval.json 为门签认记录、顶层 list，`--artifact` 形状门 rc=2 属预期，改经 5 工序消费），5 工序（audit_review/cost_baseline/risk_review/schedule_baseline/status_review）全 **rc=0**；`config_codes --self-check`、`config_codes --check config+lock`、`pm_config --self-check` 全 **rc=0**；`check_three_table`/`check_coverage_gate`/`check_state`/`check_glossary_usage`/`check_no_raw_material` 全 **rc=0**（glossary-usage 首跑 58 项陈旧为 0127/0128 bypass 提交的 TODO 行号漂移遗留，`--write` 重生成派生索引后绿，最终态随提交 B）。
+- **D6 差异预演（预测、未经实测；validation/d6/** 只读，未跑任何脚本、未调外部 API）**：34 题逐题预测——**3→2 两题**（D6-SYN-03 缺 wbs_node_ids、D6-PUB-08 缺 lag，strict 入口拒绝）；**1→3 六题**（PUB-02/06/13/15、SYN-05/09，原 must_flag 保持 violation、新增 unknown 聚合升级）；**0→3 十五题**（缺 currency 8 题 PUB-04/05/11/17/19、SYN-08 及 PUB-06/SYN-09 已计入 1→3；**另因 D6 验收配置无 CFG-16/17**，全部预算题与依赖图题的新检查 unknown）；**不变十一题**（风险 6/审计 3/deviation 1/SYN-02）。D6 案 7 个 cost-budget 币种均等于其 CFG-09，无实际异币种实例。预演表全文见本批交付报告。
+- **两 pins 提交前计数（本批引入 vs 既有）**：spec **10 项/3 对象**全本批引入（CHECKER_INPUT_SCHEMA.md 4：指纹 `e258e000`→`30038a45`＋无复核声明＋已变更 1 次＋缺同一提交记录；runtime-config.schema.json 3：`f9f675fd`→`82701aee`＋basis 失效 `fb6f1d9`＋缺记录；lock 3：`49816c0a`→`6e822fd5`＋`fb6f1d9`＋缺记录）；checker **11 项/6 对象**＝本批引入 10（config_codes/pm_caps/pm_check/pm_config/pm_schema 各 2：哈希漂移＋basis 失效或无复核声明）＋既有 1（`no-review-declarations.json` basis 失效，T-190 结构性，0128 已披露）。注：本批实测指纹与 0127 条目所记数值不同，以本批实测为准（在制品在 0127 后仍有实现侧演进）。
+- **钩子绕过**：`git commit --no-verify`；`Hook-Bypass: pin-review-debt`；Reason＝P1 契约/配置改动致 3 个 spec 对象漂移且复核未完成，本批只建基线不复核；`Hook-Bypass-Items: T-185,T-184`。
+- **未做**：不落 basis、不更新两个 pins json、不改台账、不动 `validation/d6/**`、不改版本号与里程碑出口判据、不 push；不为变绿改判据（D-1..D-4 只登记）。
+- **关联**：T-185（P1 跟踪）、T-184（受钉落盘阻塞）、T-190（台账结构性）；ADR-0022/0026（待立）
+- **状态**：生效（契约与配置基线；运行时半部见批次 0130）
+
+### 批次 0130 — 2026-11-21（第七批执行单·提交 B：P1 运行时，复核基线）
+
+- **提交**：本提交（接 `64707ef`/0129；**本提交即 P1 复核双腿的基线**）
+- **涉及文件**（8 项）：`scripts/config_codes.py`、`scripts/pm_caps.py`、`scripts/pm_check.py`、`scripts/pm_config.py`、`scripts/pm_schema.py`、`knowledge/glossary-usage.json`（派生索引最终态）、`CHANGELOG.md`（0129/0130 两条）、`TODO.md`（T-185 追记）
+- **变更摘要**：P1 运行时半部。① `config_codes`：CFG-16..19 常量、`ABSENT_BEHAVIORS` 增 `empty_table`、CFG-09∈CFG-16/币种去重/CFG-18 撞核心与重复的 config_findings 校验、policy_errors 比对 CFG-18.maps_to.enum 与 CORE_RISK_CATEGORIES；② `pm_caps`：`_check_currency`/`_check_budget_currency`（缺→3、越界→1、跨币种→3）、`_check_duration_limit`（CFG-17 未配置→3、超限→1 报实际值与阈值）、`_check_risk_category`（核心∪扩展外→1）、`compute_cpm` 缺 lag 显式 cannot_evaluate（**不静默当 0**）、`CHECK_CONFIG_KEYS`＋`_attach_config_ref`（finding 级 config_ref）；③ `pm_check`：`_strict_contract_findings`（strict 缺 wbs_node_ids/lag→入口 invalid 2）、`_schema_cache` 强制 x-core-categories 与 CORE_RISK_CATEGORIES 一致（不一致=RuntimeBroken）；④ `pm_config`/`pm_schema`：CFG-16..19 装载与形状校验配套。**留痕归属披露**：执行单 A/B 范围未列 CHANGELOG/TODO/glossary-usage；按仓规批次留痕要求，三者归入提交 B（glossary-usage 须在全部文字编辑后重生成，故不能归 A），A=18 文件、B=8 文件。
+- **回归**：与 0129 条目相同的工作区状态（B 文件未再改动），提交后复跑 `test_pm_runtime` 73/73、五治理检查器全绿确认。
+- **更正**：提交 A（`64707ef`）的提交信息中 D6 预演汇总误写「0→3 十六题、不变十题」；正确计数为 **0→3 十五题、不变十一题**（2+6+15+11=34），逐题表不受影响。提交信息不改写（不 amend），以本条为准。
+- **钩子绕过**：`git commit --no-verify`；`Hook-Bypass: pin-review-debt`；Reason＝运行时 5 脚本哈希漂移＋basis 失效/无复核声明（10 项）＋台账结构性 1 项（T-190），复核以本提交为基线另行开展；`Hook-Bypass-Items: T-185,T-184`。
+- **未做**：不落 basis、不更新 pins、不改台账、不动 d6、不 push、不改判据。
+- **关联**：T-185、T-184、T-190；复核交接清单见本批交付报告（逐对象：提交归属/改动一句话/复核要点/检查器状态/口径差异）。
+- **状态**：生效（P1 实现基线建立；G1 签收仍待复核与 T-184 关闭）

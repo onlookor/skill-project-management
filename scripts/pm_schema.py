@@ -50,6 +50,7 @@ ANNOTATIONS = {
     "examples",
     "x-checks",
     "x-provenance",
+    "x-core-categories",
 }
 
 # 本内核已实现的关键字；白名单外一律报错（防止未知关键字被静默跳过）。
