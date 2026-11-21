@@ -2,8 +2,8 @@
   "version": 1,
   "scripts": {
     ".githooks/pre-commit": {
-      "sha256": "e91ce0f52e24693d1605d9881a17da2065869cb8691710f9e00d561b8f870dc7",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "sha256": "0f912bf41ee0b1424dfe77d7599a594b63f6ac9b5f15f719fbe733f6970bbd6b",
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/pre-commit.md；sha256：c3cc274e7b462b37dca40c916c69291e0697149eef1de87a4d34cf6ef3891eb3；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：.githooks/pre-commit；结论：通过"
     },
     "scripts/check_anchors.py": {
       "sha256": "6aa0caa82d38e7f0cfd43303a0f6f798c4291ecbf4ee553d617b954906f6a8a2",
@@ -11,7 +11,7 @@
     },
     "scripts/check_checker_pins.py": {
       "sha256": "1fd3704ffb3f275878b08685cf866e3f6bb82256e8273d655832e4f52bcaa322",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/checker-pins-checker.md；sha256：295882c9ced73a016a7e4f4d1b94dec7b4a9c4f2e73e847e99fb5f45bb75e259；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/check_checker_pins.py；结论：通过"
     },
     "scripts/check_coverage_gate.py": {
       "sha256": "465dbfc1ef772c6ad69c9922d100dfac4219f985a63505d978057b76c815d9ac",
@@ -35,7 +35,7 @@
     },
     "scripts/check_spec_pins.py": {
       "sha256": "9548b0919ea8fefb71daf61e828aae01f276602c00981f9d3ad1424a8d462093",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/spec-pins-checker.md；sha256：60259876da6cac62fa17717c151536037da59d023af21d18ca42f72cd5004bab；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/check_spec_pins.py；结论：通过"
     },
     "scripts/check_state.py": {
       "sha256": "cb62284b0b5e813bd254deaa24fcb54a9d2a98f5b566feeedee6752796bea6e4",
@@ -43,11 +43,11 @@
     },
     "scripts/check_three_table.py": {
       "sha256": "3e3fe8a5f6751d09ee91da211d3b0b13b5b868b270ca3cea2fd77292fa9e9ca4",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/three-table-checker.md；sha256：52e135b07d211b3c1a9a3e9484a16c660c8d5af44c89004a5f7b0c72f8e637a8；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/check_three_table.py；结论：通过"
     },
     "scripts/test_check_table_mutations.py": {
-      "sha256": "89305a5f340aae1ce8b1a7c0275819ba5e3f648b00f479ab50e38e81d72aeacd",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "sha256": "6aba30e2c9ccc6ba82ff27afb1bca37fdddf756d76f028eaf0f88fc0264f2536",
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/table-mutations.md；sha256：849101e917456b78c8acb953d933a67301f5cbd1f56ef0f6b605086c5e2ff132；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/test_check_table_mutations.py；结论：通过"
     },
     "scripts/test_checker_pins.py": {
       "sha256": "7abba7449200b7ba487c1a037bd0bb5a21584537d0f184c29e13ca1fa9dd3de9",
@@ -59,15 +59,15 @@
     },
     "scripts/test_spec_pins.py": {
       "sha256": "c1eb292bd9448b8616137558f59b8d22a6b9f9f54444067f666ddcca5b94b486",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/test-spec-pins.md；sha256：10536c5d3e75d82a6bdd1bca3fe581f21ff1258eb1d6dcc3dca97b52cd7327c3；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/test_spec_pins.py；结论：通过"
     },
     "scripts/validate_ontology.py": {
       "sha256": "e2a19ab00a0b81ede5eec545d4cbab6797b8ae9d85aa6db3cd02d9cc26bb9cb2",
       "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：scripts/validate_ontology.py；结论：认可"
     },
     "validation/checker-prototype/checker.py": {
-      "sha256": "f79c34964873d29da23abd0243725dce67923a8ad0565d94b376c65c139b3c31",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "sha256": "a1e794d41a1c8adc6e145565eeeb7525e82cb8907967cd7c4764e358cf2bc935",
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/prototype-checker.md；sha256：5e40aa9172a8418f39f1c3edba025403f4fbdbff3236f29995f6bbf0d1d85860；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：validation/checker-prototype/checker.py；结论：通过"
     },
     "scripts/check_dependency_pins.py": {
       "sha256": "11307121c4513f1e35a4dae42e94bad225cd90168bf142320ff52da82bda8f50",
@@ -78,12 +78,12 @@
       "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：scripts/test_dependency_pins.py；结论：认可"
     },
     "scripts/no-review-declarations.json": {
-      "sha256": "175ee3c6aa701701eb666d5ae5f6a2e8ccd5e9b20104135210d8d743b697a50d",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "sha256": "dca829d91e6f72d61e5b46067a5d6431109edda5849f9b01e2e7c60ace2fcb18",
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/no-review-declarations.md；sha256：17784789b242c828246be74bc303734f2430402e9aee5ef1f594904473a22545；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/no-review-declarations.json；产物按开工时满额台账取证、并预测缩表后集合（产物 §5）；本 basis 按执行单时序于缩表后落盘；结论：通过"
     },
     "validation/pinned/checker.py": {
-      "sha256": "f79c34964873d29da23abd0243725dce67923a8ad0565d94b376c65c139b3c31",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "sha256": "a1e794d41a1c8adc6e145565eeeb7525e82cb8907967cd7c4764e358cf2bc935",
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/pinned-checker.md；sha256：adc5614672e45e54a9c5223f9308cbf6b2fb074e01ab9c4dd6ea15c42f0953da；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：validation/pinned/checker.py；结论：通过"
     },
     "scripts/config_codes.py": {
       "sha256": "6cd5abaf685f98aa468a63f868bba6fdf4d1aee8d51dbf5bd137be1365fbef37",
@@ -107,7 +107,7 @@
     },
     "scripts/test_pm_runtime.py": {
       "sha256": "f01c78827bbcccfbadd8fd15f20ccd8bd16d704792e30e092e3ed0c196b7a934",
-      "basis": "非同源复核：d6c/d6d 独立复核会话（非执行方）；复核产物：/home/wgz/projects/skills/2026-11-16/pm-governance-review/d6d/probes/basis_e8_regression.txt；sha256：7b8497265b94e03cb21163963b8148215df6080d3e28535267f244c9635b0575；复核基线：8dfbb86；区段：scripts/test_pm_runtime.py；结论：认可"
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/test-pm-runtime.md；sha256：50cb06f99dfe0a67dc409ff01e14fed72b18d48352b7349c1fd5aec993194208；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/test_pm_runtime.py；结论：通过"
     },
     "scripts/check_clause_basis.py": {
       "sha256": "68a65ddfdf055a8720b1f111ff08412bd9975a284054a9325afd1cefac47d243",

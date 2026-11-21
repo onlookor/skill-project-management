@@ -54,7 +54,7 @@
       "sha256": "0af8b78b32245839e9734fecea11f6182f4d0f183faebd987295eff8999fc73e",
       "path": "spec/methods/deterministic-checker.md",
       "anchor": "1c7ef44a14dd2d7bc0e3ae279baade81c3b6d2a5ea6c221e644362337f23b3bc",
-      "basis": "无复核声明（不构成认可，不放行）",
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/a1-samples.md；sha256：aa3ebea3208764c660ef895c96223a32a07d2778ab70e45eb50ba72baab670ad；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：spec/methods/deterministic-checker.md#A.1；结论：通过",
       "history": [
         {
           "section": "spec/methods/deterministic-checker.md#A.1",
@@ -96,7 +96,7 @@
       "sha256": "e8c6da57f13fdfa3cb76044ecf057620bc5150066feef6edc960b48133a3309a",
       "path": "validation/checker-prototype/coverage.json",
       "anchor": "bda6c5da3e06790c5af0dab6a591020c3f9cf06ed394dd6b51b137f7010a5e7a",
-      "basis": "无复核声明（不构成认可，不放行）",
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/coverage-json.md；sha256：efbe7d0f2a671c3e3b407943d2ff044019731e5d17c80f3e66532b554626d465；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：validation/checker-prototype/coverage.json；结论：通过",
       "history": [
         {
           "section": "validation/checker-prototype/coverage.json",
@@ -168,7 +168,7 @@
       "sha256": "656570bd14582f89feae9d823c6830cd3f9a809bf93455e3837ac8fd4c8ed088",
       "path": "spec/ACCESS_ZONES.md",
       "anchor": "e21f5c30ab3d8552385fccbf506b4a45dbb599761e6a05af62c06a1cd2a51ca6",
-      "basis": "无复核声明（不构成认可，不放行）",
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/access-zones.md；sha256：4ac3c634a5db2fd762cd32d88573e2c659baa6e967add096a103a0d9a83fe4b6；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：spec/ACCESS_ZONES.md；结论：通过",
       "history": [
         {
           "section": "spec/ACCESS_ZONES.md",
@@ -256,31 +256,43 @@
       "sha256": "bc50490bd85a1e453b4cad609e96fb5f5f1b31f7232607d8bbfe1faea7fbb4aa",
       "path": "spec/D6_REBASELINE_PROPOSAL.md",
       "anchor": "bc50490bd85a1e453b4cad609e96fb5f5f1b31f7232607d8bbfe1faea7fbb4aa",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/d6-proposal.md；sha256：147dcbaf5524c87b49df43c7517035ac1a41fe477f64bad5cd0c0299425c9f56；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：spec/D6_REBASELINE_PROPOSAL.md；结论：通过"
     },
     "AGENTS.md#1bis": {
       "sha256": "96539f2020a0a57fac6135fd5d9a7599769880745b9f4b7c50ad21d370a8dcb2",
       "path": "AGENTS.md",
       "anchor": "96539f2020a0a57fac6135fd5d9a7599769880745b9f4b7c50ad21d370a8dcb2",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/agents-1bis.md；sha256：22f0b9fb7cbff139c372a6f342675ac795c8c7ac9c56a17d5fd774242f8af0a1；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：AGENTS.md#1bis；结论：通过"
     },
     "GLOSSARY.md#T-F-015": {
       "sha256": "08b9661c3bedd942870ddfb079b243bf67628605edb74bfea232ee939a55fdfa",
       "path": "GLOSSARY.md",
       "anchor": "08b9661c3bedd942870ddfb079b243bf67628605edb74bfea232ee939a55fdfa",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/glossary-tf015.md；sha256：7883e74ad65fe388f3639cd0b447549fd85331d77875918fb08ccb6f2783da96；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：GLOSSARY.md#T-F-015；结论：通过"
     },
     "spec/clause-registry.json": {
-      "sha256": "bcff1dc76459bdeccea8950e0102051341b2ea7e24d0217a4d509ec3d2fcfdde",
+      "sha256": "27344b7373c32da0016b72e6ce192b5e1a77df89231b5039c56e68a20e74557c",
       "path": "spec/clause-registry.json",
       "anchor": "bcff1dc76459bdeccea8950e0102051341b2ea7e24d0217a4d509ec3d2fcfdde",
-      "basis": "非同源复核：d6c/d6d 独立复核会话（非执行方）；复核产物：/home/wgz/projects/skills/2026-11-16/pm-governance-review/d6d/probes/basis_b4_kind.txt；sha256：c54d00fdf30c7c40d833bcd68c4ca520af88726cb3f4db16c079d18d42975673；复核基线：8dfbb86；区段：spec/clause-registry.json；结论：认可"
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/clause-registry.md；sha256：b8a85b1937ae86f00337956455ff5214c74aad35a68a80e52c07d0d742a00305；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：spec/clause-registry.json；结论：通过",
+      "history": [
+        {
+          "section": "spec/clause-registry.json",
+          "path": "spec/clause-registry.json",
+          "from": "bcff1dc76459bdeccea8950e0102051341b2ea7e24d0217a4d509ec3d2fcfdde",
+          "to": "27344b7373c32da0016b72e6ce192b5e1a77df89231b5039c56e68a20e74557c",
+          "reason": "批次 0127 落第五批复核 basis：登记指纹按当前内容刷新（漂移在基线 ca31aea 提交内已存在，见复核产物 clause-registry.md §5 披露）；基线处区段内容与当前一致，正文未动",
+          "at": "2026-11-21T09:55:25+00:00",
+          "commit": "ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2",
+          "summary": "2026-11-21T09:55:25+00:00（HEAD ca31aea 之后的工作区改动）：区段 spec/clause-registry.json（spec/clause-registry.json）指纹自 bcff1dc76459 变为 27344b7373c3；理由：批次 0127 落第五批复核 basis：登记指纹按当前内容刷新（漂移在基线 ca31aea 提交内已存在，见复核产物 clause-registry.md §5 披露）；基线处区段内容与当前一致，正文未动"
+        }
+      ]
     },
     "runtime/artifacts/deviation-report.schema.json": {
       "sha256": "d98597ba124c296dc1cf25972623c9fcb195c44befb8396a70a24db7030b3e2e",
       "path": "runtime/artifacts/deviation-report.schema.json",
       "anchor": "d98597ba124c296dc1cf25972623c9fcb195c44befb8396a70a24db7030b3e2e",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/deviation-report.md；sha256：ca603b8874fb86938d6643e9310df09442d2eaf47fc60e2c8e0f5624d68535b8；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：runtime/artifacts/deviation-report.schema.json；结论：通过"
     }
   }
 }
