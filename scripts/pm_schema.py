@@ -221,6 +221,7 @@ def _validate(
                 {
                     "path": path,
                     "message": f"应为 {'/'.join(names)}，实得 {type(value).__name__}",
+                    "kind": "type",
                 }
             )
             return errors
@@ -228,18 +229,18 @@ def _validate(
     if "enum" in schema:
         try:
             if value not in schema["enum"]:
-                errors.append({"path": path, "message": f"取值不在 {schema['enum']} 内"})
+                errors.append({"path": path, "message": f"取值不在 {schema['enum']} 内", "kind": "enum"})
         except TypeError:
-            errors.append({"path": path, "message": "取值类型不可与 enum 比较"})
+            errors.append({"path": path, "message": "取值类型不可与 enum 比较", "kind": "enum"})
 
     if "const" in schema and value != schema["const"]:
-        errors.append({"path": path, "message": f"必须为 {schema['const']!r}"})
+        errors.append({"path": path, "message": f"必须为 {schema['const']!r}", "kind": "const"})
 
     if isinstance(value, dict):
         properties = schema.get("properties", {})
         for name in schema.get("required", []):
             if name not in value:
-                errors.append({"path": f"{path}.{name}", "message": "必填字段缺失"})
+                errors.append({"path": f"{path}.{name}", "message": "必填字段缺失", "kind": "required"})
         for name, child in value.items():
             if name in properties:
                 errors.extend(
@@ -248,7 +249,7 @@ def _validate(
                 continue
             extra = schema.get("additionalProperties", True)
             if extra is False:
-                errors.append({"path": f"{path}.{name}", "message": "未注册字段"})
+                errors.append({"path": f"{path}.{name}", "message": "未注册字段", "kind": "additionalProperties"})
             elif isinstance(extra, dict):
                 errors.extend(
                     _validate(child, extra, root, f"{path}.{name}", depth + 1)
@@ -261,25 +262,25 @@ def _validate(
                 )
         if "minProperties" in schema and len(value) < schema["minProperties"]:
             errors.append(
-                {"path": path, "message": f"至少 {schema['minProperties']} 个键"}
+                {"path": path, "message": f"至少 {schema['minProperties']} 个键", "kind": "minProperties"}
             )
         if "maxProperties" in schema and len(value) > schema["maxProperties"]:
             errors.append(
-                {"path": path, "message": f"至多 {schema['maxProperties']} 个键"}
+                {"path": path, "message": f"至多 {schema['maxProperties']} 个键", "kind": "maxProperties"}
             )
 
     if isinstance(value, list):
         if "minItems" in schema and len(value) < schema["minItems"]:
-            errors.append({"path": path, "message": f"至少 {schema['minItems']} 项"})
+            errors.append({"path": path, "message": f"至少 {schema['minItems']} 项", "kind": "minItems"})
         if "maxItems" in schema and len(value) > schema["maxItems"]:
-            errors.append({"path": path, "message": f"至多 {schema['maxItems']} 项"})
+            errors.append({"path": path, "message": f"至多 {schema['maxItems']} 项", "kind": "maxItems"})
         if schema.get("uniqueItems"):
             seen: set[bytes] = set()
             for index, item in enumerate(value):
                 key = canonical_bytes(item)
                 if key in seen:
                     errors.append(
-                        {"path": f"{path}[{index}]", "message": "数组元素重复"}
+                        {"path": f"{path}[{index}]", "message": "数组元素重复", "kind": "uniqueItems"}
                     )
                 seen.add(key)
         items = schema.get("items")
@@ -293,24 +294,24 @@ def _validate(
 
     if isinstance(value, str):
         if "minLength" in schema and len(value) < schema["minLength"]:
-            errors.append({"path": path, "message": f"长度小于 {schema['minLength']}"})
+            errors.append({"path": path, "message": f"长度小于 {schema['minLength']}", "kind": "minLength"})
         if "maxLength" in schema and len(value) > schema["maxLength"]:
-            errors.append({"path": path, "message": f"长度超过 {schema['maxLength']}"})
+            errors.append({"path": path, "message": f"长度超过 {schema['maxLength']}", "kind": "maxLength"})
         if "pattern" in schema and re.fullmatch(schema["pattern"], value) is None:
-            errors.append({"path": path, "message": f"不匹配 {schema['pattern']}"})
+            errors.append({"path": path, "message": f"不匹配 {schema['pattern']}", "kind": "pattern"})
 
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         if "minimum" in schema and value < schema["minimum"]:
-            errors.append({"path": path, "message": f"小于下限 {schema['minimum']}"})
+            errors.append({"path": path, "message": f"小于下限 {schema['minimum']}", "kind": "minimum"})
         if "maximum" in schema and value > schema["maximum"]:
-            errors.append({"path": path, "message": f"大于上限 {schema['maximum']}"})
+            errors.append({"path": path, "message": f"大于上限 {schema['maximum']}", "kind": "maximum"})
         if "exclusiveMinimum" in schema and value <= schema["exclusiveMinimum"]:
             errors.append(
-                {"path": path, "message": f"必须大于 {schema['exclusiveMinimum']}"}
+                {"path": path, "message": f"必须大于 {schema['exclusiveMinimum']}", "kind": "exclusiveMinimum"}
             )
         if "exclusiveMaximum" in schema and value >= schema["exclusiveMaximum"]:
             errors.append(
-                {"path": path, "message": f"必须小于 {schema['exclusiveMaximum']}"}
+                {"path": path, "message": f"必须小于 {schema['exclusiveMaximum']}", "kind": "exclusiveMaximum"}
             )
 
     for child in schema.get("allOf", []):
@@ -322,7 +323,7 @@ def _validate(
             for child in schema["anyOf"]
         ]
         if all(branch for branch in branches):
-            errors.append({"path": path, "message": "anyOf 无任何分支命中"})
+            errors.append({"path": path, "message": "anyOf 无任何分支命中", "kind": "anyOf"})
 
     if "oneOf" in schema:
         branches = [
@@ -332,7 +333,7 @@ def _validate(
         hits = sum(1 for branch in branches if not branch)
         if hits != 1:
             errors.append(
-                {"path": path, "message": f"oneOf 要求恰好命中 1 个分支，实得 {hits}"}
+                {"path": path, "message": f"oneOf 要求恰好命中 1 个分支，实得 {hits}", "kind": "oneOf"}
             )
 
     if "if" in schema:

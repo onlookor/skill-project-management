@@ -741,8 +741,8 @@
 | T-F-012 | 签字关口（approval gate） | [`CHANGELOG.md`](CHANGELOG.md) |
 | T-F-013 | 算子闭集（operator closed set） | [`CHANGELOG.md`](CHANGELOG.md) |
 | T-F-014 | 配置摘要（config digest） | [`CHANGELOG.md`](CHANGELOG.md) |
-| T-F-015 | 五值退出码 | [`CHANGELOG.md`](CHANGELOG.md)、[`GAP_LEDGER.md`](GAP_LEDGER.md)、[`TODO.md`](TODO.md) |
-| T-F-016 | technical（技术风险类别） | [`CHANGELOG.md`](CHANGELOG.md)、[`spec/PREDICATION_RULINGS.md`](spec/PREDICATION_RULINGS.md) |
+| T-F-015 | 五值退出码 | [`CHANGELOG.md`](CHANGELOG.md)、[`GAP_LEDGER.md`](GAP_LEDGER.md)、[`TODO.md`](TODO.md)、[`spec/PREDICATION_RULINGS.md`](spec/PREDICATION_RULINGS.md) |
+| T-F-016 | technical（技术风险类别） | [`CHANGELOG.md`](CHANGELOG.md)、[`TODO.md`](TODO.md)、[`spec/PREDICATION_RULINGS.md`](spec/PREDICATION_RULINGS.md) |
 | T-F-017 | resource（资源风险类别） | [`CHANGELOG.md`](CHANGELOG.md) |
 | T-F-018 | external（外部风险类别） | [`CHANGELOG.md`](CHANGELOG.md) |
 | T-F-019 | organizational（组织风险类别） | [`CHANGELOG.md`](CHANGELOG.md) |

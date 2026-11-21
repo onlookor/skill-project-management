@@ -243,10 +243,11 @@ def validate_artifact(instance: object, config_state: pm_config.ConfigState | No
 
     config_results = config_findings(config_state)
     if config_state.unavailable:
-        # 配置不可读时快照为空：不得拿空快照去做摘要/逐项比对
-        # （否则工件全部键会被误判“加塞”成 2），直接以不可判定出具。
+        # 配置不可用时快照为空：不得拿空快照去做摘要/逐项比对
+        # （否则工件全部键会被误判“加塞”成 2）。退出码随配置层结论：
+        # 路径不可读＝3，配置自身不可解析＝2（D-5，不再硬编码 3）。
         return {
-            "exit_code": 3,
+            "exit_code": config_state.exit_code,
             "artifact_type": artifact_type,
             "digest": digest(instance),
             "findings": findings + config_results,
@@ -740,10 +741,10 @@ def main(argv: list[str] | None = None) -> int:
             _emit({"exit_code": config_state.exit_code, "findings": config_state.findings})
             return config_state.exit_code
     except pm_config.ConfigUnavailable as exc:
-        # 兜底：配置不可用不得未捕获抛栈退出 1（与 violation 混淆）。
-        # 与 pm_config CLI 的 4 存在口径差异，已登记 PREDICATION_RULINGS §10。
-        _emit({"exit_code": 3, "findings": [{"detail": f"配置不可用，无法判定：{exc}"}]})
-        return 3
+        # 配置不可用已在 evaluate 内分流（不可读 3 / 不可解析 2）；
+        # 能走到这里的只有程序自身 schema 不可用，与输入无关，归 4（D-5）。
+        _emit({"exit_code": 4, "findings": [{"detail": f"解释器不可用：{exc}"}]})
+        return 4
     except RuntimeBroken as exc:
         _emit({"exit_code": 4, "findings": [{"detail": f"解释器不可用：{exc}"}]})
         return 4

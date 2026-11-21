@@ -792,11 +792,11 @@ def main() -> int:
             True,
         )
 
-        print("[第八批：币种类别判据]")
+        print("[第八批：币种类别判据；第九批 D-1 更正：越界=1 / 缺失=3]")
         risk_alien = copy.deepcopy(read(INPUTS / "risk.json"))
         risk_alien["data"]["risks"][0]["category"] = "alien"
         check(
-            "未登记风险类别 → cannot_evaluate（R3）",
+            "未登记风险类别 → violation（三档通则：越界=1）",
             [
                 f["status"]
                 for f in pm_caps.run_checks(
@@ -805,7 +805,43 @@ def main() -> int:
                     {"config": state.config, "artifacts": {}},
                 )
             ],
+            ["violation"],
+        )
+        risk_nocat = copy.deepcopy(read(INPUTS / "risk.json"))
+        risk_nocat["data"]["risks"][0].pop("category")
+        check(
+            "category 缺失 → cannot_evaluate（三档通则：缺失=3）",
+            [
+                f["status"]
+                for f in pm_caps.run_checks(
+                    ["risk.category_registered"],
+                    risk_nocat["data"],
+                    {"config": state.config, "artifacts": {}},
+                )
+            ],
             ["cannot_evaluate"],
+        )
+        risk_ext = copy.deepcopy(read(INPUTS / "risk.json"))
+        risk_ext["data"]["risks"][0]["category"] = "alien"
+        cfg_ext = {
+            **state.config,
+            "CFG-18": {
+                "extensions": [
+                    {"category": "alien", "maps_to": "technical", "reason": "项目参数，取值域归配置"}
+                ]
+            },
+        }
+        check(
+            "CFG-18 已映射类别 → pass（越界以登记集合为准）",
+            [
+                f["status"]
+                for f in pm_caps.run_checks(
+                    ["risk.category_registered"],
+                    risk_ext["data"],
+                    {"config": cfg_ext, "artifacts": {}},
+                )
+            ],
+            ["pass"],
         )
         budget_data = read(INPUTS / "budget.json")["data"]
         ctx_budget = {"config": state.config, "artifacts": {}}
@@ -813,6 +849,20 @@ def main() -> int:
             "budget.currency_match 委托唯一实现",
             pm_caps._check_budget_currency(budget_data, ctx_budget),
             pm_caps._check_currency("budget.currency_match", budget_data, ctx_budget),
+        )
+        budget_nocur = copy.deepcopy(budget_data)
+        budget_nocur.pop("currency", None)
+        check(
+            "币种缺失 → cannot_evaluate（缺失=3，与类别同档）",
+            [f["status"] for f in pm_caps._check_budget_currency(budget_nocur, ctx_budget)],
+            ["cannot_evaluate"],
+        )
+        budget_badcur = copy.deepcopy(budget_data)
+        budget_badcur["currency"] = "ZZZ"
+        check(
+            "币种越界 → violation（越界=1，与类别同档）",
+            [f["status"] for f in pm_caps._check_budget_currency(budget_badcur, ctx_budget)],
+            ["violation"],
         )
 
         print("[第八批：配置不可用]")
@@ -980,6 +1030,109 @@ def main() -> int:
             sum(1 for f in st17.findings if "应为 integer" in f["detail"]),
             1,
         )
+
+        # ── 第九批 D-5：配置不可用同错同码（缺失 3 / 不可解析 2 / 程序自身 4）──
+        print("[第九批：D-5 配置不可用同错同码]")
+        missing_cfg = temp / "no-such-config.json"
+        check(
+            "pm_config 缺失配置 → 3",
+            pm_config.main(["--check", str(missing_cfg)]),
+            3,
+        )
+        check(
+            "pm_check 同一缺失配置 → 3",
+            pm_check.main(
+                ["--artifact", str(INPUTS / "budget.json"), "--config", str(missing_cfg)]
+            ),
+            3,
+        )
+        bad_cfg = temp / "bad-config.json"
+        bad_cfg.write_text("{ 这不是 JSON", encoding="utf-8")
+        check("pm_config 配置不可解析 → 2", pm_config.main(["--check", str(bad_cfg)]), 2)
+        check(
+            "pm_check 同一不可解析配置 → 2",
+            pm_check.main(
+                ["--artifact", str(INPUTS / "budget.json"), "--config", str(bad_cfg)]
+            ),
+            2,
+        )
+        bad_lock = temp / "bad-lock.json"
+        bad_lock.write_text("{ 坏锁", encoding="utf-8")
+        check(
+            "pm_config 锁不可解析 → 2",
+            pm_config.main(["--check", str(CONFIG), "--lock", str(bad_lock)]),
+            2,
+        )
+        # 程序自身 schema 不可用 → 4（证明 4 没被清空，且与输入无关）
+        orig_load_schema = pm_config.load_schema
+
+        def _broken_schema(path):
+            raise pm_config.ConfigUnavailable("schema 自身漂移（模拟）")
+
+        pm_config.load_schema = _broken_schema
+        try:
+            check(
+                "pm_config 程序自身 schema 不可用 → 4",
+                pm_config.main(["--check", str(CONFIG)]),
+                4,
+            )
+            check(
+                "pm_check 程序自身 schema 不可用 → 4",
+                pm_check.main(
+                    ["--artifact", str(INPUTS / "budget.json"), "--config", str(CONFIG)]
+                ),
+                4,
+            )
+        finally:
+            pm_config.load_schema = orig_load_schema
+
+        # ── 第九批 D-6：一个错误一条 finding（键=(code, path, kind)）──
+        print("[第九批：D-6 一错一条 finding]")
+        enum_cfg = mutate(
+            CONFIG, temp / "cfg-enum.json", lambda b: b["config"].update({"CFG-04": "alien"})
+        )
+        st_enum = pm_config.evaluate(enum_cfg, LOCK)
+        enum_hits = [
+            f
+            for f in st_enum.findings
+            if f["code"] == "config_invalid"
+            and "CFG-04" in f["detail"]
+            and ("取值不在" in f["detail"] or "不在允许取值" in f["detail"])
+        ]
+        check("enum 越界只报一条", len(enum_hits), 1)
+        check("enum 越界退出码 2", st_enum.exit_code, 2)
+        min_cfg = mutate(
+            CONFIG, temp / "cfg-min.json", lambda b: b["config"].update({"CFG-01": []})
+        )
+        st_min = pm_config.evaluate(min_cfg, LOCK)
+        min_hits = [
+            f
+            for f in st_min.findings
+            if f["code"] == "config_invalid" and "CFG-01" in f["detail"] and "至少" in f["detail"]
+        ]
+        check("minItems 不足只报一条", len(min_hits), 1)
+        both_cfg = mutate(
+            CONFIG,
+            temp / "cfg-both.json",
+            lambda b: b["config"].update({"CFG-04": "alien", "CFG-01": []}),
+        )
+        st_both = pm_config.evaluate(both_cfg, LOCK)
+        both_enum = [
+            f
+            for f in st_both.findings
+            if f["code"] == "config_invalid"
+            and "CFG-04" in f["detail"]
+            and ("取值不在" in f["detail"] or "不在允许取值" in f["detail"])
+        ]
+        both_min = [
+            f
+            for f in st_both.findings
+            if f["code"] == "config_invalid" and "CFG-01" in f["detail"] and "至少" in f["detail"]
+        ]
+        # 规则：不同约束关键字（enum vs minItems）＝不同错误，各 1 条，叠加共 2 条。
+        check("enum+minItems 叠加：enum 仍 1 条", len(both_enum), 1)
+        check("enum+minItems 叠加：minItems 仍 1 条", len(both_min), 1)
+        check("enum+minItems 叠加共 2 条", len(both_enum) + len(both_min), 2)
     finally:
         shutil.rmtree(temp, ignore_errors=True)
 

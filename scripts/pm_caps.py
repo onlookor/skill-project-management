@@ -606,26 +606,40 @@ def _risk_extensions(config: dict) -> dict[str, str]:
 def _check_risk_category(data: dict, ctx: dict) -> list[dict]:
     """风险类别必须在“核心六类 ∪ CFG-18 扩展”内（G-025 裁定，批次 0123）。
 
-    登记外的类别判 cannot_evaluate（`undefined_enum_value` 语义，R3 裁定，
-    `spec/PREDICATION_RULINGS.md` §4）：取值域由配置定义，越界表示
-    “该取值域判不了这条风险”，不是已证实的违规。
+    三档通则（`spec/PREDICATION_RULINGS.md` §11，2026-11-21 裁定，批次 0133）：
+    字段在场但越出登记集合 → violation（1，越界是已判出的事实）；
+    缺 category 字段 → cannot_evaluate（3，缺信息，未形成判断）。
+    批次 0132 曾按旧 R3 表述把越界判 3，本批按上层裁定更正回 1。
     """
     name = "risk.category_registered"
     extensions = _risk_extensions(ctx["config"])
     allowed = set(CORE_RISK_CATEGORIES) | set(extensions)
-    unknown = [
-        f"{risk.get('id', '?')}.category={risk.get('category')}"
-        for risk in data.get("risks", [])
-        if risk.get("category") not in allowed
-    ]
+    unknown = []
+    missing = []
+    for risk in data.get("risks", []):
+        if "category" not in risk:
+            missing.append(risk.get("id", "?"))
+        elif risk["category"] not in allowed:
+            unknown.append(f"{risk.get('id', '?')}.category={risk['category']}")
+    findings = []
     if unknown:
-        return [
-            _unknown(
+        findings.append(
+            _bad(
                 name,
-                f"未登记的风险类别（核心六类 ∪ CFG-18 扩展），无法判定：{unknown}",
+                f"风险类别越出登记集合（核心六类 ∪ CFG-18 扩展），判违规：{unknown}",
                 "risks",
             )
-        ]
+        )
+    if missing:
+        findings.append(
+            _unknown(
+                name,
+                f"缺 category 字段，无从判定：{missing}",
+                "risks",
+            )
+        )
+    if findings:
+        return findings
     return [
         _ok(
             name,

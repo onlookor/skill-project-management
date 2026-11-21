@@ -219,14 +219,15 @@ TYPE_CHECKS = {
 }
 
 
-def _value_errors(value: object, schema: dict, path: str) -> list[tuple[str, str]]:
-    """按 schema 的 type/enum/required/范围校验单个值，返回 (类别, 说明) 清单。
+def _value_errors(value: object, schema: dict, path: str) -> list[tuple[str, str, str, str]]:
+    """按 schema 的 type/enum/required/范围校验单个值，返回 (类别, 约束关键字, 路径, 说明) 清单。
 
     类别只有两种：`missing` 是判定性必填子字段缺失（对应 cannot_evaluate，
     退出码 3，不得回落为通过）；`invalid` 是类型错误、未注册字段或取值越界
     （对应 config_invalid，退出码 2）。只覆盖 config 用到的关键字。
+    约束关键字（kind）与路径供调用方按 (code, path, kind) 去重（D-6），不入消息文本。
     """
-    errors: list[tuple[str, str]] = []
+    errors: list[tuple[str, str, str, str]] = []
     if not isinstance(schema, dict):
         return errors
     expected = schema.get("type")
@@ -236,44 +237,44 @@ def _value_errors(value: object, schema: dict, path: str) -> list[tuple[str, str
             expected in ("integer", "number") and isinstance(value, bool)
         )
         if bad:
-            errors.append(("invalid", f"{path} 应为 {expected}，实得 {type(value).__name__}"))
+            errors.append(("invalid", "type", path, f"{path} 应为 {expected}，实得 {type(value).__name__}"))
             return errors
     if "enum" in schema:
         try:
             if value not in schema["enum"]:
-                errors.append(("invalid", f"{path} 不在允许取值 {schema['enum']} 内"))
+                errors.append(("invalid", "enum", path, f"{path} 不在允许取值 {schema['enum']} 内"))
         except TypeError:
-            errors.append(("invalid", f"{path} 的类型不可与枚举比较"))
+            errors.append(("invalid", "enum", path, f"{path} 的类型不可与枚举比较"))
     if "const" in schema and value != schema["const"]:
-        errors.append(("invalid", f"{path} 必须为 {schema['const']!r}"))
+        errors.append(("invalid", "const", path, f"{path} 必须为 {schema['const']!r}"))
     if expected == "object" and isinstance(value, dict):
         for name in schema.get("required", []):
             if name not in value:
-                errors.append(("missing", f"{path}.{name} 缺失"))
+                errors.append(("missing", "required", f"{path}.{name}", f"{path}.{name} 缺失"))
         children = schema.get("properties", {})
         for name, child_value in value.items():
             if name in children:
                 errors.extend(_value_errors(child_value, children[name], f"{path}.{name}"))
             elif schema.get("additionalProperties") is False:
-                errors.append(("invalid", f"{path}.{name} 是未注册字段"))
+                errors.append(("invalid", "additionalProperties", f"{path}.{name}", f"{path}.{name} 是未注册字段"))
     if expected == "array" and isinstance(value, list):
         if "minItems" in schema and len(value) < schema["minItems"]:
-            errors.append(("invalid", f"{path} 至少 {schema['minItems']} 项，实得 {len(value)}"))
+            errors.append(("invalid", "minItems", path, f"{path} 至少 {schema['minItems']} 项，实得 {len(value)}"))
         if "maxItems" in schema and len(value) > schema["maxItems"]:
-            errors.append(("invalid", f"{path} 至多 {schema['maxItems']} 项，实得 {len(value)}"))
+            errors.append(("invalid", "maxItems", path, f"{path} 至多 {schema['maxItems']} 项，实得 {len(value)}"))
         if isinstance(schema.get("items"), dict):
             for index, item in enumerate(value):
                 errors.extend(_value_errors(item, schema["items"], f"{path}[{index}]"))
     if isinstance(value, str):
         if "maxLength" in schema and len(value) > schema["maxLength"]:
-            errors.append(("invalid", f"{path} 长度超过 {schema['maxLength']}"))
+            errors.append(("invalid", "maxLength", path, f"{path} 长度超过 {schema['maxLength']}"))
         if "pattern" in schema and re.fullmatch(schema["pattern"], value) is None:
-            errors.append(("invalid", f"{path} 不匹配 {schema['pattern']}"))
+            errors.append(("invalid", "pattern", path, f"{path} 不匹配 {schema['pattern']}"))
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         if "minimum" in schema and value < schema["minimum"]:
-            errors.append(("invalid", f"{path} 小于下限 {schema['minimum']}"))
+            errors.append(("invalid", "minimum", path, f"{path} 小于下限 {schema['minimum']}"))
         if "maximum" in schema and value > schema["maximum"]:
-            errors.append(("invalid", f"{path} 大于上限 {schema['maximum']}"))
+            errors.append(("invalid", "maximum", path, f"{path} 大于上限 {schema['maximum']}"))
     return errors
 
 
@@ -427,6 +428,31 @@ def lock_policy_errors(schema: dict) -> list[str]:
 PRECEDENCE = ("config_invalid", "config_incomplete", "config_drift", "cannot_evaluate")
 
 
+def value_findings(config: dict, schema: dict) -> list[dict]:
+    """逐项值校验，返回带 path/kind 的 finding，供解释器按 (code, path, kind) 去重（D-6）。
+
+    出具报告时只取 code/detail/exit_code；path/kind 是去重元数据，不新增对外字段。
+    """
+    results: list[dict] = []
+    children = schema.get("properties", {}).get("config", {}).get("properties", {})
+    for key in sorted(config):
+        subschema = children.get(key)
+        if not isinstance(subschema, dict):
+            continue
+        for cls, kind, path, message in _value_errors(config[key], subschema, f"config.{key}"):
+            code = "cannot_evaluate" if cls == "missing" else "config_invalid"
+            results.append(
+                {
+                    "code": code,
+                    "detail": message,
+                    "exit_code": EXIT_BY_CLASS[code],
+                    "path": path,
+                    "kind": kind,
+                }
+            )
+    return results
+
+
 def config_findings(
     config: dict, lock: dict | None = None, schema: dict | None = None
 ) -> list[dict]:
@@ -450,14 +476,8 @@ def config_findings(
     # 类型错误与取值越界：按 schema 逐项校验已出现的键。
     # 判定性项的子字段缺失记 cannot_evaluate（缺项不取默认），其余记 config_invalid。
     if isinstance(schema, dict):
-        children = schema.get("properties", {}).get("config", {}).get("properties", {})
-        for key in sorted(config):
-            subschema = children.get(key)
-            if not isinstance(subschema, dict):
-                continue
-            for kind, message in _value_errors(config[key], subschema, f"config.{key}"):
-                code = "cannot_evaluate" if kind == "missing" else "config_invalid"
-                findings.append({"code": code, "detail": message})
+        for item in value_findings(config, schema):
+            findings.append({"code": item["code"], "detail": item["detail"]})
 
     missing = [key for key in JUDGMENTAL_REQUIRED if key not in config]
     if missing:

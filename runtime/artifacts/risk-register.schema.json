@@ -154,7 +154,7 @@
                 "type": "string",
                 "pattern": "^[a-z][a-z0-9_]{0,19}$",
                 "maxLength": 20,
-                "description": "核心六类见 x-core-categories；项目扩展只走 CFG-18，且每条必须带归并理由。不在核心 ∪ 扩展内由 risk.category_registered 判 cannot_evaluate（undefined_enum_value 语义，G-025/R3 裁定）。"
+                "description": "核心六类见 x-core-categories；项目扩展只走 CFG-18，且每条必须带归并理由。不在核心 ∪ 扩展内由 risk.category_registered 判违规（越界是已判出的事实，退出码 1）；缺 category 字段判 cannot_evaluate（3）。三档通则见 PREDICATION_RULINGS §11（2026-11-21 裁定，G-025/R3）。"
               },
               "probability": {
                 "type": "integer",

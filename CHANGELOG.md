@@ -2217,3 +2217,30 @@
 - **未做**：不落 basis、不更新两 pins、不动台账、不动 `validation/d6/**`、不改版本号与里程碑出口判据、不 push、不 amend；币种越界判 1（D-1 残余）、D-5、D-6 只登记不裁定；不为变绿改判据。
 - **关联**：T-185、T-184、T-190；RULINGS §1 项目参数登记表＋§10 批次 0132 处置结果与新登记（D-5/D-6）；交回复核腿清单见本批交付报告
 - **状态**：生效（5 驳回项修复完毕；待复核腿以本提交为基线复核 5＋4 对象）
+
+---
+
+### 批次 0133 — 2026-11-21（第九批执行单：判定语义统一——越界=1 / 缺失=3 / 内部=4）
+
+- **涉及文件**（12 项＋派生索引）：`scripts/pm_caps.py`、`scripts/pm_config.py`、`scripts/pm_check.py`、`scripts/pm_schema.py`、`scripts/config_codes.py`、`scripts/test_pm_runtime.py`、`runtime/artifacts/risk-register.schema.json`、`spec/PREDICATION_RULINGS.md`、`spec/PREDICATION_DESIGN.md`、`spec/PREDICATION_PLAN.md`、`TODO.md`、`CHANGELOG.md`；`GLOSSARY.md` 术语使用位置生成块（`--write` 重生成，词条正文未动）
+- **变更摘要**：
+  - **通则先行**：`PREDICATION_RULINGS.md` 新增 §11「判定语义通则（三档）」——值越界=1（已判出的事实）/ 字段缺失、无从判断=3（未形成判断）/ 程序自身不可用=4（与输入无关），附 5 条边界说明（2 不在三档之列、越界以在场为前提、显式 absent 规则按其标注、4 必须与输入无关、原型映射属 P0 基线不在通则范围），并写死「**本通则优先于具体条目的历史表述；与具体条目冲突时改条目，不改通则**」。R1/R3「未知 → `undefined_enum_value`（对应 3）」旧表述在 RULINGS §1/§2/§4、DESIGN §7、PLAN §3.1 P1-3 按通则更正，均留日期与理由（**越界是已判出的事实，不是判不出来**），原表述保留在更正说明与 §10 D-1 登记中，不静默改写历史。另更正 D-1 原登记的引用错误（「DESIGN §7 G-023 行同」不准确，该表述实在 PLAN §3.1 P1-3）。
+  - **D-1（越界=1）**：`pm_caps._check_risk_category` 在场但不在「核心六类 ∪ CFG-18 扩展」→ `violation`（1）；`category` 缺失 → `cannot_evaluate`（3）；CFG-18 已映射 → pass。`risk-register.schema.json` category description 改回「判违规」，与实现一致。币种核对：越界=1、缺失=3，与通则一致，未改实现。
+  - **D-5（配置不可用=3；4 只留程序内部）**：`pm_config.evaluate` 把配置/锁输入问题全部转 finding——配置不可读→3、配置不可解析→2、锁不可读→3 后无锁继续、锁不可解析→2；`load_json` 增收 `UnicodeDecodeError`。`ConfigUnavailable` 此后只由 `load_schema`（程序自带运行 schema）抛出，`pm_config.main` 与 `pm_check.main` 对其均返回 4（`pm_check` 原兜底 3 改 4，同错同码）；`validate_artifact` 的 unavailable 短路改取 `config_state.exit_code`（不再硬编码 3）。
+  - **D-6（一错一条 finding）**：`pm_schema._validate` 每条错误携带 `kind`（JSON Schema 约束关键字名）；`config_codes._value_errors` 改四元组 `(cls, kind, path, message)` 并新增 `value_findings()`，`config_findings` 值循环复用（顺带修复 schema=None 越界）。去重键 `(code, 归一化 path, kind)`：`$.config.X` 归一化为 `config.X`、数组下标两路同形 `[i]`；同一缺陷双路→1 条（先出现者保留），不同缺陷（path 或 kind 不同）各 1 条。**键含 kind 的理由**：同一路径可同时违反多个不同约束（各算一错），kind 机器稳定、与文案无关；消息文本前缀会随文案变动失效，不入键。无 kind 的单源 finding 保留 `(code, detail)` 旧键。required 缺失统一委托值循环按「缺失=3」出具（结构路对 `$.config` 下 required 不再另报 2），与 §11 一致。
+  - **GLOSSARY 钉扎口径（只登记不实现）**：`GLOSSARY.md#T-F-015` 红因是区段**边界**吞掉第八批新增词条（T-F-015 正文逐字未动），「新增一条」永远表现为「改了一条」。登记 **T-191**：术语表按条钉；代价＝改 `check_spec_pins.py` 登记结构（一区段→多条）、`spec-pins.json` 形状与 `--write` 语义，需单独一批＋复核。本批不改实现。
+- **4 调用点逐个清单（每个都「与输入无关」）**：
+  1. `pm_config.main` except `ConfigUnavailable` → 4：配置/锁输入问题已在 `evaluate` 分流（3/2），能上抛的只有程序自带运行 schema 缺失/不可读/不可解析。
+  2. `pm_check.main` except `pm_config.ConfigUnavailable` → 4（**本批由 3 改 4**）：同上，仅程序 schema。
+  3. `pm_check.main` except `RuntimeBroken` → 4：抛出点全部是程序自带件——工件契约目录缺失/不可读/缺陷/`x-core-categories` 漂移/`x-checks` 未注册/无契约、工序引用未注册契约、术语表缺失、检查未注册、模板不可读、运行契约目录缺失；步骤执行内的 `except RuntimeBroken` 仅 re-raise 至 main，不是独立出口。
+  4. `pm_check.main` except `SchemaError` → 4：`pm_schema` 内核非法，程序自带件。
+  - **边界说明（登记备查，本批不改）**：`config_codes --self-check` 无 4——`EXIT_BY_CLASS` 仅 0/1/2/3，schema 加载失败→2、策略漂移→1；自检是程序体检而非判定入口，与三档通则的适用面（判定退出码）不同。
+- **测试**：`test_pm_runtime` 95→112（净增 17：D-1 新增 5 条〔类别三档 3＋币种同档核对 2〕，其中类别越界一条由旧 R3 负例改判、旧标签移除，净增 4；D-5 同错同码 7 条〔双路缺失 3/双路不可解析 2/锁不可解析 2/双路程序 schema 漂移 4〕；D-6 去重 6 条〔enum 1 条＋码 2、minItems 1 条、叠加 1/1/2〕）。
+- **回归（提交前实测）**：`test_pm_runtime` 112/112；A.1 原型 69/69＋`--aggregation-order`/`--missing-key-sweep`/`--null-sweep --quick`/`--nested-missing-sweep`/`--enum-sweep` 全 rc=0；demo 6 工件 `--artifact`（audit/budget/evm/risk/schedule/status）与 5 工序（audit_review/cost_baseline/risk_review/schedule_baseline/status_review）全 rc=0；`config_codes --self-check`、`pm_config --self-check`、`config_codes --check` demo 配置＋锁、`pm_config --check` demo 配置＋锁全 rc=0；五治理检查器（`check_three_table`/`check_coverage_gate`/`check_state`/`check_glossary_usage`/`check_no_raw_material`）在 `check_glossary_usage --write` 后全绿。D-5 CLI 直测：同一缺失配置 `pm_config --check` 与 `pm_check --config … --artifact …` 均 rc=3 且出具 `cannot_evaluate` finding。
+- **两 pins（逐对象分列：本批引入 vs 既有）**：对照基线＝C（`32ee8ea`）带 git 历史的克隆实测（spec 9 项/4 对象、checker 11 项/6 对象；0132 登记的 13/11 为**提交前**测量，C 提交后四条「缺少同一提交记录」随内容入库消失，spec 基线态即 9 项）。
+  - **spec：9 项/4 对象，输出与基线逐字一致，本批零新增**——`CHECKER_INPUT_SCHEMA.md` 3、`runtime-config.schema.json` 2、`runtime-config-lock.schema.json` 2、`GLOSSARY.md#T-F-015` 2，四对象本批均未改、指纹未变，全为既有（含 T-190 相关与 basis 失效）。
+  - **checker：11 项/6 对象 → 13 项/7 对象**。新增 2 项全在 `config_codes.py`（哈希 `285203f6`→`91e23560`，穿过 0131 认可 basis `c03a435`/登记指纹 `5eadc52c`）——**如实报 basis 失效，属本批改动穿过既有认可，不是新错误类型**。既有 11 项/6 对象中 5 个对象本批再改、哈希续漂而错误种类不变：`pm_caps`（`f899bc92`→`37d583c7`，无复核声明）、`pm_config`（`497a5472`→`a78cdda5`，无复核声明）、`pm_check`（`7003f368`→`1eef80e4`，0131 basis 失效〔0132 已穿过〕）、`pm_schema`（`6316d5c3`→`34d700be`，无复核声明）、`test_pm_runtime`（`31fdf414`→`2fd32c7c`，basis `ca31aea` 失效〔0132 已红〕）；`no-review-declarations.json` 1 项（T-190 结构性）逐字不变。
+- **提交**：本批（父提交 `32ee8ea`，即基线 C；分离头指针 worktree `.pm-worktrees/p1-1`；`--no-verify` 绕过见下）。不 push、不动 `validation/d6/**`、不改版本号与出口判据、不跑全量 `--write`、不落新 basis。
+- **遗留**：T-185 保持 open（P1 关闭待复核与上层裁定）；T-191 已登记未实现；复核腿以本提交为基线，重点＝三档边界用例、去重键选取理由、GLOSSARY 登记项（见交付清单）。
+- **钩子绕过**：`git commit --no-verify`，trailer `Hook-Bypass: pin-review-debt` / `Hook-Bypass-Reason: 判定语义统一穿过 config_codes 既有认可 basis 与五个既有红对象，复核债未清` / `Hook-Bypass-Items: T-185`。spec 9 项全既有；checker 新增 2 项为 config_codes basis 失效（本批改动所致，如实登记），其余 11 项既有。
+- **状态**：生效（判定语义三档统一收口；P1 关闭仍待复核与上层裁定）

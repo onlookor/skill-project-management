@@ -117,6 +117,8 @@ def load_json(path: Path) -> dict:
         raise ConfigUnavailable(f"{path}：不可读取：{exc}") from exc
     except json.JSONDecodeError as exc:
         raise ConfigUnavailable(f"{path}：不可解析：{exc}") from exc
+    except UnicodeDecodeError as exc:
+        raise ConfigUnavailable(f"{path}：不可解析：{exc}") from exc
 
 
 def load_schema(path: Path) -> dict:
@@ -342,14 +344,18 @@ def evaluate(
     lock_path: Path | None = None,
     schema_path: Path = SCHEMA_PATH,
 ) -> ConfigState:
-    """加载并求值配置；结构性失败也返回状态，由调用方按退出码分流。"""
+    """加载并求值配置；结构性失败也返回状态，由调用方按退出码分流。
+
+    三档通则（PREDICATION_RULINGS §11）：配置路径不可读＝缺失（3）；
+    配置/锁自身不可解析＝配置越出合法 JSON 形状（config_invalid 2）；
+    只有程序自带的 schema 不可用才上抛 ConfigUnavailable（4，与输入无关）。
+    """
     schema = load_schema(schema_path)
     try:
         raw = load_json(config_path)
     except ConfigUnavailable as exc:
-        # 配置路径不可读（OSError）：本轮没有可求值的输入，判 cannot_evaluate（3），
-        # 不抛栈与违规混淆（第八批复核 §2.4）。其余原因（不可解析等）仍上抛。
         if isinstance(exc.__cause__, OSError):
+            # 配置路径不可读：本轮没有可求值的输入，判 cannot_evaluate（3）。
             return ConfigState(
                 path=str(config_path),
                 raw={},
@@ -361,41 +367,64 @@ def evaluate(
                 ],
                 unavailable=True,
             )
-        raise
-    lock = load_json(lock_path) if lock_path is not None else None
-    findings: list[dict] = []
+        # 配置自身不可解析：配置是输入而非被判定对象，越出合法 JSON 形状
+        # 归 config_invalid（2），不再上抛成程序不可用（4）（D-5）。
+        return ConfigState(
+            path=str(config_path),
+            raw={},
+            config={},
+            schema=schema,
+            snapshot=config_codes.build_snapshot({}, ()),
+            findings=[_finding("config_invalid", f"配置不可解析：{exc}")],
+            unavailable=True,
+        )
+    # 去重键＝(类别, 归一化路径, 约束关键字)（D-6）：kind 取 JSON Schema
+    # 约束关键字名，机器稳定、与文案无关；同路径不同约束各算一错。
+    # 无 kind 的单源 finding（跨项关系/锁/缺失汇总）保留 (类别, 说明) 旧键。
+    entries: list[tuple[tuple, dict]] = []
+
+    def add(code: str, detail: str, path: str = "", kind: str = "") -> None:
+        key = (code, path, kind) if kind else (code, detail)
+        entries.append((key, _finding(code, detail)))
+
+    lock = None
+    if lock_path is not None:
+        try:
+            lock = load_json(lock_path)
+        except ConfigUnavailable as exc:
+            if isinstance(exc.__cause__, OSError):
+                # 锁不可读：摘要比对缺依据，判 3 后按无锁继续（D-5）。
+                add("cannot_evaluate", f"锁路径不可读取，摘要比对无法进行：{exc}")
+            else:
+                add("config_invalid", f"锁不可解析：{exc}")
 
     for error in validate(raw, schema):
         path = str(error.get("path", ""))
-        # 判定性项缺失按 9.1 归 cannot_evaluate（3），不按“缺槽=输入非法”（2）处理。
-        if error.get("message") == "必填字段缺失" and path.startswith("$.config."):
-            if path.rsplit(".", 1)[-1] in config_codes.JUDGMENTAL_REQUIRED:
-                continue
-        findings.append(_finding("config_invalid", f"{path}：{error['message']}"))
+        kind = str(error.get("kind", ""))
+        # 必填缺失统一交给值循环按“缺失=3”分类（判定性顶层缺失由
+        # config_findings 汇总），结构路不再对 $.config 下的缺失另报 2。
+        if kind == "required" and path.startswith("$.config"):
+            continue
+        norm = path[2:] if path.startswith("$.") else path
+        add("config_invalid", f"{path}：{error['message']}", norm, kind)
 
     config, defaulted = effective_config(raw, schema)
-    findings.extend(
-        item
-        for item in config_codes.config_findings(config, lock, schema)
-        if item.get("code")
-    )
-    findings.extend(_lock_item_findings(lock, config))
-    findings.extend(_interpreter_findings(config))
-    # 同一缺陷可能被结构分类与项间关系各报一次，按 (类别, 说明) 去重。
+    for item in config_codes.value_findings(config, schema):
+        add(item["code"], item["detail"], item["path"], item["kind"])
+    for item in config_codes.config_findings(config, lock, None):
+        if item.get("code"):
+            add(item["code"], str(item.get("detail", "")))
+    for item in _lock_item_findings(lock, config):
+        add(item["code"], str(item.get("detail", "")))
+    for item in _interpreter_findings(config):
+        add(item["code"], str(item.get("detail", "")))
+
     unique: list[dict] = []
-    seen: set[tuple[str, str]] = set()
-    for item in findings:
-        detail = str(item.get("detail", ""))
-        # schema 内核与结构分类对同一类型错误措辞略异
-        # （“$.config.X：应为…” vs “config.X 应为…”），归一化后再去重
-        # （第八批复核 §3.2：CFG-17='abc' 曾被两条路径各报一条）。
-        if detail.startswith("$."):
-            detail = detail[2:].replace("：", " ", 1)
-        key = (item.get("code"), detail)
+    seen: set[tuple] = set()
+    for key, item in entries:
         if key in seen:
             continue
         seen.add(key)
-        item["exit_code"] = config_codes.EXIT_BY_CLASS[item["code"]]
         unique.append(item)
 
     snapshot = config_codes.build_snapshot(config, defaulted)
@@ -564,6 +593,8 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(sample_points(args.start, args.end, state.config), ensure_ascii=False, indent=2))
             return EXIT_OK
     except ConfigUnavailable as exc:
+        # 配置不可用已在 evaluate 内分流（不可读 3 / 不可解析 2）；
+        # 能走到这里的只有程序自身 schema 不可用，与输入无关，归 4（D-5）。
         print(f"[错误] 配置解释器不可用：{exc}")
         return 4
     except (RuntimeError, ValueError) as exc:
