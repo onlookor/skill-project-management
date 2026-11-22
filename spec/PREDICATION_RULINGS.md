@@ -32,7 +32,7 @@
 | R4 / G-029 | 契约必填 | `wbs_node_ids` / `lag` 字段与类型 | `CFG-19 artifact_strictness` ∈ `strict`/`lenient`，默认 `strict` | strict → 入口拒绝；lenient → `cannot_evaluate` | 已裁：默认 strict |
 | R5 / D6 | 回归窗口 | — | — | — | **排期事项，非运行时项** |
 
-> 配置编号 `CFG-16`–`CFG-19` 为暂定：现行 `runtime-config.schema.json` 只允许 `CFG-01`–`CFG-15`，P1 扩位时定稿。四项都不进 schema 的 `default`，只以推荐配置值随技能发布。
+> 配置编号 `CFG-16`–`CFG-19` 在裁定当时为暂定，现已定稿：现行 `runtime-config.schema.json` 允许 `CFG-01`–`CFG-19`（批次 0137 更正陈旧句；允许区间以 `scripts/config_codes.py` 的 `CFG_IDS` 为准）。四项都不进 schema 的 `default`，只以推荐配置值随技能发布。
 
 **R1/R3 更正说明（2026-11-21，第九批）**：上表运行时列原表述为「不在集合 → `undefined_enum_value`」（R1）与「不在核心 ∪ 扩展 → `undefined_enum_value`」（R3）——检查器语汇，对应不可判定（3）；第八批（0132）曾据此把未知类别实现改判 3。2026-11-21 上层裁定更正：**越界是已判出的事实，不是判不出来**——取值在场、允许集合已知，比较结论是「违反项目声明的约定」，应判违规（1）；只有字段缺失才判 `cannot_evaluate`（3）。三档通则见 §11。原表述保留在本说明与 §10 D-1 登记中，表体按通则更正（改条目，不改通则），不静默改写历史。
 

@@ -36,7 +36,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import config_codes
-from pm_schema import validate
+from pm_schema import SchemaError, validate
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = ROOT / "contracts/schema/runtime-config.schema.json"
@@ -619,6 +619,11 @@ def main(argv: list[str] | None = None) -> int:
         # 配置不可用已在 evaluate 内分流（不可读 3 / 不可解析 2）；
         # 能走到这里的只有程序自身 schema 不可用，与输入无关，归 4（D-5）。
         print(f"[错误] 配置解释器不可用：{exc}")
+        return 4
+    except SchemaError as exc:
+        # 程序自带 schema 结构损坏（内核自检失败）：与输入无关，归 4，
+        # 与 pm_check 的同类出口一致（批次 0137）。此前落入通用异常混码 1。
+        print(f"[错误] 配置解释器不可用：schema 内核：{exc}")
         return 4
     except (RuntimeError, ValueError) as exc:
         print(f"[不可判定] {exc}")

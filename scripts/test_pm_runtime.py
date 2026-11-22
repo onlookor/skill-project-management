@@ -524,6 +524,38 @@ def main() -> int:
                 keyword_errors.append(False)
         check("未实现关键字在任意分支均拒绝", keyword_errors, [True, True])
 
+        # 批次 0137：$ref 与同级关键字合取生效（JSON Schema 2020-12）。
+        # 旧实现 $ref 分支直接 return，同级 maxLength/enum/required 被静默丢弃。
+        ref_schema = {
+            "$defs": {
+                "s": {"type": "string"},
+                "o": {"type": "object", "properties": {"x": {"type": "integer"}}},
+            },
+            "type": "object",
+            "properties": {
+                "a": {"$ref": "#/$defs/s", "maxLength": 1},
+                "b": {"$ref": "#/$defs/s", "enum": ["ok"]},
+                "c": {"$ref": "#/$defs/o", "required": ["x"]},
+                "d": {"$ref": "#/$defs/s", "maxLength": 8},
+            },
+        }
+        check(
+            "$ref 同级 maxLength 违反 → 报错",
+            [e["kind"] for e in pm_schema.validate({"a": "xxxx"}, ref_schema)],
+            ["maxLength"],
+        )
+        check(
+            "$ref 同级 enum 违反 → 报错",
+            [e["kind"] for e in pm_schema.validate({"b": "no"}, ref_schema)],
+            ["enum"],
+        )
+        check(
+            "$ref 同级 required 违反 → 报错",
+            [e["kind"] for e in pm_schema.validate({"c": {}}, ref_schema)],
+            ["required"],
+        )
+        check("$ref 与同级都通过 → 不报", pm_schema.validate({"d": "ok"}, ref_schema), [])
+
         # 依据：条款：D6-9.4-DIGEST、D6-9.4-ITEM（逐项摘要用于可比性）与
         # 批次 0097 外复核一：整体摘要之外，逐项摘要的单条/缺项/加塞/换序都必须拦。
         base_items = read(INPUTS / "schedule.json")["config_ref"]["item_digests"]
@@ -1085,6 +1117,24 @@ def main() -> int:
             )
         finally:
             pm_config.load_schema = orig_load_schema
+
+        # 批次 0137：内核 SchemaError（程序自带 schema 结构坏）→ 4，
+        # 不得落入通用异常混码 1。坏 schema 放临时目录，经 load_schema 注入。
+        bad_schema = temp / "bad-schema.json"
+        write(
+            bad_schema,
+            {"type": "object", "properties": {"config": {"type": "object", "format": "email"}}},
+        )
+        orig_load_schema_bad = pm_config.load_schema
+        pm_config.load_schema = lambda path: read(bad_schema)
+        try:
+            try:
+                rc_schema_error = pm_config.main(["--check", str(CONFIG)])
+            except pm_schema.SchemaError:
+                rc_schema_error = "SchemaError 未捕获"
+            check("pm_config 坏 schema（SchemaError）→ 4", rc_schema_error, 4)
+        finally:
+            pm_config.load_schema = orig_load_schema_bad
 
         # ── 第九批 D-6：一个错误一条 finding（键=(code, path, kind)）──
         print("[第九批：D-6 一错一条 finding]")

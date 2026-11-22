@@ -10,6 +10,7 @@
 `const`、`minimum`、`maximum`、`exclusiveMinimum`、`exclusiveMaximum`、
 `minLength`、`maxLength`、`pattern`、`minProperties`、`maxProperties`、
 `allOf`、`anyOf`、`oneOf`、`if`/`then`/`else`、本地 `$ref`（`#/$defs/...`）。
+`$ref` 与同级关键字按 JSON Schema 2020-12 合取生效（批次 0137），不是替换。
 
 `default`、`$comment`、`description`、`title`、`examples`、`x-checks`、
 `x-provenance` 不参与实例校验：它们是给装配层与解释器读的元数据。
@@ -208,10 +209,14 @@ def _validate(
         raise SchemaError(f"{path} 的 schema 不是对象")
     _check_keywords(schema)
 
-    if "$ref" in schema:
-        return _validate(value, _resolve_ref(root, schema["$ref"]), root, path, depth + 1)
-
     errors: list[dict] = []
+
+    if "$ref" in schema:
+        # JSON Schema 2020-12：$ref 与同级关键字合取生效，不是替换（批次 0137）。
+        # 旧实现此处直接 return，同级 maxLength/enum/required 等约束被静默丢弃。
+        errors.extend(
+            _validate(value, _resolve_ref(root, schema["$ref"]), root, path, depth + 1)
+        )
 
     expected = schema.get("type")
     if expected is not None:

@@ -283,5 +283,9 @@
 
 判定性项（CFG-01～CFG-09、CFG-13～CFG-19）无默认值；缺失时的降级按各条自己的 `absent` 标注分述：CFG-01～CFG-09、CFG-13～CFG-17 均标注 `absent=cannot_evaluate`，缺失即 `cannot_evaluate`（退出码 3）；CFG-18 标注 `absent=empty_table`（缺失等价空表，无项目扩展）、CFG-19 标注 `absent=conservative_no_relaxation`（缺失等价 strict，不额外放宽）——这两项不因缺失报 3，缺省语义也不等于通过（见下）。只有非判定性项（CFG-10、CFG-11）允许默认值，取默认时把项编号登记进 `defaulted`。CFG-12 缺失等价于“不额外放宽”，任务卡声明的 mandatory gate 仍全量启用，因此也不构成通过。CFG-14（风险刻度）与 CFG-15（成本科目表）由责任方于批次 0084 裁定补号：前者在执行风险方法时必填，后者在按 `cost_account` 分档或汇总时必填。CFG-16（允许币种集合）由 G-023 裁定于批次 0121 补号：金额类工件核对币种时必填，且 CFG-09 必须是集合成员。CFG-17（工期与期限上限）由 G-024 裁定于批次 0122 补号：核对 `duration_days`/`due_day` 时必填，默认推荐 36500，超限判违规。CFG-18（风险类别扩展）由 G-025 裁定于批次 0123 补号：缺失等价于空表（不扩展），每条扩展必须有归并理由与核心映射，缺理由、撞核心或重复均判配置无效。CFG-19（工件契约严格度）由 G-029 裁定于批次 0124 补号：缺失等价于 `strict`；strict 下缺 `wbs_node_ids`/`lag` 入口拒绝（2），lenient 下判 `cannot_evaluate`（3）。
 
-货币工件字段 `currency`（预算／挣值／状态三类金额工件）按 R1 裁定承接（`PREDICATION_RULINGS.md` §2 迁移影响段，`:54`）：该字段**进工件契约、不进 `required`**——缺失不是入口错（不报 2），由运行时对应 `*.currency_match` 检查判 `cannot_evaluate`（退出码 3）；跨工件币种一致性同样由运行时检查承接，schema 不表达跨字段相等性。
+货币工件字段 `currency` 按 R1 裁定承接进三类金额工件的契约（`PREDICATION_RULINGS.md` §2 迁移影响段，`:54`），但 **`required` 口径按工件类型分述**（批次 0137 更正：旧文本把三类一律写成「不进 `required`、缺失不报 2」，与预算契约不符）：
+
+- **预算（`cost-budget.schema.json`）**：`currency` 在 `data.required` 内。缺失是工件形状违约，入口 `schema.shape` 即报 2。原因：预算的币种是汇总口径的前提（R1 禁止跨币种汇总），缺币种时连「该不该汇总」都无法确定，必须在形状层挡住，不能留到运行时。
+- **挣值／状态（`evm-record.schema.json`／`status-snapshot.schema.json`）**：`currency` 进契约但**不在 `required`**。缺失不是入口错（不报 2），由运行时对应 `*.currency_match` 检查按缺判定依据判 `cannot_evaluate`（退出码 3），不回落为通过。
+- 跨工件币种一致性同样由运行时检查承接，schema 不表达跨字段相等性。
 
