@@ -19,6 +19,9 @@ CP15 对非白名单对象用“初始登记：任意未复核改动” → 阻�
 CP16 对**白名单内**对象（check_state.py）用同一前缀 --write → 拒绝（退出 2，只有冻结基文或结构化待复核可放行）；
 CP17 用冻结历史基文“初始登记”覆盖白名单对象的新改动 → 拒绝（旧状态不是新授权）；
 CP21 对象在复核基线之后被改过（基线内容 ≠ 当前内容）→ 拒绝（basis 失效，须重新取证）。
+CP22 哈希未变、旧 basis 为无复核声明、提供合格复核记录 → basis 升级，指纹不变；
+CP23 旧 basis 已合格时，提供另一份合格记录也不无谓改写；
+CP24 仅给无复核字面量时不误升级（声明不是升级候选）。
 
 用法：python3 scripts/test_checker_pins.py [--root DIR]
 退出码：0 = 全部符合预期；1 = 至少一例不符。
@@ -359,6 +362,68 @@ def main() -> int:
         failures += 0 if ok else 1
         rows.append(("CP21", "复核基线处的对象内容已变", "拒绝" if ok else "未拒绝",
                      str(result.returncode), evidence(result.stdout, expected)))
+
+        # CP22–CP24：哈希未变时的 basis 升级（T-216，与 check_spec_pins SP48–SP50 同构）。
+        subprocess.run(["git", "checkout", "--", "."], cwd=base, check=True, env=GIT_ENV)
+        sample.write_text("print('checker v4')\n", encoding="utf-8")
+        subprocess.run(["git", "add", "-A"], cwd=base, check=True, env=GIT_ENV)
+        subprocess.run(
+            ["git", "-c", "user.email=t@example.com", "-c", "user.name=t",
+             "commit", "-qm", "sample v4"],
+            cwd=base, check=True, env=GIT_ENV,
+        )
+        v4_sha = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=base, capture_output=True, text=True,
+            env=GIT_ENV,
+        ).stdout.strip()
+        v4_hash = hashlib.sha256(sample.read_bytes()).hexdigest()
+        v4_basis = basis_for("scripts/check_sample.py").replace(
+            f"复核基线：{baseline_sha}", f"复核基线：{v4_sha}"
+        )
+        declaration = "无复核声明（不构成认可，不放行）"
+
+        def set_sample_basis(basis_text: str) -> None:
+            data = json.loads(pins_path.read_text(encoding="utf-8"))
+            data["scripts"]["scripts/check_sample.py"] = {
+                "sha256": v4_hash, "basis": basis_text}
+            pins_path.write_text(
+                json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+        set_sample_basis(declaration)
+        result = run(root, base, "--write", "--basis", v4_basis)
+        entry = json.loads(pins_path.read_text(encoding="utf-8"))["scripts"]["scripts/check_sample.py"]
+        ok = (result.returncode == 0 and entry.get("basis") == v4_basis.strip()
+              and entry.get("sha256") == v4_hash)
+        failures += 0 if ok else 1
+        rows.append(("CP22", "哈希未变时把无复核声明升级为合格 basis", "通过" if ok else "未通过",
+                     str(result.returncode),
+                     f"basis升级={entry.get('basis') == v4_basis.strip()}；指纹不变={entry.get('sha256') == v4_hash}"))
+
+        artifact2 = outer / "review2.md"
+        artifact2.write_text("另一份独立复核产物\n", encoding="utf-8")
+        digest2 = hashlib.sha256(artifact2.read_bytes()).hexdigest()
+        other_basis = (
+            "非同源复核：基线已提交；"
+            f"复核产物：{artifact2}；sha256：{digest2}；"
+            f"复核基线：{v4_sha}；区段：scripts/check_sample.py；结论：认可"
+        )
+        result = run(root, base, "--write", "--basis", other_basis)
+        entry = json.loads(pins_path.read_text(encoding="utf-8"))["scripts"]["scripts/check_sample.py"]
+        ok = (result.returncode == 0 and entry.get("basis") == v4_basis.strip()
+              and entry.get("basis") != other_basis.strip())
+        failures += 0 if ok else 1
+        rows.append(("CP23", "旧 basis 已合格时不被无谓改写", "通过" if ok else "未通过",
+                     str(result.returncode),
+                     f"basis保持={entry.get('basis') == v4_basis.strip()}"))
+
+        set_sample_basis(declaration)
+        result = run(root, base, "--write", "--basis", declaration)
+        entry = json.loads(pins_path.read_text(encoding="utf-8"))["scripts"]["scripts/check_sample.py"]
+        ok = result.returncode == 0 and entry.get("basis") == declaration
+        failures += 0 if ok else 1
+        rows.append(("CP24", "仅给无复核字面量时不误升级", "通过" if ok else "未通过",
+                     str(result.returncode),
+                     f"仍为声明={entry.get('basis') == declaration}"))
 
     print("| 编号 | 场景 | 预期 | 实际 | 证据 |")
     print("|---|---|---|---|---|")

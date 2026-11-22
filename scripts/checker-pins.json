@@ -10,8 +10,8 @@
       "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：scripts/check_anchors.py；结论：认可"
     },
     "scripts/check_checker_pins.py": {
-      "sha256": "3211e861ead6b43035d913e149f495aa4ba4727d7f7f9372c7ae7e7f8ca95ef5",
-      "basis": "非同源复核：第二十一轮复核腿 b3（review-b21，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——PY_EXCLUDE 仅含 check_ledger_invariant.py 一个精确路径、台账确不再被 discover 发现，登记 27 与实际覆盖面一致，快照一致；复核产物：/home/wgz/projects/skills/2026-11-22/review-b21/b3-check-checker-pins.md；sha256：d198b71c32db036171e9d85929200093586334d8d1efaa3e07db9ae715d9cfd3；复核基线：39362fab391bd387abb20329ad625fa1f0eec8f5；区段：scripts/check_checker_pins.py；结论：认可"
+      "sha256": "e9e9c8daacfe2ee9885840b734844eb9c2063bb83656ab82d923151542212ee3",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/check_coverage_gate.py": {
       "sha256": "465dbfc1ef772c6ad69c9922d100dfac4219f985a63505d978057b76c815d9ac",
@@ -50,8 +50,8 @@
       "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/table-mutations.md；sha256：849101e917456b78c8acb953d933a67301f5cbd1f56ef0f6b605086c5e2ff132；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/test_check_table_mutations.py；结论：通过"
     },
     "scripts/test_checker_pins.py": {
-      "sha256": "086e70fe33838be97de3df0a51fb6da7442aeb30d85f0372613dedec5fe79b96",
-      "basis": "非同源复核：第二十六轮复核腿（review-b24，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——改动仅剥掉 GIT_* 环境变量并给 9 处 git 调用与 checker 子进程传 env=GIT_ENV，CP 用例期望值与断言零改动；常规与钩子等价环境均 21/21，跑前跑后 HEAD/status/分支未变，无测试提交；复核产物：/home/wgz/projects/skills/2026-11-22/review-b24/test-checker-pins-git-env.md；sha256：ca3359d32d1d1f6025338f7459365f2759f680c8cd170b7f67680546f2d928af；复核基线：46feaea4ccd4f28fdbc92fde1196d1b901f99df4；区段：scripts/test_checker_pins.py；结论：认可"
+      "sha256": "e4702f20d4b5847a548ee7a27f237935d71011ab33e6f165959f0bee798e8bbb",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/test_coverage_gate.py": {
       "sha256": "f3b217f338d492b5a632c9a9a098a054be2d77cfae4e6c0b847a23159f531897",

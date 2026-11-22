@@ -23,6 +23,10 @@ basis 只有两种合法形态：
      `scripts/no-review-declarations.json` 与 `TODO.md` 到期项中留痕（AGENTS.md 3.5.3）。
 不存在“待复核”之类的自我声明通行证：任何自我声明都不会让检查器返回 0。
 
+`--write` 在对象哈希未变时也允许用合格复核记录替换无复核声明或已失效的 basis：
+只换 `basis`，不改 `sha256`、不动 `invalidated` 标记（显式失效只能人工增删），
+使“声明 → 复核”在不改内容的前提下可达（T-216，与 check_spec_pins.py 的 T-213 同构）。
+
 附带漂移检测：validation/pinned/checker.py 是验收原型的只读快照，默认模式校验字节一致。
 注意：这只是**漂移检测**，不是权限分离——文件都在同一工作区，同一方可以同改；
 真正的分离需要 CI/受保护分支（见 ADR-0014）。
@@ -189,6 +193,30 @@ def writable(root: Path, text: str, key: str) -> tuple[bool, str]:
     return valid_basis(root, text, key)
 
 
+def upgrade_basis(root: Path, key: str, entry: dict, bases: list[str]) -> str | None:
+    """哈希未变时的 basis 升级：无复核声明或已失效的旧 basis 可换成合格复核记录。
+
+    只换 basis：不改 sha256、不动 invalidated 标记（显式失效只能人工增删）。
+    旧 basis 已合格或多候选均不合格时返回 None。
+    """
+    if not bases:
+        return None
+    stored = entry.get("basis")
+    if (
+        isinstance(stored, str)
+        and stored != DECLARATION
+        and valid_basis(root, stored, key)[0]
+    ):
+        return None
+    for text in bases:
+        candidate = text.strip()
+        if candidate == DECLARATION:
+            continue
+        if valid_basis(root, candidate, key)[0]:
+            return candidate
+    return None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", help="仓库根目录；默认由脚本位置推断")
@@ -232,6 +260,7 @@ def main() -> int:
                 print(f"  - {item}")
             return 2
         chosen: dict[str, str] = {}
+        upgraded: list[str] = []
         for key in changed_keys:
             match = next(
                 (text for text in args.basis if writable(root, text, key)[0]), None
@@ -251,6 +280,10 @@ def main() -> int:
             else:
                 entry.setdefault("sha256", actual)
                 entry.setdefault("basis", DECLARATION)
+                replacement = upgrade_basis(root, name, entry, args.basis)
+                if replacement is not None:
+                    entry["basis"] = replacement
+                    upgraded.append(name)
         for name in sorted(set(entries) - set(names)):
             del entries[name]
         pins["version"] = 1
@@ -266,7 +299,10 @@ def main() -> int:
         if source.exists() and snapshot != source:
             snapshot.parent.mkdir(parents=True, exist_ok=True)
             snapshot.write_bytes(source.read_bytes())
-        print(f"[完成] 已登记 {len(entries)} 个受保护对象；快照已同步。")
+        print(
+            f"[完成] 已登记 {len(entries)} 个受保护对象"
+            f"（basis 升级 {len(upgraded)} 个）；快照已同步。"
+        )
         return 0
 
     errors = list(changed)
