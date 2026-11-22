@@ -2607,3 +2607,13 @@
 - **检查器实测**：`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0。
 - **关联**：T-216（open，0153 关闭）。
 - **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
+
+---
+
+### 批次 0153 — 2026-11-22 — 关闭 T-216
+
+- **性质**：复核欠账收口，不改对象内容。
+- **关闭 T-216**：`check_checker_pins.py` 与 `test_checker_pins.py` 的合格 basis 已在批次 0152 落盘（review-b26，基线 `4cfde49`，结论认可），台账 `checker` 组已清空；本条关闭 T-216。父提交 `2546e2c` 不带 `Hook-Bypass` trailer，满足 T-207 时序约束。
+- **检查器实测**：`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0。
+- **关联**：T-216（done）。
+- **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
