@@ -2,8 +2,8 @@
   "version": 1,
   "scripts": {
     ".githooks/pre-commit": {
-      "sha256": "20a52c541ca839344586f203a8e41bd322a68c90a6bfba02160ce29215d3a5e3",
-      "basis": "非同源复核：批次 0154（基线 57b84b0）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b27/pre-commit-test-state-line.md；sha256：89635131626b0b7aa4bbb3a60a65ee1e16b2a1be4d0e839710f7ab31a7b79803；复核基线：57b84b0761f7856bf9c8033624ab43c8a646f061；区段：.githooks/pre-commit；结论：认可"
+      "sha256": "b0fb4482086cb38bf36531d72b7f23bf7fb636c0a7cbb6575c1d4e91386ac6e9",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/check_anchors.py": {
       "sha256": "6aa0caa82d38e7f0cfd43303a0f6f798c4291ecbf4ee553d617b954906f6a8a2",
@@ -38,8 +38,8 @@
       "basis": "非同源复核：第二十七轮复核腿（review-b25，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——五处改动逐条吻合（docstring 第7条、upgrade_basis、write_sections 内容未变分支、write_entries_section basis 链、完成消息），valid_basis/writable/history_errors/evaluate 均未动；spec 测试 56/56、checker 测试 21/21，复现脚本 upgraded=True 且指纹/history/anchor 不变、仅声明不误升级；复核产物：/home/wgz/projects/skills/2026-11-22/review-b25/check-spec-pins-basis-upgrade.md；sha256：b81949bcf5e44e3cdd38e764737f987d09f6ed9f94f514d9dbec7ffb580cce9b；复核基线：50a60c70dfcbc8e2071df043a6f27fc4e17cecb0；区段：scripts/check_spec_pins.py；结论：认可"
     },
     "scripts/check_state.py": {
-      "sha256": "14aa8a2a756231f2accc6717869cb75f248a4e5d356d478592a1afd15cd54b4c",
-      "basis": "非同源复核：批次 0154（基线 57b84b0）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b27/check-state-t207.md；sha256：5919de17797c5e5d80000921387df7cd39a2e52f22f87fa48c96b083ba586d4c；复核基线：57b84b0761f7856bf9c8033624ab43c8a646f061；区段：scripts/check_state.py；结论：认可"
+      "sha256": "6bfb369a3557122ef96602be530a7658e788bd9f047076ced58a4a4f7a3211c9",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/check_three_table.py": {
       "sha256": "3e3fe8a5f6751d09ee91da211d3b0b13b5b868b270ca3cea2fd77292fa9e9ca4",

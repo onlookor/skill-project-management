@@ -56,9 +56,10 @@
 ### 3.6.5 机械核查与临时性
 
 - **检查器**：`scripts/check_gap_ledger.py` 统计总数、按级计数、按到期计数，并输出核查矩阵的 `consistent` 比例；到期未裁定或结构非法时退出 1。`--staged` 额外要求规则/判定文件与台账同批暂存。检查器与其余脚本共同构成提交前检查器清单（清单与顺序以 `.githooks/pre-commit` 与 `scripts/README.md` 为准）。
-- **撤除条件**（全部满足）：连续两个发布点 `open=0` 且核查矩阵 17/17 为 `consistent`；第二个发布周期无新增缺口；裁定方完成一次全量“规则正文 ↔ 判定列”对照，确认无 `rule-stricter` 遗留。
+- **撤除条件**（全部满足；**已判定不可达，ADR-0028**）：连续两个发布点 `open=0` 且核查矩阵 17/17 为 `consistent`；第二个发布周期无新增缺口；裁定方完成一次全量“规则正文 ↔ 判定列”对照，确认无 `rule-stricter` 遗留。机制自 `033528f` 引入以来从未进入任何发布点（`git tag --contains 033528f` 为 0，三个 tag 归档中均无台账与检查器），前两项的观测窗口从未开启；第三项无任何签收记录。判定依据见 `adr/0028-gap-ledger-freeze-and-runtime-exception.md` 与只读评估报告（仓库外）`/home/wgz/projects/skills/2026-11-22/evaluations/t132-withdrawal-assessment.md`。本条保留原文供审计，不再作为可达目标。
 - **硬约束**：不晚于 M3 关闭前评估撤除（`TODO.md` T-132）。M3 关闭时仍有 `open` 缺口则机制冻结：新增缺口须经 ADR，所有 `open` 缺口必须在 M4 前裁定。
-- **撤除动作**：删除 `GAP_LEDGER.md` 与 `scripts/check_gap_ledger.py`；移除本条、7bis 的钩子项与 `check_state.py` 的调用；T-132 标 `done` 并记 `CHANGELOG.md`。
+- **撤除动作**（**不执行，ADR-0028**）：删除 `GAP_LEDGER.md` 与 `scripts/check_gap_ledger.py`；移除本条、7bis 的钩子项与 `check_state.py` 的调用；T-132 标 `done` 并记 `CHANGELOG.md`。撤除条件已判定不可达，故本段不执行；台账与检查器均保留，实际执行的是下条「冻结」。
+- **冻结（终态，ADR-0028）**：`check_gap_ledger.py` 移出 `.githooks/pre-commit` 与 `scripts/check_state.py` 的调用链，降级为可手工运行的历史核查工具；`GAP_LEDGER.md` 转只读，保留全部历史记录与核查矩阵，不再新增缺口条目，新增缺口一律走 ADR；按里程碑的「到期未裁定」判据随之停止，改由 `v0.9.0` 发布门槛清单承接。**7.7 明文例外仍为硬约束**：凡影响运行期判定结果的缺口不得降级，必须按原等级裁定。冻结后不再追求 `open=0` 与矩阵 17/17。
 - **维护期例外**：机制降为维护期后，本条所有“到期未裁定即阻断”的效力**只对档案层缺口**适用；影响运行期判定结果的缺口按 3.6.2 的明文例外，仍必须按原等级裁定，并保留阻断效力。降级与冻结的具体范围由 `TODO.md` T-153 的 ADR 界定，不得以“整体降级”概括处理。
 
 ### 3.6.6 关闭证据的同源性要求（硬要求）

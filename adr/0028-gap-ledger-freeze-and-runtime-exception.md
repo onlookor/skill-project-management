@@ -1,11 +1,11 @@
 # ADR-0028: 缺口台账机制冻结与运行期缺口例外
 
-- **状态**：proposed
+- **状态**：accepted
 - **日期**：2026-11-22
-- **决策者**：待人类责任方（用户）裁定
+- **决策者**：人类责任方（用户）
 - **serves_charter**：不修改承诺；服务于可机械检查与可审计（C6），把一条永远达不到的撤除条件换成可判定的冻结口径
 - **grounding_refs**：无（针对本仓机制自身）
-- **affected_files**：本批仅 `adr/0028-gap-ledger-freeze-and-runtime-exception.md`、`CHANGELOG.md`、`TODO.md`、`knowledge/glossary-usage.json`；采纳后待改清单见「采纳后的待改清单」一节
+- **affected_files**：登记批（0160）为 `adr/0028-gap-ledger-freeze-and-runtime-exception.md`、`CHANGELOG.md`、`TODO.md`；执行批（0161，本 ADR 采纳后）为 `scripts/check_state.py`、`.githooks/pre-commit`、`scripts/README.md`、`spec/GAP_LEDGER_MECHANISM.md`、`AGENTS.md` 3.6、`ROADMAP.md` 7.7、`GAP_LEDGER.md`、本文件、`TODO.md`、`CHANGELOG.md`、`scripts/checker-pins.json`、`scripts/no-review-declarations.json`、`knowledge/glossary-usage.json`
 
 ## 背景
 
@@ -68,7 +68,7 @@ T-153 的前置 **T-151（运行期执行器与运行期对象清单）仍为 `o
 
 **冻结缺口台账机制，并把运行期相关缺口转为 `v0.9.0` 发布门槛的显式清单；非运行期缺口转维护期待办；7.7 例外作为硬约束保留。**
 
-本决定在人类责任方将本 ADR 标为 `accepted` 之前**不生效**。
+本决定已由人类责任方于 2026-11-22 采纳（批次 0161 执行），原「标为 `accepted` 之前不生效」的约束已解除。
 
 ### 决定一：冻结意味着什么（回答问题 1）
 
@@ -157,9 +157,9 @@ T-153 的前置 **T-151（运行期执行器与运行期对象清单）仍为 `o
 - `check_gap_ledger.py` 保留为手工工具，其自测与钉扎登记是否同步调整，须在采纳后的执行单中一并决定；
 - 冻结后 `GAP_LEDGER.md` 是否仍纳入其他检查器的覆盖面，须在执行单中核对，不得默认。
 
-## 采纳后的待改清单（本批不得执行）
+## 采纳后的待改清单（批次 0161 已执行）
 
-以下文件在**本批一字不改**。ADR 未 `accepted` 前，**冻结不生效，现有检查器全部保持运行**。
+下列 7 项已在批次 0161 落地。其中第 4、5 项（`.githooks/pre-commit`、`scripts/check_state.py`）为受钉扎对象，内容变更后尚无复核，按 3.5.3 以 `--no-verify` 提交并登记 T-220；第 6 项的 `scripts/check_gap_ledger.py` **本批未改一字**，故不在钉扎变更面内，`GAP_LEDGER.md` 不属钉扎面。
 
 1. `spec/GAP_LEDGER_MECHANISM.md` §3.6.5（冻结与撤除条款改写）——不在 `spec-pins.json` 登记面，但仍须与 ADR 同批或紧随其后；
 2. `AGENTS.md` 3.6.2 / 3.6.5（7.7 例外写入；注意 `AGENTS.md#3.5` 与 `#1bis` 是钉扎区段，本 ADR 不触碰）；
@@ -179,7 +179,7 @@ T-153 的前置 **T-151（运行期执行器与运行期对象清单）仍为 `o
 
 ## 效力声明
 
-1. 本 ADR 状态为 `proposed`，**决策者是人类责任方**。执行方不得自行标 `accepted`。
-2. 本 ADR **不构成任何缺口（`G-NNN`）的关闭依据**，不改变任何缺口的状态、级别、处置出口或核查矩阵。
-3. 本批（批次 0160）**未修改**任何检查器、台账、钩子、pins 或钉扎区段；唯一实质产物是本文件。
-4. 引用的只读评估报告位于仓库外，本批未修改该报告。
+1. 本 ADR 状态为 `accepted`，由**人类责任方**于 2026-11-22 裁定采纳；执行方未自行标记。
+2. 本 ADR **不构成任何缺口（`G-NNN`）的关闭依据**，不改变任何缺口的状态、级别、处置出口或核查矩阵。批次 0161 实测：8 条 `open` 的状态、等级、关闭依据列逐条未动，仅在说明列追加冻结处置标注。
+3. 登记批（批次 0160）未修改任何检查器、台账、钩子、pins 或钉扎区段；执行批（批次 0161）按本 ADR 落地冻结，`scripts/check_gap_ledger.py` 与 `LEVEL_MAX` 未改一字，`AGENTS.md#3.5` 与 `#1bis` 两个钉扎区段未触碰。
+4. 引用的只读评估报告位于仓库外，两批均未修改该报告。

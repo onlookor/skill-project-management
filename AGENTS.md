@@ -143,14 +143,14 @@ Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 仅 pin-review-debt，
 
 #### 3.6 缺口台账与裁定（临时机制；正文已上收）
 
-**依据**：`adr/0012-gap-ledger-and-adjudication.md`。台账仍为 `GAP_LEDGER.md`，检查器仍为 `scripts/check_gap_ledger.py`，提交前检查器的接线不变（清单与顺序以 `.githooks/pre-commit` 与 `scripts/README.md` 为准）。
+**依据**：`adr/0012-gap-ledger-and-adjudication.md`；冻结依据 `adr/0028-gap-ledger-freeze-and-runtime-exception.md`。台账仍为 `GAP_LEDGER.md`（**已转只读**），检查器仍为 `scripts/check_gap_ledger.py`（**已冻结**：移出 `.githooks/pre-commit` 与 `check_state.py` 的调用链，仅作历史核查工具手工运行）。提交前检查器清单与顺序以 `.githooks/pre-commit` 与 `scripts/README.md` 为准。**7.7 明文例外仍为硬约束**：凡影响运行期判定结果的缺口不得降级，必须按原等级裁定。
 
 本节原有规则正文已按本文件开头的约定上收至执行层，**编号保持不变**，引用时以新文件为准：
 
 - `spec/GAP_LEDGER_MECHANISM.md`：原 §3.6、3.6.1–3.6.6（登记入口、分级与停留上限、例行裁定点与到期后果、处置出口、机械核查与撤除条件、关闭证据同源性）。
 - `spec/VALIDATION_CHAIN.md`：原 §3.6.7–3.6.8（A.2 改动的非同源签收、验证权绑定）。
 
-本节不再承载机制细节；撤除动作按 `spec/GAP_LEDGER_MECHANISM.md` 的 3.6.5 执行。
+本节不再承载机制细节；机制终态为**冻结**（ADR-0028），按 `spec/GAP_LEDGER_MECHANISM.md` 的 3.6.5 执行；该节的撤除条件已判定不可达、撤除动作不执行。
 
 ### 4. 目录结构（唯一权威）
 
@@ -414,7 +414,7 @@ project-management-grounding/
 1. **提取产物一律落在仓库外**。约定目录为 `/tmp/pm-extract-<source-id>-<date>/`，存放 `pdftotext` 文本层输出、`pdftoppm` 渲染图、Tesseract OCR 结果与任何逐页转储。**不得**落在仓库目录内，也不得放进 `resources/`。
 2. **`resources/` 只在本地只读使用**。不复制、不打包、不 `git add`；`.gitignore` 已忽略 `resources/` 与文档类扩展名，但忽略规则不是许可。
 3. **引用外部文献只写可复核的定位与自己的话**。默认写法是“页码定位 + 自述摘要”；确需引证术语或条款措辞时，单条不超过一行或一句，并附来源 `id` 与页码（见 `CONSTITUTION.md` 第 13.2 条）。
-4. **提交前必须运行全部检查器与原型快检**：`check_no_raw_material.py`、`check_anchors.py`、`check_ledger_landings.py`、`check_gap_ledger.py --staged`、`check_three_table.py`、`check_coverage_gate.py`、`check_checker_pins.py`、`check_spec_pins.py`、`check_glossary_usage.py`、`check_state.py`；外加 `validation/checker-prototype/checker.py` 的 69 条样例、`--aggregation-order`、`--missing-key-sweep`、`--null-sweep --quick`、`--nested-missing-sweep`、`--enum-sweep`。本仓库已提供 `.githooks/pre-commit`，每个克隆需自行执行 `git config core.hooksPath .githooks` 启用；未启用钩子的部署必须在 `git add` 前手工逐个运行，等价命令见 `scripts/README.md`。
+4. **提交前必须运行全部检查器与原型快检**：`check_no_raw_material.py`、`check_anchors.py`、`check_ledger_landings.py`、`check_three_table.py`、`check_coverage_gate.py`、`check_checker_pins.py`、`check_spec_pins.py`、`check_glossary_usage.py`、`check_state.py`；外加 `validation/checker-prototype/checker.py` 的 69 条样例、`--aggregation-order`、`--missing-key-sweep`、`--null-sweep --quick`、`--nested-missing-sweep`、`--enum-sweep`。本仓库已提供 `.githooks/pre-commit`，每个克隆需自行执行 `git config core.hooksPath .githooks` 启用；未启用钩子的部署必须在 `git add` 前手工逐个运行，等价命令见 `scripts/README.md`。
 5. **检查器命中即停止提交**，不得用 `--no-verify` 绕过。仅有的两个例外：一是第 3.5 条规定的发布引导提交（`release_state` 改为 `released` 并递增版本），该提交必须携带 3.5.1 的三项 `Hook-Bypass` trailer，并紧接 annotated tag 与全部检查器的复跑；二是 3.5.3 的钉扎面未复核例外，该提交必须携带 `Hook-Bypass: pin-review-debt` + `Hook-Bypass-Reason:` + `Hook-Bypass-Items:`，并在 `TODO.md` 与 `scripts/no-review-declarations.json` 逐对象登记到期项。两个通道分别按 3.5.2 的撤除条件关闭（`TODO.md` T-129 / T-149）。确需新增其他例外（例如将来要提交一张合法图片资产），走 ADR 并在检查器中登记路径豁免，而不是删除规则或放宽阈值。
 6. **发现已跟踪内容违规时**：先报告文件与位置，再改为“页码定位 + 自述摘要”或移出仓库，并在 `ERRATA.md` 登记；不静默删除他人的内容。
 7. **自建本体（`CONSTITUTION.md` 第 13.6 条）**：

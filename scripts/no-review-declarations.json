@@ -1,7 +1,22 @@
 {
   "version": 1,
   "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身不纳入内容钉扎（ADR-0026：派生物钉状态，不钉内容）：键集合不变量由 scripts/check_ledger_invariant.py 校验（登记键集合==两个 pins 中仍无复核声明的对象集合），改表仍须与对应 pins 改动同批提交。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
-  "checker": {},
+  "checker": {
+    "scripts/check_state.py": {
+      "reason": "批次 0161 按 ADR-0028 冻结缺口台账机制：本对象内容变更后尚未取得非同源复核，check_checker_pins 按 AGENTS.md 3.5.3 必然 rc≠0",
+      "missing_review": "删除 check_gap_ledger() 函数与调用行后的非同源复核（确认调用链移除彻底、其余检查器调用与退出码语义未变）",
+      "due": "批次 0162 复核完成前",
+      "owner": "交付方",
+      "todo": "T-220"
+    },
+    ".githooks/pre-commit": {
+      "reason": "批次 0161 按 ADR-0028 冻结缺口台账机制：本对象内容变更后尚未取得非同源复核，check_checker_pins 按 AGENTS.md 3.5.3 必然 rc≠0",
+      "missing_review": "删除 check_gap_ledger.py --staged 一行后的非同源复核（确认仅此一行移除、其余检查器顺序与 set -e 语义未变）",
+      "due": "批次 0162 复核完成前",
+      "owner": "交付方",
+      "todo": "T-220"
+    }
+  },
   "spec": {},
   "date_unverified": {}
 }

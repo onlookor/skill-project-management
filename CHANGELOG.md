@@ -2747,3 +2747,26 @@
 - **提交**：正常提交，**未使用 `--no-verify`**，全量钩子完整跑完；本批无待 ADR 的生效变更，**不加 `pending-adr`**，不带任何 `Hook-Bypass` trailer。
 - **关联**：T-153、T-132。
 - **状态**：提交（全量钩子）
+
+---
+
+### 批次 0161 — 2026-11-22 — 执行 ADR-0028：冻结缺口台账机制（accepted）
+
+- **性质**：治理裁定的执行层落地（ADR-0028 由 `proposed` 转 `accepted`，人类责任方裁定）。
+- **涉及文件**：`adr/0028-gap-ledger-freeze-and-runtime-exception.md`、`scripts/check_state.py`、`.githooks/pre-commit`、`scripts/README.md`、`spec/GAP_LEDGER_MECHANISM.md`、`AGENTS.md`、`ROADMAP.md`、`GAP_LEDGER.md`、`TODO.md`、`CHANGELOG.md`、`scripts/checker-pins.json`、`scripts/no-review-declarations.json`、`knowledge/glossary-usage.json`。
+- **变更摘要**：
+  - **ADR-0028 转 `accepted`**，决策者改为「人类责任方（用户）」；`affected_files` 区分登记批 0160 与执行批 0161；「决定」段的生效前置改为已采纳；「采纳后的待改清单」标注为已执行；效力声明同步更新。**未自行标记**——采纳由人类责任方作出。
+  - **`scripts/check_state.py`**：删除 `check_gap_ledger()` 整个函数（23 行）与 `errors.extend(check_gap_ledger(root))` 调用行，共 `-25` 行、`+0` 行。其余检查器调用、STATE 对账、发布点校验、trailer 核对与退出码语义**一字未动**。
+  - **`.githooks/pre-commit`**：删除 `run_check "scripts/check_gap_ledger.py --staged" …` 一行，`-1/+0`。其余检查器顺序与 `set -e` 语义未动。
+  - **`spec/GAP_LEDGER_MECHANISM.md` §3.6.5**：撤除条件标注「已判定不可达，ADR-0028」并附不可达理由与判定依据（原文保留供审计）；撤除动作标注「不执行」；**新增「冻结（终态，ADR-0028）」条**，写明移出调用链、台账只读、到期判据停止、7.7 例外仍为硬约束。
+  - **`AGENTS.md` 3.6**：依据段补冻结依据与「已转只读／已冻结」口径，删去「接线不变」表述；末段改为「机制终态为冻结」。7bis 第 4 条的手工等价清单同步删去 `check_gap_ledger.py --staged`。**钉扎区段 `#3.5` 与 `#1bis` 未触碰**（`check_spec_pins` rc=0 佐证）。
+  - **`ROADMAP.md` 7.7**：追加冻结事实与「到期未裁定即阻断只对档案层缺口适用」，运行期缺口转 `v0.9.0` 发布门槛并保留阻断效力。
+  - **`scripts/README.md`**：`check_gap_ledger.py` 行追加「已冻结（ADR-0028）」并把状态列改为「已实现（已冻结）」；退出码段的 `--staged` 说明改为「原用于 pre-commit，冻结后不再接入钩子」；手工等价命令清单删去该行。
+  - **`GAP_LEDGER.md`**：头部新增**冻结声明**（含「冻结时 8 条 open 按真实里程碑 M7 计已全部逾期」与「此前到期 0 系锚停留 M1 所致」）；「当前里程碑」改为 `M1（机制冻结于批次 0161，本字段不再参与判定；真实推进见 ROADMAP.md）`——**保留 M1 历史事实，不回填 M7**；8 条 `open` 在**说明列**追加冻结处置标注（G-023/024/027/028/029 运行期→发布门槛；G-017/025/026 非运行期→维护期待办），**状态、等级、处置出口、关闭依据四列逐条未动**；文末撤除段标注终态为冻结。
+  - **`TODO.md`**：T-153 转 `in-progress`（冻结已落地，余 T-151 清单与钉扎复核）；T-132 保持 `open` 并追记「实转为评估并冻结」；**新建 T-220**（`open`）承接本轮 `--no-verify` 到期项。
+  - **钉扎登记**：`checker-pins.json` 重冻，diff `4/4`，**仅 `scripts/check_state.py` 与 `.githooks/pre-commit` 两对象的 `sha256` 与 `basis`**，其余 27 项逐字节不变，登记数仍 29；两条 basis 均为固定字面量「无复核声明（不构成认可，不放行）」。`no-review-declarations.json` 的 `checker` 组新增两条，五字段齐备，`due` 均为「批次 0162 复核完成前」，`todo` 均指 T-220。
+- **未做**：`scripts/check_gap_ledger.py` **未改一字**（含 `LEVEL_MAX`），仍可手工运行；未删除台账或检查器；未关闭任何 `G-NNN`；未改任何缺口的状态与等级。
+- **检查器实测**：`check_gap_ledger` rc=0（29／8／21／到期 0／0/17，与冻结前首行一致）；`--self-test` 与改动前一致；`test_state` 6/6；`check_state` rc=0；`check_spec_pins` rc=0（21 区段，问题 0）；`check_ledger_invariant` rc=0；`check_anchors` rc=0；`check_glossary_usage` rc=0（`--write` 重生成后）；`check_checker_pins` **rc=1，恰 2 条**，均为两对象的「basis 不合格：无复核声明」——**预期结果**。
+- **钩子绕过**：本批以 `git commit --no-verify` 提交。原因：两个受钉扎对象内容变更后尚无非同源复核，`check_checker_pins` 按 3.5.3 必然 rc≠0。trailer：`Hook-Bypass: pin-review-debt`、`Hook-Bypass-Reason:`、`Hook-Bypass-Items: T-220`。到期项 T-220 与台账两条登记同批建立。
+- **关联**：ADR-0028、T-153、T-132、T-220。
+- **状态**：提交（`--no-verify`，钉扎面未复核例外）
