@@ -2,7 +2,7 @@
 
 **用途**：登记“规则正文与 `check_id` 判定列不一致”的缺口，给出分级、到期与处置出口。本文件是缺口的唯一台账；变更历史见 `CHANGELOG.md`，工作项状态见 `TODO.md`。
 
-**当前里程碑**：M1（机制冻结于批次 0161，本字段不再参与判定；真实推进见 `ROADMAP.md`）
+**当前里程碑**：M1（机制冻结于批次 0161，字段保留不回填；冻结后其到期判据不再构成提交门禁，但手工运行脚本时仍按 M1 计算，故显示到期 0；真实推进见 `ROADMAP.md`）
 
 **冻结声明（ADR-0028，批次 0161）**：本台账**已转只读**。`scripts/check_gap_ledger.py` 已移出 `.githooks/pre-commit` 与 `scripts/check_state.py` 的调用链，降级为可手工运行的历史核查工具；按里程碑的「到期未裁定」判据随之停止。**冻结时 8 条 `open` 缺口按真实里程碑 M7 计已全部逾期**（8 条均登记于 M1，L1 停留 1、L2/L3 停留 2，到期均为 M3）；此前的「到期 0」是本字段停留在 M1 所致，不是「无逾期」的证据。本字段保留 M1 这一历史事实，不回填为 M7 以掩盖失真。新增缺口一律走 ADR，不再新增本表条目。**7.7 明文例外仍为硬约束**：凡影响运行期判定结果的缺口不得降级，必须按原等级裁定。
 
@@ -18,7 +18,7 @@
 - `representation-defect`：判定层的表示规范自身有缺陷（路径、枚举、格式、聚合、封闭性），不对应某一条规则的具体条款。
 - `implementation-defect`：原型或检查器的实现与其声明口径不一致（崩溃、漏检、只做结构不做语义）。
 
-**机械保证**：下方的核查矩阵必须逐行覆盖 A 表全部 `check_id`，结论只能是 `consistent` 或缺口编号；任何对 `GRAMMAR.md` 或 `spec/methods/deterministic-checker.md` 判定列的改动，必须在同一提交更新本文件，否则 `scripts/check_gap_ledger.py --staged` 退出 1。`rule-stricter` 与 `severity-mismatch` 的语义判断仍由人工复核，但“未复核”不再可能静默通过。
+**机械保证**：下方的核查矩阵必须逐行覆盖 A 表全部 `check_id`，结论只能是 `consistent` 或缺口编号；任何对 `GRAMMAR.md` 或 `spec/methods/deterministic-checker.md` 判定列的改动，必须在同一提交更新本文件，否则 `scripts/check_gap_ledger.py --staged` 退出 1。（批次 0161 冻结后该命令不在钩子中执行，此句降为手工核查口径。）`rule-stricter` 与 `severity-mismatch` 的语义判断仍由人工复核，但“未复核”不再可能静默通过。
 
 ## 关闭判据（硬要求，2026-11-14 起）
 
@@ -46,7 +46,7 @@
 | L2 | 漏判：规则正文的条件未进入判定列 | 2 个里程碑 | `check-change` |
 | L3 | 语义不可判定：规则引用未定义的判定对象，无法机械判定 | 2 个里程碑 | `doc-only` |
 
-到期里程碑 = 登记里程碑 + 最长停留。到期仍未裁定（`status=open` 且当前里程碑 ≥ 到期里程碑）时，`check_gap_ledger.py` 退出 1，`check_state.py` 随之报错，发布被阻断。
+到期里程碑 = 登记里程碑 + 最长停留。到期仍未裁定（`status=open` 且当前里程碑 ≥ 到期里程碑）时，`check_gap_ledger.py` 退出 1。自批次 0161（ADR-0028）起本脚本已移出提交门禁与 `check_state.py` 调用链，该退出码仅供手工核查，不再阻断提交或发布。
 
 ## 处置出口
 

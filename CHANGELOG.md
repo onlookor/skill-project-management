@@ -2770,3 +2770,18 @@
 - **钩子绕过**：本批以 `git commit --no-verify` 提交。原因：两个受钉扎对象内容变更后尚无非同源复核，`check_checker_pins` 按 3.5.3 必然 rc≠0。trailer：`Hook-Bypass: pin-review-debt`、`Hook-Bypass-Reason:`、`Hook-Bypass-Items: T-220`。到期项 T-220 与台账两条登记同批建立。
 - **关联**：ADR-0028、T-153、T-132、T-220。
 - **状态**：提交（`--no-verify`，钉扎面未复核例外）
+
+---
+
+### 批次 0163 — 2026-11-22 — 更正台账冻结表述并清偿 0161 钉扎复核债（收尾批，全量钩子）
+
+- **性质**：0161 的文档更正与复核清偿（收尾批）。原计划批次 0162 作废未使用。
+- **涉及文件**：`spec/GAP_LEDGER_MECHANISM.md`、`GAP_LEDGER.md`、`AGENTS.md`、`scripts/checker-pins.json`、`scripts/no-review-declarations.json`、`TODO.md`、`CHANGELOG.md`。术语基线实测 rc=0，无需重生成，未入库。
+- **变更摘要**：
+  - **文档更正（六 + 三 + 一）**：`spec` §3.6.5 检查器段、撤除条件证据路径（绝对路径→相对标签＋sha256）、硬约束段（将来时→已发生）、维护期例外段（T-153 界定→冻结口径）；§3.6.3 到期后果与 §3.6.1 机械保证改为「不再阻断、降为手工核查」；`GAP_LEDGER.md` 到期图例、锚行自注、入口机械保证同步；`AGENTS.md` 5bis 删去“缺口台账由 check_state 调用”的旧表述。
+  - **落 basis（T-220 清偿）**：第三十三轮非同源复核产物（基线 `c93a442`，sha256 `d6f62c84…`，末行「认可」）按对象拆为两条写入 `checker-pins.json`（`sha256` 未动，仅换 `basis`）；`no-review-declarations.json` 的 `checker` 组清空；`check_ledger_invariant` rc=0。
+  - **关任务**：T-220 `done`；T-132 `done`（评估完成、判定不可撤除、机制冻结）；T-153 **保持 `in-progress`**（钉扎面缩减与发布门槛清单未实施）。
+  - **记录更正**：0161 条目中「`set -e` 语义未动」表述有误——钩子实际使用 `set -u` + `run_check` 失败即退；按登记规则不回改历史条目，在此注明。
+- **检查器实测**：`check_checker_pins` **rc=0（登记 29，问题 0）**；`check_ledger_invariant` rc=0；`check_gap_ledger` 首行与冻结前一致；`check_state` rc=0；`test_state` 6/6；`check_spec_pins` rc=0；`check_anchors` rc=0；`check_glossary_usage` rc=0；**`bash .githooks/pre-commit` rc=0**（0161 以来的首次全绿）。
+- **关联**：ADR-0028、T-132、T-153、T-220。
+- **状态**：生效（全量钩子，未绕过）。

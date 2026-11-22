@@ -3,7 +3,7 @@
   "scripts": {
     ".githooks/pre-commit": {
       "sha256": "b0fb4482086cb38bf36531d72b7f23bf7fb636c0a7cbb6575c1d4e91386ac6e9",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第三十三轮复核（复核单 round33-review.md），独立取证，2026-11-22；复核产物：/home/wgz/projects/skills/2026-11-22/review-b30/REPORT_c93a442.md；sha256：d6f62c84bd638e6978be9615bc74676165c310aa15f041347385cacf93cf11e2；复核基线：c93a442；区段：.githooks/pre-commit；结论：认可"
     },
     "scripts/check_anchors.py": {
       "sha256": "6aa0caa82d38e7f0cfd43303a0f6f798c4291ecbf4ee553d617b954906f6a8a2",
@@ -39,7 +39,7 @@
     },
     "scripts/check_state.py": {
       "sha256": "6bfb369a3557122ef96602be530a7658e788bd9f047076ced58a4a4f7a3211c9",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第三十三轮复核（复核单 round33-review.md），独立取证，2026-11-22；复核产物：/home/wgz/projects/skills/2026-11-22/review-b30/REPORT_c93a442.md；sha256：d6f62c84bd638e6978be9615bc74676165c310aa15f041347385cacf93cf11e2；复核基线：c93a442；区段：scripts/check_state.py；结论：认可"
     },
     "scripts/check_three_table.py": {
       "sha256": "3e3fe8a5f6751d09ee91da211d3b0b13b5b868b270ca3cea2fd77292fa9e9ca4",
