@@ -2534,3 +2534,13 @@
 - **检查器实测**：`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0。
 - **关联**：T-212（done）、T-213（open）、T-214（open，待 0147 关闭）。
 - **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
+
+---
+
+### 批次 0147 — 2026-11-22 — 关闭 T-214
+
+- **性质**：复核欠账收口，不改对象内容。
+- **关闭 T-214**：`scripts/test_checker_pins.py` 的合格 basis 已在批次 0146 落盘（review-b24，基线 `46feaea`，结论认可），台账 `checker` 组已清空；本条关闭 T-214。父提交 `d4a7d85` 不带 `Hook-Bypass` trailer，满足 T-207 时序约束。
+- **检查器实测**：`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0。
+- **关联**：T-212（done）、T-214（done）、T-213（open）。
+- **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
