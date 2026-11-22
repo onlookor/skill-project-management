@@ -39,6 +39,8 @@
      附出该标记，且 basis 又变得可验证通过时会要求人工核实并移除标记。`--write` 原样
      保留该字段，不自动清除。
   7. `--write` 新增或变更的区段必须附 `--basis`（合格复核记录，或无复核字面量）。
+     内容未变时也允许用合格复核记录替换无复核声明或已失效的 basis：只换 `basis`，
+     不追加 `history`、不改指纹，使“声明 → 复核”在不改内容的前提下可达（T-213）。
   8. 每个登记项都持有内容锚 `anchor`（首次登记时的区段指纹）。内容变动时 `--write`
      不得静默重冻：变更项一律追加一条 `history` 记录（`from`、`to`、`reason`、`at`、
      `commit`），旧指纹永不丢弃；若本次写回的 basis 是无复核字面量，还必须显式给出
@@ -525,6 +527,31 @@ def writable(root: Path, text: str, key: str) -> tuple[bool, str]:
     return valid_basis(root, text, key)
 
 
+def upgrade_basis(
+    root: Path, key: str, old: dict | str | None, bases: list[str]
+) -> str | None:
+    """内容未变时的 basis 升级：无复核声明或已失效的旧 basis 可换成合格复核记录。
+
+    只换 basis：不追加 history、不改指纹。旧 basis 已合格或多候选均不合格时返回 None。
+    """
+    if not bases:
+        return None
+    stored = old.get("basis") if isinstance(old, dict) else None
+    if (
+        isinstance(stored, str)
+        and stored != DECLARATION
+        and valid_basis(root, stored, key)[0]
+    ):
+        return None
+    for text in bases:
+        candidate = text.strip()
+        if candidate == DECLARATION:
+            continue
+        if valid_basis(root, candidate, key)[0]:
+            return candidate
+    return None
+
+
 HISTORY_FIELDS = ("section", "path", "from", "to", "reason", "at", "commit", "summary")
 
 
@@ -708,7 +735,12 @@ def write_entries_section(
     result = {
         "mode": "entries",
         "path": spec["path"],
-        "basis": chosen or old.get("basis") or DECLARATION,
+        "basis": (
+            chosen
+            or upgrade_basis(root, key, old, bases)
+            or old.get("basis")
+            or DECLARATION
+        ),
         "entries": new_entries,
     }
     if old.get("migrated_from"):
@@ -747,6 +779,7 @@ def write_sections(
 
     sections: dict[str, dict] = {}
     changed: list[str] = []
+    upgraded: list[str] = []
     chosen: dict[str, str] = {}
     declaration_changes: list[str] = []
     reason = change_reason.strip()
@@ -822,6 +855,10 @@ def write_sections(
             )
         else:
             anchor = old_anchor if isinstance(old_anchor, str) else actual
+            replacement = upgrade_basis(root, key, old, bases)
+            if replacement is not None:
+                chosen[key] = replacement
+                upgraded.append(key)
         entry = {
             "sha256": actual,
             "path": spec["path"],
@@ -864,7 +901,7 @@ def write_sections(
     )
     return 0, [
         f"[完成] 已登记 {len(sections)} 个规格区段指纹"
-        f"（本次新增或变更 {len(changed)} 个）。"
+        f"（本次新增或变更 {len(changed)} 个，basis 升级 {len(upgraded)} 个）。"
     ]
 
 

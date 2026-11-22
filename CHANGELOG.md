@@ -2544,3 +2544,17 @@
 - **检查器实测**：`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0。
 - **关联**：T-212（done）、T-214（done）、T-213（open）。
 - **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
+
+---
+
+### 批次 0148 — 2026-11-22 — 修复 T-213：`--write` 无法在内容未变时升级 basis
+
+- **性质**：执行层工具补丁（需非同源复核）。
+- **缺陷**：`check_spec_pins.py --write` 只在区段内容变化时消费 `--basis`；内容未变时提供合格复核记录会被静默忽略，导致“无复核声明 → 合格 basis”结构性不可达（批次 0144 只能手工改 JSON）。
+- **修复**：新增 `upgrade_basis()`——内容未变时，仅当旧 basis 为无复核声明或已失效，才用第一个合格（非无复核字面量）的 `--basis` 替换；只换 `basis`，不追加 `history`、不改指纹、不动 `anchor`。旧 basis 已合格时不做无谓改写。区段分支与 `write_entries_section`（按条钉扎）同步支持；`--write` 输出新增“basis 升级 N 个”。
+- **测试**：`test_spec_pins.py` 新增 SP48（声明升级、指纹与 history 不变）、SP49（旧 basis 合格时不改写）、SP50（entries 区段升级、条目逐字保留）；实测 56/56 符合预期。
+- **登记**：两文件均属钉扎面且改动无复核，`checker-pins.json` 写入无复核声明，`no-review-declarations.json` 的 `checker` 组登记两条（`due` 与 `todo` 指向 T-215）。
+- **钩子绕过**：`Hook-Bypass: pin-review-debt`；`Hook-Bypass-Items: T-215`。原因：`check_spec_pins.py` 与 `test_spec_pins.py` 的修复尚无批次 0148 基线的非同源复核，`check_checker_pins` 按 3.5.3 必 rc≠0。
+- **检查器实测**：`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0；`check_checker_pins` rc=1（仅两条 T-215 的无复核声明，预期）。
+- **关联**：T-213（open，待 0149 复核后关闭）、T-215（open，0149 落 basis，0150 关闭）。
+- **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-215）

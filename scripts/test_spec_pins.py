@@ -48,6 +48,9 @@ SP45 重复词条 id → 报错（切分层拦截）；
 SP46 登记仍是旧区段形状 → 明确报“须显式迁移”，不静默当作空；--write 同样拒写；
 SP47 --write 条目粒度：无理由拒写且不落盘；带理由只更新该条并追加 history，
      未变条目逐字保留；已登记条目缺失拒写；新增条目建立内容锚。
+SP48 内容未变、旧 basis 为无复核声明、提供合格复核记录 → basis 升级，指纹与 history 不变；
+SP49 旧 basis 已合格时，提供另一份合格记录也不无谓改写；
+SP50 按条钉扎区段同样可升级 basis，条目登记逐字保留。
 
 外部复核产物在系统临时目录中生成，不写入仓库。用法：
   python3 scripts/test_spec_pins.py [--root DIR]
@@ -946,6 +949,73 @@ def main() -> int:
         print(
             f"| SP47d | 新增条目建立内容锚、既有登记逐字保留 | 通过 | "
             f"{'通过' if ok47d else '不符'} | rc={rc47d}，T-F-099 anchor=sha256 |"
+        )
+
+        # SP48–SP50：内容未变时的 basis 升级（T-213）——只换 basis，不动指纹与 history。
+        cov_record = RECORD.format(
+            key=cov_key, artifact=artifact, sha=sha, baseline=baseline
+        )
+        sp48_path = Path(tmp) / "pins-sp48.json"
+        code48, msg48 = write_sections(
+            root, sp48_path, current, decl_pins, [cov_record], ""
+        )
+        entry48 = (
+            json.loads(sp48_path.read_text(encoding="utf-8"))["sections"][cov_key]
+            if sp48_path.exists()
+            else {}
+        )
+        ok48 = (
+            code48 == 0
+            and entry48.get("basis") == cov_record.strip()
+            and entry48.get("sha256") == cov_now
+            and "history" not in entry48
+        )
+        total += 1
+        failures += 0 if ok48 else 1
+        print(
+            f"| SP48 | 内容未变时把无复核声明升级为合格 basis | 通过 | "
+            f"{'通过' if ok48 else '不符'} | rc={code48}；指纹不变="
+            f"{entry48.get('sha256') == cov_now}；无新增 history="
+            f"{'history' not in entry48} |"
+        )
+
+        sp49_path = Path(tmp) / "pins-sp49.json"
+        code49, _ = write_sections(root, sp49_path, current, pins, [record], "")
+        entry49 = (
+            json.loads(sp49_path.read_text(encoding="utf-8"))["sections"][TARGET]
+            if sp49_path.exists()
+            else {}
+        )
+        ok49 = code49 == 0 and entry49.get("basis") == pins[TARGET]["basis"]
+        total += 1
+        failures += 0 if ok49 else 1
+        print(
+            f"| SP49 | 旧 basis 已合格时不被无谓改写 | 通过 | "
+            f"{'通过' if ok49 else '不符'} | rc={code49}；basis 保持="
+            f"{entry49.get('basis') == pins[TARGET]['basis']} |"
+        )
+
+        grecord = RECORD.format(
+            key=gkey, artifact=artifact, sha=sha, baseline=baseline
+        )
+        sp50_path = Path(tmp) / "pins-sp50.json"
+        code50, _ = write_sections(root, sp50_path, current, pins47, [grecord], "")
+        entry50 = (
+            json.loads(sp50_path.read_text(encoding="utf-8"))["sections"][gkey]
+            if sp50_path.exists()
+            else {}
+        )
+        ok50 = (
+            code50 == 0
+            and entry50.get("basis") == grecord.strip()
+            and entry50.get("entries") == old_entries47
+        )
+        total += 1
+        failures += 0 if ok50 else 1
+        print(
+            f"| SP50 | 按条钉扎区段同样可升级 basis、条目逐字保留 | 通过 | "
+            f"{'通过' if ok50 else '不符'} | rc={code50}；条目不变="
+            f"{entry50.get('entries') == old_entries47} |"
         )
 
     print()

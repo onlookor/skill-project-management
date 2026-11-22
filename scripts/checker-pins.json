@@ -34,8 +34,8 @@
       "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：scripts/check_no_raw_material.py；结论：认可"
     },
     "scripts/check_spec_pins.py": {
-      "sha256": "b34cd6c62c11b84927adc395ee2de7a55dd2ca49148863b861a64a26941f173d",
-      "basis": "非同源复核：批次 0134 按条钉 --write 条目粒度、首败即弃与一次全量复核——混合场景（新增合格＋删除已登记）整体拒写 rc=2 且 pins 逐字节不变，旧形状/已登记缺失/无变更理由三条硬门均在全量构建后写盘前拦截，一次全量落盘成立；复核产物：/home/wgz/projects/skills/2026-11-22/review-b12/0134-04-write-granularity.md；sha256：bb0807034e1c657fea09a0f5b2ceb4b3156fb838c7adb260f0e8a853c49dbfa8；复核基线：615d351dbf63422bdd185b57eab0f76e9083d3c3；区段：scripts/check_spec_pins.py；结论：认可"
+      "sha256": "24342eeee6883c91134fdfed12b2a0dfe2ac4cf6edbf36b611d90ca4ee984c5e",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/check_state.py": {
       "sha256": "cb62284b0b5e813bd254deaa24fcb54a9d2a98f5b566feeedee6752796bea6e4",
@@ -58,8 +58,8 @@
       "basis": "非同源复核：G-018 r3（verify-g018-r3，基线 a9ff5bb） 复核产物：/home/wgz/projects/skills/2026-11-14/pm-governance-review/verify-g018-r3/REPORT.md sha256：2ce8107766068643d83a94bbbe1844c2c415d6e6c4f39f059f8a8851419602c6 复核基线：a9ff5bb 区段：scripts/test_coverage_gate.py 结论：认可"
     },
     "scripts/test_spec_pins.py": {
-      "sha256": "46bd20728700d06fbb835a8a75a50e18622fba1aee6c64d05c17230267d016bd",
-      "basis": "非同源复核：批次 0134 新增测试 SP41–SP46b 覆盖性与摘除自证复核——新增/改动/删除/残余/重复 id 五类均恰好命中，SP46/46b 锁旧形状、SP47a–d 锁 --write 粒度；摘除 evaluate_entries 后恰 SP41–SP46 六红（47/53），恢复后 53/53；复核产物：/home/wgz/projects/skills/2026-11-22/review-b12/0134-05-test-spec-pins.md；sha256：13e2207cd6928f9e66992095a954b8f9af2f690a78f66407900d2a92e12c12b8；复核基线：615d351dbf63422bdd185b57eab0f76e9083d3c3；区段：scripts/test_spec_pins.py；结论：认可"
+      "sha256": "bca95c6fe595d69e243bef92cd385ace383f3e59377ecd8eea5c8a60dd9cf201",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/validate_ontology.py": {
       "sha256": "e2a19ab00a0b81ede5eec545d4cbab6797b8ae9d85aa6db3cd02d9cc26bb9cb2",
