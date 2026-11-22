@@ -35,7 +35,7 @@
     },
     "scripts/check_spec_pins.py": {
       "sha256": "9548b0919ea8fefb71daf61e828aae01f276602c00981f9d3ad1424a8d462093",
-      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/spec-pins-checker.md；sha256：60259876da6cac62fa17717c151536037da59d023af21d18ca42f72cd5004bab；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/check_spec_pins.py；结论：通过"
+      "basis": "非同源复核：批次 0134 按条钉 --write 条目粒度、首败即弃与一次全量复核——混合场景（新增合格＋删除已登记）整体拒写 rc=2 且 pins 逐字节不变，旧形状/已登记缺失/无变更理由三条硬门均在全量构建后写盘前拦截，一次全量落盘成立；复核产物：/home/wgz/projects/skills/2026-11-22/review-b12/0134-04-write-granularity.md；sha256：bb0807034e1c657fea09a0f5b2ceb4b3156fb838c7adb260f0e8a853c49dbfa8；复核基线：615d351dbf63422bdd185b57eab0f76e9083d3c3；区段：scripts/check_spec_pins.py；结论：认可"
     },
     "scripts/check_state.py": {
       "sha256": "cb62284b0b5e813bd254deaa24fcb54a9d2a98f5b566feeedee6752796bea6e4",
@@ -59,7 +59,7 @@
     },
     "scripts/test_spec_pins.py": {
       "sha256": "c1eb292bd9448b8616137558f59b8d22a6b9f9f54444067f666ddcca5b94b486",
-      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/test-spec-pins.md；sha256：10536c5d3e75d82a6bdd1bca3fe581f21ff1258eb1d6dcc3dca97b52cd7327c3；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/test_spec_pins.py；结论：通过"
+      "basis": "非同源复核：批次 0134 新增测试 SP41–SP46b 覆盖性与摘除自证复核——新增/改动/删除/残余/重复 id 五类均恰好命中，SP46/46b 锁旧形状、SP47a–d 锁 --write 粒度；摘除 evaluate_entries 后恰 SP41–SP46 六红（47/53），恢复后 53/53；复核产物：/home/wgz/projects/skills/2026-11-22/review-b12/0134-05-test-spec-pins.md；sha256：13e2207cd6928f9e66992095a954b8f9af2f690a78f66407900d2a92e12c12b8；复核基线：615d351dbf63422bdd185b57eab0f76e9083d3c3；区段：scripts/test_spec_pins.py；结论：认可"
     },
     "scripts/validate_ontology.py": {
       "sha256": "e2a19ab00a0b81ede5eec545d4cbab6797b8ae9d85aa6db3cd02d9cc26bb9cb2",
@@ -87,19 +87,19 @@
     },
     "scripts/config_codes.py": {
       "sha256": "5eadc52c709daf08b58b678b848e1abd4ee4523e3e253516ecafe220777a13db",
-      "basis": "非同源复核：P1 表示层复核（非执行方，2026-11-21），只依据原文、命令与哈希独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-p1/config-codes.md；sha256：8b0e270389d3c1077c8e6f8eadc4ef026c965d46f23b19f8f94717d1a48bdd9b；复核基线：c03a435d4e89d9451a7515e1e73f607474798a2e；区段：scripts/config_codes.py；结论：认可"
+      "basis": "非同源复核：批次 0135 回归修复复核——值路缺失判 2（present 对象内必需子字段缺失即配置自身不合法，不先要求 config 整体可解释）、顶层判定性缺失仍聚合 3；四组边界在 HEAD 与基线 8bb60b2 实测 2/2/3/2，与运行时同码，摘除后四组全红；复核产物：/home/wgz/projects/skills/2026-11-22/review-b12/0135-07-config-codes-value-path.md；sha256：2ff6e125282d99bb69d52aa907ce96099c14651b2c4084a0f3106822850c1071；复核基线：0ba20148fb541e15dc2e90c2d8d8af3a8d07daa5；区段：scripts/config_codes.py；结论：认可"
     },
     "scripts/pm_caps.py": {
       "sha256": "e2d05a8f58eb0cdf6c22d05f3e894913a218e1fd1692b7ab598cf073bca4f6fd",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：批次 0135 口径三复核——category/currency 两检查点对 null/123/{}/[]/空串十项不可解释输入全部判 cannot_evaluate、无一例 TypeError 逃逸，可解释但不在集合仍判 violation；端到端 category=null 先被工件 schema 拦判 2，与能力层 3 不矛盾；摘除后两条断言红、恢复绿；复核产物：/home/wgz/projects/skills/2026-11-22/review-b12/0135-10-pm-caps-uninterpretable.md；sha256：b0c1f9756c76a4b7aa62e1efdc0414e9c453015d47a4ad31c0626dbb01170268；复核基线：0ba20148fb541e15dc2e90c2d8d8af3a8d07daa5；区段：scripts/pm_caps.py；结论：认可"
     },
     "scripts/pm_check.py": {
       "sha256": "3af3ba9de7b525c2bcd6b4a454dbdaee381d3bc3e137e1e6d2170027a47a5315",
-      "basis": "非同源复核：P1 表示层复核（非执行方，2026-11-21），只依据原文、命令与哈希独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-p1/pm-check.md；sha256：6d7ce93dfa3547767078e62dea164a0198e65f7fb89261a9131d8c2bcb62c941；复核基线：c03a435d4e89d9451a7515e1e73f607474798a2e；区段：scripts/pm_check.py；结论：认可"
+      "basis": "非同源复核：批次 0135 回归修复复核——输入可达名称（未注册契约/检查/模板）判 2，合法名称但程序自带模板缺失/不可读判 4，其余 RuntimeBroken 抛出点均属程序自带组件；输入侧穷举无 4 泄漏（非 UTF-8 工件 2、CATALOG 缺失 4），摘除后三条断言红、恢复绿；复核产物：/home/wgz/projects/skills/2026-11-22/review-b12/0135-09-pm-check-four-excepts.md；sha256：e1aa08fdbfb5b709c164a98407798b58b3d20d38a860cd8e2d3ac4da1d54497e；复核基线：0ba20148fb541e15dc2e90c2d8d8af3a8d07daa5；区段：scripts/pm_check.py；结论：认可"
     },
     "scripts/pm_config.py": {
       "sha256": "22432042a06d3faf9e2f19be6ab36cbc14361bea146b46acd21c2d837ba2f3ec",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：批次 0135 回归修复落点复核——结构路只对 $.config 放弃 required，present 对象内部缺失由值路判 2、顶层判定性缺失由 config_findings 聚合 3；全部消费点不可用处置无遗漏（pm_check 消费前按 exit_code 短路），输入侧不可读判 3、不可解释判 2，不上抛为 4；复核产物：/home/wgz/projects/skills/2026-11-22/review-b12/0135-08-pm-config-skip.md；sha256：a037431dae2b313212467e10a442d76041172f18a2535d20a204183860c49209；复核基线：0ba20148fb541e15dc2e90c2d8d8af3a8d07daa5；区段：scripts/pm_config.py；结论：认可"
     },
     "scripts/pm_schema.py": {
       "sha256": "1afc98e1b31099c187a18beefcb8ab89029cb9d40f80a8cc91fd93ad89146468",
@@ -107,7 +107,7 @@
     },
     "scripts/test_pm_runtime.py": {
       "sha256": "f01c78827bbcccfbadd8fd15f20ccd8bd16d704792e30e092e3ed0c196b7a934",
-      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/test-pm-runtime.md；sha256：50cb06f99dfe0a67dc409ff01e14fed72b18d48352b7349c1fd5aec993194208；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/test_pm_runtime.py；结论：通过"
+      "basis": "非同源复核：批次 0135 新增 15 条测试与两次摘除自证复核——全量 127/127；值路改回与两处 InputInvalid 改回各恰 2 红（125/127），恢复后 127/127；12 条直接断言 CLI/main 退出码、2 条断言能力层 status、1 条断言 finding 条数；复核产物：/home/wgz/projects/skills/2026-11-22/review-b12/0135-12-test-pm-runtime.md；sha256：1a4559f74c2af3077056880534dee134e524bf5dce2f93aa168f64089d1b4b21；复核基线：0ba20148fb541e15dc2e90c2d8d8af3a8d07daa5；区段：scripts/test_pm_runtime.py；结论：认可"
     },
     "scripts/check_clause_basis.py": {
       "sha256": "68a65ddfdf055a8720b1f111ff08412bd9975a284054a9325afd1cefac47d243",

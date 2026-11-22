@@ -2292,3 +2292,37 @@
 - **钩子绕过**：`git commit --no-verify`，trailer `Hook-Bypass: pin-review-debt` / `Hook-Bypass-Reason: 回归修复穿过 config_codes/pm_caps 既有认可 basis 与五个既有红对象，复核债未清` / `Hook-Bypass-Items: T-185`。
 - **复核腿交接**：重点＝①四组边界输入（ext 缺 reason/CFG-16 空/顶层缺 CFG-09/CFG-09 越集合）的 2/2/3/2 分界；②4 的两档来源（`_known_templates` 以工序声明为白名单是否周延、模板存在但不可读仍 4）；③未知键折叠例外理由（同一事实 vs D-6 不同事实）与归一化边界（仅一层、嵌套不折叠）；④能力层 3/端到端 2 的双层关系；⑤两次摘除自证的「改回去就红」。T-185 保持 open，复核通过后才谈落 basis。
 - **状态**：生效（0133 两处回归修复＋不可解释值档位收口；落 basis 待复核）
+
+---
+
+### 批次 0136 — 2026-11-22（第十三轮执行单：落 basis、缩台账）
+
+- **性质**：**零代码改动批**。只把第十二轮复核（`2026-11-22/review-b12/`，8 份产物全部「结论：认可」）写成登记：落 8 个对象的 basis、缩台账、登记三条观察项 TODO。任何代码字节改动都会即刻作废刚落的 basis，故代码问题一律只登记不动手（T-192/T-193/T-194）。基线＝父提交 `0ba2014`（0135）；分离头指针 worktree `.pm-worktrees/p1-1`；单 commit、`--no-verify`（trailer 见下）。**未跑任何 pins `--write`**。
+- **涉及文件**（5 项＋1 派生）：`scripts/spec-pins.json`、`scripts/checker-pins.json`、`scripts/no-review-declarations.json`、`TODO.md`（T-192/193/194 三行）、`CHANGELOG.md`（本条）。另因 TODO 插行使术语使用位置行号整体偏移，按治理要求跑 `check_glossary_usage --write` 机械再生派生索引 `knowledge/glossary-usage.json`（不在两 pins 钉扎面内；0133 先例的派生索引再生，非内容改动，如实披露）。`GLOSSARY.md` **零改动**——其 §4 生成块只列文件名不列行号，`--write` 后逐字未变（`git diff` 为空），钉扎区段 22 条词条指纹不受影响。
+- **变更摘要（落 basis，8 对象，一份产物只落一个对象）**：
+  - **checker-pins 7 对象**（各 basis 五要素齐，sha256 取侧车值并与 `sha256sum` 实测核对，8/8 MATCH；产物唯一「区段：」行与登记键精确匹配）：`check_spec_pins.py`←`0134-04-write-granularity.md`（--write 条目粒度/首败即弃/一次全量，基线 `615d351`）；`test_spec_pins.py`←`0134-05-test-spec-pins.md`（SP41–SP46b 覆盖与摘除自证，基线 `615d351`）；`config_codes.py`←`0135-07-config-codes-value-path.md`、`pm_config.py`←`0135-08-pm-config-skip.md`、`pm_check.py`←`0135-09-pm-check-four-excepts.md`、`pm_caps.py`←`0135-10-pm-caps-uninterpretable.md`、`test_pm_runtime.py`←`0135-12-test-pm-runtime.md`（五份基线均 `0ba2014`）。0134 两份用其被复核提交 `615d351` 为基线（对象内容在 `0ba2014` 逐字节相同，检查器已验证基线祖先＋内容一致）。
+  - **spec-pins `GLOSSARY.md#T-F-015` 整段 basis 替换**←`0134-03-migration.md`，基线 `0ba2014`。范围声明按执行单 §2 三件事顺序如实写明：①产物＋侧车哈希；②基线＋区段；③**本次复核只针对按条钉迁移的切分与字节重建是否正确**（22 条以空行连接可逐字节重建整段、旧区间可精确还原），**不含 T-F-016..021 六条词条的语义内容复核**；六条与 `config_codes.CORE_RISK_CATEGORIES` 的逐词一致性由 `check_glossary_usage` 机械校验，语义欠账另立 T-194——**不构成对该六条内容的认可**。替换后 22 条全部判「基线处一致」，6 条「复核基线处无此词条」报错消失。
+  - `pm_schema.py` 本轮未复核，DECLARATION 原样保持；`0135-13`（RULINGS）/`0135-14`（CHANGELOG）在 pins 中无登记项，只作证据，**未新建 pin 项**。
+  - **只改 basis 字段**：所有 pin 的 `sha256`、`anchor`、`history`、`invalidated`、`migrated_from`、entries 逐字未动（git diff 逐对象摘要见交付报告）。
+- **差异登记（两处，均已处置并披露）**：
+  1. **哈希转录错误（自检发现并修复）**：首次落盘时 7 处 checker basis 的 sha256 凭记忆误写（上下文压缩清除了原始侧车输出），checker 报 18 项而非预期 11 项。按执行单 §3.5 停下核查：重新逐份提取 8 份侧车值并与 `sha256sum` 实测核对（全 MATCH，产物完好未被改），以 7 次 Edit 更正为正确侧车值，修正后恰 11 项与预期一致。GLOSSARY 的哈希初次即正确。教训：压缩后任何哈希/精确值必须重新取证，不得凭记忆重建。
+  2. **执行单 §3.2 前提偏差**：执行单假设「本批内容没有变更，--write 不会做任何事」；实测 8 个对象的登记 sha256 落后工作区（0134/0135 改码未刷 pins 的既有漂移），`--write` 若跑会更新指纹。本批手工只落 basis（沿 0131 先例）即达成目标，无需 `--write`，不触发停止条款；9 项哈希不一致如实保留，刷新须另批授权。
+- **预期表 vs 实际对账（逐对象，全部一致）**：
+  - **spec 13→7**：GLOSSARY 6→0（整段 basis 替换）；`CHECKER_INPUT_SCHEMA.md` 3→3；`runtime-config.schema.json` 2→2；`runtime-config-lock.schema.json` 2→2；其余 17 区段 0→0。
+  - **checker 17→11**：`check_spec_pins`/`test_spec_pins`/`config_codes`/`pm_check`/`test_pm_runtime` 各 2→1（basis 失效消失，只剩哈希不一致）；`pm_config`/`pm_caps` 各 2→1（由「无复核声明」转「已复核」，哈希不一致保留）；`pm_schema` 2→2 不变；台账自身 1→2（basis 失效保留＋本批缩台账新增哈希不一致）；其余 19 对象 0→0。
+  - 总问题 30→18；台账 4→2。落盘后实测 `check_spec_pins` rc=1 问题 7、`check_checker_pins` rc=1 问题 11，逐项与预期表一致。
+- **台账（4→2）**：删除 checker 段 `scripts/pm_config.py`、`scripts/pm_caps.py` 两条（本批 basis 已落，按交叉校验规则必须删）；其余 6 个落 basis 对象在台账中本无条目，删条为空操作，未新建任何条目。剩余 2 条（下一轮输入）：
+  1. checker `scripts/pm_schema.py`——reason：批次 0095 新增 Schema 子集校验内核、0096 全树预扫描修复均未复核；missing_review：白名单关键字闭集、全树预扫描拒绝边界、本地 $ref 解析与契约元数据强制口径的非同源复核；due：M1 出口前；owner：父会话 `6af45947fead009e7bdd1e76`（待指派）；todo：T-167。
+  2. spec `spec/CHECKER_INPUT_SCHEMA.md`——reason：批次 0117 新增 `pending_human` 原因码无复核产物；missing_review：确认其为 G-F2#2 专属、不与 `missing_acceptance_assertion` 混用、schema 第 3 节与 A.2 原因码列逐字一致；due：M1 出口前；owner：同上；todo：T-184。
+- **TODO 登记（三条，均 `open`，编号续接 T-191）**：T-192（M2 判定性口径修复：`CFG-16` 缺失 `pm_config --check` 返回 0 而 schema 声明 3；修法＝CFG-16/CFG-17 收入 `JUDGMENTAL_REQUIRED`＋CLI 同码断言，CFG-18/19 有显式 `absent` 语义不在此列；源 0135-07 §4；另批＋复核）；T-193（M7 判定漏洞待定性：未知模板名 `rogue.md` 实测 rc=0、白名单只在 `FileNotFoundError` 分支查询；**先定性质再改**——render 静默跳过则修码，步骤未触达则仅补测试；源 0135-09）；T-194（M7 复核欠账：T-F-016..021 六词条语义复核；owner 本条线〔T-185 P1 线，worktree p1-1〕；due 下一次文档类复核批次；不阻塞本批）。
+- **测试**：零代码改动，无新增测试。`test_spec_pins` 53/53、`test_checker_pins` 21/21、`test_pm_runtime` 127/127 全绿。
+- **回归（提交前实测）**：五治理检查器 `check_three_table`/`check_coverage_gate`/`check_state`/`check_gap_ledger`/`check_glossary_usage` 在 `check_glossary_usage --write`（派生索引再生，见涉及文件）后全 rc=0；原型 69/69＋17/17 check_id＋五 sweep（`--aggregation-order`/`--missing-key-sweep`/`--null-sweep --quick`/`--nested-missing-sweep`/`--enum-sweep`）全 rc=0。
+- **两 pins（逐对象分列：本批消减 vs 剩余）**：
+  - **spec：13 项→7 项/3 对象**。本批消减 6 项全在 GLOSSARY per-entry。剩余 7 项全既有：`CHECKER_INPUT_SCHEMA.md` 3（指纹未更新＋DECLARATION＋无复核下变更 1 次，T-184）；`runtime-config.schema.json` 2（指纹未更新＋basis 失效 `c03a435`，T-185）；`runtime-config-lock.schema.json` 2（指纹未更新＋basis 失效 `fb6f1d9`，T-185）。
+  - **checker：17 项→11 项/10 对象**。本批消减 7 项（7 对象各 1：basis 失效或 DECLARATION 转已复核），台账自身新增 1 项（缩台账致哈希漂移），净 −6。剩余 11 项＝**9 项哈希不一致**（`check_spec_pins` 登记 `9548b091`/工作区 `b34cd6c6`、`config_codes` `5eadc52c`/`ce7e88d6`、台账 `dca829d9`/`6ed0b4ed`〔本批新增〕、`pm_caps` `e2d05a8f`/`6542be11`、`pm_check` `3af3ba9d`/`4133ce4f`、`pm_config` `22432042`/`7b377572`、`pm_schema` `1afc98e1`/`34d700be`、`test_pm_runtime` `f01c7882`/`cdb47027`、`test_spec_pins` `c1eb292b`/`46bd2072`；除台账外均为 0134/0135 改码未刷 pins 的既有漂移，刷新需 `--write` 或另批授权，本批禁止）＋`pm_schema` DECLARATION 1（T-167）＋台账 basis 失效 1（T-190 结构性，基线 `ca31aea`）。
+- **钩子绕过**：`git commit --no-verify`，trailer `Hook-Bypass: pin-review-debt` / `Hook-Bypass-Reason: 剩余对象复核债未清（spec 3 对象 7 项、checker 10 对象 11 项，全为既有或结构性；本批零代码改动，只落 basis 缩台账）` / `Hook-Bypass-Items: T-167,T-184,T-185,T-190`。
+- **复核腿交接**：本批唯一复核对象＝**「落 basis 这个动作本身」**。重点：①是否只改 basis，有无借机改指纹/anchor/history/invalidated；②产物与登记项一一对应（唯一区段行匹配、一份产物只落一个对象、映射外对象零落盘）；③GLOSSARY 范围声明是否如实（不得把六词条洗白成「22 条内容均已复核」）；④台账删条与实际状态一致（4→2，剩余两条字段齐全、owner/due/todo 可追）；⑤预期表与实测逐对象对上（spec 7/checker 11）；⑥侧车哈希 8/8 MATCH 与转录错误的发现-停下-重取证-修复过程。
+- **全绿差距（一句话）**：spec 需补 `CHECKER_INPUT_SCHEMA.md` 与两个 runtime-config schema 的非同源复核并刷指纹；checker 需补 `pm_schema` 复核、台账自身按 T-190/ADR-0026 改不变量钉法（或重新取证）、并在内容稳定批次刷新 9 个对象的 sha256。
+- **未做**：不改任何代码、不跑 pins `--write`、不 push、不 amend、不改版本号与出口判据、不为 0135-13/14 新建 pin 项、T-192/193/194 只登记不动手、T-191 不关闭（关闭待上层裁定）。
+- **关联**：T-185（P1 线）、T-191（按条钉实现，本批 GLOSSARY basis 为其复核闭环输入）、T-190/ADR-0026（台账钉法）、T-167、T-184；新登记 T-192/T-193/T-194。
+- **状态**：生效（8 份 basis 落地、台账 4→2；两 pins spec 7/checker 11，剩余全为既有或结构性欠账）

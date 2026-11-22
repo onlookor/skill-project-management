@@ -8,20 +8,6 @@
       "due": "M1 出口前",
       "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
       "todo": "T-167"
-    },
-    "scripts/pm_config.py": {
-      "reason": "批次 0095 新增的配置解释器（CFG-01～CFG-15），判定性项无默认、采样网格与可比性口径均为本批落地，无复核产物。批次 0096 按外复核严重 3/5/8/9 调整聚合优先级、加入 `item_digests` 逐项重算、删除采样与 EV 的三处默认、统一两种采样口径，修复本身尚未经复核",
-      "missing_review": "对 CFG 逐条求值、`cannot_evaluate`/`config_invalid`/`config_incomplete`/`config_drift` 分派、逐项摘要重算与采样点计算的非同源复核",
-      "due": "M1 出口前",
-      "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
-      "todo": "T-167"
-    },
-    "scripts/pm_caps.py": {
-      "reason": "批次 0095 新增的机械能力实现与检查注册表，落地时无复核产物。批次 0112 按 G-027 方案 B 新增 `deviation.band_consistent`，让 CFG-03.boundaries 与 CFG-02.labels 在工件面可消费；该检查本身尚未经复核",
-      "missing_review": "对 `deviation.band_consistent` 的非同源复核：确认只从 PV/EV/AC 复算、`band_for` 边界口径与 CFG-03 一致、标签同时受 CFG-02.labels 约束，且 cannot_evaluate 分支不会把缺口变成通过",
-      "due": "M1 出口前",
-      "owner": "父会话 6af45947fead009e7bdd1e76（待指派）",
-      "todo": "T-182"
     }
   },
   "spec": {
