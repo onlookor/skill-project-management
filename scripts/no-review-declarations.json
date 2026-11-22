@@ -1,15 +1,7 @@
 {
   "version": 1,
   "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身不纳入内容钉扎（ADR-0026：派生物钉状态，不钉内容）：键集合不变量由 scripts/check_ledger_invariant.py 校验（登记键集合==两个 pins 中仍无复核声明的对象集合），改表仍须与对应 pins 改动同批提交。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
-  "checker": {
-    "scripts/test_checker_pins.py": {
-      "reason": "T-214：修复测试在钩子环境继承 GIT_DIR、把临时仓提交写入真实仓库；已加 GIT_ENV 隔离（9 处 git 调用与 checker 子进程），改动无复核",
-      "missing_review": "对 scripts/test_checker_pins.py 环境隔离修复的非同源复核（基线须为批次 0145 提交）",
-      "due": "批次 0146 复核完成前",
-      "owner": "交付方",
-      "todo": "T-214"
-    }
-  },
+  "checker": {},
   "spec": {},
   "date_unverified": {}
 }

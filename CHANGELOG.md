@@ -2521,3 +2521,16 @@
 - **检查器实测**：`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0；`check_checker_pins` rc=1（仅 T-214 的无复核声明，预期）。
 - **关联**：T-211（done）、T-212（open，待 0146 关闭）、T-213（open）、T-214（open，0146 复核后关闭）。
 - **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-214）
+
+---
+
+### 批次 0146 — 2026-11-22 — 落 `scripts/test_checker_pins.py` basis（review-b24）
+
+- **性质**：钉扎面复核落盘，不改对象内容。
+- **复核产物**：`/home/wgz/projects/skills/2026-11-22/review-b24/test-checker-pins-git-env.md`，sha256 `ca3359d32d1d…`，复核基线 `46feaea4ccd4…`，结论“认可”；覆盖批次 0145 的环境隔离修复（新增 `GIT_ENV`，9 处 git 调用与 checker 子进程传 `env=GIT_ENV`；CP 用例零改动；常规与钩子等价环境均 21/21，跑前跑后仓库未变）。
+- **落盘**：`scripts/checker-pins.json` 的 `scripts/test_checker_pins.py` basis 由无复核声明替换为合格 basis（`sha256` 仍为 `086e70fe3383…`，未追加 history）；`scripts/no-review-declarations.json` 的 `checker` 组清空。因内容未变、`--write` 不进入变更分支（T-213 同类），basis 按产物逐字手工写入，落前用 `valid_basis()` 回灌验证为真。
+- **T-212 关闭**：去数字区段的 basis 已在批次 0145 落盘，本条关闭 T-212。父提交 `46feaea` 的 trailer 只引用 T-214，不引用 T-212，满足 T-207 时序约束。
+- **T-214 不关闭**：父提交 `46feaea` 的 `Hook-Bypass-Items` 引用 T-214，按 T-207 须先落地一个不带该引用的批次，再由下一批（0147）关闭。
+- **检查器实测**：`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0。
+- **关联**：T-212（done）、T-213（open）、T-214（open，待 0147 关闭）。
+- **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）

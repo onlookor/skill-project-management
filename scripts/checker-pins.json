@@ -51,7 +51,7 @@
     },
     "scripts/test_checker_pins.py": {
       "sha256": "086e70fe33838be97de3df0a51fb6da7442aeb30d85f0372613dedec5fe79b96",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第二十六轮复核腿（review-b24，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——改动仅剥掉 GIT_* 环境变量并给 9 处 git 调用与 checker 子进程传 env=GIT_ENV，CP 用例期望值与断言零改动；常规与钩子等价环境均 21/21，跑前跑后 HEAD/status/分支未变，无测试提交；复核产物：/home/wgz/projects/skills/2026-11-22/review-b24/test-checker-pins-git-env.md；sha256：ca3359d32d1d1f6025338f7459365f2759f680c8cd170b7f67680546f2d928af；复核基线：46feaea4ccd4f28fdbc92fde1196d1b901f99df4；区段：scripts/test_checker_pins.py；结论：认可"
     },
     "scripts/test_coverage_gate.py": {
       "sha256": "f3b217f338d492b5a632c9a9a098a054be2d77cfae4e6c0b847a23159f531897",
