@@ -1266,6 +1266,57 @@ def main() -> int:
         finally:
             pm_check.ARTIFACT_DIR = orig_artifact_dir
 
+        # ── 批次 0140：工件契约关键字容器形状预检（CLI 级，直接断言退出码）──
+        # 内核对非对象的 properties/$defs/definitions 静默当空表：properties:[]
+        # 滑到 2（全部字段成"未注册字段"），$defs/definitions:[] 甚至假绿 0。
+        # validate_artifact 调内核前预检，统一归 4；输入形状坏仍 2，不误伤。
+        print("[批次 0140：契约关键字容器形状预检]")
+        for container_key in ("properties", "$defs", "definitions"):
+            bad_dir = temp / f"artifacts-{container_key.lstrip('$')}-list"
+            shutil.copytree(ROOT / "runtime/artifacts", bad_dir)
+            mutate(
+                bad_dir / "dependency-graph.schema.json",
+                bad_dir / "dependency-graph.schema.json",
+                lambda b, k=container_key: b.__setitem__(k, []),
+            )
+            orig_dir_140 = pm_check.ARTIFACT_DIR
+            pm_check.ARTIFACT_DIR = bad_dir
+            try:
+                # 依据：条款：T-F-015-EXIT（契约自身不可用 → 4，不得滑到 2 或假绿 0）
+                check(
+                    f"工件契约 {container_key}:[] → 4",
+                    cli_rc(
+                        lambda: pm_check.main(
+                            ["--artifact", str(INPUTS / "schedule.json"), "--config", str(CONFIG), "--lock", str(LOCK)]
+                        )
+                    ),
+                    4,
+                )
+            finally:
+                pm_check.ARTIFACT_DIR = orig_dir_140
+        # 负对照：契约容器坏时，工件顶层非对象仍 → 2（输入错先于契约预检，不被吞成 4）。
+        bad_dir_ctrl = temp / "artifacts-props-list-ctrl"
+        shutil.copytree(ROOT / "runtime/artifacts", bad_dir_ctrl)
+        mutate(
+            bad_dir_ctrl / "dependency-graph.schema.json",
+            bad_dir_ctrl / "dependency-graph.schema.json",
+            lambda b: b.__setitem__("properties", []),
+        )
+        orig_dir_140 = pm_check.ARTIFACT_DIR
+        pm_check.ARTIFACT_DIR = bad_dir_ctrl
+        try:
+            check(
+                "契约容器坏时工件顶层非对象仍 → 2",
+                cli_rc(
+                    lambda: pm_check.main(
+                        ["--artifact", str(array_artifact), "--config", str(CONFIG), "--lock", str(LOCK)]
+                    )
+                ),
+                2,
+            )
+        finally:
+            pm_check.ARTIFACT_DIR = orig_dir_140
+
         # ── 第九批 D-6：一个错误一条 finding（键=(code, path, kind)）──
         print("[第九批：D-6 一错一条 finding]")
         enum_cfg = mutate(
