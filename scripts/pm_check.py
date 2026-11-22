@@ -198,7 +198,12 @@ def validate_artifact(instance: object, config_state: pm_config.ConfigState | No
         raise InputInvalid(f"未注册的工件类型：{artifact_type!r}")
     schema = schemas[artifact_type]
     findings: list[dict] = []
-    structural = validate(instance, schema)
+    try:
+        structural = validate(instance, schema)
+    except (TypeError, AttributeError) as exc:
+        # 工件契约自身形状坏（如 type: 123）：内核无法完成校验，
+        # 与输入无关，归 4（批次 0138，与 pm_config 同类出口一致）。
+        raise RuntimeBroken(f"{artifact_type} 契约形状非法，内核无法校验：{exc}") from exc
     for error in structural:
         findings.append(
             {"check": "schema.shape", "status": "invalid", "detail": f"{error['path']}：{error['message']}"}

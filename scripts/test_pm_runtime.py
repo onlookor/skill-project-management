@@ -1136,6 +1136,136 @@ def main() -> int:
         finally:
             pm_config.load_schema = orig_load_schema_bad
 
+        # ── 批次 0138：非对象输入短路与形状分档（CLI 级，直接断言退出码）──
+        # 口径：输入形状错（顶层/config 非对象、锁存在但非对象）→ 2；
+        # 程序自带 schema 形状坏（config.type=123、config.properties=[]）→ 4，
+        # 与 SchemaError 同口径。执行单 §1.5 的「config.type=123→2」按字面
+        # 另补实例级用例：config 对象含未注册键 "type": 123 → 2。
+        print("[批次 0138：非对象输入短路与形状分档]")
+
+        def cli_rc(fn):
+            # 摘除自证要求对应用例「变红」而不是让测试脚本崩溃。
+            try:
+                return fn()
+            except Exception as exc:  # noqa: BLE001
+                return f"未捕获异常 {type(exc).__name__}"
+
+        top_list = temp / "config-top-list.json"
+        write(top_list, [])
+        check(
+            "配置顶层 [] → 2",
+            cli_rc(lambda: pm_config.main(["--check", str(top_list)])),
+            2,
+        )
+        top_null = temp / "config-top-null.json"
+        top_null.write_text("null", encoding="utf-8")
+        check(
+            "配置顶层 null → 2",
+            cli_rc(lambda: pm_config.main(["--check", str(top_null)])),
+            2,
+        )
+        cfg02_str = mutate(
+            CONFIG, temp / "cfg-02-str.json", lambda b: b["config"].__setitem__("CFG-02", "三档")
+        )
+        check(
+            "CFG-02 为字符串 → 2",
+            cli_rc(lambda: pm_config.main(["--check", str(cfg02_str)])),
+            2,
+        )
+        inst_type = mutate(
+            CONFIG, temp / "cfg-inst-type.json", lambda b: b["config"].__setitem__("type", 123)
+        )
+        check(
+            "实例 config 含未注册键 type=123 → 2",
+            cli_rc(lambda: pm_config.main(["--check", str(inst_type)])),
+            2,
+        )
+        lock_null = temp / "lock-null.json"
+        lock_null.write_text("null", encoding="utf-8")
+        check(
+            "锁存在但为 null → 2（不得当作无锁退 0）",
+            cli_rc(lambda: pm_config.main(["--check", str(CONFIG), "--lock", str(lock_null)])),
+            2,
+        )
+        real_schema = read(pm_config.SCHEMA_PATH)
+        schema_type123 = copy.deepcopy(real_schema)
+        schema_type123["properties"]["config"]["type"] = 123
+        schema_props_list = copy.deepcopy(real_schema)
+        schema_props_list["properties"]["config"]["properties"] = []
+        orig_load_schema_138 = pm_config.load_schema
+        try:
+            pm_config.load_schema = lambda path: copy.deepcopy(schema_type123)
+            check(
+                "schema config.type=123 → 4",
+                cli_rc(lambda: pm_config.main(["--check", str(CONFIG)])),
+                4,
+            )
+            pm_config.load_schema = lambda path: copy.deepcopy(schema_props_list)
+            check(
+                "schema config.properties=[] → 4",
+                cli_rc(lambda: pm_config.main(["--check", str(CONFIG)])),
+                4,
+            )
+        finally:
+            pm_config.load_schema = orig_load_schema_138
+
+        # 批次 0137 的 $ref 同级合取只测过内核返回值；此处证明 CLI 把
+        # 同级 maxLength 违规映射为 config_invalid → 2（内核语义对 ≠ 出口对）。
+        ref_schema = {
+            "type": "object",
+            "properties": {
+                "config": {
+                    "type": "object",
+                    "properties": {"CFG-01": {"$ref": "#/$defs/x", "maxLength": 1}},
+                }
+            },
+            "$defs": {"x": {"type": "string"}},
+        }
+        ref_cfg_bad = temp / "cfg-ref-bad.json"
+        write(ref_cfg_bad, {"config": {"CFG-01": "xxxx"}})
+        ref_cfg_ok = temp / "cfg-ref-ok.json"
+        write(ref_cfg_ok, {"config": {"CFG-01": "x"}})
+        orig_load_schema_ref = pm_config.load_schema
+        pm_config.load_schema = lambda path: copy.deepcopy(ref_schema)
+        try:
+            check(
+                "$ref 同级 maxLength 违规（CLI）→ 2",
+                cli_rc(lambda: pm_config.main(["--check", str(ref_cfg_bad)])),
+                2,
+            )
+            # 对照：同一 schema 下合规值不触发 2（缺判定性项 → 3），
+            # 证明上面的 2 来自同级约束而非其它路径。
+            check(
+                "$ref 同级都合规（CLI）不因该约束报 2",
+                cli_rc(lambda: pm_config.main(["--check", str(ref_cfg_ok)])),
+                3,
+            )
+        finally:
+            pm_config.load_schema = orig_load_schema_ref
+
+        # pm_check 同类出口：工件契约自身形状坏（type: 123）→ 4，不是混码 1。
+        bad_art_dir = temp / "artifacts-type123"
+        shutil.copytree(ROOT / "runtime/artifacts", bad_art_dir)
+        mutate(
+            bad_art_dir / "dependency-graph.schema.json",
+            bad_art_dir / "dependency-graph.schema.json",
+            lambda b: b.__setitem__("type", 123),
+        )
+        orig_artifact_dir = pm_check.ARTIFACT_DIR
+        pm_check.ARTIFACT_DIR = bad_art_dir
+        try:
+            check(
+                "pm_check 工件 schema type:123 → 4",
+                cli_rc(
+                    lambda: pm_check.main(
+                        ["--artifact", str(INPUTS / "schedule.json"), "--config", str(CONFIG), "--lock", str(LOCK)]
+                    )
+                ),
+                4,
+            )
+        finally:
+            pm_check.ARTIFACT_DIR = orig_artifact_dir
+
         # ── 第九批 D-6：一个错误一条 finding（键=(code, path, kind)）──
         print("[第九批：D-6 一错一条 finding]")
         enum_cfg = mutate(

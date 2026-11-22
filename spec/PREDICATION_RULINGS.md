@@ -26,7 +26,7 @@
 
 | 编号 | 事项 | 契约（形状） | 配置（取值域/阈值） | 运行时（缺失退化） | 裁定（2026-11-18） |
 |---|---|---|---|---|---|
-| R1 / G-023 | 金额币种 | 金额工件增 `currency` 字段 | `CFG-16 currency_set`（与 `CFG-09` 共用），默认 5 币种 | 缺字段 → `cannot_evaluate`（3）；不在集合 → 违规（1）（2026-11-21 更正，见表下说明与 §11） | 已裁：不允许跨币种汇总 |
+| R1 / G-023 | 金额币种 | 金额工件增 `currency` 字段 | `CFG-16 currency_set`（与 `CFG-09` 共用），默认 5 币种 | 缺字段按工件分述：预算 `currency` 在 `data.required` 内，缺失即形状违约（2）；挣值/状态不在 `required`，缺失 → `cannot_evaluate`（3）。不在集合 → 违规（1）（2026-11-21 更正越界口径，见表下说明与 §11；2026-11-22 批次 0138 分述缺失口径，与 §2 迁移段、`CHECKER_INPUT_SCHEMA.md` currency 段一致） | 已裁：不允许跨币种汇总 |
 | R2 / G-024 | 工期与期限上限 | 整数“天”，从项目开始日计 | `CFG-17 duration_limit_days`，默认 36500 | 超限 → 违规；未配置 → `cannot_evaluate` | 维持下沉，无需裁定 |
 | R3 / G-025 | 风险类别 | 六类核心闭集 + 可选 `category_extension` | `CFG-18 risk_category_extensions` + 归并理由，默认空表 | 不在核心 ∪ 扩展 → 违规（1）；缺类别 → `cannot_evaluate`（3）；扩展缺理由 → 配置无效（2026-11-21 更正，见表下说明与 §11） | 已裁：允许扩展，空表起步 |
 | R4 / G-029 | 契约必填 | `wbs_node_ids` / `lag` 字段与类型 | `CFG-19 artifact_strictness` ∈ `strict`/`lenient`，默认 `strict` | strict → 入口拒绝；lenient → `cannot_evaluate` | 已裁：默认 strict |

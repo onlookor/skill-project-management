@@ -414,8 +414,24 @@ def evaluate(
                 add("cannot_evaluate", f"锁路径不可读取，摘要比对无法进行：{exc}")
             else:
                 add("config_invalid", f"锁不可解析：{exc}")
+        else:
+            if not isinstance(lock, dict):
+                # 锁存在但形状无效（null/数组/标量）：不是“没有锁”，
+                # 不得静默当作无锁退 0（批次 0138）。
+                add(
+                    "config_invalid",
+                    f"锁存在但顶层不是对象：{type(lock).__name__}",
+                )
+                lock = None
 
-    for error in validate(raw, schema):
+    try:
+        structural = validate(raw, schema)
+    except (TypeError, AttributeError) as exc:
+        # 程序自带 schema 形状坏（如 config.type=123、properties=[]）：
+        # 内核无法完成校验，与输入无关，归 4（批次 0138，与 SchemaError 同口径）。
+        raise ConfigUnavailable(f"schema 形状非法，内核无法校验：{exc}") from exc
+
+    for error in structural:
         path = str(error.get("path", ""))
         kind = str(error.get("kind", ""))
         # 必填缺失统一交给值循环出具（在场对象必填子字段缺失＝配置不合法 2；
@@ -426,21 +442,34 @@ def evaluate(
         norm = path[2:] if path.startswith("$.") else path
         add("config_invalid", f"{path}：{error['message']}", norm, kind)
 
-    config, defaulted = effective_config(raw, schema)
-    for item in config_codes.value_findings(config, schema):
-        add(item["code"], item["detail"], item["path"], item["kind"])
-    for item in config_codes.config_findings(config, lock, None):
-        if item.get("code"):
-            add(
-                item["code"],
-                str(item.get("detail", "")),
-                str(item.get("path", "")),
-                str(item.get("kind", "")),
-            )
-    for item in _lock_item_findings(lock, config):
-        add(item["code"], str(item.get("detail", "")))
-    for item in _interpreter_findings(config):
-        add(item["code"], str(item.get("detail", "")))
+    if any(str(error.get("kind", "")) == "type" for error in structural):
+        # 结构短路（批次 0138）：检出类型错误后不得再用 raw.get/config.get
+        # 消费非对象输入——顶层 []/null、config 非对象、CFG-02 为字符串
+        # 此前都在下游崩成 TypeError/AttributeError 混码 1。形状违约即 2，
+        # 后续值解释失去机械依据，不再出具。
+        config, defaulted = {}, ()
+    else:
+        try:
+            config, defaulted = effective_config(raw, schema)
+            value_items = config_codes.value_findings(config, schema)
+        except (TypeError, AttributeError) as exc:
+            # 短路之后此处异常只能来自 schema 自身形状（如 properties=[]
+            # 漏过内核自检）：程序自带件不可用，归 4（批次 0138）。
+            raise ConfigUnavailable(f"schema 形状非法，内核无法校验：{exc}") from exc
+        for item in value_items:
+            add(item["code"], item["detail"], item["path"], item["kind"])
+        for item in config_codes.config_findings(config, lock, None):
+            if item.get("code"):
+                add(
+                    item["code"],
+                    str(item.get("detail", "")),
+                    str(item.get("path", "")),
+                    str(item.get("kind", "")),
+                )
+        for item in _lock_item_findings(lock, config):
+            add(item["code"], str(item.get("detail", "")))
+        for item in _interpreter_findings(config):
+            add(item["code"], str(item.get("detail", "")))
 
     unique: list[dict] = []
     seen: set[tuple] = set()
@@ -453,7 +482,7 @@ def evaluate(
     snapshot = config_codes.build_snapshot(config, defaulted)
     return ConfigState(
         path=str(config_path),
-        raw=raw,
+        raw=raw if isinstance(raw, dict) else {},
         config=config,
         schema=schema,
         snapshot=snapshot,
