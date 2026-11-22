@@ -91,7 +91,7 @@
     },
     "scripts/pm_check.py": {
       "sha256": "9c188c89e3a13b3c5788820f8643d7567b02165d7f56e4e1175ffc2f81696001",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第三十一轮复核（批次 0158，复核单 round31-review.md），针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b29/pm-check-precheck-removed.md；sha256：df755bcbe786d6723921e684dd68e6f924c9947e36da090c0c54499a2fd29d9b；复核基线：4cfbb51597ac545b93437eee0b5fd0ef55fad726；区段：scripts/pm_check.py；结论：认可"
     },
     "scripts/pm_config.py": {
       "sha256": "9ed4aa77dfa113f33c55a59df1508974fb9f3f500f15fe7af30ecb7099b17e6c",
@@ -99,11 +99,11 @@
     },
     "scripts/pm_schema.py": {
       "sha256": "bda80be2d15443073946c92dbf7027ed0f811e55a91bf8cc346b721c0816eb41",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第三十一轮复核（批次 0158，复核单 round31-review.md），针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b29/pm-schema-container-shapes.md；sha256：6b1a9ba92c16d01cedeefc075b390f37e007ad0d4d21eb84c547549916bec933；复核基线：4cfbb51597ac545b93437eee0b5fd0ef55fad726；区段：scripts/pm_schema.py；结论：认可"
     },
     "scripts/test_pm_runtime.py": {
       "sha256": "c488fea5e7519d6240749beb51979412b4c7f5fb9f173ae09c6b871e3bc15456",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第三十一轮复核（批次 0158，复核单 round31-review.md），针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b29/test-pm-runtime-shape-assertions.md；sha256：8f2bfcefc3a2c7d0d17846bfed55838c7a7f8073be56e6e8e8bc8fa3372ec80f；复核基线：4cfbb51597ac545b93437eee0b5fd0ef55fad726；区段：scripts/test_pm_runtime.py；结论：认可"
     },
     "scripts/check_clause_basis.py": {
       "sha256": "68a65ddfdf055a8720b1f111ff08412bd9975a284054a9325afd1cefac47d243",

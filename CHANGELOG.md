@@ -2709,3 +2709,23 @@
 - **检查器实测**：`test_pm_runtime` 155/155；`check_checker_pins` rc=1（登记 29／工作区 29，错误恰 3 条，仅三对象声明）；`check_spec_pins` rc=0（区段 21，问题 0）；`check_ledger_invariant` rc=0；`test_checker_pins` 25/25；`test_spec_pins` 56/56；`test_state` 6/6；`check_state` rc=0；`check_glossary_usage` rc=0。
 - **关联**：T-206（open，本批实施）、T-219（open，待批次 0159）。
 - **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-219）
+
+---
+
+### 批次 0159 — 2026-11-22 — 落 T-206 三条复核 basis，清账并关闭 T-206 / T-219（全量钩子）
+
+- **性质**：复核结果落盘与欠账清偿（无代码改动）。
+- **涉及文件**：`scripts/checker-pins.json`、`scripts/no-review-declarations.json`、`TODO.md`、`CHANGELOG.md`。术语基线未触发（TODO 为行内追记、行数未变，`check_glossary_usage` rc=0）。
+- **复核产物**（仓库外 `2026-11-22/review-b29/`，复核基线均为 `4cfbb51597ac545b93437eee0b5fd0ef55fad726`，末行均为「结论：认可」，实算哈希与收尾单给定值逐一相符）：
+  - `pm-schema-container-shapes.md`（`6b1a9ba92c16d01cedeefc075b390f37e007ad0d4d21eb84c547549916bec933`）→ `scripts/pm_schema.py`
+  - `pm-check-precheck-removed.md`（`df755bcbe786d6723921e684dd68e6f924c9947e36da090c0c54499a2fd29d9b`）→ `scripts/pm_check.py`
+  - `test-pm-runtime-shape-assertions.md`（`8f2bfcefc3a2c7d0d17846bfed55838c7a7f8073be56e6e8e8bc8fa3372ec80f`）→ `scripts/test_pm_runtime.py`
+- **变更摘要**：
+  - 三条 basis 落盘：落盘前逐条经 `check_checker_pins.valid_basis()` 回灌验证，**三条均 True**；`--write` 输出「已登记 29 个受保护对象（basis 升级 3 个）；快照已同步」。`checker-pins.json` diff 恰 `3/3`，**只动三对象的 `basis`**，`sha256` 全表逐项未动，其余 26 项零变动。
+  - `no-review-declarations.json` 的 `checker` 组由 3 条清空为 `{}`；`spec`／`date_unverified` 保持 `{}`，`version`／`note` 未动。
+  - `TODO.md`：**T-206** 与 **T-219** 同批改为 `done`，各追记关闭证据（T-206 记复核六项单位探针旧版假绿／新版 `SchemaError`、CLI 嵌套 `config_ref.properties:[]` 由 rc=2 转 rc=4；T-219 记 `check_checker_pins` 由 rc=1 转 rc=0、台账清空）。
+  - **TODO 口径更正（16 → 12）**：T-206 行内追加更正段，不改 0158 原句——0158 追记中「现有 16 份 schema 全量扫描 0 处不合规」应为「内核实际消费的 12 份（`runtime/artifacts/` 7 份 + `contracts/schema/` 5 份不含 `x-prose-fields` 的）扫描 0 处不合规」；另 4 份含 `x-prose-fields` 的 contracts schema 由 `check_no_raw_material.py` 用 `jsonschema` 校验，不经本内核，新规则下扫描会报「未实现的 schema 关键字」，不纳入。批次 0158 的 CHANGELOG 条目本身已写对 12 份口径，未改写。
+- **检查器实测**：`check_checker_pins` rc=0（登记 29／工作区 29，快照一致，问题 0）；`check_spec_pins` rc=0（区段 21，问题 0）；`check_ledger_invariant` rc=0（0 个无复核对象 == 空表）；`test_pm_runtime` 155/155；`test_checker_pins` 25/25；`test_spec_pins` 56/56；`test_state` 6/6；`check_glossary_usage` rc=0；`check_state` rc=0。
+- **提交**：正常提交，**未使用 `--no-verify`**，全量钩子完整跑完；本批提交不带任何 `Hook-Bypass` trailer。
+- **关联**：T-206（done）、T-219（done）。
+- **状态**：提交（全量钩子）
