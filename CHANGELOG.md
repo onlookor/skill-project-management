@@ -2506,3 +2506,18 @@
 - **检查器实测**：`check_checker_pins` 0；`check_spec_pins` rc=1 问题 3，全部为 `AGENTS.md#3.5` 无复核声明（T-212）；`check_ledger_invariant` rc=0；`check_clause_basis` 0；`check_state` rc=1 为 T-207 已知时序（HEAD `e5757e5` 的 trailer 引用本批关闭的 T-199/T-210）；`check_anchors` 9 个 `E-FILE-MISSING`（T-211，未登记）。
 - **关联**：T-199（done）、T-210（done）、T-212（open，待复核）、T-213（新登记，工具缺口）、T-209（②③ 待裁）、T-207（open）、T-211（待登记）。
 - **状态**：提交（`--no-verify`，`Hook-Bypass: pin-review-debt`，`Hook-Bypass-Items: T-212`）
+
+---
+
+### 批次 0145 — 2026-11-22 — 落 `AGENTS.md#3.5` basis（review-b23）
+
+- **性质**：钉扎面复核落盘，不改任何条文内容。
+- **复核产物**：`/home/wgz/projects/skills/2026-11-22/review-b23/agents-3-5-denum.md`，sha256 `4d92eb31…`，复核基线 `3d1b7abb1963…`，结论“认可”；覆盖批次 0144 §3.5 区段两行去数字。
+- **落盘**：`scripts/spec-pins.json` 的 `AGENTS.md#3.5` basis 由无复核声明替换为合格 basis（指纹 `b2bea6941a81…` 与 history 未动）；`scripts/no-review-declarations.json` 的 `spec` 组清空。因 T-213，basis 按产物逐字手工写入，`check_spec_pins` 实测 rc=0。
+- **时序**：T-212 不在本批关闭。父提交 `3d1b7ab` 的 trailer 引用 T-212，按 T-207 约束须先落地一个不带该引用的批次，再由下一批（0146）关闭。
+- **T-211 锚点修复**：`check_anchors` 的 9 个 `E-FILE-MISSING` 全部是 `validation/d6` 说明文档中指向仓库外归档文件的反引号路径（实测仓库内无同名文件）。在 `BASELINE.md` 与两份 `PAUSE-2026*.md` 中改为非锚点表述并注明“仓库外归档”，事实与行文不变；`check_anchors` rc=0（0 错误，5 警告）。T-211 登记并关闭。
+- **测试环境隔离修复（T-214，事故处置）**：`scripts/test_checker_pins.py` 在钩子环境下继承 Git 导出的 `GIT_DIR`／`GIT_WORK_TREE`，临时仓的 `git init/add/commit` 被重定向到真实仓库，曾把测试提交写入本仓并清空 index。已用 `backup-corrupt-5a7b1ff` 备份、`git reset --mixed 3d1b7ab` 恢复，工作区无损失。修复：新增 `GIT_ENV` 剥掉全部 `GIT_*` 变量，测试自身 9 处 git 调用与 `check_checker_pins.py` 子进程均传 `env=GIT_ENV`。钩子等价环境（显式设 `GIT_DIR`／`GIT_WORK_TREE`）实测 21/21 符合预期、HEAD 不变。该改动无复核，按 3.5.3 以无复核声明登记并登记 T-214。
+- **钩子绕过**：`Hook-Bypass: pin-review-debt`；`Hook-Bypass-Items: T-214`。原因：`scripts/test_checker_pins.py` 为钉扎面对象，其环境隔离修复尚无非同源复核，`check_checker_pins` 按 3.5.3 必 rc≠0。
+- **检查器实测**：`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0；`check_checker_pins` rc=1（仅 T-214 的无复核声明，预期）。
+- **关联**：T-211（done）、T-212（open，待 0146 关闭）、T-213（open）、T-214（open，0146 复核后关闭）。
+- **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-214）

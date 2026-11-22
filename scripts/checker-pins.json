@@ -50,8 +50,8 @@
       "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/table-mutations.md；sha256：849101e917456b78c8acb953d933a67301f5cbd1f56ef0f6b605086c5e2ff132；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/test_check_table_mutations.py；结论：通过"
     },
     "scripts/test_checker_pins.py": {
-      "sha256": "c1808716945807d931b89c351460066be759d48fa456e8bdf5cc57e72d806263",
-      "basis": "非同源复核：第二十一轮复核腿 b4（review-b21，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——CP20 期望 1→0 是钉法变更（ADR-0026）的正确反映而非放松，其余 20 条用例语义未动，台账不变量由 check_ledger_invariant --self-test 8/8 双向拦截覆盖；复核产物：/home/wgz/projects/skills/2026-11-22/review-b21/b4-test-checker-pins.md；sha256：8a033bb5e5a1be546fb4992860fc15368dcb4fd29e8fd456abb477e4b7eaf22a；复核基线：39362fab391bd387abb20329ad625fa1f0eec8f5；区段：scripts/test_checker_pins.py；结论：认可"
+      "sha256": "086e70fe33838be97de3df0a51fb6da7442aeb30d85f0372613dedec5fe79b96",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/test_coverage_gate.py": {
       "sha256": "f3b217f338d492b5a632c9a9a098a054be2d77cfae4e6c0b847a23159f531897",

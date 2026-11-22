@@ -29,10 +29,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+# 钩子环境下 Git 会导出 GIT_DIR/GIT_WORK_TREE 等变量，覆盖 cwd；
+# 测试必须剥掉这些变量，否则临时仓里的提交会落进真实仓库。
+GIT_ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
 
 CHECKER = Path("scripts/check_checker_pins.py")
 
@@ -54,6 +59,7 @@ def run(root: Path, base: Path, *extra: str) -> subprocess.CompletedProcess:
         ],
         capture_output=True,
         text=True,
+        env=GIT_ENV,
     )
 
 
@@ -97,16 +103,18 @@ def main() -> int:
         snapshot = base / "validation" / "pinned" / "checker.py"
         source.write_text("# acceptance checker v1\n", encoding="utf-8")
         snapshot.write_bytes(source.read_bytes())
-        subprocess.run(["git", "init", "-q"], cwd=base, check=True)
-        subprocess.run(["git", "add", "-A"], cwd=base, check=True)
+        subprocess.run(["git", "init", "-q"], cwd=base, check=True, env=GIT_ENV)
+        subprocess.run(["git", "add", "-A"], cwd=base, check=True, env=GIT_ENV)
         subprocess.run(
             ["git", "-c", "user.email=t@example.com", "-c", "user.name=t",
              "commit", "-qm", "base"],
             cwd=base,
             check=True,
+            env=GIT_ENV,
         )
         baseline_sha = subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=base, capture_output=True, text=True
+            ["git", "rev-parse", "HEAD"], cwd=base, capture_output=True, text=True,
+            env=GIT_ENV,
         ).stdout.strip()
         # basis 必须指向仓库外产物并与 sha256 一致；复核记录放在 base 之外。
         artifact = outer / "review.md"
@@ -165,15 +173,17 @@ def main() -> int:
                      str(result.returncode), evidence(result.stdout, expected)))
 
         # CP04 的复核必须针对当前内容：把 v2 提交为新的基线，basis 指向它。
-        subprocess.run(["git", "add", "-A"], cwd=base, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=base, check=True, env=GIT_ENV)
         subprocess.run(
             ["git", "-c", "user.email=t@example.com", "-c", "user.name=t",
              "commit", "-qm", "sample v2"],
             cwd=base,
             check=True,
+            env=GIT_ENV,
         )
         changed_sha = subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=base, capture_output=True, text=True
+            ["git", "rev-parse", "HEAD"], cwd=base, capture_output=True, text=True,
+            env=GIT_ENV,
         ).stdout.strip()
         current_basis = valid_basis.replace(
             f"复核基线：{baseline_sha}", f"复核基线：{changed_sha}"
@@ -275,7 +285,7 @@ def main() -> int:
 
         dangling = subprocess.run(
             ["git", "commit-tree", f"{baseline_sha}^{{tree}}", "-m", "orphan"],
-            cwd=base, capture_output=True, text=True,
+            cwd=base, capture_output=True, text=True, env=GIT_ENV,
         ).stdout.strip()
         mutate_basis(
             current_basis.replace(f"复核基线：{changed_sha}", f"复核基线：{dangling}")
@@ -341,7 +351,7 @@ def main() -> int:
         rows.append(("CP07", "验收检查器与快照不一致", "阻断" if ok else "未阻断",
                      str(result.returncode), evidence(result.stdout, expected)))
 
-        subprocess.run(["git", "checkout", "--", "."], cwd=base, check=True)
+        subprocess.run(["git", "checkout", "--", "."], cwd=base, check=True, env=GIT_ENV)
         sample.write_text("print('checker v3')\n", encoding="utf-8")
         result = run(root, base, "--write", "--basis", current_basis)
         expected = "内容与当前内容不一致"

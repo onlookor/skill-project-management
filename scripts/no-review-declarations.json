@@ -1,15 +1,15 @@
 {
   "version": 1,
   "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身不纳入内容钉扎（ADR-0026：派生物钉状态，不钉内容）：键集合不变量由 scripts/check_ledger_invariant.py 校验（登记键集合==两个 pins 中仍无复核声明的对象集合），改表仍须与对应 pins 改动同批提交。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
-  "checker": {},
-  "spec": {
-    "AGENTS.md#3.5": {
-      "reason": "2026-11-22 §3.5 与 3.5.1 去数字：两处“十个检查器”改为“全部检查器”，消除与 ROADMAP 发布口径“七个检查器”（T-209 ②）并列的两个数字；实际清单以 .githooks/pre-commit 与 scripts/README.md 为准，发布引导与 Hook-Bypass trailer 语义不变",
-      "missing_review": "对 AGENTS.md#3.5 去数字改动的非同源复核：确认两处数字已移除、其余条文逐字未动、发布引导与 Hook-Bypass trailer 语义未变、区段指纹与当前内容一致",
-      "due": "下一次复核批次",
-      "owner": "本条线（T-185 P1 线，worktree p1-1；待指派）",
-      "todo": "T-212"
+  "checker": {
+    "scripts/test_checker_pins.py": {
+      "reason": "T-214：修复测试在钩子环境继承 GIT_DIR、把临时仓提交写入真实仓库；已加 GIT_ENV 隔离（9 处 git 调用与 checker 子进程），改动无复核",
+      "missing_review": "对 scripts/test_checker_pins.py 环境隔离修复的非同源复核（基线须为批次 0145 提交）",
+      "due": "批次 0146 复核完成前",
+      "owner": "交付方",
+      "todo": "T-214"
     }
   },
+  "spec": {},
   "date_unverified": {}
 }

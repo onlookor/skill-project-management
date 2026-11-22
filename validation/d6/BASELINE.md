@@ -37,14 +37,14 @@
 - 22:54:15 在**此前那版“估算剩余 >2 小时即可切换”的规则**下，停止 SenseNova 弱档（PID 580314，停于 `D6-PUB-04` 退避中）并把弱档/无技能臂切到 DeepSeek `deepseek-flash`；触发依据：15 分钟仅完成 3 题、约 5 分钟/题、剩余 31 题估算约 155 分钟，429 累计 6 次（未达当时条件 1 的 10 次）。
 - 22:57 收到更正：该版规则被撤销，切换只由“provider 不可用”触发且须先报。**该次切换作废**。
 - 22:58–22:59 复核 SenseNova 是否真的不可用：`/models` HTTP 200（8 个模型，含 `deepseek-v4-flash`、`glm-5.3`）；`deepseek-v4-flash` 最小 chat 仍 429 `insufficient_quota`；同时刻 `glm-5.3` 最小 chat **HTTP 200**（`response_id=0373b03f9c614a34bb1a405806200b3c`，finish=stop）。且 22:38–22:50 该 provider 有 3 次成功响应。判定为**限流/慢，非不可用**，不满足切换条件。
-- 22:59 回退：`run_arm.py` 的弱档/无技能臂改回 SenseNova `deepseek-v4-flash`；弱档**续跑同一臂**（同 provider / 同模型 / 同固定参数，恢复 3 条既有 checkpoint），非跨 provider 拼接。
-- DeepSeek 侧已跑 3 题（`D6-PUB-01`～`03`，均 cannot_evaluate）存档 `raw/weak-attempt3-deepseek/`、`runs/model-weak-attempt3-deepseek.jsonl`，**不进主结果**；可作为可选的跨 provider 复现证据（单列）。
+- 22:59 回退：run_arm.py（仓库外归档）的弱档/无技能臂改回 SenseNova `deepseek-v4-flash`；弱档**续跑同一臂**（同 provider / 同模型 / 同固定参数，恢复 3 条既有 checkpoint），非跨 provider 拼接。
+- DeepSeek 侧已跑 3 题（`D6-PUB-01`～`03`，均 cannot_evaluate）存档 `raw/weak-attempt3-deepseek/`、runs/model-weak-attempt3-deepseek.jsonl（仓库外归档），**不进主结果**；可作为可选的跨 provider 复现证据（单列）。
 
 **存档清单（均不进主结果）**：
 | attempt | provider / 模型 | 题数 | 中断原因 | 位置 |
 |---|---|---|---|---|
 | attempt1 | SenseNova / `deepseek-v4-flash` | 25（原始输出，元数据丢失） | 进程被杀 | `raw/weak-attempt1/` |
-| attempt2 | SenseNova / `deepseek-v4-flash` | 3（完整记录） | 已并入本次续跑，不再是独立 attempt | `raw/weak/`、`runs/model-weak.jsonl` |
+| attempt2 | SenseNova / `deepseek-v4-flash` | 3（完整记录） | 已并入本次续跑，不再是独立 attempt | `raw/weak/`、runs/model-weak.jsonl（仓库外归档） |
 | attempt3 | DeepSeek / `deepseek-flash` | 3（完整记录） | 切换规则被撤销，回退 | `raw/weak-attempt3-deepseek/` |
 
 **已弃用（2026-11-17）**：
@@ -61,7 +61,7 @@
 |---|---|---|
 | `temperature` | `0` | 消除采样随机性 |
 | `top_p` | `1` | 与 temperature=0 搭配；不得另行调参 |
-| `max_output_tokens` | `32768`（线上字段名 `max_tokens`） | **2026-11-18 跑具参数修正**：原 `8192` 下弱档 34 题出现 9 题 `finish_reason=length`（8 题 `reasoning_tokens=8192`、`content` 为空；1 题 content 仅 580 字符），截断率 28.1%。`finish_reason=stop` 的题上限未生效（最高 completion 7510、reasoning 6071），其结果与更高上限一致，保留；只有 `length` 的 9 题作废并按新上限整题重跑，另加 2 题 429 调用失败共 11 题重跑。修正后三臂同参数（对照档、无技能臂一律 32768），修后截断率 0/34。原 8192 记录归档于仓库外 `runs/model-weak-pre32768.jsonl` |
+| `max_output_tokens` | `32768`（线上字段名 `max_tokens`） | **2026-11-18 跑具参数修正**：原 `8192` 下弱档 34 题出现 9 题 `finish_reason=length`（8 题 `reasoning_tokens=8192`、`content` 为空；1 题 content 仅 580 字符），截断率 28.1%。`finish_reason=stop` 的题上限未生效（最高 completion 7510、reasoning 6071），其结果与更高上限一致，保留；只有 `length` 的 9 题作废并按新上限整题重跑，另加 2 题 429 调用失败共 11 题重跑。修正后三臂同参数（对照档、无技能臂一律 32768），修后截断率 0/34。原 8192 记录归档于仓库外 runs/model-weak-pre32768.jsonl |
 | `stop` | `[]`（空列表） | 不设停止串 |
 | `seed` | `unsupported` | provider 声明仅支持 `temperature`、`stop`，无 `seed`；不发送该字段 |
 | `stream` | `false` | 一次性返回，便于记录完整响应 |
@@ -251,7 +251,7 @@
   - `D6-PUB-18`：墙钟 **48.7 秒**，completion 5766（reasoning 4483），`pass`，与期望一致；
   - 探测与无技能臂并行运行，测得的延迟只会偏高，不会偏低。
 - `kimi-k3` 按参数纪律排除（见 §1.1）。
-- **裁定（2026-11-18 03:20）**：对照档改用 `glm-5.2`，34 题整臂重跑以保证臂内同质；探测 2 题归档 `runs/control-probe/`，**不计入正式对照**。`glm-5.3` 记为“对照档首次尝试，因单题 8.5 分钟 + 34 分钟无返回中止”，其 1 条记录归档 `runs/model-control-attempt1-glm53.jsonl`、原始输出归档 `raw/control-attempt1-glm53/`，挂起进程已于 03:22 结束。
+- **裁定（2026-11-18 03:20）**：对照档改用 `glm-5.2`，34 题整臂重跑以保证臂内同质；探测 2 题归档 `runs/control-probe/`，**不计入正式对照**。`glm-5.3` 记为“对照档首次尝试，因单题 8.5 分钟 + 34 分钟无返回中止”，其 1 条记录归档 runs/model-control-attempt1-glm53.jsonl（仓库外归档）、原始输出归档 `raw/control-attempt1-glm53/`，挂起进程已于 03:22 结束。
 
 ### 6.6 重复测量数据（2026-11-18 计划，串行执行）
 
