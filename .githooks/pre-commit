@@ -33,6 +33,8 @@ run_check "原型嵌套缺键快检（53 项）" python3 validation/checker-prot
 run_check "原型封闭枚举快检（5 项）" python3 validation/checker-prototype/checker.py --enum-sweep --quiet
 run_check "scripts/check_checker_pins.py" python3 scripts/check_checker_pins.py
 run_check "scripts/check_checker_pins.py 负例" python3 scripts/test_checker_pins.py
+run_check "scripts/check_ledger_invariant.py" python3 scripts/check_ledger_invariant.py
+run_check "scripts/check_ledger_invariant.py --self-test" python3 scripts/check_ledger_invariant.py --self-test
 run_check "scripts/check_dependency_pins.py" python3 scripts/check_dependency_pins.py
 run_check "scripts/check_dependency_pins.py 负例" python3 scripts/test_dependency_pins.py
 run_check "scripts/validate_ontology.py --matrix" python3 scripts/validate_ontology.py --matrix

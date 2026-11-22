@@ -135,8 +135,6 @@ def main() -> int:
             "--basis",
             basis_for("scripts/check_state.py"),
             "--basis",
-            basis_for("scripts/no-review-declarations.json"),
-            "--basis",
             basis_for("validation/pinned/checker.py"),
         )
         if baseline.returncode != 0:
@@ -257,7 +255,8 @@ def main() -> int:
                          str(result.returncode), evidence(result.stdout, expected)))
         mutate_basis(current_basis)
 
-        # 自我声明不再放行：无复核字面量、括号补充、无关基线、新增 helper、改登记表。
+        # 自我声明不再放行：无复核字面量、括号补充、无关基线、新增 helper；
+        # 登记表已移出钉扎面（ADR-0026），改表不再触发哈希阻断。
         mutate_basis("无复核声明（不构成认可，不放行）")
         result = run(root, base)
         expected = "无复核声明：不构成认可，也不放行"
@@ -299,17 +298,19 @@ def main() -> int:
                      str(result.returncode), evidence(result.stdout, expected)))
         helper.unlink()
 
+        # 登记表已移出内容钉扎面（ADR-0026）：改表不再触发哈希阻断；
+        # 键集合不变量由 check_ledger_invariant.py 负责（其 --self-test 覆盖）。
         registry.write_text(
             json.dumps({"version": 1, "checker": {}, "spec": {}, "x": 1},
                        ensure_ascii=False),
             encoding="utf-8",
         )
         result = run(root, base)
-        expected = "scripts/no-review-declarations.json：哈希不一致"
-        ok = result.returncode == 1 and expected in result.stdout
+        ok = result.returncode == 0
         failures += 0 if ok else 1
-        rows.append(("CP20", "无复核登记表被改", "阻断" if ok else "未阻断",
-                     str(result.returncode), evidence(result.stdout, expected)))
+        rows.append(("CP20", "登记表改动不再触发哈希阻断（已移出钉扎面，ADR-0026）",
+                     "放行" if ok else "意外阻断",
+                     str(result.returncode), evidence(result.stdout, "")))
         registry.write_text(
             json.dumps({"version": 1, "checker": {}, "spec": {}}, ensure_ascii=False),
             encoding="utf-8",

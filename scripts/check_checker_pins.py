@@ -2,10 +2,15 @@
 """检查器绑定：受保护脚本的哈希必须与 registry 登记一致。
 
 受保护对象包括：
-  - 全仓全部 `.py`（`git ls-files --cached --others` 发现，`PY_EXCLUDE` 当前为空），
-    含本脚本自身；新增 helper 脚本默认受保护，不再依赖文件名 glob；
-  - `.githooks/pre-commit`（钩子本身就是验证链的一环）；
-  - `scripts/no-review-declarations.json`（无复核例外登记表，改表需复核或例外留痕）。
+  - 全仓全部 `.py`（`git ls-files --cached --others` 发现），含本脚本自身；
+    新增 helper 脚本默认受保护，不再依赖文件名 glob。`PY_EXCLUDE` 当前仅含
+    `scripts/check_ledger_invariant.py`（批次 0139 暂不登记，稳定后一批登记，T-205）；
+  - `.githooks/pre-commit`（钩子本身就是验证链的一环）。
+
+`scripts/no-review-declarations.json`（例外登记表）**不在内容钉扎面内**（ADR-0026：
+派生物钉状态，不钉内容）——它改由 `scripts/check_ledger_invariant.py` 校验不变量
+（登记键集合 == 两个 pins 中仍无复核声明的对象集合）；本脚本仍交叉校验其登记项
+与 basis 的一致性（见下）。
 
 basis 只有两种合法形态：
   1. 合格的非同源复核记录：含 `非同源复核：`、`复核产物：<仓库外存在的文件>`、
@@ -40,9 +45,11 @@ from pathlib import Path
 
 PINS = Path("scripts/checker-pins.json")
 REGISTRY = Path("scripts/no-review-declarations.json")
-# 全仓 .py 的排除项；当前为空——新增 helper 脚本默认受保护。
-PY_EXCLUDE: frozenset[str] = frozenset()
-EXTRA_PATHS = (".githooks/pre-commit", str(REGISTRY))
+# 全仓 .py 的排除项。唯一例外：check_ledger_invariant.py 批次 0139 暂不登记
+# （新增即欠复核，稳定后一批登记并移除此排除，T-205；ADR-0026）。
+PY_EXCLUDE: frozenset[str] = frozenset({"scripts/check_ledger_invariant.py"})
+# 台账自身不再内容钉扎（ADR-0026），不在附加对象内。
+EXTRA_PATHS = (".githooks/pre-commit",)
 SNAPSHOT = Path("validation/pinned/checker.py")
 SOURCE = Path("validation/checker-prototype/checker.py")
 CONCLUSIONS = ("实质收敛", "认可", "通过")
@@ -248,8 +255,10 @@ def main() -> int:
             del entries[name]
         pins["version"] = 1
         pins["note"] = (
-            "受保护脚本的哈希登记：全仓 .py（含本脚本）、.githooks/pre-commit、"
-            "validation/checker-prototype/checker.py 与 scripts/no-review-declarations.json。"
+            "受保护脚本的哈希登记：全仓 .py（含本脚本，PY_EXCLUDE 除外）、"
+            ".githooks/pre-commit 与 validation/checker-prototype/checker.py。"
+            "例外登记表 scripts/no-review-declarations.json 不在内容钉扎面内"
+            "（ADR-0026：派生物钉状态不钉内容，由 check_ledger_invariant.py 校验不变量）。"
             "改动必须 --write --basis 并附非同源复核记录；无复核时只能写固定声明并以 "
             "--no-verify 提交。本文件与快照检测都不提供权限分离。"
         )

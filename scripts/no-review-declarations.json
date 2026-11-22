@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身受 checker-pins 保护。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
+  "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身不纳入内容钉扎（ADR-0026：派生物钉状态，不钉内容）：键集合不变量由 scripts/check_ledger_invariant.py 校验（登记键集合==两个 pins 中仍无复核声明的对象集合），改表仍须与对应 pins 改动同批提交。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
   "checker": {
     "scripts/pm_config.py": {
       "reason": "批次 0137 修复：捕获内核 SchemaError → 退出 4（程序自带件不可用），不再落通用异常混码 1；批次 0138 再改：结构错误短路（输入形状坏→2／自带 schema 形状坏→4 分档）＋锁存在但为 null→2；批次 0136 所落 basis（0135-08-pm-config-skip.md，基线 0ba2014）因内容变更失效，改动无复核产物",
@@ -22,8 +22,37 @@
       "due": "下一次复核批次",
       "owner": "本条线（T-185 P1 线，worktree p1-1；待指派）",
       "todo": "T-200"
+    },
+    "scripts/check_checker_pins.py": {
+      "reason": "批次 0139 按 ADR-0026 把台账移出内容钉扎面：EXTRA_PATHS 移除 REGISTRY、docstring 与 --write note 同步、PY_EXCLUDE 暂列 check_ledger_invariant.py（T-205）；ca31aea 所落 basis（review-pins/checker-pins-checker.md）因内容变更失效，改动无复核产物",
+      "missing_review": "对覆盖面变更的非同源复核：确认台账确不再被 discover 发现、既有台账一致性交叉校验保留且语义不变、PY_EXCLUDE 只含该一个新检查器、--write note 与实际覆盖面一致",
+      "due": "下一次复核批次",
+      "owner": "本条线（T-185 P1 线，worktree p1-1；待指派）",
+      "todo": "T-201"
+    },
+    "scripts/test_checker_pins.py": {
+      "reason": "批次 0139 CP20 改写为「登记表改动不再触发哈希阻断（已移出钉扎面，ADR-0026）」并移除基线 --write 的台账 basis；21/21；fb6f1d9 所落 basis（batch3/REVIEW-RECORD.md）因内容变更失效，改动无复核产物",
+      "missing_review": "对 CP20 改写的非同源复核：确认新期望 rc=0 不是放松而是钉法变更的正确反映，其余 20 条用例语义未动，且台账不变量确由 check_ledger_invariant.py --self-test 覆盖",
+      "due": "下一次复核批次",
+      "owner": "本条线（T-185 P1 线，worktree p1-1；待指派）",
+      "todo": "T-202"
+    },
+    ".githooks/pre-commit": {
+      "reason": "批次 0139 接线：新增 check_ledger_invariant.py 与其 --self-test 两行调用（置于 test_checker_pins 之后）；ca31aea 所落 basis（review-pins/pre-commit.md）因内容变更失效，改动无复核产物",
+      "missing_review": "对接线的非同源复核：确认两行调用位置与参数正确、失败即阻断、未改动其余任何行",
+      "due": "下一次复核批次",
+      "owner": "本条线（T-185 P1 线，worktree p1-1；待指派）",
+      "todo": "T-203"
     }
   },
-  "spec": {},
+  "spec": {
+    "AGENTS.md#3.5": {
+      "reason": "批次 0139 按 ADR-0026 同步台账钉扎面表述：3.5.3 适用对象移除登记表自身、交叉校验条补键集合不变量、「与既有机制的关系」改不变量表述；改动无复核产物",
+      "missing_review": "对表述同步的非同源复核：确认 §3.5 改动只涉及台账钉法表述、--no-verify 通道与撤除条件语义未变，且与 check_ledger_invariant.py 实际行为一致",
+      "due": "下一次复核批次",
+      "owner": "本条线（T-185 P1 线，worktree p1-1；待指派）",
+      "todo": "T-204"
+    }
+  },
   "date_unverified": {}
 }

@@ -97,10 +97,22 @@
       ]
     },
     "AGENTS.md#3.5": {
-      "sha256": "a1dd58513b30fa256e4d3ad4fdcb9f93ba6c401bbb7e4d8d3c29c23b32d1b7d1",
+      "sha256": "ec83291379b17c50176b8af5a378617ec648811271220e1bece5cfbc97024567",
       "path": "AGENTS.md",
       "anchor": "a1dd58513b30fa256e4d3ad4fdcb9f93ba6c401bbb7e4d8d3c29c23b32d1b7d1",
-      "basis": "非同源复核：第五轮独立复核会话（非执行方）对 AGENTS.md §3.5 全文逐句复核；复核产物：/home/wgz/projects/skills/2026-11-16/pm-governance-review/d6f/probes/basis_agents35.txt；sha256：d6468d867c340d5ad970eb72e1ae33b3d5b2a69fe258310cad55db914b6d5fcd；复核基线：1dec4e8；区段：AGENTS.md#3.5；结论：认可"
+      "basis": "无复核声明（不构成认可，不放行）",
+      "history": [
+        {
+          "section": "AGENTS.md#3.5",
+          "path": "AGENTS.md",
+          "from": "a1dd58513b30fa256e4d3ad4fdcb9f93ba6c401bbb7e4d8d3c29c23b32d1b7d1",
+          "to": "ec83291379b17c50176b8af5a378617ec648811271220e1bece5cfbc97024567",
+          "reason": "批次 0139（ADR-0026）：§3.5.3 适用对象移除登记表自身、交叉校验条补键集合不变量、「与既有机制的关系」改不变量表述——台账退出内容钉扎，派生物钉状态不钉内容",
+          "at": "2026-11-22T07:14:52+00:00",
+          "commit": "b569309edcebe8016bb0eafa12dbd40b7cb6e759",
+          "summary": "2026-11-22T07:14:52+00:00（HEAD b569309 之后的工作区改动）：区段 AGENTS.md#3.5（AGENTS.md）指纹自 a1dd58513b30 变为 ec83291379b1；理由：批次 0139（ADR-0026）：§3.5.3 适用对象移除登记表自身、交叉校验条补键集合不变量、「与既有机制的关系」改不变量表述——台账退出内容钉扎，派生物钉状态不钉内容"
+        }
+      ]
     },
     "validation/checker-prototype/coverage.json": {
       "sha256": "e8c6da57f13fdfa3cb76044ecf057620bc5150066feef6edc960b48133a3309a",

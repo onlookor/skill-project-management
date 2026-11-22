@@ -2,16 +2,16 @@
   "version": 1,
   "scripts": {
     ".githooks/pre-commit": {
-      "sha256": "0f912bf41ee0b1424dfe77d7599a594b63f6ac9b5f15f719fbe733f6970bbd6b",
-      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/pre-commit.md；sha256：c3cc274e7b462b37dca40c916c69291e0697149eef1de87a4d34cf6ef3891eb3；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：.githooks/pre-commit；结论：通过"
+      "sha256": "cb138e6d345cb433e84243a244b3bf43c411f273b85648b16d66a60729956487",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/check_anchors.py": {
       "sha256": "6aa0caa82d38e7f0cfd43303a0f6f798c4291ecbf4ee553d617b954906f6a8a2",
       "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：scripts/check_anchors.py；结论：认可"
     },
     "scripts/check_checker_pins.py": {
-      "sha256": "1fd3704ffb3f275878b08685cf866e3f6bb82256e8273d655832e4f52bcaa322",
-      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/checker-pins-checker.md；sha256：295882c9ced73a016a7e4f4d1b94dec7b4a9c4f2e73e847e99fb5f45bb75e259；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/check_checker_pins.py；结论：通过"
+      "sha256": "3211e861ead6b43035d913e149f495aa4ba4727d7f7f9372c7ae7e7f8ca95ef5",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/check_coverage_gate.py": {
       "sha256": "465dbfc1ef772c6ad69c9922d100dfac4219f985a63505d978057b76c815d9ac",
@@ -50,8 +50,8 @@
       "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/table-mutations.md；sha256：849101e917456b78c8acb953d933a67301f5cbd1f56ef0f6b605086c5e2ff132；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/test_check_table_mutations.py；结论：通过"
     },
     "scripts/test_checker_pins.py": {
-      "sha256": "7abba7449200b7ba487c1a037bd0bb5a21584537d0f184c29e13ca1fa9dd3de9",
-      "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：scripts/test_checker_pins.py；结论：认可"
+      "sha256": "c1808716945807d931b89c351460066be759d48fa456e8bdf5cc57e72d806263",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/test_coverage_gate.py": {
       "sha256": "f3b217f338d492b5a632c9a9a098a054be2d77cfae4e6c0b847a23159f531897",
@@ -76,10 +76,6 @@
     "scripts/test_dependency_pins.py": {
       "sha256": "3a3a28c329a84585bc1a9e981520cba0f819a94ba8143e5ed2e6153677ea8fea",
       "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：scripts/test_dependency_pins.py；结论：认可"
-    },
-    "scripts/no-review-declarations.json": {
-      "sha256": "3cee75344021ecba34f2d7b3b610929b1a2783881ca61d4a246916fe240bddb8",
-      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/no-review-declarations.md；sha256：17784789b242c828246be74bc303734f2430402e9aee5ef1f594904473a22545；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/no-review-declarations.json；产物按开工时满额台账取证、并预测缩表后集合（产物 §5）；本 basis 按执行单时序于缩表后落盘；结论：通过"
     },
     "validation/pinned/checker.py": {
       "sha256": "a1e794d41a1c8adc6e145565eeeb7525e82cb8907967cd7c4764e358cf2bc935",
@@ -114,5 +110,5 @@
       "basis": "非同源复核：d6c/d6d 独立复核会话（非执行方）；复核产物：/home/wgz/projects/skills/2026-11-16/pm-governance-review/d6d/probes/basis_b3_textual.txt；sha256：e06ef13831eab3122a4da56589d672273f274ccf4aa4000eb3f101ee51ddd64b；复核基线：8dfbb86；区段：scripts/check_clause_basis.py；结论：认可"
     }
   },
-  "note": "受保护脚本的哈希登记：全仓 .py（含本脚本）、.githooks/pre-commit、validation/checker-prototype/checker.py 与 scripts/no-review-declarations.json。改动必须 --write --basis 并附非同源复核记录；无复核时只能写固定声明并以 --no-verify 提交。本文件与快照检测都不提供权限分离。"
+  "note": "受保护脚本的哈希登记：全仓 .py（含本脚本，PY_EXCLUDE 除外）、.githooks/pre-commit 与 validation/checker-prototype/checker.py。例外登记表 scripts/no-review-declarations.json 不在内容钉扎面内（ADR-0026：派生物钉状态不钉内容，由 check_ledger_invariant.py 校验不变量）。改动必须 --write --basis 并附非同源复核记录；无复核时只能写固定声明并以 --no-verify 提交。本文件与快照检测都不提供权限分离。"
 }

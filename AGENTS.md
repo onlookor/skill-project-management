@@ -129,17 +129,17 @@ Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 仅 pin-review-debt，
 
 #### 3.5.3 钉扎面未复核例外（临时通道）
 
-**适用对象**：`scripts/checker-pins.json` 与 `scripts/spec-pins.json` 登记的一切对象——检查器脚本（全仓 `.py` 除 `PY_EXCLUDE`）、`.githooks/pre-commit`、`scripts/no-review-declarations.json`（登记表自身），以及 `scripts/spec-pins.json` 登记的全部规格区段（清单与数量以该文件为准）。`contracts/schema/` 下新增文件由检查器自动发现并纳入，区段数随 schema 增加而增加，不写死。
+**适用对象**：`scripts/checker-pins.json` 与 `scripts/spec-pins.json` 登记的一切对象——检查器脚本（全仓 `.py` 除 `PY_EXCLUDE`）、`.githooks/pre-commit`，以及 `scripts/spec-pins.json` 登记的全部规格区段（清单与数量以该文件为准）。登记表 `scripts/no-review-declarations.json` 自身**不在内容钉扎面内**（ADR-0026：派生物钉状态，不钉内容），改由 `scripts/check_ledger_invariant.py` 校验键集合不变量。`contracts/schema/` 下新增文件由检查器自动发现并纳入，区段数随 schema 增加而增加，不写死。
 
 **硬规则**：
 
 1. 钉扎面上的改动**没有真复核时，两个 pins 检查器必须 rc≠0**，不得因任何自我声明放行。`--write --basis` 只接受两种输入：五要素齐全的非同源复核记录，或固定字面量 `无复核声明（不构成认可，不放行）`。后者只登记事实，**不放行**。
 2. 因此，钉扎面改动未复核时**只能以 `git commit --no-verify` 提交**，并携带 `Hook-Bypass: pin-review-debt`、`Hook-Bypass-Reason:` 与非空 `Hook-Bypass-Items:`（格式见 3.5.1）。
 3. 每次 `--no-verify` 必须在 `TODO.md` 新建一条到期项、并在 `scripts/no-review-declarations.json` 对应对象下登记，两处都须含：**改动对象**（`key`）、**缺哪份复核**（`missing_review`）、**到期里程碑**（`due`）、**责任人**（`owner`）。**不得批量豁免**：一个提交豁免多个对象时，每个对象各占一条登记，`Items` 列全部 T 编号；不得用“同批多个对象”折成一条。
-4. 登记表由**两个 pins 检查器**（`check_checker_pins.py` 与 `check_spec_pins.py`）各自在加载登记表时机械交叉校验：登记项必须是受保护对象、字段齐全、已存在合格复核却仍登记即报错。`check_state.py` **不**做这项校验（它只核对提交 trailer 与 `TODO.md` 到期项的存在性）。任一侧校验失败，对应检查器 rc≠0。
+4. 登记表由**两个 pins 检查器**（`check_checker_pins.py` 与 `check_spec_pins.py`）各自在加载登记表时机械交叉校验：登记项必须是受保护对象、字段齐全、已存在合格复核却仍登记即报错。另由 `scripts/check_ledger_invariant.py` 校验不变量：台账两组键集合必须恰好等于两个 pins 中仍无复核声明的对象集合（多、少、组别错位都报差集，ADR-0026）。`check_state.py` **不**做这项校验（它只核对提交 trailer 与 `TODO.md` 到期项的存在性）。任一侧校验失败，对应检查器 rc≠0。
 5. `--no-verify` 只跳过钩子，不改变 `check_checker_pins.py` / `check_spec_pins.py` 在发布前与每次 pre-commit 复跑中的 rc≠0 事实。**“已提交”不等于“已认可”**：登记项在 `due` 之前未补复核，应冻结本通道——但到期判据本身尚未实现（见 3.5.2 与 T-159），现阶段由人工按 `TODO.md` 核对。
 
-**与既有机制的关系**：不新造豁免登记体系——沿用 3.5.1 的 trailer 留痕与 `TODO.md` 到期项，另加一份受 pins 保护的数据文件（`scripts/no-review-declarations.json`）承载“哪个对象缺哪份复核”。三者分工：trailer 记录“哪个提交绕过了钩子”，TODO 记录“谁在什么时候补”，登记表记录“哪个对象当前无复核”。
+**与既有机制的关系**：不新造豁免登记体系——沿用 3.5.1 的 trailer 留痕与 `TODO.md` 到期项，另加一份数据文件（`scripts/no-review-declarations.json`，不进内容钉扎、按 ADR-0026 校验键集合不变量）承载“哪个对象缺哪份复核”。三者分工：trailer 记录“哪个提交绕过了钩子”，TODO 记录“谁在什么时候补”，登记表记录“哪个对象当前无复核”。
 
 #### 3.6 缺口台账与裁定（临时机制）
 
@@ -236,12 +236,12 @@ Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 仅 pin-review-debt，
 
 验证链不能自证：检查器、规格与样例都在同一工作区，同一方可以同时改“判定”和“被判定”。本条把可机械化的部分做成显式留痕，把不能机械化的部分写清边界（完整论证见 ADR-0014）。
 
-- **检查器绑定**：`scripts/checker-pins.json` 登记**全仓 `.py`（`git ls-files` 含未跟踪未忽略者，减去 `PY_EXCLUDE`）**的 sha256 与 `basis`，**包含 `check_checker_pins.py` 自身**，并包含 `.githooks/pre-commit`、`validation/checker-prototype/checker.py` 与例外登记表 `scripts/no-review-declarations.json`。不匹配既有 glob 的新 helper 脚本默认受保护。工作区哈希与登记不一致 → `scripts/check_checker_pins.py` 退出 1。改动检查器必须 `--write --basis "<非同源复核记录>"`；`basis` 只接受五要素齐全的复核记录（`非同源复核：`、`复核产物：<仓库外存在的路径>`、`sha256：<64 位小写十六进制>`、`复核基线：<HEAD 的祖先提交>`、唯一精确等值的 `区段：<key>`、行尾结论词），或固定字面量 `无复核声明（不构成认可，不放行）`。后者可写入但**不放行**；其他自由文本一律拒绝（退出 2）。**内容一致性**：除基线须为 HEAD 祖先外，`git show <复核基线>:<对象>` 必须与当前工作区字节一致——基线之后对象被改过，basis 即失效，须重新取证。
+- **检查器绑定**：`scripts/checker-pins.json` 登记**全仓 `.py`（`git ls-files` 含未跟踪未忽略者，减去 `PY_EXCLUDE`）**的 sha256 与 `basis`，**包含 `check_checker_pins.py` 自身**，并包含 `.githooks/pre-commit` 与 `validation/checker-prototype/checker.py`。例外登记表 `scripts/no-review-declarations.json` 不在内容钉扎面内（ADR-0026），由 `scripts/check_ledger_invariant.py` 校验键集合不变量。不匹配既有 glob 的新 helper 脚本默认受保护（当前 `PY_EXCLUDE` 仅含暂不登记的 `check_ledger_invariant.py`，T-205）。工作区哈希与登记不一致 → `scripts/check_checker_pins.py` 退出 1。改动检查器必须 `--write --basis "<非同源复核记录>"`；`basis` 只接受五要素齐全的复核记录（`非同源复核：`、`复核产物：<仓库外存在的路径>`、`sha256：<64 位小写十六进制>`、`复核基线：<HEAD 的祖先提交>`、唯一精确等值的 `区段：<key>`、行尾结论词），或固定字面量 `无复核声明（不构成认可，不放行）`。后者可写入但**不放行**；其他自由文本一律拒绝（退出 2）。**内容一致性**：除基线须为 HEAD 祖先外，`git show <复核基线>:<对象>` 必须与当前工作区字节一致——基线之后对象被改过，basis 即失效，须重新取证。
 - **规格区段绑定**：规格区段以 `scripts/spec-pins.json` 登记为准（区段数量以该文件为准，构成见 3.5.3），本文不另行维护数量：`GRAMMAR.md` 全文、方法文件 A.2、方法文件 A.1 样例区段、`spec/CHECKER_INPUT_SCHEMA.md` **整文件**、**`AGENTS.md` §3.5（发布态声明、3.5.1–3.5.3 绕过规则、撤除条件）**、`contracts/schema/runtime-config.schema.json` 与 `contracts/schema/runtime-config-lock.schema.json` 全文、`validation/checker-prototype/coverage.json` 全文等。schema 不再只钉 §1.11/§2bis/§3/§4，文件末尾追加一行同样命中；`AGENTS.md` §3.5 纳入后，改宽 `--no-verify` 通道与改检查器同等受约束。区段相对 HEAD 有改动时，同一提交必须附合格复核记录（要素同上一款，结论词后只能是行尾或 `；`/`。`，不得跟 `（…）` 补充），否则 `scripts/check_spec_pins.py` 退出 1。**区段级内容一致性**同样适用：按该区段的定位规则从基线版本取出同一区段文本，与当前区段文本比较，不一致即 basis 失效，须重新取证。**改动留痕**：每个登记项持有内容锚 `anchor`，内容变动时 `--write` 只追加 `history`（`section`/`path`/`from`/`to`/`reason`/`at`/`commit`/`summary`，旧指纹永不丢弃；`summary` 写明何时、为何、从什么变成什么）；basis 为无复核字面量时还必须显式给出 `--change-reason`，否则退出 2。检查器核对 `anchor → history[].to → 登记指纹` 首尾相接，无复核声明下的变更以“已变更 N 次”持续报错，使“改动后重冻”与“未改动”可区分。
-- **无复核例外的登记**：钉扎面改动缺复核时，`basis` 写无复核字面量，并在 `scripts/no-review-declarations.json` 逐对象登记 `reason` / `missing_review` / `due` / `owner` / `todo`。检查器交叉校验：登记项必须是受保护对象、字段齐全、已存在合格复核却仍登记即报错。该文件本身纳入 pins，改表与改检查器同等受约束。通道规则见 3.5.3。
+- **无复核例外的登记**：钉扎面改动缺复核时，`basis` 写无复核字面量，并在 `scripts/no-review-declarations.json` 逐对象登记 `reason` / `missing_review` / `due` / `owner` / `todo`。检查器交叉校验：登记项必须是受保护对象、字段齐全、已存在合格复核却仍登记即报错。该文件本身**不纳入内容钉扎**（ADR-0026：派生物钉状态，不钉内容）——其键集合必须恰等于两个 pins 中仍无复核声明的对象集合，由 `scripts/check_ledger_invariant.py` 校验；改表仍须与对应 pins 改动同批提交。通道规则见 3.5.3。
 - **验收快照**：`validation/pinned/checker.py` 是工作区 `validation/checker-prototype/checker.py` 的只读快照；`check_checker_pins.py` 检测两者是否漂移。**这是漂移检测，不是权限分离**：两份文件仍在同一工作区，同一方可以同改；真正的分离需要 CI/受保护分支，本机无 CI 时做不到，ADR-0014 已记录该限制与残余风险。
 - **不可机械化部分**：签收人身份、签收人与改动人是否同源、复核记录是否真实执行，机器都无法验证；只能靠 3.6.6/3.6.7 的评审流程与提交评审约束。**残余风险明确外置**：伪造复核记录、同一方持有写权限，均由外部控制（真 CI + 受保护分支 + 复核方独立持有工具链）承接，不以“打不穿”作为关闭条件。
-- **正负例**：`scripts/test_checker_pins.py`（CP01–CP21：含无复核字面量、结论词括号补充、无关基线、基线内容已变、新增 helper 未登记、登记表被改）与 `scripts/test_spec_pins.py`（每个规格区段至少一条，条数与清单以该文件为准：含自我声明、结论词括号补充、无关基线、基线区段内容已变、schema 末尾追加、登记表冲突、伪签收行、多行签收、签收行内注入叙述、签收行不在区段尾部）固定验证阻断与放行；SP37–SP40 覆盖内容锚与变更历史（未变可刷新、已变无理由拒绝、已变给理由追加、二次变更链完整）。
+- **正负例**：`scripts/test_checker_pins.py`（CP01–CP21：含无复核字面量、结论词括号补充、无关基线、基线内容已变、新增 helper 未登记、登记表改动不再阻断——台账已移出钉扎面，ADR-0026）与 `scripts/test_spec_pins.py`（每个规格区段至少一条，条数与清单以该文件为准：含自我声明、结论词括号补充、无关基线、基线区段内容已变、schema 末尾追加、登记表冲突、伪签收行、多行签收、签收行内注入叙述、签收行不在区段尾部）固定验证阻断与放行；SP37–SP40 覆盖内容锚与变更历史（未变可刷新、已变无理由拒绝、已变给理由追加、二次变更链完整）。
 - **pre-commit 额外执行**：A.1 全部 69 条样例、聚合顺序无关性、缺键快检（43 键）、`null` 快检子集、嵌套缺键快检（53 项）、封闭枚举快检（5 项）。改 `aggregate()` 或入口归一化后，仅靠原有十个检查器无法全绿。
 
 ### 4. 目录结构（唯一权威）
@@ -358,13 +358,14 @@ project-management-grounding/
 │   ├── check_gap_ledger.py         # 缺口台账结构、覆盖、到期与暂存同步检查（可运行）
 │   ├── check_three_table.py        # 正文 ↔ 判定列 ↔ 输入 schema 三表机械对照（可运行）
 │   ├── check_coverage_gate.py      # A.2 每子句 1 正 1 负的覆盖矩阵闸门（子句级取证，可运行）
-│   ├── check_checker_pins.py       # 检查器哈希登记（全仓 .py + 自身 + pre-commit + 登记表）与验收快照漂移检测（可运行）
+│   ├── check_checker_pins.py       # 检查器哈希登记（全仓 .py + 自身 + pre-commit）与验收快照漂移检测（可运行）
+│   ├── check_ledger_invariant.py   # 台账键集合不变量校验（ADR-0026；含 --self-test，可运行）
 │   ├── check_spec_pins.py          # GRAMMAR/A.2/A.1/schema 整文件/coverage 指纹与复核记录绑定（可运行）
 │   ├── config_codes.py             # 配置层错误分类、配置摘要与配置 schema 自检（可运行）
 │   ├── checker-pins.json           # 检查器脚本 sha256 与 basis 登记
 │   ├── spec-pins.json              # 规格区段指纹登记（区段数量以该文件为准）
 │   ├── estimation-calibration.json # 估算校准数据：批次锚、D6 锚、阶段计划/实际/偏差（见 spec/ESTIMATION_METHOD.md）
-│   ├── no-review-declarations.json # 钉扎面无复核例外登记（受 pins 保护；见 3.5.3）
+│   ├── no-review-declarations.json # 钉扎面无复核例外登记（键集合不变量校验，ADR-0026；见 3.5.3）
 │   ├── test_check_table_mutations.py   # A.2 固定变异集 + 签收正负例（可运行）
 │   ├── test_coverage_gate.py       # 覆盖闸门四条负例（可运行）
 │   ├── test_checker_pins.py        # 检查器绑定 CP01–CP21 正负例（可运行）
