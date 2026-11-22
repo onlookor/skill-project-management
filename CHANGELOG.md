@@ -2493,3 +2493,16 @@
 - **明确不做**：不 commit、不 `git add`（本批由后续提交步骤落地）；不改 p1-1 已登记历史；不 rebase、不 amend、不 push；不删/prune worktree；不动 `refs/backup/foreign-*`；不改 `core.bare`；不写主检出。
 - **关联**：T-208（done，沿用）、T-209（open，②③ 待裁）、T-210（新登记，待复核）、T-199（open，既有）、T-183（归区来源）。
 - **状态**：待提交（搬入＋登记＋重冻已完成；`--no-verify` 提交、复核待补）
+
+---
+
+### 批次 0144 — 2026-11-22 — AGENTS 分层清理＋§3.5 去数字＋T-199/T-210 落 basis＋CONSTITUTION 交叉引用修正
+
+- **性质**：治理与执行层整理批，不改任何判据语义。基线 HEAD `e5757e5163949a8e1389cc602ae5d1d8fb1e5f8b`。
+- **AGENTS 分层**：原 §3.6–3.6.6（缺口台账与裁定机制）逐字迁至 `spec/GAP_LEDGER_MECHANISM.md`，原 §3.6.7–3.6.8（验证权绑定与 A.2 非同源签收）逐字迁至 `spec/VALIDATION_CHAIN.md`；§3.6 留指针，编号不变。§4 目录树与维护责任表新增两文件；新增 §9「两条腿工作法与复核循环」（含 T-207 关闭时序约束）；§4 `runtime-config.schema.json` 注释 CFG-01～CFG-15→CFG-19。
+- **去数字**：`AGENTS.md` §3.5／3.5.1 两处“十个检查器”、§7bis 第 4–5 项、§3.6 指针、§4 目录树及两个迁出文件中的计数，统一改为“全部检查器／提交前检查器（清单以 `.githooks/pre-commit` 与 `scripts/README.md` 为准）”。§3.5 属钉扎面：指纹 `a1dd58513b30…`→`b2bea6941a81…`，basis 记为无复核声明，`scripts/no-review-declarations.json` 与 T-212 留痕。
+- **T-199／T-210 落 basis**：`review-b22` 两份产物（`b1-clause-registry.md` sha256 `6812786c…`，基线 `6b726d7`；`b2-access-zones.md` sha256 `ffeaec20…`，基线 `e5757e5`，结论均“认可”）按五要素写入 `scripts/spec-pins.json`；台账对应两条删除，T-199／T-210 关闭。因两区段内容已重冻、`--write` 不再进入变更分支，basis 按产物逐字手工写入，`check_spec_pins` 实测接受。
+- **CONSTITUTION 交叉引用**：第 13 条（13.3）的 `AGENTS.md` 第 5 条→第 7bis 条；ADR-0027 accepted；ERRATA E-018 closed。
+- **检查器实测**：`check_checker_pins` 0；`check_spec_pins` rc=1 问题 3，全部为 `AGENTS.md#3.5` 无复核声明（T-212）；`check_ledger_invariant` rc=0；`check_clause_basis` 0；`check_state` rc=1 为 T-207 已知时序（HEAD `e5757e5` 的 trailer 引用本批关闭的 T-199/T-210）；`check_anchors` 9 个 `E-FILE-MISSING`（T-211，未登记）。
+- **关联**：T-199（done）、T-210（done）、T-212（open，待复核）、T-213（新登记，工具缺口）、T-209（②③ 待裁）、T-207（open）、T-211（待登记）。
+- **状态**：提交（`--no-verify`，`Hook-Bypass: pin-review-debt`，`Hook-Bypass-Items: T-212`）

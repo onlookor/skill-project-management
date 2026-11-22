@@ -44,6 +44,8 @@
 | **`spec/CONTEXT_ASSEMBLY.md`** | **Execution** | **Context assembly specification: four-scenario load sets, token budget, assembly manifest** |
 | **`spec/GROUNDING_CRITERIA.md`** | **Execution** | **Grounding completion criteria: six criteria, status semantics, criteria record** |
 | **`spec/ANCHOR_SPEC.md`** | **Specification** | **Anchor and reference specification: stable IDs, heading paths, fingerprint baseline, explicit failure on broken anchors** |
+| **`spec/GAP_LEDGER_MECHANISM.md`** | **Execution** | **Gap ledger and adjudication mechanism (formerly `AGENTS.md` 3.6–3.6.6): entry, levels, adjudication points, exits, teardown, same-source closure evidence** |
+| **`spec/VALIDATION_CHAIN.md`** | **Execution** | **Validation-right binding and A.2 non-same-source sign-off (formerly `AGENTS.md` 3.6.7–3.6.8): binding of checkers, spec sections, and acceptance snapshots** |
 | **`spec/methods/deterministic-checker.md`** | **Concrete compilation method** | **Declaration of the deterministic-checker method: coverage, P1–P6 argument, check_id registry, translation specification** |
 | `spec/ASSUMPTION_PROTOCOL.md` | Execution | Specification of the format and verification conditions of the `assumption` block (method-independent) |
 | `spec/INTERFACE_CONTRACT_SPEC.md` | Execution | Slot definitions; **inter-skill information flow**; single-layer resolution; declaration of items not mappable to PACT (method-independent) |

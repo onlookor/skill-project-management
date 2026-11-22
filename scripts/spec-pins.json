@@ -97,10 +97,10 @@
       ]
     },
     "AGENTS.md#3.5": {
-      "sha256": "ec83291379b17c50176b8af5a378617ec648811271220e1bece5cfbc97024567",
+      "sha256": "b2bea6941a81b1ba1f830e66e35de73a0c0b11f7d48fc8a76e066ce8a294a1ab",
       "path": "AGENTS.md",
       "anchor": "a1dd58513b30fa256e4d3ad4fdcb9f93ba6c401bbb7e4d8d3c29c23b32d1b7d1",
-      "basis": "非同源复核：第二十一轮复核腿 b6（review-b21，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——§3.5 改动只涉及台账钉法表述，--no-verify 通道与撤除条件语义逐字未变，机制替换由 ADR-0026 承载且与 check_ledger_invariant.py 实际行为一致；复核产物：/home/wgz/projects/skills/2026-11-22/review-b21/b6-agents-3.5.md；sha256：26bc928abcd7878c647d802258cd74b8a1805d6698ca604ce58cda404b6b4dc5；复核基线：39362fab391bd387abb20329ad625fa1f0eec8f5；区段：AGENTS.md#3.5；结论：认可",
+      "basis": "无复核声明（不构成认可，不放行）",
       "history": [
         {
           "section": "AGENTS.md#3.5",
@@ -111,6 +111,16 @@
           "at": "2026-11-22T07:14:52+00:00",
           "commit": "b569309edcebe8016bb0eafa12dbd40b7cb6e759",
           "summary": "2026-11-22T07:14:52+00:00（HEAD b569309 之后的工作区改动）：区段 AGENTS.md#3.5（AGENTS.md）指纹自 a1dd58513b30 变为 ec83291379b1；理由：批次 0139（ADR-0026）：§3.5.3 适用对象移除登记表自身、交叉校验条补键集合不变量、「与既有机制的关系」改不变量表述——台账退出内容钉扎，派生物钉状态不钉内容"
+        },
+        {
+          "section": "AGENTS.md#3.5",
+          "path": "AGENTS.md",
+          "from": "ec83291379b17c50176b8af5a378617ec648811271220e1bece5cfbc97024567",
+          "to": "b2bea6941a81b1ba1f830e66e35de73a0c0b11f7d48fc8a76e066ce8a294a1ab",
+          "reason": "2026-11-22 §3.5 去数字：把“运行十个检查器”“十个检查器的复跑结果”改为“全部检查器”，消除与 ROADMAP 发布口径“七个检查器”（T-209 ②）并列的两个数字；检查器清单以 .githooks/pre-commit 与 scripts/README.md 为准，发布引导与 Hook-Bypass 语义不变。改动未经非同源复核，按 3.5.3 保留无复核声明（T-212）。",
+          "at": "2026-11-22T11:08:56+00:00",
+          "commit": "e5757e5163949a8e1389cc602ae5d1d8fb1e5f8b",
+          "summary": "2026-11-22T11:08:56+00:00（HEAD e5757e5 之后的工作区改动）：区段 AGENTS.md#3.5（AGENTS.md）指纹自 ec83291379b1 变为 b2bea6941a81；理由：2026-11-22 §3.5 去数字：把“运行十个检查器”“十个检查器的复跑结果”改为“全部检查器”，消除与 ROADMAP 发布口径“七个检查器”（T-209 ②）并列的两个数字；检查器清单以 .githooks/pre-commit 与 scripts/README.md 为准，发布引导与 Hook-Bypass 语义不变。改动未经非同源复核，按 3.5.3 保留无复核声明（T-212）。"
         }
       ]
     },
@@ -224,7 +234,7 @@
       "sha256": "d67e1cb8d2d200b9193c2c6fa009ed3e5876c42a04178e3fe208d8fa6a54359e",
       "path": "spec/ACCESS_ZONES.md",
       "anchor": "e21f5c30ab3d8552385fccbf506b4a45dbb599761e6a05af62c06a1cd2a51ca6",
-      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/access-zones.md；sha256：4ac3c634a5db2fd762cd32d88573e2c659baa6e967add096a103a0d9a83fe4b6；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：spec/ACCESS_ZONES.md；结论：通过",
+      "basis": "非同源复核：外部复核会话 review-b22（非执行方，2026-11-22）针对批次 0143 的 +7 行改动独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b22/b2-access-zones.md；sha256：ffeaec2011dfcacf508bb296bca3807c91bfe0df860e12ab35d0e66e907a75a9；复核基线：e5757e5163949a8e1389cc602ae5d1d8fb1e5f8b；区段：spec/ACCESS_ZONES.md；结论：认可",
       "history": [
         {
           "section": "spec/ACCESS_ZONES.md",
@@ -435,7 +445,7 @@
       "sha256": "64e0294807c9c2ff247332531419876d2a83810042ce042947b73f8fc233480f",
       "path": "spec/clause-registry.json",
       "anchor": "bcff1dc76459bdeccea8950e0102051341b2ea7e24d0217a4d509ec3d2fcfdde",
-      "basis": "无复核声明（不构成认可，不放行）",
+      "basis": "非同源复核：外部复核会话 review-b22（非执行方，2026-11-22）针对批次 0142 的 2 行改动独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b22/b1-clause-registry.md；sha256：6812786c538c180141516c035a9b3ff9b011bbcea783436504d174fbaebdb318；复核基线：6b726d79ed9e0c184b6d024fa7bad3f219f0f95e；区段：spec/clause-registry.json；结论：认可",
       "history": [
         {
           "section": "spec/clause-registry.json",

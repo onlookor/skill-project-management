@@ -4,7 +4,7 @@
 
 **当前里程碑**：M1
 
-**性质**：临时治理机制，撤除条件见文末；规则出处 `AGENTS.md` 3.6，决策记录 `adr/0012-gap-ledger-and-adjudication.md`。
+**性质**：临时治理机制，撤除条件见文末；规则出处 `spec/GAP_LEDGER_MECHANISM.md`（原 `AGENTS.md` 3.6，2026-11-22 迁出），决策记录 `adr/0012-gap-ledger-and-adjudication.md`。
 
 ## 入口条件
 
@@ -300,4 +300,4 @@
 
 **硬约束**：不晚于 M3 关闭前评估撤除；若 M3 关闭时仍有 `open` 缺口，机制冻结——新增缺口须经 ADR，所有 `open` 缺口必须在 M4 前裁定。
 
-**撤除动作**：删除本文件与 `scripts/check_gap_ledger.py`；移除 `AGENTS.md` 3.6、7bis 的钩子项与 `check_state.py` 的调用；`TODO.md` T-132 标 `done` 并记 CHANGELOG。
+**撤除动作**：删除本文件、`scripts/check_gap_ledger.py` 与 `spec/GAP_LEDGER_MECHANISM.md`；移除 `AGENTS.md` 3.6 的指针、7bis 的钩子项与 `check_state.py` 的调用；`TODO.md` T-132 标 `done` 并记 CHANGELOG。

@@ -155,6 +155,15 @@
 - **波及文件**：`ERRATA.md`（本条目）、`CHANGELOG.md`（批次 0031 引用本条）。
 - **状态**：`closed`（2026-11-14，核实结论见上）
 
+#### E-018 — CONSTITUTION 第 13 条把原始资料检查指向 AGENTS 第 5 条
+
+- **原表述**：`CONSTITUTION.md` 第 13 条（13.3）要求钩子未启用时在 `git add` 前运行 `check_no_raw_material.py` 的等价命令，并注“见 `AGENTS.md` 第 5 条”。
+- **问题**：AGENTS 重排后第 5 条是“输出结构约定”，原始资料的检查器运行顺序与提交纪律在第 7bis 条（第 4–5 项）。按引用执行会读不到命令入口。
+- **发现方式**：2026-11-22 整理 AGENTS §3.6 时核对交叉引用。
+- **修正**：引用改为“`AGENTS.md` 第 7bis 条”；义务强度不变。见 ADR-0027。
+- **波及文件**：`CONSTITUTION.md`、`ERRATA.md`（本条目）、`adr/0027-fix-constitution-cross-reference.md`。
+- **状态**：`closed`（2026-11-22，ADR-0027 已由人类责任方签署）
+
 ### 3. 待核验的存疑表述
 
 以下表述已进入技能包，但尚未经外部来源核验。**它们不构成阻断，但在核验完成前不得作为“已接地”的依据**（`spec/GROUNDING_CRITERIA.md` G1 的 `assumption` 接受机制已覆盖）：

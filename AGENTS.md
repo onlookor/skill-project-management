@@ -93,7 +93,7 @@
 
 - **不得自动推断**。缺省（字段缺失）按 `released` 严格处理；非法值按结构错误（退出码 2）处理。不得根据分支名、提交数量或人工口头说明推断状态。
 - 状态切换必须写入 `manifest.json` 并随提交生效，不得只改工作区。
-- 发布提交的引导顺序固定：tag 只能指向已存在的提交，因此“把 `release_state` 改为 `released` 并递增版本”的提交需以 `git commit --no-verify` 提交，随后立即打 annotated tag 并运行十个检查器。除发布引导提交与 3.5.3 的钉扎面未复核例外外，其他提交不得使用 `--no-verify`。
+- 发布提交的引导顺序固定：tag 只能指向已存在的提交，因此“把 `release_state` 改为 `released` 并递增版本”的提交需以 `git commit --no-verify` 提交，随后立即打 annotated tag 并运行全部检查器。除发布引导提交与 3.5.3 的钉扎面未复核例外外，其他提交不得使用 `--no-verify`。
 - 发布点仍只有一个：以 annotated tag 声明（ADR-0003）；`development` 只说明 `HEAD` 领先于最近发布点，不产生第二个发布点。
 
 ##### 3.5.1 绕过留痕（硬要求）
@@ -103,7 +103,7 @@
 ```
 Hook-Bypass: release-bootstrap | pin-review-debt
 Hook-Bypass-Reason: <为什么 pre-commit 无法通过>
-Hook-Bypass-Verified: <tag 名；十个检查器的复跑结果>      # 仅 release-bootstrap
+Hook-Bypass-Verified: <tag 名；全部检查器的复跑结果>      # 仅 release-bootstrap
 Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 仅 pin-review-debt，必填
 ```
 
@@ -141,108 +141,16 @@ Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 仅 pin-review-debt，
 
 **与既有机制的关系**：不新造豁免登记体系——沿用 3.5.1 的 trailer 留痕与 `TODO.md` 到期项，另加一份数据文件（`scripts/no-review-declarations.json`，不进内容钉扎、按 ADR-0026 校验键集合不变量）承载“哪个对象缺哪份复核”。三者分工：trailer 记录“哪个提交绕过了钩子”，TODO 记录“谁在什么时候补”，登记表记录“哪个对象当前无复核”。
 
-#### 3.6 缺口台账与裁定（临时机制）
+#### 3.6 缺口台账与裁定（临时机制；正文已上收）
 
-**依据**：`adr/0012-gap-ledger-and-adjudication.md`。台账为 `GAP_LEDGER.md`，本条的规则只约束台账的登记、分级、到期与核查，不改变任何规则语义；它本身是临时机制，撤除条件见 3.6.5。
+**依据**：`adr/0012-gap-ledger-and-adjudication.md`。台账仍为 `GAP_LEDGER.md`，检查器仍为 `scripts/check_gap_ledger.py`，提交前检查器的接线不变（清单与顺序以 `.githooks/pre-commit` 与 `scripts/README.md` 为准）。
 
-##### 3.6.1 入口：什么必须登记
+本节原有规则正文已按本文件开头的约定上收至执行层，**编号保持不变**，引用时以新文件为准：
 
-以下五类情形**任一成立即必须登记**，不得只留在讨论、提交信息或临时台账里。判定标准必须能机械套用：
+- `spec/GAP_LEDGER_MECHANISM.md`：原 §3.6、3.6.1–3.6.6（登记入口、分级与停留上限、例行裁定点与到期后果、处置出口、机械核查与撤除条件、关闭证据同源性）。
+- `spec/VALIDATION_CHAIN.md`：原 §3.6.7–3.6.8（A.2 改动的非同源签收、验证权绑定）。
 
-| 成因 | 机械判据 |
-|---|---|
-| `undefined-object` | 规则正文或判定列出现的节点类型、关系或字段名，在 `spec/INTERFACE_CONTRACT_SPEC.md` 与附录 A 的“输入”列中均无定义（取两处词表的并集，差集非空即登记） |
-| `rule-stricter` | 规则正文按“且 / 或 / 除非 / 附带 / 不得 / 必须”切分后，存在规范性子句在判定列中没有对应谓词或参数 |
-| `severity-mismatch` | 附录 A 的 `severity` 与 `validation/CHECKLIST.md` 同行不一致，或同一判定列同时容纳“声明缺失”与“结构缺失”两种应分级不同的失败情形 |
-| `representation-defect` | 判定层的表示规范自身有缺陷（路径、枚举、格式、聚合、封闭性），不对应某一条规则的具体条款 |
-| `implementation-defect` | 原型或检查器的实现与其声明口径不一致（崩溃、漏检、只做结构不做语义） |
-
-登记字段固定为：`编号 / 状态 / 成因 / 等级 / 影响面 / 是否阻断 / 待裁定方 / 登记里程碑 / 处置出口 / 关联 T / 说明 / 关闭依据`。编号 `G-NNN` 连续分配，不复用；关联的独立工作项保留原 `T-NNN` 编号，不合并。
-
-**机械保证**：台账的核查矩阵必须逐行覆盖附录 A 全部 `check_id`，结论只能是 `consistent` 或缺口编号；任何对 `GRAMMAR.md` 或附录 A 判定列的改动，若未在同一提交更新 `GAP_LEDGER.md`，`scripts/check_gap_ledger.py --staged` 退出 1。人工判断仍负责“子句是否对应”，但“未复核”不再可能静默通过。
-
-##### 3.6.2 分级与停留上限
-
-| 等级 | 含义 | 最长停留 | 默认处置 |
-|---|---|---|---|
-| L1 | 阻断错判：合法产物被判失败或非法产物被判通过，且阻断工作 | 1 个里程碑 | `check-change` |
-| L2 | 漏判：规则正文的条件未进入判定列 | 2 个里程碑 | `check-change` |
-| L3 | 语义不可判定：规则引用未定义的判定对象，无法机械判定 | 2 个里程碑 | `doc-only` |
-
-到期里程碑 = 登记里程碑 + 最长停留。**不允许无限挂账**：缺口必须在当前里程碑跨过到期里程碑之前被裁定，或显式降级一次。显式降级＝改写等级并在说明中写“降级理由：”，同时记 `CHANGELOG.md`；每条缺口最多降级一次。
-
-**明文例外（运行期缺口不得降级）**：本机制整体降为维护期（`ROADMAP.md` D6 说明 7.7、`TODO.md` T-153）后，**凡影响运行期判定结果的缺口不得降级、不得冻结、不得以“维护期”或“已随台账降级”为由关闭**——此类缺口必须按原等级裁定并到期。判定标准：该缺口的判定结果会被运行期工件校验（`pm_check` / 任务卡 / 工件契约）引用，或决定某个 `check` 算子返回 `fail` / `cannot_evaluate`。不影响运行期判定的档案层缺口才适用维护期处置。
-
-##### 3.6.3 例行裁定点与到期后果
-
-- **裁定点绑定里程碑**：`GAP_LEDGER.md` 头部必须写 `**当前里程碑**：M#`；推进里程碑时同步更新该字段。
-- **到期未裁定**：`python3 scripts/check_gap_ledger.py` 退出 1；`check_state.py` 调用该检查器并把非零结果转为错误，从而阻断发布；pre-commit 同样阻断提交。
-- **裁定记录**：处置出口与说明写回台账，`status` 改为 `closed`；关闭证据写入 `CHANGELOG.md`。
-
-##### 3.6.4 处置出口
-
-每条缺口关闭时只能落到以下四种之一，不允许“沉默”：
-
-- `rule-change`：改规则正文，使其与判定列或输入 schema 一致。
-- `check-change`：改判定列，使其覆盖规则正文。
-- `doc-only`：降为文档约束，并在说明中明确写“不检查”。
-- `accepted`：接受现状，说明中必须写“理由：”并附批准依据。
-
-`check_gap_ledger.py` 对上述字段做枚举校验；`accepted` 缺“理由：”、`doc-only` 缺“不检查”、`open` 却填了处置出口均报错退出 1。
-
-##### 3.6.5 机械核查与临时性
-
-- **检查器**：`scripts/check_gap_ledger.py` 统计总数、按级计数、按到期计数，并输出核查矩阵的 `consistent` 比例；到期未裁定或结构非法时退出 1。`--staged` 额外要求规则/判定文件与台账同批暂存。检查器与其余九个脚本共同构成十个提交前检查器。
-- **撤除条件**（全部满足）：连续两个发布点 `open=0` 且核查矩阵 17/17 为 `consistent`；第二个发布周期无新增缺口；裁定方完成一次全量“规则正文 ↔ 判定列”对照，确认无 `rule-stricter` 遗留。
-- **硬约束**：不晚于 M3 关闭前评估撤除（`TODO.md` T-132）。M3 关闭时仍有 `open` 缺口则机制冻结：新增缺口须经 ADR，所有 `open` 缺口必须在 M4 前裁定。
-- **撤除动作**：删除 `GAP_LEDGER.md` 与 `scripts/check_gap_ledger.py`；移除本条、7bis 的钩子项与 `check_state.py` 的调用；T-132 标 `done` 并记 `CHANGELOG.md`。
-- **维护期例外**：机制降为维护期后，本条所有“到期未裁定即阻断”的效力**只对档案层缺口**适用；影响运行期判定结果的缺口按 3.6.2 的明文例外，仍必须按原等级裁定，并保留阻断效力。降级与冻结的具体范围由 `TODO.md` T-153 的 ADR 界定，不得以“整体降级”概括处理。
-
-##### 3.6.6 关闭证据的同源性要求（硬要求）
-
-**缺口不得以同源运行结果关闭。** 同源结果包括：自家原型对自家样例通过、自家脚本退出 0、在同一提交内同时修改样例与实现后用修改后的样例自证、以及任何形式的“自查通过”。这些结果只能证明“实现与样例一致”，不能证明“判定列忠实于规则正文”。
-
-**复核结论不得由执行方转录为依据。** `validation/reviews/` 下的文件只是历史转录件，标为“非权威、不构成关闭依据”；把复核结论写成仓库内 Markdown 再引用它关闭缺口，等同于自证。
-
-关闭一条缺口，`关闭依据` 列只能写成外部产物引用：
-
-```
-外部复核：<路径>；sha256：<64 位小写十六进制>；基线：<提交号>
-```
-
-- `<路径>` 是复核方产物的真实路径（不得是本仓库内的转录件），**必须位于仓库外的持久位置**（如 `/home/<user>/projects/skills/<date>/pm-governance-review/`）。`/tmp` 下的产物随系统清理失效，**不得作为关闭依据**；已登记在 `/tmp` 的依据必须在清理前迁出并重述路径与哈希。
-- `sha256` 由执行方记录，复核方下一轮核对；哈希只能证明“文件未被改动”，不能证明复核者身份。迁移到持久位置后必须重新计算并更新登记值（字节级复制时哈希不变，仍应复算确认）。
-- `基线` 是复核针对的提交号，便于对照。
-- 可选 `；caveat：<残留>` 记录已知但不影响关闭的残留。
-- 可选 `；报告章节：<§x（G-xxx）>` 指向报告里支撑该条的具体章节；只写“复核通过”而不指章节视为不合格依据。
-
-`scripts/check_gap_ledger.py` 机械核查：`closed` 缺关闭依据、前缀不是 `外部复核：`、路径不存在、路径不是文件、sha256 不符、缺 sha256 字段，均退出 1。正负例：`python3 scripts/check_gap_ledger.py --self-test` 的 E01–E05（E02 路径不存在、E03 哈希不符、E04 伪造路径指向目录、E05 缺 sha256）。另有 R01–R05 覆盖“需求缺口（RG）与配置改判”表：改判列与剩余缺口列非空、状态合法且**不得为 `closed`**（关闭只能走本条的关闭依据）、`RG→CFG` 引用必须指向配置 schema 中真实存在的键、RG 行引用 `G-NNN` 时必须与缺口主表状态一致。`open` 条目填写关闭依据同样报错。该检查与 3.6.4 的处置出口校验并列，不互相替代。
-
-##### 3.6.7 A.2 改动的非同源签收（硬要求）
-
-**A 表由 A.2 派生后，A.2 的任何改动必须由非同源复核签收。** 原因：改 A.2 再跑 `scripts/check_three_table.py --write` 可以重建出与 A.2 自洽的 A 表，派生一致性检查无法区分“合法规格修订”与“绕过检查”；这一步只能靠评审。它与 3.6.6 是同一把锁：3.6.6 锁缺口关闭证据，本条锁判定条件本身的改动。
-
-- **签收落点**：方法文件 A.2 **区段尾部**（最后一条非空行）的“复核签收”行，格式固定为
-  `> 复核签收：外部复核基线 `<7–40 位十六进制>`；<YYYY-MM-DD>；A.2 指纹 `<12 位十六进制>``。
-  行内不得含任何自由文本；说明性文字落到 `validation/reviews/` 记录里。不符合该模板的行
-  **不参与排除**，按普通正文比较。
-- **签收人资格**：复用 3.6.6 的 `非同源复核：<复核者/会话>，<日期>` 语义——签收人未参与本次 A.2 改动的实现。
-- **A.2 指纹**：全部子句指纹（见方法文件）按 clause id 排序后的 sha256 前 12 位；由 `scripts/check_three_table.py` 计算。
-- **机械阻断**：`scripts/check_three_table.py` 规则 8 比对签收行指纹与当前 A.2 指纹。只改 A.2、不更新签收行 → 退出 1（即使已跑 `--write`）；改 A.2 并更新签收行与指纹 → 通过。`scripts/test_check_table_mutations.py` 的 S01/S02 是固定正负例。
-- **边界**：检查器只能验证“签收记录与 A.2 同步”，不能验证签收人是否真的非同源；后者由提交评审与 3.6.6 的关闭证据共同约束。
-- **基线例外**：本纪律引入时允许签收行标注“纪律基线（同源修订；非同源复核待提交后执行）”，仅此一次且已用尽；模板签收行不再承载任何标注文字。
-
-##### 3.6.8 验证权绑定（检查器、规格区段、验收快照）
-
-验证链不能自证：检查器、规格与样例都在同一工作区，同一方可以同时改“判定”和“被判定”。本条把可机械化的部分做成显式留痕，把不能机械化的部分写清边界（完整论证见 ADR-0014）。
-
-- **检查器绑定**：`scripts/checker-pins.json` 登记**全仓 `.py`（`git ls-files` 含未跟踪未忽略者，减去 `PY_EXCLUDE`）**的 sha256 与 `basis`，**包含 `check_checker_pins.py` 自身**，并包含 `.githooks/pre-commit` 与 `validation/checker-prototype/checker.py`。例外登记表 `scripts/no-review-declarations.json` 不在内容钉扎面内（ADR-0026），由 `scripts/check_ledger_invariant.py` 校验键集合不变量。不匹配既有 glob 的新 helper 脚本默认受保护（当前 `PY_EXCLUDE` 仅含暂不登记的 `check_ledger_invariant.py`，T-205）。工作区哈希与登记不一致 → `scripts/check_checker_pins.py` 退出 1。改动检查器必须 `--write --basis "<非同源复核记录>"`；`basis` 只接受五要素齐全的复核记录（`非同源复核：`、`复核产物：<仓库外存在的路径>`、`sha256：<64 位小写十六进制>`、`复核基线：<HEAD 的祖先提交>`、唯一精确等值的 `区段：<key>`、行尾结论词），或固定字面量 `无复核声明（不构成认可，不放行）`。后者可写入但**不放行**；其他自由文本一律拒绝（退出 2）。**内容一致性**：除基线须为 HEAD 祖先外，`git show <复核基线>:<对象>` 必须与当前工作区字节一致——基线之后对象被改过，basis 即失效，须重新取证。
-- **规格区段绑定**：规格区段以 `scripts/spec-pins.json` 登记为准（区段数量以该文件为准，构成见 3.5.3），本文不另行维护数量：`GRAMMAR.md` 全文、方法文件 A.2、方法文件 A.1 样例区段、`spec/CHECKER_INPUT_SCHEMA.md` **整文件**、**`AGENTS.md` §3.5（发布态声明、3.5.1–3.5.3 绕过规则、撤除条件）**、`contracts/schema/runtime-config.schema.json` 与 `contracts/schema/runtime-config-lock.schema.json` 全文、`validation/checker-prototype/coverage.json` 全文等。schema 不再只钉 §1.11/§2bis/§3/§4，文件末尾追加一行同样命中；`AGENTS.md` §3.5 纳入后，改宽 `--no-verify` 通道与改检查器同等受约束。区段相对 HEAD 有改动时，同一提交必须附合格复核记录（要素同上一款，结论词后只能是行尾或 `；`/`。`，不得跟 `（…）` 补充），否则 `scripts/check_spec_pins.py` 退出 1。**区段级内容一致性**同样适用：按该区段的定位规则从基线版本取出同一区段文本，与当前区段文本比较，不一致即 basis 失效，须重新取证。**改动留痕**：每个登记项持有内容锚 `anchor`，内容变动时 `--write` 只追加 `history`（`section`/`path`/`from`/`to`/`reason`/`at`/`commit`/`summary`，旧指纹永不丢弃；`summary` 写明何时、为何、从什么变成什么）；basis 为无复核字面量时还必须显式给出 `--change-reason`，否则退出 2。检查器核对 `anchor → history[].to → 登记指纹` 首尾相接，无复核声明下的变更以“已变更 N 次”持续报错，使“改动后重冻”与“未改动”可区分。
-- **无复核例外的登记**：钉扎面改动缺复核时，`basis` 写无复核字面量，并在 `scripts/no-review-declarations.json` 逐对象登记 `reason` / `missing_review` / `due` / `owner` / `todo`。检查器交叉校验：登记项必须是受保护对象、字段齐全、已存在合格复核却仍登记即报错。该文件本身**不纳入内容钉扎**（ADR-0026：派生物钉状态，不钉内容）——其键集合必须恰等于两个 pins 中仍无复核声明的对象集合，由 `scripts/check_ledger_invariant.py` 校验；改表仍须与对应 pins 改动同批提交。通道规则见 3.5.3。
-- **验收快照**：`validation/pinned/checker.py` 是工作区 `validation/checker-prototype/checker.py` 的只读快照；`check_checker_pins.py` 检测两者是否漂移。**这是漂移检测，不是权限分离**：两份文件仍在同一工作区，同一方可以同改；真正的分离需要 CI/受保护分支，本机无 CI 时做不到，ADR-0014 已记录该限制与残余风险。
-- **不可机械化部分**：签收人身份、签收人与改动人是否同源、复核记录是否真实执行，机器都无法验证；只能靠 3.6.6/3.6.7 的评审流程与提交评审约束。**残余风险明确外置**：伪造复核记录、同一方持有写权限，均由外部控制（真 CI + 受保护分支 + 复核方独立持有工具链）承接，不以“打不穿”作为关闭条件。
-- **正负例**：`scripts/test_checker_pins.py`（CP01–CP21：含无复核字面量、结论词括号补充、无关基线、基线内容已变、新增 helper 未登记、登记表改动不再阻断——台账已移出钉扎面，ADR-0026）与 `scripts/test_spec_pins.py`（每个规格区段至少一条，条数与清单以该文件为准：含自我声明、结论词括号补充、无关基线、基线区段内容已变、schema 末尾追加、登记表冲突、伪签收行、多行签收、签收行内注入叙述、签收行不在区段尾部）固定验证阻断与放行；SP37–SP40 覆盖内容锚与变更历史（未变可刷新、已变无理由拒绝、已变给理由追加、二次变更链完整）。
-- **pre-commit 额外执行**：A.1 全部 69 条样例、聚合顺序无关性、缺键快检（43 键）、`null` 快检子集、嵌套缺键快检（53 项）、封闭枚举快检（5 项）。改 `aggregate()` 或入口归一化后，仅靠原有十个检查器无法全绿。
+本节不再承载机制细节；撤除动作按 `spec/GAP_LEDGER_MECHANISM.md` 的 3.6.5 执行。
 
 ### 4. 目录结构（唯一权威）
 
@@ -258,7 +166,7 @@ project-management-grounding/
 ├── CHANGELOG.md                    # 变更历史唯一登记处（第 3.1 条）
 ├── TODO.md                         # 单点工作项台账（第 3.2 条）
 ├── ERRATA.md                       # 幻觉更正台账
-├── GAP_LEDGER.md                   # 缺口台账（临时机制，第 3.6 条）
+├── GAP_LEDGER.md                   # 缺口台账（临时机制，机制正文见 spec/GAP_LEDGER_MECHANISM.md）
 ├── STATE.md                        # 逐文件当前状态台账
 ├── manifest.json                   # 包版本与契约 schema 版本（供外部技能引用）
 ├── .gitignore                      # Git 忽略规则
@@ -280,6 +188,8 @@ project-management-grounding/
 │   ├── PREDICATION_PLAN.md         # 谓词化实施计划：P0–P3 阶段、各阶段闸门、T-184 非同源复核
 │   ├── PREDICATION_RULINGS.md      # P1 待裁定项：币种、期限上限、风险类别闭集、契约必填字段
 │   ├── ACCESS_ZONES.md             # 原始资料分区准入：路径归区表与数据区准入登记（唯一归区来源）
+│   ├── GAP_LEDGER_MECHANISM.md     # 缺口台账与裁定机制（原 AGENTS 3.6–3.6.6；临时机制，ADR-0012）
+│   ├── VALIDATION_CHAIN.md         # 验证权绑定与 A.2 非同源签收（原 AGENTS 3.6.7–3.6.8，ADR-0014）
 │   ├── ONTOLOGY_FEASIBILITY.md     # 自建本体的可行性评估与方案对比（评估报告，非规范）
 │   ├── CHECKER_INPUT_SCHEMA.md      # 确定性校验器的谓词快照输入 schema（T-107 起的新样例必须遵循）
 │   ├── methods/
@@ -304,7 +214,7 @@ project-management-grounding/
 │   │   ├── ontology-fixtures-manifest.schema.json  # 本体负例清单的准入 schema
 │   │   ├── pilot-artifact.schema.json     # 试点检查单投影的准入 schema
 │   │   ├── pilot-id-map.schema.json       # 试点 ID 映射的准入 schema
-│   │   ├── runtime-config.schema.json     # 运行期配置实例（CFG-01～CFG-15）的准入 schema
+│   │   ├── runtime-config.schema.json     # 运行期配置实例（CFG-01～CFG-19）的准入 schema
 │   │   └── runtime-config-lock.schema.json # 配置摘要与变更历史（config.digest/item_digests）的准入 schema
 │   ├── resolver.md                 # 单层解析规则 + 多层合并语义（定义但不启用）+ PACT 适配节
 │   └── examples/
@@ -346,7 +256,7 @@ project-management-grounding/
 │   └── 0015-trust-root-external-infrastructure.md
 │
 ├── .githooks/
-│   └── pre-commit                  # 十个检查器 + 原型样例/关键扫描（CONSTITUTION 第 13 条）
+│   └── pre-commit                  # 提交前检查器 + 原型样例/关键扫描（清单见 scripts/README.md）
 │
 ├── scripts/
 │   ├── README.md                   # 辅助脚本目录说明
@@ -415,6 +325,8 @@ project-management-grounding/
 | `spec/CONTEXT_ASSEMBLY.md` | 交付方 | 装配场景变化、切片规则变化 | 结构性变更需 ADR；切片调整需 CHANGELOG |
 | `spec/GROUNDING_CRITERIA.md` | 人类责任方 | 判据新增需 ADR；可查方式调整需 CHANGELOG | ADR（新增判据）；CHANGELOG（可查方式） |
 | `spec/ANCHOR_SPEC.md` | 人类责任方 | 锚点形态、失效语义、指纹算法变化需 ADR；措辞澄清需 CHANGELOG | ADR；基线随规则/来源变更重冻 |
+| `spec/GAP_LEDGER_MECHANISM.md` | 交付方 | 台账机制调整（临时机制） | CHANGELOG；撤除按 3.6.5 |
+| `spec/VALIDATION_CHAIN.md` | 交付方 | 验证链、签收与检查器绑定规则调整 | 结构性变更需 ADR |
 | `contracts/` | 交付方 | 槽位定义变化、样例更新 | 结构性变更需 ADR |
 | `knowledge/` | 任何执行者 | 条目新增/变更（受 `CONSTITUTION.md` 第 2、3 条约束） | 随来源治理 |
 | `ontology/` | 交付方 | 自建本体的内容与格式（受 `CONSTITUTION.md` 第 13.6 条约束） | CHANGELOG（内容/格式）；提升为来源或编译方法时需 ADR |
@@ -502,8 +414,8 @@ project-management-grounding/
 1. **提取产物一律落在仓库外**。约定目录为 `/tmp/pm-extract-<source-id>-<date>/`，存放 `pdftotext` 文本层输出、`pdftoppm` 渲染图、Tesseract OCR 结果与任何逐页转储。**不得**落在仓库目录内，也不得放进 `resources/`。
 2. **`resources/` 只在本地只读使用**。不复制、不打包、不 `git add`；`.gitignore` 已忽略 `resources/` 与文档类扩展名，但忽略规则不是许可。
 3. **引用外部文献只写可复核的定位与自己的话**。默认写法是“页码定位 + 自述摘要”；确需引证术语或条款措辞时，单条不超过一行或一句，并附来源 `id` 与页码（见 `CONSTITUTION.md` 第 13.2 条）。
-4. **提交前必须运行十个检查器与原型快检**：`check_no_raw_material.py`、`check_anchors.py`、`check_ledger_landings.py`、`check_gap_ledger.py --staged`、`check_three_table.py`、`check_coverage_gate.py`、`check_checker_pins.py`、`check_spec_pins.py`、`check_glossary_usage.py`、`check_state.py`；外加 `validation/checker-prototype/checker.py` 的 69 条样例、`--aggregation-order`、`--missing-key-sweep`、`--null-sweep --quick`、`--nested-missing-sweep`、`--enum-sweep`。本仓库已提供 `.githooks/pre-commit`，每个克隆需自行执行 `git config core.hooksPath .githooks` 启用；未启用钩子的部署必须在 `git add` 前手工逐个运行，等价命令见 `scripts/README.md`。
-5. **检查器命中即停止提交**，不得用 `--no-verify` 绕过。仅有的两个例外：一是第 3.5 条规定的发布引导提交（`release_state` 改为 `released` 并递增版本），该提交必须携带 3.5.1 的三项 `Hook-Bypass` trailer，并紧接 annotated tag 与十个检查器的复跑；二是 3.5.3 的钉扎面未复核例外，该提交必须携带 `Hook-Bypass: pin-review-debt` + `Hook-Bypass-Reason:` + `Hook-Bypass-Items:`，并在 `TODO.md` 与 `scripts/no-review-declarations.json` 逐对象登记到期项。两个通道分别按 3.5.2 的撤除条件关闭（`TODO.md` T-129 / T-149）。确需新增其他例外（例如将来要提交一张合法图片资产），走 ADR 并在检查器中登记路径豁免，而不是删除规则或放宽阈值。
+4. **提交前必须运行全部检查器与原型快检**：`check_no_raw_material.py`、`check_anchors.py`、`check_ledger_landings.py`、`check_gap_ledger.py --staged`、`check_three_table.py`、`check_coverage_gate.py`、`check_checker_pins.py`、`check_spec_pins.py`、`check_glossary_usage.py`、`check_state.py`；外加 `validation/checker-prototype/checker.py` 的 69 条样例、`--aggregation-order`、`--missing-key-sweep`、`--null-sweep --quick`、`--nested-missing-sweep`、`--enum-sweep`。本仓库已提供 `.githooks/pre-commit`，每个克隆需自行执行 `git config core.hooksPath .githooks` 启用；未启用钩子的部署必须在 `git add` 前手工逐个运行，等价命令见 `scripts/README.md`。
+5. **检查器命中即停止提交**，不得用 `--no-verify` 绕过。仅有的两个例外：一是第 3.5 条规定的发布引导提交（`release_state` 改为 `released` 并递增版本），该提交必须携带 3.5.1 的三项 `Hook-Bypass` trailer，并紧接 annotated tag 与全部检查器的复跑；二是 3.5.3 的钉扎面未复核例外，该提交必须携带 `Hook-Bypass: pin-review-debt` + `Hook-Bypass-Reason:` + `Hook-Bypass-Items:`，并在 `TODO.md` 与 `scripts/no-review-declarations.json` 逐对象登记到期项。两个通道分别按 3.5.2 的撤除条件关闭（`TODO.md` T-129 / T-149）。确需新增其他例外（例如将来要提交一张合法图片资产），走 ADR 并在检查器中登记路径豁免，而不是删除规则或放宽阈值。
 6. **发现已跟踪内容违规时**：先报告文件与位置，再改为“页码定位 + 自述摘要”或移出仓库，并在 `ERRATA.md` 登记；不静默删除他人的内容。
 7. **自建本体（`CONSTITUTION.md` 第 13.6 条）**：
    - 只放 `ontology/`；主格式为 Turtle（`.ttl`、`.shacl.ttl`），`.owl`/`.rdf`/`.nt`/`.n3`/`.jsonld` 仅作生成导出，仍受同一内容检查。
@@ -524,3 +436,48 @@ project-management-grounding/
 - 不在 `ROADMAP.md` 中登记单点工作项状态或文件状态。
 - 不在 `TODO.md` 中定义里程碑顺序或出口条件。
 - 不给任何领域技能设置“上游/下游”的特殊地位。
+
+### 9. 两条腿工作法与复核循环
+
+**适用范围**：任何改动钉扎面（3.5.3）或需要非同源复核的批次。本节是执行约定，**不新增豁免通道**，不改变 3.5.1、3.5.3、3.6.6、3.6.8 的任何语义；与既有条款冲突时，以被引用条款为准。
+
+#### 9.1 两条腿
+
+- **执行腿**：改仓库、跑检查器、按 3.5 提交、把复核记录逐字转写为 `basis`、关闭到期项。执行腿可以读复核产物，但不得改其结论，也不得替复核方补写证据。
+- **复核腿**：只读取证，不写仓库、不落 `basis`、不改判据、不调期望值。产物落在仓库外的**持久**位置（3.6.6），`/tmp` 不算。
+- **分单**：每轮两张单，执行单与复核单分开成文、分开运行；执行方不得同时充当本轮复核方。
+- **非同源**：按复核方或会话是否独立判断，不以模型型号、是否支持指定子任务模型判断。
+
+#### 9.2 固定顺序（不可颠倒）
+
+1. 出执行单：锁定工作区、分支、对象、基线候选、期望计数与停点。
+2. 执行腿实施；钉扎面未复核时按 3.5.3 以 `--no-verify` 提交，并携带 3.5.1 的 `Hook-Bypass` / `Hook-Bypass-Reason:` / `Hook-Bypass-Items:`。
+3. 以该提交（或指定的 HEAD 祖先）为基线出复核单，运行复核腿。
+4. 复核腿产出六项齐全的记录：`非同源复核：`、`复核产物：`、`sha256：`、`复核基线：`、唯一精确等值的 `区段：`、行尾结论词。
+5. 执行腿只**逐字转写**该记录为 `basis`，落盘前用对应 pins 检查器的 `valid_basis()` 回灌为真，同批删除 `no-review-declarations.json` 的对应条目。
+6. 复跑检查器，按 3.5.3 关闭到期项。
+
+**为什么不能先复核后落 `basis`**：`basis` 的 `复核基线` 必须是仓内已存在的提交，且该处区段内容须与当前逐字一致（3.6.8）。因此只能“先提交（带令牌）→ 以该提交为基线复核 → 重冻补 `basis`”。反过来做会结构性失败，不是流程偏好。
+
+#### 9.3 复核记录与产物
+
+- 3.6.8 称“五要素”，但实际列举六项；本节按实际校验的**六项**书写（末项为行尾结论词）。旧称不改变校验语义。
+- 产物内 `区段：` **恰好一次**，且逐字等于 `key`；结论词只能是 `认可` / `通过` / `实质收敛`，该行结论词后只能是行尾或 `；`/`。`，不得跟括号或补充说明；否定结论写 `不认可`，不得落 `basis`。
+- 产物不得自指自身 `sha256`；哈希由执行腿用 `sha256sum` 记入同名旁文件或 `basis`。
+- 复核产物可用于 `basis` 落盘，**不等于**可用于缺口关闭。缺口关闭证据仍按 3.6.6，只能写 `外部复核：<路径>；sha256：<64 位十六进制>；基线：<提交号>`，且不得由执行方转录。
+- 复核腿判“不认可”时，执行腿不得以任何理由落 `basis`；应开新一轮执行，并按 3.5.3 新建到期项。
+
+#### 9.4 停点与轮次边界
+
+- 执行单必须写显式停点，至少覆盖：环境或分支不符、基线与当前内容不一致、期望计数不符、检查器出现预期之外的错误、出现需要裁决的新事实。
+- 命中停点即停：不改期望值、不降判据、不修检查器、不落 `basis`；把实测值交回出单人。
+- 执行单信息遗漏或中途需要裁决时，**只重写受影响对象**的复核单，不整体作废；其余对象已产出的合格记录继续有效。
+- 每轮 `--no-verify` 必须按 3.5.3 第 3 条新建到期项，不得复用上一轮的 `T-xxx`。
+- **关闭时序（T-207 修复前）**：关闭某项的批次，其父提交不得是 `Hook-Bypass-Items` 引用该项的绕过提交；否则 `check_state.py` 会用旧 HEAD 的 trailer 对照已关闭的工作区 `TODO.md` 而误报。做法是先让一个不带该 trailer 的批次落地，再关闭。
+
+#### 9.5 与既有条款的口径边界
+
+- 本节不产生第三种绕过理由；`--no-verify` 仍只允许 3.5 的发布引导与 3.5.3 的钉扎面未复核两种。
+- “复核记录合格”与“缺口可关闭”是两把锁：前者由两个 pins 检查器判，后者由 3.6.6 判；不得用前者替代后者。
+- 引用形态缺陷（如 `check_anchors.py` 报的缺失文件锚点）属独立技术债，须单独登记与修复，不能作为复核循环的豁免理由。
+- 原 `AGENTS.md` §3.6.1–3.6.6 已迁至 `spec/GAP_LEDGER_MECHANISM.md`，§3.6.7–3.6.8 已迁至 `spec/VALIDATION_CHAIN.md`；编号保持不变，路径以新文件为准。

@@ -44,6 +44,8 @@
 | **`spec/CONTEXT_ASSEMBLY.md`** | **执行** | **上下文装配规范：四场景加载集、token 预算、装配清单** |
 | **`spec/GROUNDING_CRITERIA.md`** | **执行** | **接地完成判据：六条判据、状态语义、判据记录** |
 | **`spec/ANCHOR_SPEC.md`** | **规范** | **锚点与引用规范：稳定 ID、标题路径、指纹基线、失效显式报错** |
+| **`spec/GAP_LEDGER_MECHANISM.md`** | **执行** | **缺口台账与裁定机制（原 `AGENTS.md` 3.6–3.6.6）：登记入口、分级、裁定点、处置出口、撤除条件、关闭证据同源性** |
+| **`spec/VALIDATION_CHAIN.md`** | **执行** | **验证权绑定与 A.2 非同源签收（原 `AGENTS.md` 3.6.7–3.6.8）：检查器、规格区段与验收快照的绑定** |
 | **`spec/ESTIMATION_METHOD.md`** | **执行** | **本仓计划估算：token 预算、墙钟区间、闸门数、折算公式、校准锚、回填与人日换算** |
 | **`spec/PREDICATION_DESIGN.md`** | **设计** | **谓词化设计稿：A.2 判定登记、强制规则、受限 DSL、设计与实现差异登记（ADR-0022）** |
 | **`spec/PREDICATION_PLAN.md`** | **计划** | **谓词化实施计划：P0–P3 阶段、各阶段闸门、T-184 非同源复核** |
