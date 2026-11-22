@@ -2,6 +2,20 @@
   "version": 1,
   "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身受 checker-pins 保护。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
   "checker": {
+    "scripts/pm_config.py": {
+      "reason": "批次 0137 修复：捕获内核 SchemaError → 退出 4（程序自带件不可用），不再落通用异常混码 1；批次 0136 所落 basis（0135-08-pm-config-skip.md，基线 0ba2014）因内容变更失效，改动无复核产物",
+      "missing_review": "对 SchemaError→4 出口的非同源复核：确认没有别的路径仍落通用异常混码 1，且与 pm_check 的同类出口一致",
+      "due": "下一次复核批次",
+      "owner": "本条线（T-185 P1 线，worktree p1-1；待指派）",
+      "todo": "T-196"
+    },
+    "scripts/test_pm_runtime.py": {
+      "reason": "批次 0137 新增 5 条用例（$ref 同级 maxLength/enum/required 违反各一＋$ref 与同级都通过不报＋pm_config 坏 schema CLI→4）；批次 0136 所落 basis（0135-12-test-pm-runtime.md，基线 0ba2014）因内容变更失效，改动无复核产物",
+      "missing_review": "对新增用例的非同源复核：$ref 同级语义是否真按 JSON Schema 2020-12 生效（自造三类同级约束验证），坏 schema CLI 负例是否锁定 rc=4",
+      "due": "下一次复核批次",
+      "owner": "本条线（T-185 P1 线，worktree p1-1；待指派）",
+      "todo": "T-197"
+    },
     "scripts/pm_schema.py": {
       "reason": "批次 0095 新增的 JSON Schema 子集校验内核，落地时无复核产物；`IMPLEMENTED` 白名单与 `x-checks`/`x-provenance` 契约约束均由本批自定。批次 0096 按外复核严重 10 改为入口全树预扫描（未实现关键字在任意分支都拒绝），该修复本身尚未经复核",
       "missing_review": "对白名单关键字闭集、全树预扫描的拒绝边界、本地 $ref 解析与契约元数据强制口径的非同源复核",

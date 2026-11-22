@@ -69,7 +69,7 @@
       ]
     },
     "spec/CHECKER_INPUT_SCHEMA.md": {
-      "sha256": "e258e0003779d9a204362f3bd3ca28398cf7e11edb66e4cfc53ee2b79f872f44",
+      "sha256": "b5506c04298947f400d1c53fe619c2f72bb231f7a760d0b431690d4b72281038",
       "path": "spec/CHECKER_INPUT_SCHEMA.md",
       "anchor": "8c068f1676962dcd55c54edeafd49f5da0b3280da007256d89ed441b970264e4",
       "basis": "无复核声明（不构成认可，不放行）",
@@ -83,6 +83,16 @@
           "at": "2026-11-18T13:21:26+00:00",
           "commit": "d619645b073e5464cb16b7de49baee17ab94fe0d",
           "summary": "2026-11-18T13:21:26+00:00（HEAD d619645 之后的工作区改动）：区段 spec/CHECKER_INPUT_SCHEMA.md（spec/CHECKER_INPUT_SCHEMA.md）指纹自 8c068f167696 变为 e258e0003779；理由：批次 0117 按 ADR-0022 P0 增 A.2 判定登记两列、G-F2#2 降为 human 并同步 schema/覆盖/A.1 样例"
+        },
+        {
+          "section": "spec/CHECKER_INPUT_SCHEMA.md",
+          "path": "spec/CHECKER_INPUT_SCHEMA.md",
+          "from": "e258e0003779d9a204362f3bd3ca28398cf7e11edb66e4cfc53ee2b79f872f44",
+          "to": "b5506c04298947f400d1c53fe619c2f72bb231f7a760d0b431690d4b72281038",
+          "reason": "批次 0137 §1.3：currency 段按工件类型分述（预算 required 缺→2；挣值/状态运行时判 3），修正原文把三类工件混为一谈的错误；该文件无有效复核 basis，保持无复核声明，见 T-184",
+          "at": "2026-11-22T03:52:54+00:00",
+          "commit": "f0ec93666cb6da1023280e673ef5cdd0239882af",
+          "summary": "2026-11-22T03:52:54+00:00（HEAD f0ec936 之后的工作区改动）：区段 spec/CHECKER_INPUT_SCHEMA.md（spec/CHECKER_INPUT_SCHEMA.md）指纹自 e258e0003779 变为 b5506c042989；理由：批次 0137 §1.3：currency 段按工件类型分述（预算 required 缺→2；挣值/状态运行时判 3），修正原文把三类工件混为一谈的错误；该文件无有效复核 basis，保持无复核声明，见 T-184"
         }
       ]
     },
@@ -153,10 +163,10 @@
       "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：contracts/schema/pilot-id-map.schema.json；结论：认可"
     },
     "contracts/schema/runtime-config.schema.json": {
-      "sha256": "82701aeeb4c45e54cfd10d6ede929d059987ce9ad8354693ff16eac002d8bd8a",
+      "sha256": "a0370f072e51f5af2faa7dd5e973af2f552f6a4a7cdc78649abd3b56a753c533",
       "path": "contracts/schema/runtime-config.schema.json",
       "anchor": "f9f675fdf97b42d2dc119fb58a63f32d580a676111c3429c100421c52778cf9c",
-      "basis": "非同源复核：P1 表示层复核（非执行方，2026-11-21），只依据原文、命令与哈希独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-p1/runtime-config-schema.md；sha256：f3bcedb5b109b7c9bafcf8dcb9329fc36d3d5863a1d73cd9e58e42e93a061b3b；复核基线：c03a435d4e89d9451a7515e1e73f607474798a2e；区段：contracts/schema/runtime-config.schema.json；结论：认可",
+      "basis": "非同源复核：第十五轮复核腿 b2（非执行方，2026-11-22），只依据原文、命令与哈希独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b14/b2-runtime-config-schema.md；sha256：8d97d47a0a59fbefe2cbbd494f32562810b787211cd16aa3ae2f971cf988588c；复核基线：2220c0e360c5ff58579e68fd4674392b307b1ecf；区段：contracts/schema/runtime-config.schema.json；结论：认可",
       "history": [
         {
           "section": "contracts/schema/runtime-config.schema.json",
@@ -167,14 +177,36 @@
           "at": "2026-11-21T11:18:47+00:00",
           "commit": "c03a435d4e89d9451a7515e1e73f607474798a2e",
           "summary": "2026-11-21T11:18:47+00:00（HEAD c03a435 之后的工作区改动）：区段 contracts/schema/runtime-config.schema.json（contracts/schema/runtime-config.schema.json）指纹自 f9f675fdf97b 变为 82701aeeb4c4；理由：批次 0131 落 P1 复核 basis：第七批提交 A（64707ef）增 CFG-16..19（币种集合/期限上限/扩展表/strict 形状）经复核认可（基线 c03a435）；全量 --write 因首败即弃不可达，按第八批执行单手工落盘并追加本记录"
+        },
+        {
+          "section": "contracts/schema/runtime-config.schema.json",
+          "path": "contracts/schema/runtime-config.schema.json",
+          "from": "82701aeeb4c45e54cfd10d6ede929d059987ce9ad8354693ff16eac002d8bd8a",
+          "to": "a0370f072e51f5af2faa7dd5e973af2f552f6a4a7cdc78649abd3b56a753c533",
+          "reason": "合格复核记录：2220c0e360c5ff58579e68fd4674392b307b1ecf",
+          "at": "2026-11-22T03:52:54+00:00",
+          "commit": "f0ec93666cb6da1023280e673ef5cdd0239882af",
+          "summary": "2026-11-22T03:52:54+00:00（HEAD f0ec936 之后的工作区改动）：区段 contracts/schema/runtime-config.schema.json（contracts/schema/runtime-config.schema.json）指纹自 82701aeeb4c4 变为 a0370f072e51；理由：合格复核记录：2220c0e360c5ff58579e68fd4674392b307b1ecf"
         }
       ]
     },
     "contracts/schema/runtime-config-lock.schema.json": {
-      "sha256": "49816c0a2c7bf26d29f5811dfed1d16cb6daeba81c4e73ff6621a932519c2c0e",
+      "sha256": "6851fde86d4812209cb1be920e59de5196e63906f26d8cb5b7630317a34302f2",
       "path": "contracts/schema/runtime-config-lock.schema.json",
       "anchor": "49816c0a2c7bf26d29f5811dfed1d16cb6daeba81c4e73ff6621a932519c2c0e",
-      "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：contracts/schema/runtime-config-lock.schema.json；结论：认可"
+      "basis": "非同源复核：第十五轮复核腿 b3（非执行方，2026-11-22），只依据原文、命令与哈希独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b14/b3-runtime-config-lock-schema.md；sha256：0be3b74e1713ce42f3013bae9affc00acb5450086c802dd2aa6c47de62bfcc11；复核基线：2220c0e360c5ff58579e68fd4674392b307b1ecf；区段：contracts/schema/runtime-config-lock.schema.json；结论：认可",
+      "history": [
+        {
+          "section": "contracts/schema/runtime-config-lock.schema.json",
+          "path": "contracts/schema/runtime-config-lock.schema.json",
+          "from": "49816c0a2c7bf26d29f5811dfed1d16cb6daeba81c4e73ff6621a932519c2c0e",
+          "to": "6851fde86d4812209cb1be920e59de5196e63906f26d8cb5b7630317a34302f2",
+          "reason": "合格复核记录：2220c0e360c5ff58579e68fd4674392b307b1ecf",
+          "at": "2026-11-22T03:52:54+00:00",
+          "commit": "f0ec93666cb6da1023280e673ef5cdd0239882af",
+          "summary": "2026-11-22T03:52:54+00:00（HEAD f0ec936 之后的工作区改动）：区段 contracts/schema/runtime-config-lock.schema.json（contracts/schema/runtime-config-lock.schema.json）指纹自 49816c0a2c7b 变为 6851fde86d48；理由：合格复核记录：2220c0e360c5ff58579e68fd4674392b307b1ecf"
+        }
+      ]
     },
     "spec/ACCESS_ZONES.md": {
       "sha256": "656570bd14582f89feae9d823c6830cd3f9a809bf93455e3837ac8fd4c8ed088",
