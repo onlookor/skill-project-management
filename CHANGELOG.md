@@ -2617,3 +2617,20 @@
 - **检查器实测**：`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0。
 - **关联**：T-216（done）。
 - **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
+
+---
+
+### 批次 0154 — 2026-11-22 — 修复 T-207：`check_state` 的 `Hook-Bypass-Items` 核对改读 HEAD 提交的 `TODO.md` 快照
+
+- **性质**：执行层工具补丁（核对时序修复，需非同源复核）。
+- **缺陷**：`scripts/check_state.py` 的 `check_debt_items()` 读**工作区** `TODO.md`，却与**HEAD 提交**的 `Hook-Bypass-Items` 比对。两者不同时点，导致「关闭上一绕过提交引用的到期项」的批次在钩子里必然误报（T-207 死锁：清偿批自身无法在不绕过钩子的情况下落地）。
+- **修复**：`check_debt_items()` 改读 `git show HEAD:TODO.md`，让 trailer 与台账快照处于同一时点；解析、编号校验、行存在性、`done`/`dropped` 判定与错误文案（除「无法读取」一条）保持不变。不加豁免开关、不放宽规则、不改状态取值逻辑；`main()`／`check_release()`／退出码语义未动。
+- **测试**：新增 `scripts/test_state.py`（TS01–TS06，只测 `check_debt_items()` 单元）：TS01 HEAD `open`＋工作区 `done` → `[]`（死锁解除，回归主证据）；TS02 HEAD 已 `done` → 1 条含「已关闭」；TS03 无该行 → 1 条含「不在」；TS04 两位编号 → 1 条含「非法编号」；TS05 HEAD 无 `TODO.md` → 1 条含「无法读取 HEAD 提交中的 TODO.md」且不抛异常；TS06 HEAD `open`＋工作区删行 → `[]`。常规与钩子等价环境（`GIT_DIR`／`GIT_WORK_TREE`）均 6/6，跑前跑后 HEAD 不变。旧实现对照（`/tmp/rev29` 载入 `37761e9` 版本）：同构造下旧版 1 条错误、新版 0 条。
+- **接线**：`.githooks/pre-commit` 在 `scripts/check_state.py` 之前新增一行 `run_check "scripts/test_state.py" python3 scripts/test_state.py`。
+- **文档**：`AGENTS.md` §9.4「关闭时序」改为「只与同一 HEAD 提交中的 `TODO.md` 快照对齐」；`scripts/README.md` 的 `check_state.py` 行追加 `--no-verify` 留痕核对口径。`AGENTS.md` §3.5 未触碰。
+- **登记**：三对象（`scripts/check_state.py`、`scripts/test_state.py`、`.githooks/pre-commit`）均属钉扎面且改动无复核，`checker-pins.json` 写入无复核声明，`no-review-declarations.json` 的 `checker` 组逐对象登记 3 条（每条五字段，`due` 为「批次 0155 复核完成前」，`todo` 指向 T-217），`TODO.md` 新建 T-217（`open`）。
+- **术语基线**：`TODO.md` 新增一行导致行号后移，`check_glossary_usage.py --write` 同批重生成 `knowledge/glossary-usage.json`（内容仅为行号平移）。
+- **钩子绕过**：`Hook-Bypass: pin-review-debt`；`Hook-Bypass-Items: T-217`。同一提交即本批次；原因：三对象的修复尚无批次 0154 基线的非同源复核，`check_checker_pins` 按 3.5.3 必 rc≠0。
+- **检查器实测**：`check_checker_pins` rc=1（恰 3 条，仅三对象的无复核声明，预期）；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_anchors` rc=0；`check_state` rc=0；`test_state` 6/6。
+- **关联**：T-207（open，随本批修复；0155 复核落盘后与 T-217 同批关闭）、T-217（open，待批次 0155）。
+- **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-217）

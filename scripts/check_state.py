@@ -113,11 +113,17 @@ def parse_bypass_trailers(message: str) -> dict[str, str]:
 
 
 def check_debt_items(root: Path, items: str) -> list[str]:
-    """`Hook-Bypass-Items` 必须引用 TODO.md 中仍未关闭的到期项。"""
-    path = root / TODO_FILE
-    if not path.is_file():
-        return [f"[错误] 缺少 {TODO_FILE}，无法核对 {BYPASS_ITEMS} 引用"]
-    text = path.read_text(encoding="utf-8")
+    """`Hook-Bypass-Items` 必须引用 **HEAD 提交中**仍未关闭的到期项。
+
+    只读 HEAD 提交里的 TODO.md 快照：trailer 与台账同属那个提交，同一时点才自洽。
+    工作区那份可能已经把这批到期项标为 done（正是清偿批要做的事），拿它比对必误报。
+    """
+    snapshot = subprocess.run(
+        ["git", "show", f"HEAD:{TODO_FILE}"], cwd=root, capture_output=True, text=True
+    )
+    if snapshot.returncode != 0:
+        return [f"[错误] 无法读取 HEAD 提交中的 {TODO_FILE}，无法核对 {BYPASS_ITEMS} 引用"]
+    text = snapshot.stdout
     errors: list[str] = []
     for item in [part.strip() for part in re.split(r"[,，]", items) if part.strip()]:
         if re.fullmatch(r"T-\d{3}", item) is None:
@@ -139,7 +145,7 @@ def check_bypass_trailer(root: Path, tag: str, release_state: str, head_is_tag: 
     """核对留痕：发布引导提交用 release-bootstrap；钉扎面未复核例外用 pin-review-debt。
 
     v0.5.1 及以前不追溯。钉扎面例外必须给出非空 `Hook-Bypass-Items:` 并引用
-    TODO.md 中未关闭的到期项（AGENTS.md 3.5.3），不得批量豁免。
+    **HEAD 提交中** TODO.md 未关闭的到期项（AGENTS.md 3.5.3），不得批量豁免。
     """
     message = subprocess.run(
         ["git", "log", "-1", "--format=%B"], cwd=root, capture_output=True, text=True
