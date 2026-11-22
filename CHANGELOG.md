@@ -2571,3 +2571,13 @@
 - **检查器实测**：`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0。
 - **关联**：T-213（done）、T-215（open，待 0150 关闭）。
 - **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
+
+---
+
+### 批次 0150 — 2026-11-22 — 关闭 T-215
+
+- **性质**：复核欠账收口，不改对象内容。
+- **关闭 T-215**：`check_spec_pins.py` 与 `test_spec_pins.py` 的合格 basis 已在批次 0149 落盘（review-b25，基线 `50a60c7`，结论认可），台账 `checker` 组已清空；本条关闭 T-215。父提交 `69243ca` 不带 `Hook-Bypass` trailer，满足 T-207 时序约束。
+- **检查器实测**：`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0。
+- **关联**：T-213（done）、T-215（done）。
+- **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
