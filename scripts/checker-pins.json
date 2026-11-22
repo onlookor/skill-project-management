@@ -11,7 +11,7 @@
     },
     "scripts/check_checker_pins.py": {
       "sha256": "e9e9c8daacfe2ee9885840b734844eb9c2063bb83656ab82d923151542212ee3",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第二十八轮复核腿（review-b26，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——五处改动逐条吻合（docstring 三句、upgrade_basis、upgraded 列表、哈希未变 else 分支升级、完成消息），discover/valid_basis/writable/chosen 均未动，升级只写 entry[basis] 不碰 sha256/invalidated；checker 测试常规与钩子等价环境均 24/24、spec 测试 56/56，复现脚本六项全 True；复核产物：/home/wgz/projects/skills/2026-11-22/review-b26/check-checker-pins-basis-upgrade.md；sha256：e593df3d9535292f8bb2076d43008a74a43fb7f0d38825a5e6ebc2748d6a8406；复核基线：4cfde4979b417dfb5047e91f051492206efacbef；区段：scripts/check_checker_pins.py；结论：认可"
     },
     "scripts/check_coverage_gate.py": {
       "sha256": "465dbfc1ef772c6ad69c9922d100dfac4219f985a63505d978057b76c815d9ac",
@@ -51,7 +51,7 @@
     },
     "scripts/test_checker_pins.py": {
       "sha256": "e4702f20d4b5847a548ee7a27f237935d71011ab33e6f165959f0bee798e8bbb",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第二十八轮复核腿（review-b26，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——65 行纯新增，docstring 仅加 CP22–CP24 说明，既有 CP01–CP21 断言/期望/退出码零改动；CP22 声明升级指纹不变、CP23 旧 basis 合格不改写、CP24 仅声明不误升级，新增 4 处 git 调用均带 env=GIT_ENV；checker 测试 24/24（钩子等价环境亦 24/24）、spec 测试 56/56，跑前跑后仓库只读未变；复核产物：/home/wgz/projects/skills/2026-11-22/review-b26/test-checker-pins-cp22-24.md；sha256：3d387e4dba94d9d3ec4f46718e80c19e5d1928cd811b116002bc3ab41880c349；复核基线：4cfde4979b417dfb5047e91f051492206efacbef；区段：scripts/test_checker_pins.py；结论：认可"
     },
     "scripts/test_coverage_gate.py": {
       "sha256": "f3b217f338d492b5a632c9a9a098a054be2d77cfae4e6c0b847a23159f531897",

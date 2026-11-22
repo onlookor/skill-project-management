@@ -2595,3 +2595,15 @@
 - **检查器实测**：`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0；`check_checker_pins` rc=1（仅两条 T-216 的无复核声明，预期）。
 - **关联**：T-216（open，0152 落 basis，0153 关闭）。
 - **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-216）
+
+---
+
+### 批次 0152 — 2026-11-22 — 落 T-216 修复两份 basis（review-b26）
+
+- **性质**：钉扎面复核落盘，不改对象内容。
+- **复核产物**：`review-b26/check-checker-pins-basis-upgrade.md`（sha256 `e593df3d9535…`）与 `review-b26/test-checker-pins-cp22-24.md`（sha256 `3d387e4dba94…`），复核基线均为 `4cfde4979b41…`，结论“认可”；覆盖批次 0151 的 `upgrade_basis` 路径与 CP22–CP24。
+- **落盘**：`scripts/checker-pins.json` 两对象 basis 由无复核声明替换为合格 basis（`sha256` 未动、未追加 history）；`scripts/no-review-declarations.json` 的 `checker` 组清空。因 `check_checker_pins.py --write` 的升级修复尚待自身复核（自指对象不能用自己的未复核代码为自己升级 basis），basis 按产物逐字手工写入，落前用 `valid_basis()` 回灌验证为真。
+- **T-216 不关闭**：父提交 `4cfde49` 的 `Hook-Bypass-Items` 引用 T-216，按 T-207 须先落地一个不带该引用的批次，再由下一批（0153）关闭。
+- **检查器实测**：`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0。
+- **关联**：T-216（open，0153 关闭）。
+- **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
