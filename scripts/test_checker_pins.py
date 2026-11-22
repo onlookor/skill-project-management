@@ -22,6 +22,7 @@ CP21 对象在复核基线之后被改过（基线内容 ≠ 当前内容）→ 
 CP22 哈希未变、旧 basis 为无复核声明、提供合格复核记录 → basis 升级，指纹不变；
 CP23 旧 basis 已合格时，提供另一份合格记录也不无谓改写；
 CP24 仅给无复核字面量时不误升级（声明不是升级候选）。
+CP25 `check_ledger_invariant.py` 未登记 → 阻断（T-205 撤除例外后该文件名不再被豁免）。
 
 用法：python3 scripts/test_checker_pins.py [--root DIR]
 退出码：0 = 全部符合预期；1 = 至少一例不符。
@@ -424,6 +425,18 @@ def main() -> int:
         rows.append(("CP24", "仅给无复核字面量时不误升级", "通过" if ok else "未通过",
                      str(result.returncode),
                      f"仍为声明={entry.get('basis') == declaration}"))
+
+        # CP25：撤除 PY_EXCLUDE 后，该文件名与任何 .py 一样未登记即阻断（T-205）。
+        (base / "scripts" / "check_ledger_invariant.py").write_text(
+            "print('ledger invariant')\n", encoding="utf-8"
+        )
+        result = run(root, base)
+        expected = "scripts/check_ledger_invariant.py：未登记"
+        ok = result.returncode == 1 and expected in result.stdout
+        failures += 0 if ok else 1
+        rows.append(("CP25", "check_ledger_invariant.py 未登记即阻断（无豁免）",
+                     "阻断" if ok else "未阻断",
+                     str(result.returncode), evidence(result.stdout, expected)))
 
     print("| 编号 | 场景 | 预期 | 实际 | 证据 |")
     print("|---|---|---|---|---|")

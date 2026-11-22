@@ -129,7 +129,7 @@ Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 仅 pin-review-debt，
 
 #### 3.5.3 钉扎面未复核例外（临时通道）
 
-**适用对象**：`scripts/checker-pins.json` 与 `scripts/spec-pins.json` 登记的一切对象——检查器脚本（全仓 `.py` 除 `PY_EXCLUDE`）、`.githooks/pre-commit`，以及 `scripts/spec-pins.json` 登记的全部规格区段（清单与数量以该文件为准）。登记表 `scripts/no-review-declarations.json` 自身**不在内容钉扎面内**（ADR-0026：派生物钉状态，不钉内容），改由 `scripts/check_ledger_invariant.py` 校验键集合不变量。`contracts/schema/` 下新增文件由检查器自动发现并纳入，区段数随 schema 增加而增加，不写死。
+**适用对象**：`scripts/checker-pins.json` 与 `scripts/spec-pins.json` 登记的一切对象——检查器脚本（全仓 `.py`，无例外）、`.githooks/pre-commit`，以及 `scripts/spec-pins.json` 登记的全部规格区段（清单与数量以该文件为准）。登记表 `scripts/no-review-declarations.json` 自身**不在内容钉扎面内**（ADR-0026：派生物钉状态，不钉内容），改由 `scripts/check_ledger_invariant.py` 校验键集合不变量。`contracts/schema/` 下新增文件由检查器自动发现并纳入，区段数随 schema 增加而增加，不写死。
 
 **硬规则**：
 

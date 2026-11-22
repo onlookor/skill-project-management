@@ -2,9 +2,8 @@
 """检查器绑定：受保护脚本的哈希必须与 registry 登记一致。
 
 受保护对象包括：
-  - 全仓全部 `.py`（`git ls-files --cached --others` 发现），含本脚本自身；
-    新增 helper 脚本默认受保护，不再依赖文件名 glob。`PY_EXCLUDE` 当前仅含
-    `scripts/check_ledger_invariant.py`（批次 0139 暂不登记，稳定后一批登记，T-205）；
+  - 全仓全部 `.py`（`git ls-files --cached --others` 发现），无例外，含本脚本自身；
+    新增 helper 脚本默认受保护，不再依赖文件名 glob；
   - `.githooks/pre-commit`（钩子本身就是验证链的一环）。
 
 `scripts/no-review-declarations.json`（例外登记表）**不在内容钉扎面内**（ADR-0026：
@@ -49,9 +48,6 @@ from pathlib import Path
 
 PINS = Path("scripts/checker-pins.json")
 REGISTRY = Path("scripts/no-review-declarations.json")
-# 全仓 .py 的排除项。唯一例外：check_ledger_invariant.py 批次 0139 暂不登记
-# （新增即欠复核，稳定后一批登记并移除此排除，T-205；ADR-0026）。
-PY_EXCLUDE: frozenset[str] = frozenset({"scripts/check_ledger_invariant.py"})
 # 台账自身不再内容钉扎（ADR-0026），不在附加对象内。
 EXTRA_PATHS = (".githooks/pre-commit",)
 SNAPSHOT = Path("validation/pinned/checker.py")
@@ -75,7 +71,7 @@ def load_registry(root: Path) -> dict:
 
 
 def discover(root: Path) -> list[str]:
-    """全仓 `.py`（含未跟踪但未被忽略者）+ 显式附加对象，减去 `PY_EXCLUDE`。"""
+    """全仓 `.py`（含未跟踪但未被忽略者）+ 显式附加对象，无例外。"""
     listed = subprocess.run(
         ["git", "ls-files", "--cached", "--others", "--exclude-standard", "*.py"],
         cwd=root,
@@ -90,7 +86,7 @@ def discover(root: Path) -> list[str]:
             for path in root.rglob("*.py")
             if ".git" not in path.parts
         ]
-    names = {name for name in candidates if name not in PY_EXCLUDE}
+    names = set(candidates)
     for name in EXTRA_PATHS:
         if (root / name).is_file():
             names.add(name)
@@ -288,7 +284,7 @@ def main() -> int:
             del entries[name]
         pins["version"] = 1
         pins["note"] = (
-            "受保护脚本的哈希登记：全仓 .py（含本脚本，PY_EXCLUDE 除外）、"
+            "受保护脚本的哈希登记：全仓 .py（含本脚本，无例外）、"
             ".githooks/pre-commit 与 validation/checker-prototype/checker.py。"
             "例外登记表 scripts/no-review-declarations.json 不在内容钉扎面内"
             "（ADR-0026：派生物钉状态不钉内容，由 check_ledger_invariant.py 校验不变量）。"

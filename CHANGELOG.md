@@ -2652,3 +2652,22 @@
 - **提交**：正常提交，**未使用 `--no-verify`**，全量钩子通过；本批提交不带任何 `Hook-Bypass` trailer。
 - **关联**：T-207（done）、T-217（done）。
 - **状态**：提交（全量钩子）
+
+---
+
+### 批次 0156 — 2026-11-22 — T-205：登记 `check_ledger_invariant.py`，撤除 `PY_EXCLUDE` 唯一例外
+
+- **性质**：执行层补丁（钉扎面改动，需非同源复核）。
+- **代码**：`scripts/check_checker_pins.py` 四处（`5 insertions(+), 9 deletions(-)`）——① 删除 `PY_EXCLUDE` 常量与其两行注释；② `discover()` 的 `names = {name for name in candidates if name not in PY_EXCLUDE}` 改为 `names = set(candidates)`；③ 模块 docstring 与 `discover()` docstring 去掉 `PY_EXCLUDE` 字样，改为「无例外」；④ `--write` 写出的 `note` 中「全仓 .py（含本脚本，PY_EXCLUDE 除外）」改为「全仓 .py（含本脚本，无例外）」。发现命令、`EXTRA_PATHS`、哈希比对、`valid_basis`、`upgrade_basis`、`writable`、退出码语义均未动，无第五处改动。全仓 `.py` 自此无任何显式例外。
+- **测试**：`scripts/test_checker_pins.py` 新增 **CP25**（临时仓放未登记的 `scripts/check_ledger_invariant.py`，期望默认模式 rc=1 且报「未登记」）与一行 docstring；既有 CP01–CP24 断言、期望值、退出码零改动。常规与钩子等价环境（`GIT_DIR`／`GIT_WORK_TREE`）均 **25/25**、rc=0，跑前跑后 HEAD 不变。`check_ledger_invariant --self-test` 8/8。
+- **`check_ledger_invariant.py` 内容未改**（`git diff --quiet 0bbf1b5 -- scripts/check_ledger_invariant.py` rc=0），本批只首次登记。
+- **规格**：`AGENTS.md` §3.5.3 适用对象一句「检查器脚本（全仓 `.py` 除 `PY_EXCLUDE`）」→「检查器脚本（全仓 `.py`，无例外）」，为该节唯一改动；区段指纹 `b2bea6941a81` → `81f5cc044625`，`history` 2 → 3 条，`anchor` 按设计保持链首 `a1dd58513b30`（`anchor` 是首次登记指纹，不随改动更新；更新的是 `sha256` 与 `history`）。
+- **文档**：`scripts/README.md` 两行——`check_checker_pins.py` 行覆盖面改为「无例外（全仓 `.py` 一律受保护）」、负例数 21 → 25；`check_ledger_invariant.py` 行状态「已实现（暂不登记进 checker-pins，T-205）」→「已实现（已登记进 checker-pins）」。
+- **冻结与登记**：`checker-pins.json` 登记 28 → **29**（新增 `scripts/check_ledger_invariant.py`，`sha256` `106c02844857…` 与实算一致），另两对象换指纹与 basis；其余 26 个对象逐条零改动。`spec-pins.json` 21 区段中仅 `AGENTS.md#3.5` 变更，其余 20 个零改动。四对象 basis 均为固定字面量 `无复核声明（不构成认可，不放行）`。
+- **台账**：`no-review-declarations.json` 的 `checker` 组 3 条＋`spec` 组 1 条，每条五字段齐备，`due` 均为「批次 0157 复核完成前」，`todo` 均指向新建的 **T-218**（`open`）。`check_ledger_invariant` rc=0。T-205 保持 `open`（待 0157 与 T-218 同批关闭）。
+- **术语基线**：`TODO.md` 新增一行导致行号后移，`check_glossary_usage.py --write` 同批重生成 `knowledge/glossary-usage.json`（仅行号平移）。
+- **钩子绕过**：`Hook-Bypass: pin-review-debt`；`Hook-Bypass-Items: T-218`。原因：四对象的本批改动尚无批次 0156 基线的非同源复核，两 pins 检查器按 3.5.3 必 rc≠0。
+- **检查器实测**：`check_checker_pins` rc=1（登记 29／工作区 29，错误恰 3 条，仅三对象声明）；`check_spec_pins` rc=1（3 条错误行，全部指向唯一对象 `AGENTS.md#3.5`：basis 不合格、无复核下已变更 3 次、区段改动缺同批复核记录）；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0；`check_glossary_usage` rc=0。
+- **遗留（本单范围外，未改动）**：`spec/VALIDATION_CHAIN.md` 第 25 行仍有两处 `PY_EXCLUDE` 表述（「减去 `PY_EXCLUDE`」「当前 `PY_EXCLUDE` 仅含暂不登记的 `check_ledger_invariant.py`，T-205」）。该文件属规格钉扎面，改它需第五个对象的重冻与复核，超出第三十轮执行单 §2/§4 授权范围，故本批不动，留待另批。`TODO.md`／`CHANGELOG.md`／`adr/0026` 中的 `PY_EXCLUDE` 均为历史记录，按原样保留。
+- **关联**：T-205（open，本批实施）、T-218（open，待批次 0157）。
+- **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-218）

@@ -97,10 +97,10 @@
       ]
     },
     "AGENTS.md#3.5": {
-      "sha256": "b2bea6941a81b1ba1f830e66e35de73a0c0b11f7d48fc8a76e066ce8a294a1ab",
+      "sha256": "81f5cc044625d120b968492f754d27693dd5e20ea4c2046eef10a56cab830a16",
       "path": "AGENTS.md",
       "anchor": "a1dd58513b30fa256e4d3ad4fdcb9f93ba6c401bbb7e4d8d3c29c23b32d1b7d1",
-      "basis": "非同源复核：外部复核会话 review-b23（非执行方，2026-11-22）针对批次 0144 §3.5 区段 2 行去数字独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b23/agents-3-5-denum.md；sha256：4d92eb316dd3a4aa2c5c1b89a42ae5a876e284bac480b07a492c0766dabac168；复核基线：3d1b7abb1963aae7d731ce50f72d4c926cb9b506；区段：AGENTS.md#3.5；结论：认可",
+      "basis": "无复核声明（不构成认可，不放行）",
       "history": [
         {
           "section": "AGENTS.md#3.5",
@@ -121,6 +121,16 @@
           "at": "2026-11-22T11:08:56+00:00",
           "commit": "e5757e5163949a8e1389cc602ae5d1d8fb1e5f8b",
           "summary": "2026-11-22T11:08:56+00:00（HEAD e5757e5 之后的工作区改动）：区段 AGENTS.md#3.5（AGENTS.md）指纹自 ec83291379b1 变为 b2bea6941a81；理由：2026-11-22 §3.5 去数字：把“运行十个检查器”“十个检查器的复跑结果”改为“全部检查器”，消除与 ROADMAP 发布口径“七个检查器”（T-209 ②）并列的两个数字；检查器清单以 .githooks/pre-commit 与 scripts/README.md 为准，发布引导与 Hook-Bypass 语义不变。改动未经非同源复核，按 3.5.3 保留无复核声明（T-212）。"
+        },
+        {
+          "section": "AGENTS.md#3.5",
+          "path": "AGENTS.md",
+          "from": "b2bea6941a81b1ba1f830e66e35de73a0c0b11f7d48fc8a76e066ce8a294a1ab",
+          "to": "81f5cc044625d120b968492f754d27693dd5e20ea4c2046eef10a56cab830a16",
+          "reason": "T-205：全仓 .py 撤除 PY_EXCLUDE 唯一例外，§3.5.3 适用对象改为无例外表述",
+          "at": "2026-11-22T12:38:11+00:00",
+          "commit": "0bbf1b5affddd04bad247b615f55addb6e4e076e",
+          "summary": "2026-11-22T12:38:11+00:00（HEAD 0bbf1b5 之后的工作区改动）：区段 AGENTS.md#3.5（AGENTS.md）指纹自 b2bea6941a81 变为 81f5cc044625；理由：T-205：全仓 .py 撤除 PY_EXCLUDE 唯一例外，§3.5.3 适用对象改为无例外表述"
         }
       ]
     },

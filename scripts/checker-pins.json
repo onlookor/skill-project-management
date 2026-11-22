@@ -10,8 +10,8 @@
       "basis": "非同源复核：第三批（基线 fb6f1d9）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-15/pm-governance-review/batch3/REVIEW-RECORD.md；sha256：67343eda2c5b6642aa042f17a5353c4cf124421b9f2299d0c250edcf66579add；复核基线：fb6f1d938551053de3a3f86e8a4ee28a53a88afb；区段：scripts/check_anchors.py；结论：认可"
     },
     "scripts/check_checker_pins.py": {
-      "sha256": "e9e9c8daacfe2ee9885840b734844eb9c2063bb83656ab82d923151542212ee3",
-      "basis": "非同源复核：第二十八轮复核腿（review-b26，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——五处改动逐条吻合（docstring 三句、upgrade_basis、upgraded 列表、哈希未变 else 分支升级、完成消息），discover/valid_basis/writable/chosen 均未动，升级只写 entry[basis] 不碰 sha256/invalidated；checker 测试常规与钩子等价环境均 24/24、spec 测试 56/56，复现脚本六项全 True；复核产物：/home/wgz/projects/skills/2026-11-22/review-b26/check-checker-pins-basis-upgrade.md；sha256：e593df3d9535292f8bb2076d43008a74a43fb7f0d38825a5e6ebc2748d6a8406；复核基线：4cfde4979b417dfb5047e91f051492206efacbef；区段：scripts/check_checker_pins.py；结论：认可"
+      "sha256": "f8d1394626dcda45048dc84e0b09153d1e7ce1ef5b1ca76191bd606d830d2276",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/check_coverage_gate.py": {
       "sha256": "465dbfc1ef772c6ad69c9922d100dfac4219f985a63505d978057b76c815d9ac",
@@ -50,8 +50,8 @@
       "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/table-mutations.md；sha256：849101e917456b78c8acb953d933a67301f5cbd1f56ef0f6b605086c5e2ff132；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：scripts/test_check_table_mutations.py；结论：通过"
     },
     "scripts/test_checker_pins.py": {
-      "sha256": "e4702f20d4b5847a548ee7a27f237935d71011ab33e6f165959f0bee798e8bbb",
-      "basis": "非同源复核：第二十八轮复核腿（review-b26，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——65 行纯新增，docstring 仅加 CP22–CP24 说明，既有 CP01–CP21 断言/期望/退出码零改动；CP22 声明升级指纹不变、CP23 旧 basis 合格不改写、CP24 仅声明不误升级，新增 4 处 git 调用均带 env=GIT_ENV；checker 测试 24/24（钩子等价环境亦 24/24）、spec 测试 56/56，跑前跑后仓库只读未变；复核产物：/home/wgz/projects/skills/2026-11-22/review-b26/test-checker-pins-cp22-24.md；sha256：3d387e4dba94d9d3ec4f46718e80c19e5d1928cd811b116002bc3ab41880c349；复核基线：4cfde4979b417dfb5047e91f051492206efacbef；区段：scripts/test_checker_pins.py；结论：认可"
+      "sha256": "e44b917949568d17c398929e3b18b843fa6ff1140623e06d5fca73f6c5e5efe2",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/test_coverage_gate.py": {
       "sha256": "f3b217f338d492b5a632c9a9a098a054be2d77cfae4e6c0b847a23159f531897",
@@ -112,7 +112,11 @@
     "scripts/test_state.py": {
       "sha256": "c0b38015baf389fb6ef9d6337728aaa45d0a547ef34281a38ff3b3dca19e176b",
       "basis": "非同源复核：批次 0154（基线 57b84b0）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b27/test-state-ts01-06.md；sha256：fb8dee6c9df4f9632ae101ba46b096ec537c1e08852069cedb5297cd16da877e；复核基线：57b84b0761f7856bf9c8033624ab43c8a646f061；区段：scripts/test_state.py；结论：认可"
+    },
+    "scripts/check_ledger_invariant.py": {
+      "sha256": "106c028448573f2469c2645f2b1b98a5e832dcd33bbdbaa0bcc6b52f1e7bde7b",
+      "basis": "无复核声明（不构成认可，不放行）"
     }
   },
-  "note": "受保护脚本的哈希登记：全仓 .py（含本脚本，PY_EXCLUDE 除外）、.githooks/pre-commit 与 validation/checker-prototype/checker.py。例外登记表 scripts/no-review-declarations.json 不在内容钉扎面内（ADR-0026：派生物钉状态不钉内容，由 check_ledger_invariant.py 校验不变量）。改动必须 --write --basis 并附非同源复核记录；无复核时只能写固定声明并以 --no-verify 提交。本文件与快照检测都不提供权限分离。"
+  "note": "受保护脚本的哈希登记：全仓 .py（含本脚本，无例外）、.githooks/pre-commit 与 validation/checker-prototype/checker.py。例外登记表 scripts/no-review-declarations.json 不在内容钉扎面内（ADR-0026：派生物钉状态不钉内容，由 check_ledger_invariant.py 校验不变量）。改动必须 --write --basis 并附非同源复核记录；无复核时只能写固定声明并以 --no-verify 提交。本文件与快照检测都不提供权限分离。"
 }
