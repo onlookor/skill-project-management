@@ -3,7 +3,7 @@
   "scripts": {
     ".githooks/pre-commit": {
       "sha256": "cb138e6d345cb433e84243a244b3bf43c411f273b85648b16d66a60729956487",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第二十一轮复核腿 b5（review-b21，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——新增两行调用位置正确（test_checker_pins 之后）、失败即阻断，run_check 短路语义未改、其余行未动，新增两步实测 rc=0；复核产物：/home/wgz/projects/skills/2026-11-22/review-b21/b5-pre-commit.md；sha256：22ef171e2b54088105a51d09d6b1312ee877337ec2adeb0f366d228d02c43841；复核基线：39362fab391bd387abb20329ad625fa1f0eec8f5；区段：.githooks/pre-commit；结论：认可"
     },
     "scripts/check_anchors.py": {
       "sha256": "6aa0caa82d38e7f0cfd43303a0f6f798c4291ecbf4ee553d617b954906f6a8a2",
@@ -11,7 +11,7 @@
     },
     "scripts/check_checker_pins.py": {
       "sha256": "3211e861ead6b43035d913e149f495aa4ba4727d7f7f9372c7ae7e7f8ca95ef5",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第二十一轮复核腿 b3（review-b21，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——PY_EXCLUDE 仅含 check_ledger_invariant.py 一个精确路径、台账确不再被 discover 发现，登记 27 与实际覆盖面一致，快照一致；复核产物：/home/wgz/projects/skills/2026-11-22/review-b21/b3-check-checker-pins.md；sha256：d198b71c32db036171e9d85929200093586334d8d1efaa3e07db9ae715d9cfd3；复核基线：39362fab391bd387abb20329ad625fa1f0eec8f5；区段：scripts/check_checker_pins.py；结论：认可"
     },
     "scripts/check_coverage_gate.py": {
       "sha256": "465dbfc1ef772c6ad69c9922d100dfac4219f985a63505d978057b76c815d9ac",
@@ -51,7 +51,7 @@
     },
     "scripts/test_checker_pins.py": {
       "sha256": "c1808716945807d931b89c351460066be759d48fa456e8bdf5cc57e72d806263",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第二十一轮复核腿 b4（review-b21，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——CP20 期望 1→0 是钉法变更（ADR-0026）的正确反映而非放松，其余 20 条用例语义未动，台账不变量由 check_ledger_invariant --self-test 8/8 双向拦截覆盖；复核产物：/home/wgz/projects/skills/2026-11-22/review-b21/b4-test-checker-pins.md；sha256：8a033bb5e5a1be546fb4992860fc15368dcb4fd29e8fd456abb477e4b7eaf22a；复核基线：39362fab391bd387abb20329ad625fa1f0eec8f5；区段：scripts/test_checker_pins.py；结论：认可"
     },
     "scripts/test_coverage_gate.py": {
       "sha256": "f3b217f338d492b5a632c9a9a098a054be2d77cfae4e6c0b847a23159f531897",
@@ -91,7 +91,7 @@
     },
     "scripts/pm_check.py": {
       "sha256": "1be7b711820e2ab03c969a67445266f1ac205a7ac5c5a6111912ce986eb6b00c",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第二十一轮复核腿 b1（review-b21，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——选中契约顶层 properties/$defs/definitions 非对象→RuntimeBroken→4，坏契约下工件顶层输入错仍 2 无误伤，嵌套子 schema 同类缺口如实归 T-206，146/146；复核产物：/home/wgz/projects/skills/2026-11-22/review-b21/b1-pm-check.md；sha256：4610a671331c3c3e78f12705852fee965feddbf1b28c1ded73f5bae1e65ea305；复核基线：39362fab391bd387abb20329ad625fa1f0eec8f5；区段：scripts/pm_check.py；结论：认可"
     },
     "scripts/pm_config.py": {
       "sha256": "9ed4aa77dfa113f33c55a59df1508974fb9f3f500f15fe7af30ecb7099b17e6c",
@@ -103,7 +103,7 @@
     },
     "scripts/test_pm_runtime.py": {
       "sha256": "dd0b3b01831203bee52d0e81af0bc72c5ed5222b745cb5905c6f15206ea3ce59",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第二十一轮复核腿 b2（review-b21，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——新增 4 条均为 CLI 退出码断言（容器三键 :[]→4 三条＋坏契约下顶层非对象仍→2 对照），146/146，只测内核返回值的 A/B 类缺口披露属实；复核产物：/home/wgz/projects/skills/2026-11-22/review-b21/b2-test-pm-runtime.md；sha256：5077505dd759b8b1dc58d2d50aa5945a0485161d9e94c7b19f92adf30f3924bb；复核基线：39362fab391bd387abb20329ad625fa1f0eec8f5；区段：scripts/test_pm_runtime.py；结论：认可"
     },
     "scripts/check_clause_basis.py": {
       "sha256": "68a65ddfdf055a8720b1f111ff08412bd9975a284054a9325afd1cefac47d243",

@@ -384,8 +384,8 @@
       "anchor": "",
       "kind": "judgmental",
       "why": "",
-      "quote": "配置项集合。键只允许 CFG-01～CFG-15；任何未注册键（含 SKILL-*、ACCEPT-*、SWITCH-* 前缀）按 config_invalid（退出码 2）处理，防止拼写错误被当成新参数。",
-      "section_digest": "87717e00f70912b53b45b48e6a0545751c10b127565ee21ca1837dc3d6a69ee7"
+      "quote": "配置项集合。键只允许 CFG-01～CFG-19；任何未注册键（含 SKILL-*、ACCEPT-*、SWITCH-* 前缀）按 config_invalid（退出码 2）处理，防止拼写错误被当成新参数。",
+      "section_digest": "d8bb15f84a0478889aedc338009555a6b780d22f0fec62d1af54eab231349f52"
     },
     {
       "id": "PROC-STATUS-STEP1",

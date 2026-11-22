@@ -100,7 +100,7 @@
       "sha256": "ec83291379b17c50176b8af5a378617ec648811271220e1bece5cfbc97024567",
       "path": "AGENTS.md",
       "anchor": "a1dd58513b30fa256e4d3ad4fdcb9f93ba6c401bbb7e4d8d3c29c23b32d1b7d1",
-      "basis": "无复核声明（不构成认可，不放行）",
+      "basis": "非同源复核：第二十一轮复核腿 b6（review-b21，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——§3.5 改动只涉及台账钉法表述，--no-verify 通道与撤除条件语义逐字未变，机制替换由 ADR-0026 承载且与 check_ledger_invariant.py 实际行为一致；复核产物：/home/wgz/projects/skills/2026-11-22/review-b21/b6-agents-3.5.md；sha256：26bc928abcd7878c647d802258cd74b8a1805d6698ca604ce58cda404b6b4dc5；复核基线：39362fab391bd387abb20329ad625fa1f0eec8f5；区段：AGENTS.md#3.5；结论：认可",
       "history": [
         {
           "section": "AGENTS.md#3.5",
@@ -422,10 +422,10 @@
       }
     },
     "spec/clause-registry.json": {
-      "sha256": "27344b7373c32da0016b72e6ce192b5e1a77df89231b5039c56e68a20e74557c",
+      "sha256": "64e0294807c9c2ff247332531419876d2a83810042ce042947b73f8fc233480f",
       "path": "spec/clause-registry.json",
       "anchor": "bcff1dc76459bdeccea8950e0102051341b2ea7e24d0217a4d509ec3d2fcfdde",
-      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/clause-registry.md；sha256：b8a85b1937ae86f00337956455ff5214c74aad35a68a80e52c07d0d742a00305；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：spec/clause-registry.json；结论：通过",
+      "basis": "无复核声明（不构成认可，不放行）",
       "history": [
         {
           "section": "spec/clause-registry.json",
@@ -436,6 +436,16 @@
           "at": "2026-11-21T09:55:25+00:00",
           "commit": "ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2",
           "summary": "2026-11-21T09:55:25+00:00（HEAD ca31aea 之后的工作区改动）：区段 spec/clause-registry.json（spec/clause-registry.json）指纹自 bcff1dc76459 变为 27344b7373c3；理由：批次 0127 落第五批复核 basis：登记指纹按当前内容刷新（漂移在基线 ca31aea 提交内已存在，见复核产物 clause-registry.md §5 披露）；基线处区段内容与当前一致，正文未动"
+        },
+        {
+          "section": "spec/clause-registry.json",
+          "path": "spec/clause-registry.json",
+          "from": "27344b7373c32da0016b72e6ce192b5e1a77df89231b5039c56e68a20e74557c",
+          "to": "64e0294807c9c2ff247332531419876d2a83810042ce042947b73f8fc233480f",
+          "reason": "批次 0142 T-199：CFG-REGISTRY 条 quote 同步源 schema 现行区间 CFG-01～CFG-19（原 CFG-15），check_clause_basis --write 连带刷新同条 section_digest，diff 恰 2 行；内容变更致 ca31aea 所落 basis（review-pins/clause-registry.md）作废，改无复核声明，待复核腿重新取证",
+          "at": "2026-11-22T08:55:48+00:00",
+          "commit": "39362fab391bd387abb20329ad625fa1f0eec8f5",
+          "summary": "2026-11-22T08:55:48+00:00（HEAD 39362fa 之后的工作区改动）：区段 spec/clause-registry.json（spec/clause-registry.json）指纹自 27344b7373c3 变为 64e0294807c9；理由：批次 0142 T-199：CFG-REGISTRY 条 quote 同步源 schema 现行区间 CFG-01～CFG-19（原 CFG-15），check_clause_basis --write 连带刷新同条 section_digest，diff 恰 2 行；内容变更致 ca31aea 所落 basis（review-pins/clause-registry.md）作废，改无复核声明，待复核腿重新取证"
         }
       ]
     },
