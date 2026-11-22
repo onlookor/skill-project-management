@@ -2352,3 +2352,29 @@
 - **未做**：b1/b4 不落（待重新复核）；台账自身 basis 不处理（T-190）；`check_clause_basis` 的 CFG-REGISTRY 陈旧不修（范围外，需另批 `--write`＋复核）；不 push、不 amend、不改版本号与出口判据。
 - **关联**：T-185（P1 线）、T-167、T-184、T-190、T-194/T-195（六词条语义与机械比对）、T-196/T-197（本批新增复核债）。
 - **状态**：生效（两处驳回修复＋b2/b3 落地＋指纹刷新；spec 2/checker 4，剩余全为待复核或结构性欠账）
+
+---
+
+### 批次 0138 — 2026-11-22（第十七轮执行单：非对象输入混码修复＋落 b2/b3＋刷指纹）
+
+- **性质**：**两提交，先修后落**。基线 `a19d7bd`；分离头指针 worktree `.pm-worktrees/p1-1`；两提交均 `--no-verify`（trailer 见下）。提交 A＝`f8e69a1`（代码/文档修复，6 文件 +227/−60：`scripts/pm_config.py`、`scripts/pm_check.py`、`scripts/test_pm_runtime.py`、`spec/PREDICATION_RULINGS.md`、`TODO.md`、`knowledge/glossary-usage.json`）；提交 B＝本条所在提交（落盘：`scripts/spec-pins.json`、`scripts/checker-pins.json`、`scripts/no-review-declarations.json`、`TODO.md`、`CHANGELOG.md`）。
+- **修复一（`pm_config` 非对象输入混码 1）**：改前五种输入全部崩溃 rc=1——schema `config.type=123`（TypeError）、schema `config.properties=[]`、配置顶层 `[]`、顶层 `null`、`CFG-02` 为字符串（均 AttributeError），另锁存在但为 `null` 被当「无锁」rc=0。改后：①`validate()` 检出结构错误即**短路**，不再用 `raw.get`/`config.get` 消费非对象输入；②**形状分档**——输入形状坏（工件/配置顶层非对象、`config` 非对象、条目非对象、锁存在但非对象）→ **2**（`config_invalid`），程序自带 schema 自身形状坏 → **4**（`ConfigUnavailable`，与既有 `SchemaError` 口径一致）；③锁为 `null` → **2**（「锁存在但形状无效」不是「没有锁」）。改后实测 rc=4/4/2/2/2/2（证据 `/tmp/b0138-pre/before.txt`、`after.txt`，`probe.py` 可重跑）。
+- **口径矛盾裁决（执行单 §1.5 与 §1.3 冲突）**：§1.5 字面写「`config.type=123`→2」，但 `config.type` 位于**程序自带 schema**，按 §1.3「schema 自身形状坏→4」应判 4。本批按 §1.3 优先：schema 变异 `config.type=123` → **4**；另补**实例级**负例（配置含未注册键 `"type": 123`）→ **2**，两种读法各有锁定用例。
+- **修复二（`pm_check` 同类崩溃，顺手修）**：`validate_artifact` 对内核 TypeError/AttributeError 同样包装 → `RuntimeBroken` → **4**（工件契约自身形状坏如 `type: 123`，改前崩溃 rc=1、改后 rc=4）；改动一处、不牵连其它文件，符合执行单 §5 顺手条件。复核债新登记 **T-200**。
+- **修复三（RULINGS §1 R1 行分述）**：改前「缺字段→3」未区分预算既有必填；改后按工件类型分述——预算 `currency` 在 `required` 内、缺失 **2**；挣值/状态缺失 **3**——与 §2 迁移段和 `CHECKER_INPUT_SCHEMA` §7.4 一致。
+- **测试与摘除自证**：`test_pm_runtime` 132→**142**（+10 条 **CLI 级**负例，直接断言 rc：顶层 `[]`→2、顶层 `null`→2、`config.type=123`（schema）→4、锁 `null`→2、`config.properties=[]`→4、`CFG-02` 字符串→2、实例级未注册键 `type:123`→2、`$ref` 同级 `maxLength` 违规 CLI→2＋合规对照、`pm_check` 工件 schema 形状坏→4；§2 要求的「内核语义对≠CLI 映射对」由 `$ref` CLI 负例锁定）。**摘除自证**：短路条件置 False（保留异常包装）→ 恰 **3 红**（139/142：顶层 `[]`/`null` 落 4、`CFG-02` 字符串未捕获 AttributeError），恢复后 **142/142**（`excision.txt`/`restore.txt`）。
+- **落盘（提交 B）**：
+  - **spec-pins 落 b2**：`spec/CHECKER_INPUT_SCHEMA.md` ← `2026-11-22/review-b16/b2-checker-input-schema.md`（侧车 sha256 `e1671c7939845425e48238843783cc5511dafabf54c594b5ad71016713135ed6`，基线 `a19d7bd`）。该区段 sha256 已是 `b5506c04…`（0137 刷过、本批零改动），**只换 basis**，anchor/history 不动（链已首尾相接，无新内容变更）。
+  - **checker-pins 落 b3**：`scripts/pm_schema.py` ← `review-b16/b3-pm-schema.md`（侧车 `c627c80f4aa898355b9976ca59ebf81b1f3907fedf2824552ff97b20210e79a1`，基线 `a19d7bd`）；文件本批零改动，sha256 `f98b0a19…` 不变。两对象基线字节等价先经 `git show a19d7bd:<对象> | cmp` 验证。
+  - **checker-pins 刷 4 个 sha256**（全部从 `sha256sum` 输出复制、写后回读）：`pm_config` `915768b1`→`9ed4aa77`、`pm_check` `4133ce4f`→`e2995558`、`test_pm_runtime` `4b8e86cb`→`e14bc977`、台账 `97824ce4`→`3cee7534`。`pm_check` 的 0136 basis（基线 `0ba2014`）被提交 A 改动作废 → 改 **DECLARATION**；其余 basis 一律不动。**未跑 `--write`**（台账自指阻断，沿 0125/0127/0137 手工先例）。
+  - **台账 3→3（换血）**：删 `pm_schema` 条（T-167，b3 已落）；新增 `pm_check` 条（T-200）；`pm_config`/`test_pm_runtime` 两条 reason/missing_review 追记 0138 改动范围；spec 段 `CHECKER_INPUT_SCHEMA` 条随 b2 落盘删除（否则检查器报「已有复核记录，应删除该例外登记」），spec 段清空。台账自身 basis 失效（基线 `ca31aea`）**本轮不处理**（T-190 结构性议题），保持红。
+  - **TODO**：T-167 标 `done`（六对象均取得过 basis，现行失效转 T-196/T-197/T-200）；T-184 追记台账 spec 条删除、自身关闭仍待 T-189；T-196/T-197/T-200 保持 open。行数不变（229），glossary-usage 无需再生（检查器实测 rc=0）。
+- **机械 diff 校验**：脚本逐键展开 HEAD↔工作区两 pins JSON——spec 仅 `CHECKER_INPUT_SCHEMA` 的 basis 一处；checker 仅 4 处 sha256＋2 处 basis（pm_schema→b3、pm_check→DECLARATION），anchor/entries/note/其余对象零变更。
+- **两 pins 前后计数（实测）**：**spec 2→0**（剩余 2 项全在 `CHECKER_INPUT_SCHEMA`：DECLARATION＋无复核下变更 2 次，b2 落盘后全消）。**checker 8→4**（哈希漂移 3 项全消、`pm_schema` DECLARATION 消；剩余 4 项＝`pm_config` DECLARATION〔T-196〕＋`test_pm_runtime` DECLARATION〔T-197〕＋`pm_check` DECLARATION〔T-200，本批新增〕＋台账自身 basis 失效〔T-190〕）。
+- **回归（提交 A 后实测，全部 rc=0 除注明）**：`test_pm_runtime` 142/142、`test_spec_pins` 53/53、`test_checker_pins` 21/21、`test_check_table_mutations` 6/6、`test_coverage_gate` 15/15、`test_dependency_pins` 12/12；五治理检查器全 rc=0；原型 69/69＋17/17＋五 sweep 全 rc=0；`validate_ontology --matrix` 24/24；`check_clause_basis --self-test` 7/7。**既有红（非本批引入）**：`check_clause_basis` rc=1 缺陷 2（CFG-REGISTRY quote 仍写 CFG-01～15），基线既有，登记 **T-199** 本批不动。
+- **新登记 TODO**：**T-198**（`CHECKER_INPUT_SCHEMA.md:286` 引 RULINGS 迁移段行号 `:54` 错、实际 `:67`；该文件刚认可不得改字节，后续文档批次修）；**T-199**（clause_basis 缺陷 2，条款表陈旧）；**T-200**（`pm_check` 顺手修的复核债）。
+- **钩子绕过**：两提交均 `git commit --no-verify`，trailer `Hook-Bypass: pin-review-debt`。提交 A Items：T-190,T-196,T-197,T-200；提交 B Reason：剩余对象复核债未清（pm_config/test_pm_runtime/pm_check 无复核声明、台账自身 T-190 结构性）/ Items：T-190,T-196,T-197,T-200。
+- **复核腿交接**：重点＝①短路完备性——是否仍有非对象输入被 `raw.get`/`config.get` 消费的路径（自造嵌套非对象变体）；②4/2 分档——输入形状坏与自带 schema 形状坏的边界是否逐路径对上（含锁 `null`/`[]`/字符串）；③`$ref` 同级违规的 **CLI 映射**是否锁 rc=2（不只测内核返回值）；④RULINGS R1 分述与三类工件 `required` 逐类核对；⑤`pm_check` 形状坏→4 是否误伤输入形状错（应 2）；⑥刷指纹是否只动 sha256/basis（spec 侧 anchor/history 零变更）。
+- **未做**：`spec/CHECKER_INPUT_SCHEMA.md` 零字节改动（行号错登记 T-198）；台账自身 basis 不处理（T-190）；clause_basis 缺陷 2 不修（T-199）；不 push、不 amend、不改版本号与出口判据。
+- **关联**：T-185（P1 线）、T-167（关闭）、T-184（追记）、T-190、T-196/T-197（追记）、T-198/T-199/T-200（新登记）。
+- **状态**：生效（混码修复＋b2/b3 落地＋指纹刷新；spec 0/checker 4，剩余全为待复核或结构性欠账）

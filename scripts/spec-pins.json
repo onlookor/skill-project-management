@@ -72,7 +72,7 @@
       "sha256": "b5506c04298947f400d1c53fe619c2f72bb231f7a760d0b431690d4b72281038",
       "path": "spec/CHECKER_INPUT_SCHEMA.md",
       "anchor": "8c068f1676962dcd55c54edeafd49f5da0b3280da007256d89ed441b970264e4",
-      "basis": "无复核声明（不构成认可，不放行）",
+      "basis": "非同源复核：第十七轮复核腿 b2（非执行方，2026-11-22），只依据原文、命令与哈希独立取证——三类工件 required、真实 rc、§7.4 absent 分述、RULINGS R1 迁移口径四项均对上，currency 分述未带偏 absent 段；复核产物：/home/wgz/projects/skills/2026-11-22/review-b16/b2-checker-input-schema.md；sha256：e1671c7939845425e48238843783cc5511dafabf54c594b5ad71016713135ed6；复核基线：a19d7bdad0c94a55a469b2b3f3960839fff98fff；区段：spec/CHECKER_INPUT_SCHEMA.md；结论：认可",
       "history": [
         {
           "section": "spec/CHECKER_INPUT_SCHEMA.md",
