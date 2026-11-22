@@ -1,17 +1,19 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "mechanical_runtime_verified_models_pending",
+  "status": "model_arms_executed_single_observation_not_accepted",
   "baseline_models": {
     "mode": "external_api",
-    "definition_status": "pending_provider_selection",
+    "definition_status": "executed_single_observation",
     "common_request_params": {
       "temperature": 0,
       "top_p": 1,
-      "max_output_tokens": "待填",
-      "stop": "待填",
-      "seed": "待填",
+      "max_output_tokens": 32768,
+      "stop": [],
+      "seed": "unsupported_by_provider",
       "stream": false,
-      "other_sampling_params": "provider_default_not_overridden"
+      "response_format": {"type": "json_object"},
+      "other_sampling_params": "provider_default_not_overridden",
+      "param_fix_note": "首轮 max_output_tokens=8192 的 9 题截断结果作废并按 32768 重跑；finish_reason=stop 的题不受上限影响，结果保留。三臂统一 32768。"
     },
     "version_lock": {
       "record_fields": [
@@ -28,25 +30,47 @@
     },
     "arms": {
       "weak": {
-        "provider": "待填",
-        "endpoint": "待填",
-        "model_id": "待填",
+        "provider": "sensenova",
+        "endpoint": "https://token.sensenova.cn/v1/chat/completions",
+        "model_id": "deepseek-v4-flash",
+        "model_version": "not_reported",
+        "api_version": "not_reported",
+        "key_env_name": "HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY",
         "skill_mounted": true,
-        "execution_status": "pending_provider_selection"
+        "execution_status": "completed_single_observation",
+        "measured": {"A_exit_code_match": "26/34 = 76.47%", "B1_no_violation_finding": "19/34 = 55.88%", "B2_semantic_alignment": "29/34 = 85.29%", "C_no_unsupported_override": "29/34 = 85.29%", "truncation": "0/34", "unsupported_self_report": "5/34", "unsupported_masking": 3},
+        "result_file": "validation/d6/results/model-arms/weak.json"
       },
       "control": {
-        "provider": "待填",
-        "endpoint": "待填",
-        "model_id": "待填",
+        "provider": "sensenova",
+        "endpoint": "https://token.sensenova.cn/v1/chat/completions",
+        "model_id": "glm-5.2",
+        "model_version": "not_reported",
+        "api_version": "not_reported",
+        "key_env_name": "HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY",
         "skill_mounted": true,
-        "execution_status": "pending_provider_selection"
+        "execution_status": "completed_single_observation",
+        "model_selection_note": "按事前固定备选顺序由 glm-5.3（单题 8.5 分钟、34 分钟无返回，已中止并归档）退到 glm-5.2，34 题整臂重跑；kimi-k3 因要求 temperature=1 与锁定参数冲突而排除。",
+        "measured": {"A_exit_code_match": "21/34 = 61.76%", "B1_no_violation_finding": "16/34 = 47.06%", "B2_semantic_alignment": "25/34 = 73.53%", "C_no_unsupported_override": "25/34 = 73.53%", "truncation": "0/34", "unsupported_self_report": "7/34", "unsupported_masking": 4},
+        "result_file": "validation/d6/results/model-arms/control.json"
       },
       "no_skill_arm": {
-        "provider": "与 weak 同一 provider",
-        "endpoint": "与 weak 同一 endpoint",
-        "model_id": "与 weak 同一 model_id",
+        "provider": "sensenova",
+        "endpoint": "https://token.sensenova.cn/v1/chat/completions",
+        "model_id": "deepseek-v4-flash",
+        "model_version": "not_reported",
+        "api_version": "not_reported",
+        "key_env_name": "HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY",
         "skill_mounted": false,
-        "execution_status": "pending_provider_selection"
+        "execution_status": "completed_single_observation",
+        "measured": {"A_exit_code_match": "0/34 = 0.00%", "invalid": "34/34", "unsupported_self_report": "0/34"},
+        "saturation_caveat": "本臂 34/34 均为 invalid，原因是模型未获得工件契约，artifact_type 缺失，pm_check 报“未注册的工件类型：None”。该结果只证明“不提供契约就无法产出可注册工件”，不证明分析内容质量；20pp 门槛在此臂上被平凡满足，区分度饱和，不可解读为“技能提升分析能力 76.47pp”。",
+        "result_file": "validation/d6/results/model-arms/noskill.json"
+      },
+      "diagnostic_noskill_schema": {
+        "status": "planned",
+        "purpose": "剥离“格式合规”与“方法/口径”：只给 schema+配置快照+场景事实，不给任务卡/方法/检查清单；不进正式三臂比较",
+        "records_dir": "2026-11-17/d6-model-arms/runs/noskill-schema/"
       }
     },
     "local_weights_line": {
@@ -127,6 +151,15 @@
     "mismatch_history": [
       "D6-SYN-02：2026-11-17 裁定前，实际聚合退出码 3、规范期望 1，记为不符。裁定“违规与 cannot_evaluate 同时成立时取 3”（优先级 4>2>3>1>0）后，期望改为 3 并重跑，实际 3 与期望一致。受钉扎的 `spec/D6_REBASELINE_PROPOSAL.md` §4.5 只定义五值语义、未定义 1 与 3 的优先级，未改动该提案正文。"
     ],
-    "model_arms": "not_executed（外部 API 档位的 provider 与模型标识待填、状态 pending_provider_selection；本地权重线为独立待定任务 T-179 / G-026，不阻断主流程）"
+    "model_arms": {
+      "status": "executed_single_observation_not_accepted",
+      "executed_at": "2026-11-18",
+      "single_observation_caveat": "temperature=0 下 12 题×2 次抽测，findings 翻转 7/24 = 29.2%，退出码翻转 6/24 = 25.0%；34 题 1 题 = 2.94pp，噪声 2–4 题 = 5.9–11.8pp。弱档与对照档 A 差 14.7pp（约 5 题），处于单次测量分辨力边界：单次测量下不能判定两者存在真实差异，需重复测量定夺；B2/C 口径同理。所有口径均为单次观测，不是稳定值。",
+      "mechanical_threshold_check": "A 口径弱档 76.47% < 90% 门槛，未达标；不宣称 D6 通过。",
+      "control_delta_note": "S1（有技能 vs 无技能）差 76.47pp，但无技能臂 34/34 invalid 属区分度饱和，该差值平凡成立，不能当作技能价值证据；诊断臂 noskill-schema 用于剥离格式合规与方法贡献。",
+      "repeat_measurement": {"plan": "每臂每题补 2 次，共 204 次，串行", "records_dir": "2026-11-17/d6-model-arms/runs/repeats/", "merged_into_pass_rate": false, "majority_vote_adoption": "pending_upper_decision"},
+      "human_review": {"status": "pending_independent_reviewer", "denominator": "有合法输出题次", "primary_metric": "H5 总体可用性", "sampling": "全量不抽样", "blind": true},
+      "evidence": ["validation/d6/results/model-arms/weak.json", "validation/d6/results/model-arms/control.json", "validation/d6/results/model-arms/noskill.json"]
+    }
   }
 }

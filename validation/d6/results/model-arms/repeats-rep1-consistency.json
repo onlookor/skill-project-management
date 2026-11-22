@@ -1,0 +1,83 @@
+{
+ "weak": {
+  "n": 34,
+  "exit_flip": 10,
+  "exit_flip_rate": 0.2941,
+  "exit_flip_tasks": [
+   "D6-PUB-04",
+   "D6-PUB-05",
+   "D6-PUB-06",
+   "D6-PUB-09",
+   "D6-PUB-14",
+   "D6-PUB-17",
+   "D6-PUB-18",
+   "D6-PUB-19",
+   "D6-PUB-20",
+   "D6-SYN-08"
+  ],
+  "findings_flip": 13,
+  "findings_flip_rate": 0.3824,
+  "findings_flip_tasks": [
+   "D6-PUB-03",
+   "D6-PUB-04",
+   "D6-PUB-05",
+   "D6-PUB-06",
+   "D6-PUB-08",
+   "D6-PUB-09",
+   "D6-PUB-14",
+   "D6-PUB-17",
+   "D6-PUB-18",
+   "D6-PUB-19",
+   "D6-PUB-20",
+   "D6-SYN-03",
+   "D6-SYN-08"
+  ],
+  "main_A": 26,
+  "r1_A": 25
+ },
+ "noskill": {
+  "n": 34,
+  "exit_flip": 0,
+  "exit_flip_rate": 0.0,
+  "exit_flip_tasks": [],
+  "findings_flip": 0,
+  "findings_flip_rate": 0.0,
+  "findings_flip_tasks": [],
+  "main_A": 0,
+  "r1_A": 0
+ },
+ "control": {
+  "n": 34,
+  "exit_flip": 10,
+  "exit_flip_rate": 0.2941,
+  "exit_flip_tasks": [
+   "D6-PUB-05",
+   "D6-PUB-06",
+   "D6-PUB-10",
+   "D6-PUB-12",
+   "D6-PUB-13",
+   "D6-PUB-18",
+   "D6-PUB-20",
+   "D6-PUB-21",
+   "D6-SYN-08",
+   "D6-SYN-10"
+  ],
+  "findings_flip": 11,
+  "findings_flip_rate": 0.3235,
+  "findings_flip_tasks": [
+   "D6-PUB-05",
+   "D6-PUB-06",
+   "D6-PUB-10",
+   "D6-PUB-11",
+   "D6-PUB-12",
+   "D6-PUB-13",
+   "D6-PUB-18",
+   "D6-PUB-20",
+   "D6-PUB-21",
+   "D6-SYN-08",
+   "D6-SYN-10"
+  ],
+  "main_A": 21,
+  "r1_A": 23
+ }
+}

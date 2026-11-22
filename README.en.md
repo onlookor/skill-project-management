@@ -11,7 +11,7 @@
 - A **closed source ledger** (`SOURCE_LEDGER.md`): the legal values of `grounding_ref` are a closed enumeration, and every source carries a version, status (active/deprecated/superseded), authority tier, verification date, and **claim-level mapping** (which specific rule the source supports).
 - A **method registry** (`knowledge/`): ontology entries and method entries are kept separate. Method entries (estimation, WBS decomposition, risk identification, earned value calculation, procurement process, ...) directly compensate for the knowledge hunger of small local models; ontology entries (core terms and relations) are the semantic basis that makes the statutory rules decidable.
 - A set of **compilation and validation specifications** (`spec/` + `validation/`): they translate rules into a checklist executable by a **deterministic checker**, and define the format and verification conditions of `assumption`.
-- An **interface contract specification** (`contracts/`): it defines how domain skills fill slots in the project management skill; v1 enables only **single-layer authoritative location** (a standalone contract file), while multi-layer merge semantics are defined but not enabled.
+- An **interface contract specification** (`contracts/`): it defines how domain skills fill slots in the project management skill; only **single-layer authoritative location** (a standalone contract file) is currently enabled, while multi-layer merge semantics are defined but not enabled; the contract version is `pm_contract_version` in `manifest.json`.
 
 ### What this skill is not
 
@@ -46,21 +46,21 @@
 | **`spec/ANCHOR_SPEC.md`** | **Specification** | **Anchor and reference specification: stable IDs, heading paths, fingerprint baseline, explicit failure on broken anchors** |
 | **`spec/methods/deterministic-checker.md`** | **Concrete compilation method** | **Declaration of the deterministic-checker method: coverage, P1–P6 argument, check_id registry, translation specification** |
 | `spec/ASSUMPTION_PROTOCOL.md` | Execution | Specification of the format and verification conditions of the `assumption` block (method-independent) |
-| `spec/INTERFACE_CONTRACT_SPEC.md` | Execution | Slot definitions; **inter-skill information flow**; v1 single-layer resolution; declaration of items not mappable to PACT (method-independent) |
+| `spec/INTERFACE_CONTRACT_SPEC.md` | Execution | Slot definitions; **inter-skill information flow**; single-layer resolution; declaration of items not mappable to PACT (method-independent) |
 | `contracts/` | Execution | Contract schema, resolution rules, two domain examples (construction, software engineering) |
 | `knowledge/` | Knowledge | Ontology entries and method registry (deterministically queryable, not for reading through) |
-| `adr/` | Governance | ADR format notes and governance decision records (ADR-0001–ADR-0007) |
+| `adr/` | Governance | ADR format notes and governance decision records (list as in the `adr/` directory) |
 | **`scripts/`** | **Support** | **Auxiliary checking scripts: STATE reconciliation, source compilation landings, anchor resolution and validation, GLOSSARY/JSONL sync specification** |
 | `validation/CHECKLIST.md` | Execution | Checklist generated from `COMPILATION_META.md` + `spec/methods/deterministic-checker.md` |
-| **`validation/test-cases/`** | **Execution** | **Counter-example test case library (3 currently on disk)** |
+| **`validation/test-cases/`** | **Execution** | **Counter-example test case library (count and status in `TODO.md` T-080, T-101)** |
 
 **On the status of domain skills**: this skill and any domain skill (requirements engineering, software engineering, construction, ...) are in a **horizontal peer relationship**; no domain skill enjoys special status. Concrete connection instances between skills (such as the artifact flow from requirements to software) are registered in `contracts/examples/` or deployment configuration, and **do not enter the statutory rules**; see the "inter-skill information flow" section of `spec/INTERFACE_CONTRACT_SPEC.md`.
 
-**On the status of compilation methods**: a compilation method is itself an optional plugin and is not a prerequisite for the completeness of the skill (Article 10.3 of `CONSTITUTION.md`). `CM-DET-CHECKER` is currently enabled; other methods (skill cards, human checklists, PACT rules) are registered as candidates, and enabling one requires an ADR.
+**On the status of compilation methods**: a compilation method is itself an optional plugin and is not a prerequisite for the completeness of the skill (Article 10.3 of `CONSTITUTION.md`). The currently enabled method and the candidate methods are listed in `spec/COMPILATION_METHODS.md`; enabling one requires an ADR.
 
 ## Versions and releases
 
-- There is only one package version, declared as a release point by an annotated git tag (ADR-0003); the tag message is the release note. Current release point: `v0.4.0`.
+- There is only one package version, declared as a release point by an annotated git tag (ADR-0003); the tag message is the release note. The current release point is whatever `manifest.json` and the latest annotated tag say (checked by `scripts/check_state.py`); this file does not state a concrete version number.
 - Files carry no version number and no file-level status; for current status see `STATE.md`, and for change history see `CHANGELOG.md`.
 - An external skill referring to this package reads the root `manifest.json`; `pm_contract_version` is a data field of contract files and does not follow the package version.
 - Version increments: incompatible change to a normative clause or contract schema → major; new specification or file → minor; pure clarification or errata → patch.
@@ -72,4 +72,4 @@
 
 **Daily use (want to integrate the skill into a project)**: Articles 6 and 6bis of `AGENTS.md` → `spec/CONTEXT_ASSEMBLY.md` → the slot definitions in `spec/INTERFACE_CONTRACT_SPEC.md` → the closest example under `contracts/examples/` → place a contract file in your own domain skill directory → `validation/CHECKLIST.md` → evaluate against `spec/GROUNDING_CRITERIA.md` before deployment.
 
-**Governance change (want to modify statutory rules, sources, or compilation)**: the full `CONSTITUTION.md` → `adr/0001-*.md`, `adr/0002-*.md`, `adr/0003-*.md`, `adr/0004-*.md`, `adr/0005-*.md`, `adr/0006-*.md` → `adr/ADR-TEMPLATE.md` → the registration rules in `SOURCE_LEDGER.md` → if terminology is involved, read Sections 4 and 5 of `GLOSSARY.md` and Article 11 of `CONSTITUTION.md` → if compilation is involved, read `spec/COMPILATION_META.md` and `spec/COMPILATION_METHODS.md` → after the change, append a `CHANGELOG.md` batch and update statuses in `TODO.md`; register errors in `ERRATA.md`.
+**Governance change (want to modify statutory rules, sources, or compilation)**: the full `CONSTITUTION.md` → the decision records under `adr/` relevant to versions, compilation, anchors, and the validation chain (list as in `adr/`) → `adr/ADR-TEMPLATE.md` → the registration rules in `SOURCE_LEDGER.md` → if terminology is involved, read Sections 4 and 5 of `GLOSSARY.md` and Article 11 of `CONSTITUTION.md` → if compilation is involved, read `spec/COMPILATION_META.md` and `spec/COMPILATION_METHODS.md` → after the change, append a `CHANGELOG.md` batch and update statuses in `TODO.md`; register errors in `ERRATA.md`.

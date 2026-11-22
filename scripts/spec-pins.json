@@ -221,7 +221,7 @@
       ]
     },
     "spec/ACCESS_ZONES.md": {
-      "sha256": "656570bd14582f89feae9d823c6830cd3f9a809bf93455e3837ac8fd4c8ed088",
+      "sha256": "d67e1cb8d2d200b9193c2c6fa009ed3e5876c42a04178e3fe208d8fa6a54359e",
       "path": "spec/ACCESS_ZONES.md",
       "anchor": "e21f5c30ab3d8552385fccbf506b4a45dbb599761e6a05af62c06a1cd2a51ca6",
       "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/access-zones.md；sha256：4ac3c634a5db2fd762cd32d88573e2c659baa6e967add096a103a0d9a83fe4b6；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：spec/ACCESS_ZONES.md；结论：通过",
@@ -305,6 +305,16 @@
           "at": "2026-11-17T13:10:22+00:00",
           "commit": "926dc9929dfa6fc0e2b4ebe3c0ab039ed7c630be",
           "summary": "2026-11-17T13:10:22+00:00（HEAD 926dc99 之后的工作区改动）：区段 spec/ACCESS_ZONES.md（spec/ACCESS_ZONES.md）指纹自 35eb16c5b24f 变为 656570bd1458；理由：批次 0113：补登记 validation/d6/results/phase6-contract-gaps/run.json 为 C 区（修复 RM-ZONE 回归，T-183）"
+        },
+        {
+          "section": "spec/ACCESS_ZONES.md",
+          "path": "spec/ACCESS_ZONES.md",
+          "from": "656570bd14582f89feae9d823c6830cd3f9a809bf93455e3837ac8fd4c8ed088",
+          "to": "d67e1cb8d2d200b9193c2c6fa009ed3e5876c42a04178e3fe208d8fa6a54359e",
+          "reason": "第 23 轮改道：D6 批搬入 p1-1；validation/d6/results/model-arms/ 下 7 个 JSON 新增 C 区登记（对应 T-183，复核待补）",
+          "at": "2026-11-22T10:16:32+00:00",
+          "commit": "6b726d79ed9e0c184b6d024fa7bad3f219f0f95e",
+          "summary": "2026-11-22T10:16:32+00:00（HEAD 6b726d7 之后的工作区改动）：区段 spec/ACCESS_ZONES.md（spec/ACCESS_ZONES.md）指纹自 656570bd1458 变为 d67e1cb8d2d2；理由：第 23 轮改道：D6 批搬入 p1-1；validation/d6/results/model-arms/ 下 7 个 JSON 新增 C 区登记（对应 T-183，复核待补）"
         }
       ]
     },

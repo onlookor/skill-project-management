@@ -68,6 +68,13 @@
 | `validation/d6/results/s2-v-cfg15/run.json` | C | — | S2 变体 V-CFG15 运行记录 |
 | `validation/d6/results/s2-v-cfg09-gbp-cfg05/run.json` | C | — | S2 变体 V-CFG09-GBP-CFG05 运行记录 |
 | `validation/d6/results/s2-v-cfg09-gbp-cfg15/run.json` | C | — | S2 变体 V-CFG09-GBP-CFG15 运行记录 |
+| `validation/d6/results/model-arms/all-arms-stats.json` | C | — | D6 model-arms 全臂统计（机器可读） |
+| `validation/d6/results/model-arms/control.json` | C | — | D6 model-arms 对照臂运行记录 |
+| `validation/d6/results/model-arms/noskill.json` | C | — | D6 model-arms 无技能臂运行记录 |
+| `validation/d6/results/model-arms/weak.json` | C | — | D6 model-arms 弱档臂运行记录 |
+| `validation/d6/results/model-arms/repeats-rep1-consistency.json` | C | — | D6 model-arms rep1 重复一致性记录 |
+| `validation/d6/results/model-arms/weak-n3-analysis.json` | C | — | D6 model-arms 弱档 n=3 分析记录 |
+| `validation/d6/results/model-arms/hypothetical-aggregation-H1.json` | C | — | D6 model-arms H1 假设聚合记录 |
 | `validation/` | P | P1 | 验证与复核材料 |
 
 ## 2. 数据区准入登记

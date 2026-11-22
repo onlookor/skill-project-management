@@ -1,0 +1,95 @@
+{
+ "any_flip": 15,
+ "any_flip_rate": 0.4412,
+ "any_flip_tasks": [
+  "D6-PUB-03",
+  "D6-PUB-04",
+  "D6-PUB-05",
+  "D6-PUB-06",
+  "D6-PUB-09",
+  "D6-PUB-10",
+  "D6-PUB-12",
+  "D6-PUB-14",
+  "D6-PUB-15",
+  "D6-PUB-17",
+  "D6-PUB-18",
+  "D6-PUB-19",
+  "D6-PUB-20",
+  "D6-SYN-08",
+  "D6-SYN-10"
+ ],
+ "unsupported_presence_varies_in_flips": 8,
+ "unsupported_presence_varies_tasks": [
+  "D6-PUB-03",
+  "D6-PUB-05",
+  "D6-PUB-06",
+  "D6-PUB-09",
+  "D6-PUB-10",
+  "D6-PUB-12",
+  "D6-PUB-14",
+  "D6-PUB-15"
+ ],
+ "non_unsupported_flips": [
+  "D6-PUB-04",
+  "D6-PUB-17",
+  "D6-PUB-18",
+  "D6-PUB-19",
+  "D6-PUB-20",
+  "D6-SYN-08",
+  "D6-SYN-10"
+ ],
+ "pairwise": {
+  "main-r1": {
+   "flip": 10,
+   "rate": 0.2941,
+   "tasks": [
+    "D6-PUB-04",
+    "D6-PUB-05",
+    "D6-PUB-06",
+    "D6-PUB-09",
+    "D6-PUB-14",
+    "D6-PUB-17",
+    "D6-PUB-18",
+    "D6-PUB-19",
+    "D6-PUB-20",
+    "D6-SYN-08"
+   ]
+  },
+  "main-r2": {
+   "flip": 8,
+   "rate": 0.2353,
+   "tasks": [
+    "D6-PUB-03",
+    "D6-PUB-06",
+    "D6-PUB-10",
+    "D6-PUB-12",
+    "D6-PUB-15",
+    "D6-PUB-17",
+    "D6-PUB-19",
+    "D6-SYN-10"
+   ]
+  },
+  "r1-r2": {
+   "flip": 13,
+   "rate": 0.3824,
+   "tasks": [
+    "D6-PUB-03",
+    "D6-PUB-04",
+    "D6-PUB-05",
+    "D6-PUB-09",
+    "D6-PUB-10",
+    "D6-PUB-12",
+    "D6-PUB-14",
+    "D6-PUB-15",
+    "D6-PUB-18",
+    "D6-PUB-19",
+    "D6-PUB-20",
+    "D6-SYN-08",
+    "D6-SYN-10"
+   ]
+  }
+ },
+ "majority_A": 26,
+ "majority_A_rate": 0.7647,
+ "note": "majority_vote_same_as_single_main; unsupported-driven flips are 2-vs-1 toward code 3, so majority does not rescue them"
+}

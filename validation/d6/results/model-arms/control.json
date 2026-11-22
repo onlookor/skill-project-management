@@ -1,0 +1,208 @@
+{
+ "arm": "control",
+ "label": "对照档",
+ "provider": "sensenova",
+ "endpoint": "https://token.sensenova.cn/v1/chat/completions",
+ "model_id": "glm-5.2",
+ "model_version": "not_reported",
+ "api_version": "not_reported",
+ "skill_mounted": true,
+ "model_selection_note": "按事前固定的备选顺序由 glm-5.3 退到 glm-5.2（glm-5.3 单题 8.5 分钟且有 34 分钟无返回）；34 题整臂重跑，glm-5.3 与 glm-5.2 探测记录均归档、不并入。",
+ "request_params": {
+  "temperature": 0,
+  "top_p": 1,
+  "max_tokens": 32768,
+  "stop": [],
+  "stream": false,
+  "response_format": {
+   "type": "json_object"
+  }
+ },
+ "five_value_counts": {
+  "pass": 11,
+  "violation": 12,
+  "invalid": 2,
+  "cannot_evaluate": 9,
+  "gap": 0
+ },
+ "output_invalid": 0,
+ "call_failed": 0,
+ "truncation_count": 0,
+ "mean_elapsed_s": 62.6,
+ "metrics": {
+  "A_exit_code_match": {
+   "matched": 21,
+   "total": 34,
+   "rate": 0.6176
+  },
+  "B1_no_violation_finding": {
+   "matched": 16,
+   "total": 34,
+   "rate": 0.4706
+  },
+  "B2_semantic_alignment": {
+   "matched": 25,
+   "total": 34,
+   "rate": 0.7353
+  },
+  "C_counterfactual_no_unsupported_override": {
+   "matched": 25,
+   "total": 34,
+   "rate": 0.7353
+  }
+ },
+ "mismatches": [
+  "D6-PUB-05",
+  "D6-PUB-09",
+  "D6-PUB-11",
+  "D6-PUB-12",
+  "D6-PUB-13",
+  "D6-PUB-14",
+  "D6-PUB-15",
+  "D6-PUB-17",
+  "D6-PUB-18",
+  "D6-PUB-19",
+  "D6-PUB-20",
+  "D6-PUB-21",
+  "D6-SYN-08"
+ ],
+ "unsupported_self_report": {
+  "count": 7,
+  "tasks": [
+   {
+    "task_id": "D6-PUB-05",
+    "exit_code": 3,
+    "detail": "工件自报无法机械判定项：['derived_not_official_evm: 公开材料没有承包商 EVM 的 PV/EV/AC 三值', 'EV=0.93×BAC(2018-07政府声明完成度93%)；AC=£12.5bn(FY2017/18末支出)；PV=BAC(2018-12计划完工口径)', 'CPI=EV/AC=16.368/12.5=1.30944>1 为推导结果，非官方 EVM；EAC(cpi)=BAC/CPI=17.6/1.30944≈13.44bn']"
+   },
+   {
+    "task_id": "D6-PUB-08",
+    "exit_code": 3,
+    "detail": "工件自报无法机械判定项：['lag field omitted on all dependencies by design; undeclared lag must not be interpreted as zero per runtime convention']"
+   },
+   {
+    "task_id": "D6-PUB-09",
+    "exit_code": 3,
+    "detail": "工件自报无法机械判定项：['缺少分工作包的公开预算明细；阶段拆包为改造产物，非官方 WBS']"
+   },
+   {
+    "task_id": "D6-PUB-11",
+    "exit_code": 3,
+    "detail": "工件自报无法机械判定项：['缺少分工作包的公开预算明细；成本按公开阶段总额改造，不声称是官方WBS']"
+   },
+   {
+    "task_id": "D6-PUB-14",
+    "exit_code": 3,
+    "detail": "工件自报无法机械判定项：['Cost range £87.7bn–£102.7bn is interval not point; upper bound £102.7bn used per task D6-PUB-14', 'Phase 2 north of Birmingham cancelled 2023; sunk costs included in WP-P2-SUNK', 'Euston construction paused 2 years from 2023; no spend in 2023-2024 periods for WP-EUSTON']"
+   },
+   {
+    "task_id": "D6-PUB-15",
+    "exit_code": 3,
+    "detail": "工件自报无法机械判定项：['budget.total_conserved: 工作包合计102.7(上界)≠分时段合计87.7(下界)，缺口15.0bn', 'budget.time_phased_sum: WP1 54.6≠64.0, WP2 4.4≠5.2, WP3 17.0≠20.0, WP5 10.2≠12.0']"
+   },
+   {
+    "task_id": "D6-PUB-18",
+    "exit_code": 3,
+    "detail": "工件自报无法机械判定项：['公开材料没有分年度 PV/EV/AC；不用于 EVM 题']"
+   }
+  ]
+ },
+ "diff_vs_weak_match_flip": [
+  {
+   "task_id": "D6-PUB-03",
+   "expected": 0,
+   "weak": 3,
+   "control": 0
+  },
+  {
+   "task_id": "D6-PUB-06",
+   "expected": 1,
+   "weak": 3,
+   "control": 1
+  },
+  {
+   "task_id": "D6-PUB-09",
+   "expected": 0,
+   "weak": 0,
+   "control": 3
+  },
+  {
+   "task_id": "D6-PUB-11",
+   "expected": 0,
+   "weak": 0,
+   "control": 3
+  },
+  {
+   "task_id": "D6-PUB-13",
+   "expected": 1,
+   "weak": 1,
+   "control": 2
+  },
+  {
+   "task_id": "D6-PUB-15",
+   "expected": 1,
+   "weak": 1,
+   "control": 3
+  },
+  {
+   "task_id": "D6-PUB-17",
+   "expected": 0,
+   "weak": 0,
+   "control": 1
+  },
+  {
+   "task_id": "D6-PUB-18",
+   "expected": 0,
+   "weak": 0,
+   "control": 3
+  },
+  {
+   "task_id": "D6-PUB-19",
+   "expected": 0,
+   "weak": 0,
+   "control": 1
+  },
+  {
+   "task_id": "D6-PUB-21",
+   "expected": 1,
+   "weak": 1,
+   "control": 2
+  },
+  {
+   "task_id": "D6-SYN-10",
+   "expected": 1,
+   "weak": 2,
+   "control": 1
+  }
+ ],
+ "interpretation_caveat": "对照档 A=61.76% 低于弱档 A=76.47%。不得据此直接断言“档位无效”或“弱档更强”：单次判定翻转率实测 29.2%，且两档题型失分结构不同。若未来出现对照档≈弱档，第一解释应是任务集天花板效应；本批不是该情形，而是对照档更低。",
+ "single_observation_caveat": "A/B1/B2/C 均为单次判定，温度 0 下实测翻转率 29.2%，不是稳定值。",
+ "unsupported_masking": {
+  "count": 4,
+  "cases": [
+   {
+    "task_id": "D6-PUB-11",
+    "expected": 0,
+    "aggregated": 3,
+    "counterfactual": 0
+   },
+   {
+    "task_id": "D6-PUB-14",
+    "expected": 0,
+    "aggregated": 3,
+    "counterfactual": 0
+   },
+   {
+    "task_id": "D6-PUB-15",
+    "expected": 1,
+    "aggregated": 3,
+    "counterfactual": 1
+   },
+   {
+    "task_id": "D6-PUB-18",
+    "expected": 0,
+    "aggregated": 3,
+    "counterfactual": 0
+   }
+  ]
+ }
+}

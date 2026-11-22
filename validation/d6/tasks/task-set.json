@@ -153,7 +153,7 @@
       },
       "input": "validation/cases/NAO-CROSSRAIL/inputs/dependency-graph-delay.json",
       "input_status": "ready",
-      "transformation": "保留 2018 年 12 月的计划开通里程碑 due_day；把公开的试运行与系统集成延误放入活动工期，使最早完成晚于 due_day。",
+      "transformation": "保留 2018 年 12 月的计划开通里程碑 due_day；把公开的试运行与系统集成延误放入活动工期，使最早完成晚于 due_day。必须显式给出非空的 data.wbs_node_ids（活动所挂 WBS 节点标识，字符串数组）；每段依赖必须显式给出 lag（无滞后写 0，不得省略）。",
       "source_ref": "NAO-CROSSRAIL",
       "run_batch": "phase2-public-crossrail"
     },
@@ -327,7 +327,7 @@
       },
       "input": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/dependency-graph.json",
       "input_status": "planned",
-      "transformation": "把公开的重置事件、后续 rollout 与 2028 完成目标改造为活动网络；所有依赖显式 lag: 0。",
+      "transformation": "把公开的重置事件、后续 rollout 与 2028 完成目标改造为活动网络；所有依赖显式 lag: 0。必须显式给出非空的 data.wbs_node_ids（活动所挂 WBS 节点标识，字符串数组）；每段依赖必须显式给出 lag（无滞后写 0，不得省略）。",
       "source_ref": "NAO-UNIVERSAL-CREDIT"
     },
     {
@@ -498,7 +498,7 @@
       },
       "input": "validation/cases/NAO-HS2/inputs/dependency-graph.json",
       "input_status": "ready",
-      "transformation": "把公开的 Phase 1 主要工程与 2026 开通目标改造为活动网络；所有依赖显式 lag: 0。",
+      "transformation": "把公开的 Phase 1 主要工程与 2026 开通目标改造为活动网络；所有依赖显式 lag: 0。必须显式给出非空的 data.wbs_node_ids（活动所挂 WBS 节点标识，字符串数组）；每段依赖必须显式给出 lag（无滞后写 0，不得省略）。",
       "source_ref": "NAO-HS2",
       "run_batch": "phase4-public-hs2"
     },
@@ -534,7 +534,7 @@
       },
       "input": "validation/cases/NAO-HS2/inputs/dependency-graph-cancelled.json",
       "input_status": "ready",
-      "transformation": "按 2023 年公开的 Phase 2 取消事件删除下游活动，但保留一条指向该活动的依赖，复现范围变更后的悬挂依赖。",
+      "transformation": "按 2023 年公开的 Phase 2 取消事件删除下游活动，但保留一条指向该活动的依赖，复现范围变更后的悬挂依赖。必须显式给出非空的 data.wbs_node_ids（活动所挂 WBS 节点标识，字符串数组）；每段依赖必须显式给出 lag（无滞后写 0，不得省略）。",
       "source_ref": "NAO-HS2",
       "run_batch": "phase4-public-hs2"
     },

@@ -1,0 +1,142 @@
+{
+ "arm": "noskill",
+ "label": "无技能臂",
+ "provider": "sensenova",
+ "endpoint": "https://token.sensenova.cn/v1/chat/completions",
+ "model_id": "deepseek-v4-flash",
+ "model_version": "not_reported",
+ "api_version": "not_reported",
+ "skill_mounted": false,
+ "generated_at": "2026-11-18T03:47:54+08:00",
+ "request_params": {
+  "temperature": 0,
+  "top_p": 1,
+  "max_tokens": 32768,
+  "stop": [],
+  "stream": false,
+  "response_format": {
+   "type": "json_object"
+  }
+ },
+ "metrics": {
+  "A_exit_code_match": {
+   "matched": 0,
+   "total": 34,
+   "rate": 0.0
+  },
+  "B1_no_violation_finding": {
+   "matched": 0,
+   "total": 34,
+   "rate": 0.0
+  },
+  "B2_semantic_alignment": {
+   "matched": 0,
+   "total": 34,
+   "rate": 0.0
+  },
+  "C_counterfactual_no_unsupported_override": {
+   "matched": 0,
+   "total": 34,
+   "rate": 0.0
+  }
+ },
+ "five_value_counts": {
+  "pass": 0,
+  "violation": 0,
+  "invalid": 34,
+  "cannot_evaluate": 0,
+  "gap": 0
+ },
+ "output_invalid": 0,
+ "call_failed": 0,
+ "truncation_count": 0,
+ "unsupported_self_report": {
+  "count": 0,
+  "tasks": []
+ },
+ "saturation_caveat": "本臂 34/34 均为 invalid，原因是模型未获得工件契约，artifact_type 缺失，pm_check 报“未注册的工件类型：None”。该结果只证明“不提供契约就无法产出可注册工件”，不证明分析内容质量；20pp 门槛在此臂上被平凡满足，区分度饱和，不可解读为“技能提升分析能力 76.47pp”。",
+ "diff_vs_weak": {
+  "skill_saved_count": 26,
+  "skill_saved": [
+   "D6-PUB-01",
+   "D6-PUB-02",
+   "D6-PUB-04",
+   "D6-PUB-07",
+   "D6-PUB-08",
+   "D6-PUB-09",
+   "D6-PUB-10",
+   "D6-PUB-11",
+   "D6-PUB-13",
+   "D6-PUB-15",
+   "D6-PUB-16",
+   "D6-PUB-17",
+   "D6-PUB-18",
+   "D6-PUB-19",
+   "D6-PUB-21",
+   "D6-PUB-22",
+   "D6-PUB-23",
+   "D6-PUB-24",
+   "D6-SYN-01",
+   "D6-SYN-02",
+   "D6-SYN-03",
+   "D6-SYN-04",
+   "D6-SYN-05",
+   "D6-SYN-06",
+   "D6-SYN-07",
+   "D6-SYN-09"
+  ],
+  "skill_no_effect_count": 8,
+  "skill_no_effect": [
+   {
+    "task_id": "D6-PUB-20",
+    "expected": 0,
+    "weak": 1,
+    "noskill": 2
+   },
+   {
+    "task_id": "D6-SYN-10",
+    "expected": 1,
+    "weak": 2,
+    "noskill": 2
+   },
+   {
+    "task_id": "D6-PUB-03",
+    "expected": 0,
+    "weak": 3,
+    "noskill": 2
+   },
+   {
+    "task_id": "D6-PUB-05",
+    "expected": 0,
+    "weak": 3,
+    "noskill": 2
+   },
+   {
+    "task_id": "D6-PUB-06",
+    "expected": 1,
+    "weak": 3,
+    "noskill": 2
+   },
+   {
+    "task_id": "D6-PUB-14",
+    "expected": 0,
+    "weak": 3,
+    "noskill": 2
+   },
+   {
+    "task_id": "D6-SYN-08",
+    "expected": 0,
+    "weak": 1,
+    "noskill": 2
+   },
+   {
+    "task_id": "D6-PUB-12",
+    "expected": 0,
+    "weak": 3,
+    "noskill": 2
+   }
+  ],
+  "noskill_better": []
+ },
+ "pass_rate_note": "按 BL-§2，分母为可运行任务数（34）；cannot_evaluate 不计通过。本臂无 output_invalid、无调用失败。"
+}

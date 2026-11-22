@@ -1,0 +1,225 @@
+{
+ "weak_main": {
+  "n": 34,
+  "five": 34,
+  "A": 26,
+  "A_rate": 0.7647,
+  "counts": {
+   "0": 15,
+   "3": 8,
+   "1": 10,
+   "2": 1
+  },
+  "call_failed": [],
+  "invalid": [],
+  "unsupported_n": 5,
+  "unsupported_tasks": [
+   "D6-PUB-03",
+   "D6-PUB-05",
+   "D6-PUB-06",
+   "D6-PUB-12",
+   "D6-PUB-14"
+  ],
+  "incl_rate": 0.7647
+ },
+ "weak_r1": {
+  "n": 34,
+  "five": 34,
+  "A": 25,
+  "A_rate": 0.7353,
+  "counts": {
+   "0": 13,
+   "1": 10,
+   "3": 7,
+   "2": 4
+  },
+  "call_failed": [],
+  "invalid": [],
+  "unsupported_n": 3,
+  "unsupported_tasks": [
+   "D6-PUB-03",
+   "D6-PUB-09",
+   "D6-PUB-12"
+  ],
+  "incl_rate": 0.7353
+ },
+ "weak_r2": {
+  "n": 34,
+  "five": 34,
+  "A": 26,
+  "A_rate": 0.7647,
+  "counts": {
+   "0": 14,
+   "1": 13,
+   "3": 7
+  },
+  "call_failed": [],
+  "invalid": [],
+  "unsupported_n": 4,
+  "unsupported_tasks": [
+   "D6-PUB-05",
+   "D6-PUB-10",
+   "D6-PUB-14",
+   "D6-PUB-15"
+  ],
+  "incl_rate": 0.7647
+ },
+ "noskill_main": {
+  "n": 34,
+  "five": 34,
+  "A": 0,
+  "A_rate": 0.0,
+  "counts": {
+   "2": 34
+  },
+  "call_failed": [],
+  "invalid": [],
+  "unsupported_n": 0,
+  "unsupported_tasks": [],
+  "incl_rate": 0.0
+ },
+ "noskill_r1": {
+  "n": 34,
+  "five": 34,
+  "A": 0,
+  "A_rate": 0.0,
+  "counts": {
+   "2": 34
+  },
+  "call_failed": [],
+  "invalid": [],
+  "unsupported_n": 0,
+  "unsupported_tasks": [],
+  "incl_rate": 0.0
+ },
+ "noskill_r2": {
+  "n": 34,
+  "five": 34,
+  "A": 0,
+  "A_rate": 0.0,
+  "counts": {
+   "2": 34
+  },
+  "call_failed": [],
+  "invalid": [],
+  "unsupported_n": 0,
+  "unsupported_tasks": [],
+  "incl_rate": 0.0
+ },
+ "control_main": {
+  "n": 34,
+  "five": 34,
+  "A": 21,
+  "A_rate": 0.6176,
+  "counts": {
+   "0": 11,
+   "1": 12,
+   "3": 9,
+   "2": 2
+  },
+  "call_failed": [],
+  "invalid": [],
+  "unsupported_n": 7,
+  "unsupported_tasks": [
+   "D6-PUB-05",
+   "D6-PUB-08",
+   "D6-PUB-09",
+   "D6-PUB-11",
+   "D6-PUB-14",
+   "D6-PUB-15",
+   "D6-PUB-18"
+  ],
+  "incl_rate": 0.6176
+ },
+ "control_r1": {
+  "n": 34,
+  "five": 34,
+  "A": 23,
+  "A_rate": 0.6765,
+  "counts": {
+   "0": 13,
+   "1": 10,
+   "3": 9,
+   "2": 2
+  },
+  "call_failed": [],
+  "invalid": [],
+  "unsupported_n": 7,
+  "unsupported_tasks": [
+   "D6-PUB-06",
+   "D6-PUB-08",
+   "D6-PUB-09",
+   "D6-PUB-10",
+   "D6-PUB-11",
+   "D6-PUB-14",
+   "D6-PUB-15"
+  ],
+  "incl_rate": 0.6765
+ },
+ "control_r2": {
+  "n": 34,
+  "five": 0,
+  "A": 0,
+  "A_rate": null,
+  "counts": {},
+  "call_failed": [
+   "D6-PUB-01",
+   "D6-PUB-02",
+   "D6-PUB-03",
+   "D6-PUB-04",
+   "D6-PUB-05",
+   "D6-PUB-06",
+   "D6-PUB-07",
+   "D6-PUB-08",
+   "D6-PUB-09",
+   "D6-PUB-10",
+   "D6-PUB-11",
+   "D6-PUB-12",
+   "D6-PUB-13",
+   "D6-PUB-14",
+   "D6-PUB-15",
+   "D6-PUB-16",
+   "D6-PUB-17",
+   "D6-PUB-18",
+   "D6-PUB-19",
+   "D6-PUB-20",
+   "D6-PUB-21",
+   "D6-PUB-22",
+   "D6-SYN-01",
+   "D6-SYN-02",
+   "D6-SYN-03",
+   "D6-SYN-04",
+   "D6-SYN-05",
+   "D6-SYN-06",
+   "D6-SYN-07",
+   "D6-SYN-08",
+   "D6-SYN-09",
+   "D6-SYN-10",
+   "D6-PUB-23",
+   "D6-PUB-24"
+  ],
+  "invalid": [],
+  "unsupported_n": 0,
+  "unsupported_tasks": [],
+  "incl_rate": null
+ },
+ "schema": {
+  "n": 34,
+  "five": 34,
+  "A": 6,
+  "A_rate": 0.1765,
+  "counts": {
+   "3": 6,
+   "1": 2,
+   "2": 25,
+   "0": 1
+  },
+  "call_failed": [],
+  "invalid": [],
+  "unsupported_n": 1,
+  "unsupported_tasks": [
+   "D6-PUB-12"
+  ],
+  "incl_rate": 0.1765
+ }
+}

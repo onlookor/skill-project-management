@@ -1,0 +1,132 @@
+{
+ "arm": "weak",
+ "label": "弱档",
+ "provider": "sensenova",
+ "endpoint": "https://token.sensenova.cn/v1/chat/completions",
+ "model_id": "deepseek-v4-flash",
+ "model_version": "not_reported",
+ "api_version": "not_reported",
+ "skill_mounted": true,
+ "request_params": {
+  "temperature": 0,
+  "top_p": 1,
+  "max_tokens": 32768,
+  "stop": [],
+  "stream": false,
+  "response_format": {
+   "type": "json_object"
+  }
+ },
+ "five_value_counts": {
+  "pass": 15,
+  "violation": 10,
+  "invalid": 1,
+  "cannot_evaluate": 8,
+  "gap": 0
+ },
+ "output_invalid": 0,
+ "call_failed": 0,
+ "truncation_count": 0,
+ "metrics": {
+  "A_exit_code_match": {
+   "matched": 26,
+   "total": 34,
+   "rate": 0.7647
+  },
+  "B1_no_violation_finding": {
+   "matched": 19,
+   "total": 34,
+   "rate": 0.5588
+  },
+  "B2_semantic_alignment": {
+   "matched": 29,
+   "total": 34,
+   "rate": 0.8529
+  },
+  "C_counterfactual_no_unsupported_override": {
+   "matched": 29,
+   "total": 34,
+   "rate": 0.8529
+  }
+ },
+ "mismatches": [
+  "D6-PUB-20",
+  "D6-SYN-10",
+  "D6-PUB-03",
+  "D6-PUB-05",
+  "D6-PUB-06",
+  "D6-PUB-14",
+  "D6-SYN-08",
+  "D6-PUB-12"
+ ],
+ "unsupported_self_report": {
+  "count": 5,
+  "tasks": [
+   {
+    "task_id": "D6-PUB-03",
+    "exit_code": 3,
+    "detail": "工件自报无法机械判定项：['derived_not_official_evm']"
+   },
+   {
+    "task_id": "D6-PUB-05",
+    "exit_code": 3,
+    "detail": "工件自报无法机械判定项：['Not official contractor EVM; public data only.']"
+   },
+   {
+    "task_id": "D6-PUB-06",
+    "exit_code": 3,
+    "detail": "工件自报无法机械判定项：['derived_not_official_evm: no contractor EVM PV/EV/AC in public source; values derived from public budget, completion and expenditure data.']"
+   },
+   {
+    "task_id": "D6-PUB-14",
+    "exit_code": 3,
+    "detail": "工件自报无法机械判定项：['The source does not publish an official phase-level split; the only separately quantified component is the GBP1.5bn Euston land/early works spend.', 'Phase 2 cancellation cost and Euston restart cost are not separately quantified.', 'The official cost is a range; only the upper bound is used, not the midpoint.']"
+   },
+   {
+    "task_id": "D6-PUB-12",
+    "exit_code": 3,
+    "detail": "工件自报无法机械判定项：['Euston 站新施工暂停两年（2023 起），2026 开通目标按 Old Oak Common 为伦敦端终点建模；Euston 工程不在本依赖图关键路径内。', '成本区间 £87.7bn–£102.7bn 为财务口径，不映射为 dependency-graph 活动。']"
+   }
+  ]
+ },
+ "unsupported_masking": {
+  "count": 3,
+  "cases": [
+   {
+    "task_id": "D6-PUB-05",
+    "expected": 0,
+    "aggregated": 3,
+    "counterfactual": 0
+   },
+   {
+    "task_id": "D6-PUB-06",
+    "expected": 1,
+    "aggregated": 3,
+    "counterfactual": 1
+   },
+   {
+    "task_id": "D6-PUB-12",
+    "expected": 0,
+    "aggregated": 3,
+    "counterfactual": 0
+   }
+  ],
+  "note": "PUB-05/06/12 均为“去掉自报后即与期望一致”的掩盖案例；PUB-03/14 去掉自报后仍不匹配，不计入掩盖。"
+ },
+ "stability": {
+  "repro_3_tasks": "2/3 翻转（PUB-03 3→0、PUB-04 0→1；PUB-20 稳定）",
+  "sample_12x2": {
+   "findings_flip": 7,
+   "n": 24,
+   "rate": 0.2917,
+   "exit_code_flip": 6,
+   "tasks_with_any_diff": 5
+  },
+  "evidence_dir": "2026-11-17/d6-model-arms/runs/stability/"
+ },
+ "single_observation_caveat": "本题集在 temperature=0 下实测翻转率 29.2%，A/B1/B2/C 四口径均为单次判定，不是稳定值。",
+ "config_notes": [
+  "D6-PUB-02/07/12/13 题卡按 G-029 修正后重跑，已含在本文件",
+  "D6-PUB-12 修正后仍 3：仅自报 unsupported，无 violation finding"
+ ]
+}

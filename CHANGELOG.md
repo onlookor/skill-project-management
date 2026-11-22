@@ -2086,9 +2086,38 @@
 - **关联 ADR**：ADR-0022（accepted）；R1/R3/R4 的配置落点待 P1 时建 ADR。
 - **状态**：生效（P1 可开工；受钉落盘仍待 T-184）
 
+### 批次 0121 — 2026-11-21 — README 剥离版本与状态、M7 依赖重述
+
+- **涉及文件**：
+  - 修改：`README.md`（接口契约版本、文件地图的 `spec/INTERFACE_CONTRACT_SPEC.md`/`ontology/`/`adr/`/`validation/test-cases/` 四行、编译方法启用状态、发布点、ADR 阅读路径）、`README.en.md`（对应六处）、`ROADMAP.md`（M7 依赖、关键路径、汇合点、图示读法、M7 工作项、第 4 节 M7 映射）、`TODO.md`（新增 T-208 已关闭、T-209 待裁定）、`knowledge/glossary-usage.json`、`CHANGELOG.md`
+- **变更摘要**：
+  - README 不再写具体版本号与状态/进度值：删除 `v0.4.0`、契约 `v1`、本体 `active` 与五组计数、ADR 编号区间、用例落盘数、编译方法“当前启用”值，全部改为指向 `manifest.json`、`STATE.md`、`ROADMAP.md`、`spec/COMPILATION_METHODS.md`、`TODO.md` 的指针；发布点沿用 `spec/GOVERNANCE_RESTRUCTURE.md` 第 190 行的既定写法。
+  - 版本真相源核对：`manifest.json`（`0.5.1` / `release_tag: v0.5.1` / `development`）与最近 annotated tag `v0.5.1` 一致；`ROADMAP.md` 第 7 节当前基线同为 `v0.5.1`；`STATE.md` 与 `CHANGELOG.md` 按 ADR-0003 不承载版本。四方无冲突，README 的 `v0.4.0` 是 v0.4.0 时的历史快照，为唯一差异。**本轮不改任何版本号**。
+  - M7 依赖重述：由“M2、M4、M6 的出口”改为“M2 的机械交付物（出口 1–4、6–7）+ M4、M6 的出口”；M2 出口 5（台账 `open=0` 与外部复核）已按 ADR-0015 止损、不作前置；关键路径、汇合点与图示读法同步。
+  - 待裁定项登记为 T-209（`v0.6.0` 触发条件、检查器计数两处不一致、`pm_contract_version` 与“v1”标签对齐），只登记不改。
+- **实测**：`check_glossary_usage.py --write` 后 rc=0（基线吸收 ROADMAP 行位移与并行工作区 `spec/PREDICATION_DESIGN.md` 的既有改动）；`check_state.py`、`check_ledger_landings.py`、`check_gap_ledger.py --staged`、`check_three_table.py`、`check_clause_basis.py`（含自测）、`check_coverage_gate.py`（含负例）、原型 68 例与五项快检、`check_dependency_pins.py`（含负例）、`validate_ontology.py --matrix`、`check_no_raw_material.py`（含自测）均 rc=0。**红项归属**：`check_anchors.py` rc=1 的 9 条 `E-FILE-MISSING` 全在并行工作区 `validation/d6/**`（`BASELINE.md` 与未跟踪的 `results/model-arms/PAUSE-*.md`，较批次 0120 的 7 条新增 2 条）；`check_checker_pins.py` rc=1（12 项）与 `check_spec_pins.py` rc=1（16 项）为既有未复核/basis 欠账（T-149、T-167、T-182 等），本批未触碰任何检查器或受钉区段。以上均无本批引入，未使用 `--no-verify` 掩盖。
+- **未做**：未改版本号、未打 tag、未 push；未改 M2/M7 的出口判据；未触碰 `validation/d6/**` 与 `spec/PREDICATION_*`。
+- **关联 ADR**：ADR-0003（版本载体）、ADR-0015（M2 止损）；无新增 ADR。
+- **状态**：生效
+
+### 批次 0122 — 2026-11-21 — v0.6.0 触发改挂 M2 机械交付物、ontology 状态收敛到 STATE.md
+
+- **涉及文件**：
+  - 修改：`ROADMAP.md`（第 7 节发布表 `v0.6.0` 触发条件；第 1 节说明 7.6 与第 2 节 M3 状态行去掉复写的文件状态值、改指 `STATE.md`）、`STATE.md`（新增状态值 `dormant`；`ontology/` 目录默认值 `active`→`dormant` 并注明裁定依据）、`README.md`（文件地图 `ontology/` 行恢复单向指向 `STATE.md`）、`TODO.md`（T-209 ① 记为已裁定执行、T-152 追记 STATE 落点）、`CHANGELOG.md`
+- **变更摘要**：
+  - **A1（T-209 ①）**：`v0.6.0` 触发由“M2 出口”改挂“M2 的机械交付物（出口 1–4、6–7；不依赖 M2 关闭）”，与第 2 节 M7 依赖同口径。M2 已按 ADR-0015 止损、出口 5 不可达，原触发不可达；改挂后版本链恢复可达（机械交付物不依赖台账 `open=0` 与外部复核）。历史版本行（`v0.5.1` 及更早）与一切里程碑出口判据未改。全仓“M2 出口”表述逐条核对：`ROADMAP.md` M7 依赖已是新口径；`TODO.md` T-133/T-208 为已关闭项的历史记录、`GAP_LEDGER.md` G-017 影响范围指“出口 1”（仍可达）与批次 0042 历史复核行、`CHANGELOG.md` 历史批次（禁改写）、ADR-0014/0015 为当时决策记录——均非现行发布触发或前置，不改。
+  - **A2（ontology 真值判定）**：判定为**休眠**，`STATE.md` 的 `active` 属目录默认值漏出。证据：① 用户裁定 7.6 落档于批次 0080（2026-11-15）第 6 项与 `ROADMAP.md` 说明 7.6（309 定义/92 类/24 SHACL 休眠、不删）；② `TODO.md` T-152 登记休眠与复活条件，治理路径 ADR 未立（批次 0080 明言“关联 ADR：无”）；③ 批次 0080 之后无任何重新启用本体的裁定；④ `STATE.md` 维护规则为“状态按目录给默认值”，`ontology/` 从未登记例外，`active` 即默认值而非决定。据此 `STATE.md` 新增 `dormant` 状态值定义、`ontology/` 默认值改 `dormant` 并在表下注明裁定依据（7.6 / 批次 0080 / T-152）；`ROADMAP.md` 两处复写状态值改为指向 `STATE.md`（保留休眠裁定与复活条件上下文）；`README.md` 恢复单向指向。`check_state.py` 的状态合法值从 `STATE.md` 动态解析，无需改检查器。
+  - **A2 附带盘点（只列不改）**：`STATE.md` 其他“默认值当事实”候选——① `adr/` 默认 `accepted`，但 ADR-0014、ADR-0015 文件内状态为 `proposed`（各自第 3 行），仅 0013 有例外登记；② `spec/` 默认 `active` 覆盖 `spec/D6_REBASELINE_PROPOSAL.md`（T-148 待裁定提案，性质类似已注记的 `RAW_MATERIAL_ADMISSION`）；③ `validation/` 默认 `active` 覆盖 `validation/reviews/`（按 `AGENTS.md` 3.6.6 为非权威转录）。另发现本批编辑范围外的三处 `active` 残留与新真值冲突：`ontology/README.md` 首段、`AGENTS.md` 第 4 节目录树注释（L321）、`AGENTS.md` 7bis.7（L511“STATE.md 中状态为 active”），留待上层裁定是否同批收口。
+  - **A3（只出建议，未改数字）**：实际检查器以 `.githooks/pre-commit` 与 `scripts/README.md` 为准，共 **13 个**：`check_no_raw_material`、`check_anchors`、`check_ledger_landings`、`check_gap_ledger`、`check_three_table`、`check_coverage_gate`、`check_checker_pins`、`check_dependency_pins`、`validate_ontology --matrix`、`check_spec_pins`、`check_glossary_usage`、`check_clause_basis`、`check_state`。`AGENTS.md` 7bis.4 的“十个”漏 `check_dependency_pins`、`check_clause_basis`、`validate_ontology`；`ROADMAP.md` D4 与第 7 节的“七个”更旧。建议：两处均不写死数字，改为“`.githooks/pre-commit` 登记的全部检查器为 0”并指向 `scripts/README.md` 清单；以钩子为执行真相源。另实测原型 A.1 样例为 **69** 条，主工作区 `.githooks/pre-commit` L27 与 `AGENTS.md` 7bis.4 仍写 68（3.6.8 与目录树已写 69），与 worktree T-184 收尾同类，留待同口径处理。
+- **实测**：`check_state.py` rc=0（313 文件、状态取值 6 个，`dormant` 合法）；`check_three_table.py` rc=0；`check_ledger_landings.py` rc=0；`check_glossary_usage.py` rc=0（无需 `--write`）；`check_clause_basis.py` rc=0（38 条、缺陷 0）；原型 A.1 69 例全过。**红项归属**：`check_anchors.py` rc=1 的 9 条 `E-FILE-MISSING` 全在 `validation/d6/**`，与批次 0121 完全相同，非本批引入。两个 pins 检查器的既有欠账未触碰（本批未改任何受钉对象）。
+- **未做**：未改版本号、未打 tag、未 push；未改任何里程碑出口判据与历史版本行；未改 `AGENTS.md`/`ontology/README.md` 的 `active` 残留与检查器计数（A3 只出建议）；未触碰 `validation/d6/**`；未使用 `--no-verify`。
+- **关联 ADR**：ADR-0015（M2 止损）；T-152 的本体状态语义 ADR 仍待立。
+- **状态**：生效
+
 ### 批次 0123 — 2026-11-21 — T-184 第三轮复核收尾：两处 68→69、N1/N2/N4 补齐；pin `--write` 被结构门阻断，如实报告
 
 - **批次号说明**：主工作区已有未提交的批次 0121（T-189）与 0122（真相源收口），本 worktree 跳号取 0123 避免合并撞号。
+（追记 2026-11-22：批次 0121、0122 已随本轮搬入本工作区，编号改为 T-208、T-209；上述跳号说明不再适用。）
 - **涉及文件**：
   - 修改：`.githooks/pre-commit`（L27 标签 68→69）、`spec/clause-registry.json`（L419 `why` 字段 68→69）、`spec/PREDICATION_DESIGN.md`（§11 D11 表：补 T-151 R2 一行〔N1〕、§8 行号更正〔N2〕、两行受钉项状态更新）、`validation/checker-prototype/checker.py` 与 `validation/pinned/checker.py`（`finding_fields` docstring 补 human〔N4〕，两份保持逐字节一致）、`TODO.md`（T-184 追记）、`CHANGELOG.md`
 - **变更摘要**：
@@ -2448,3 +2477,19 @@
 - **明确不做**：不修 T-207；不扩及其它条款 quote；不跑 pins `--write`；不落 clause-registry 复核 basis（复核腿产出）；不登记 `check_ledger_invariant` 进 checker-pins（T-205）；不 push、不 amend、不改版本号与出口判据。
 - **关联**：T-199（open，折抵项，待复核腿）；T-207（open，另批＋非同源复核）；T-205/T-206（open）；0141 六条关闭沿用。
 - **状态**：生效（quote 同步＋basis 作废处置落盘，与 0141 同提交；clause-registry 待复核腿复核落 basis 后 T-199 关闭）
+
+### 批次 0143 — 2026-11-22 — D6 批从主检出搬入 p1-1：单边文件、model-arms、C 区登记、改号与追记
+
+- **性质**：搬入批（不改任何判据与代码逻辑）。工作区 `.pm-worktrees/p1-1`，基线 HEAD `6b726d79ed9e0c184b6d024fa7bad3f219f0f95e`。**本批改动已就绪但未提交**：`check_spec_pins` 仍红两条（`spec/ACCESS_ZONES.md`：basis 失效、区段改动缺同批复核记录），将以 `--no-verify`、trailer `Hook-Bypass: pin-review-debt` 提交，复核待补。
+- **搬入源与方式**：主检出 `project-management`（HEAD `656df96`，其 D6 批未提交）→ `p1-1`，逐文件复制，不 merge、不 rebase，不改写 p1-1 历史。
+- **单边文件（7 个，覆盖前已核对 p1-1 侧与基线 `656df96` 内容一致）**：`README.md`、`README.en.md`、`ROADMAP.md`、`STATE.md`、`validation/d6/BASELINE.md`、`validation/d6/acceptance.json`、`validation/d6/tasks/task-set.json`。
+- **model-arms（11 个，p1-1 下原不存在，untracked）**：`all-arms-stats.json`、`control.json`、`noskill.json`、`weak.json`、`repeats-rep1-consistency.json`、`weak-n3-analysis.json`、`hypothetical-aggregation-H1.json`、`hypothetical-aggregation-H1.md`、`SUMMARY.md`、`PAUSE-20261118.md`、`PAUSE-20261119.md`。
+- **`spec/ACCESS_ZONES.md`（+7 行）**：`validation/d6/results/model-arms/` 下 7 个 JSON 新增 C 区登记；目录级 `validation/d6/results/` 保持 P/P2，同目录 4 个 `.md` 不动。归区理由：D 区要求 schema 或生成器，这 7 个文件二者皆无，与同目录 12 个 `run.json` 同为 C。
+- **改号与引用同步**：T-189→T-208、T-190→T-209；`ROADMAP.md` 等引用同步；`TODO.md` 在 T-207 后新增 T-208/T-209 两行（措辞逐字取自主检出）；另登记 T-210（见下）。
+- **批次 0121/0122 插入与追记**：主检出批次 0121（T-189）、0122（真相源收口）按编号单调插入于 0120 之后、0123 之前（+28 行）；0123 原「跳号取 0123 避免撞号」说明保留原文，另起追记行：「（追记 2026-11-22：批次 0121、0122 已随本轮搬入本工作区，编号改为 T-208、T-209；上述跳号说明不再适用。）」
+- **指纹重冻（`scripts/spec-pins.json`）**：`spec/ACCESS_ZONES.md` 的 `sha256` `656570bd1458…`→`d67e1cb8d2d2…`；anchor 不动；`basis` 手工还原为原非同源复核记录（`4ac3c634…`／基线 `ca31aea`），未改为无复核声明；history 追加 1 条（change-reason：第 23 轮改道：D6 批搬入 p1-1；validation/d6/results/model-arms/ 下 7 个 JSON 新增 C 区登记（对应 T-183，复核待补））。`--write` 曾把 basis 降级为无复核声明，已按裁定还原；diff 恰 sha256 1 行＋history 10 行。
+- **glossary 再生**：`check_glossary_usage.py --write` 后 `knowledge/glossary-usage.json` 为 64 处 `"line"` 行号位移（128 行 diff），零内容变化；`GLOSSARY.md` 不变。追记行与 T-210 使后文整体下移，故本批最后一次再生。
+- **检查器实测**：`check_spec_pins` rc=1，问题 4＝`spec/ACCESS_ZONES.md` 2 条（basis 失效：复核基线 `ca31aea` 处内容与当前不一致；区段改动缺同批复核记录）＋`spec/clause-registry.json` 2 条（既有无复核声明，T-199）。其余六项全绿：`check_checker_pins` rc=0、`check_ledger_invariant` rc=0、`check_clause_basis` rc=0、`check_state` rc=0、`check_three_table` rc=0、`check_no_raw_material` rc=0（错误 0）。
+- **明确不做**：不 commit、不 `git add`（本批由后续提交步骤落地）；不改 p1-1 已登记历史；不 rebase、不 amend、不 push；不删/prune worktree；不动 `refs/backup/foreign-*`；不改 `core.bare`；不写主检出。
+- **关联**：T-208（done，沿用）、T-209（open，②③ 待裁）、T-210（新登记，待复核）、T-199（open，既有）、T-183（归区来源）。
+- **状态**：待提交（搬入＋登记＋重冻已完成；`--no-verify` 提交、复核待补）

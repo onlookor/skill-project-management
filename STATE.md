@@ -13,6 +13,7 @@
 - `template`：模板，不承载现行内容。
 - `example`：示例，非规范。
 - `accepted`：已接受的决策记录。
+- `dormant`：已裁定休眠。保留不删，但不计为运行期收益、不得作为现行断言的依据；复活条件见对应 `TODO.md` 条目。
 
 ## 目录默认值
 
@@ -27,7 +28,7 @@
 | `contracts/` | `active` |
 | `contracts/examples/` | `example` |
 | `knowledge/` | `active` |
-| `ontology/` | `active` |
+| `ontology/` | `dormant` |
 | `ontology/fixtures/` | `example` |
 | `adr/` | `accepted` |
 | `scripts/` | `active` |
@@ -36,6 +37,8 @@
 | `runtime/templates/` | `template` |
 | `runtime/demo/` | `example` |
 | `runtime/demo/out/` | `example` |
+
+`ontology/` 的默认值 `dormant` 不是目录约定，而是已落档的裁定：`ROADMAP.md` 第 1 节说明 7.6（`CHANGELOG.md` 批次 0080，2026-11-15）与 `TODO.md` T-152；复活条件同见 T-152。
 
 ## 例外
 
