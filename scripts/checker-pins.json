@@ -3,7 +3,7 @@
   "scripts": {
     ".githooks/pre-commit": {
       "sha256": "20a52c541ca839344586f203a8e41bd322a68c90a6bfba02160ce29215d3a5e3",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：批次 0154（基线 57b84b0）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b27/pre-commit-test-state-line.md；sha256：89635131626b0b7aa4bbb3a60a65ee1e16b2a1be4d0e839710f7ab31a7b79803；复核基线：57b84b0761f7856bf9c8033624ab43c8a646f061；区段：.githooks/pre-commit；结论：认可"
     },
     "scripts/check_anchors.py": {
       "sha256": "6aa0caa82d38e7f0cfd43303a0f6f798c4291ecbf4ee553d617b954906f6a8a2",
@@ -39,7 +39,7 @@
     },
     "scripts/check_state.py": {
       "sha256": "14aa8a2a756231f2accc6717869cb75f248a4e5d356d478592a1afd15cd54b4c",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：批次 0154（基线 57b84b0）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b27/check-state-t207.md；sha256：5919de17797c5e5d80000921387df7cd39a2e52f22f87fa48c96b083ba586d4c；复核基线：57b84b0761f7856bf9c8033624ab43c8a646f061；区段：scripts/check_state.py；结论：认可"
     },
     "scripts/check_three_table.py": {
       "sha256": "3e3fe8a5f6751d09ee91da211d3b0b13b5b868b270ca3cea2fd77292fa9e9ca4",
@@ -111,7 +111,7 @@
     },
     "scripts/test_state.py": {
       "sha256": "c0b38015baf389fb6ef9d6337728aaa45d0a547ef34281a38ff3b3dca19e176b",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：批次 0154（基线 57b84b0）只读复核，针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b27/test-state-ts01-06.md；sha256：fb8dee6c9df4f9632ae101ba46b096ec537c1e08852069cedb5297cd16da877e；复核基线：57b84b0761f7856bf9c8033624ab43c8a646f061；区段：scripts/test_state.py；结论：认可"
     }
   },
   "note": "受保护脚本的哈希登记：全仓 .py（含本脚本，PY_EXCLUDE 除外）、.githooks/pre-commit 与 validation/checker-prototype/checker.py。例外登记表 scripts/no-review-declarations.json 不在内容钉扎面内（ADR-0026：派生物钉状态不钉内容，由 check_ledger_invariant.py 校验不变量）。改动必须 --write --basis 并附非同源复核记录；无复核时只能写固定声明并以 --no-verify 提交。本文件与快照检测都不提供权限分离。"

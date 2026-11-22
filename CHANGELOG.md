@@ -2634,3 +2634,21 @@
 - **检查器实测**：`check_checker_pins` rc=1（恰 3 条，仅三对象的无复核声明，预期）；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_anchors` rc=0；`check_state` rc=0；`test_state` 6/6。
 - **关联**：T-207（open，随本批修复；0155 复核落盘后与 T-217 同批关闭）、T-217（open，待批次 0155）。
 - **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-217）
+
+---
+
+### 批次 0155 — 2026-11-22 — 落批次 0154 三份复核 basis，同批关闭 T-207 与 T-217（全量钩子，不绕过）
+
+- **性质**：复核结果落盘与欠账清偿（无代码改动）。
+- **复核产物**（仓库外，基线均为 `57b84b0761f7856bf9c8033624ab43c8a646f061`，结论均为「认可」）：
+  - `2026-11-22/review-b27/check-state-t207.md`（sha256 `5919de17797c5e5d80000921387df7cd39a2e52f22f87fa48c96b083ba586d4c`）→ `scripts/check_state.py`
+  - `2026-11-22/review-b27/test-state-ts01-06.md`（sha256 `fb8dee6c9df4f9632ae101ba46b096ec537c1e08852069cedb5297cd16da877e`）→ `scripts/test_state.py`
+  - `2026-11-22/review-b27/pre-commit-test-state-line.md`（sha256 `89635131626b0b7aa4bbb3a60a65ee1e16b2a1be4d0e839710f7ab31a7b79803`）→ `.githooks/pre-commit`
+  三份 `.sha256` 旁证与实算逐一一致。
+- **落盘**：先用 `check_checker_pins.valid_basis()` 对三条 basis 回灌验证（三条均 True），再经 `--write --basis` 逐字写入 `checker-pins.json`；`sha256` 三项均未变、未追加 `history`、未动 `invalidated`，diff 恰 3 行（`3 insertions(+), 3 deletions(-)`，全为 basis 字符串）。basis 升级 3 个，登记 28 个对象。
+- **台账**：`scripts/no-review-declarations.json` 的 `checker` 组清空（3 条 → `{}`）；`check_ledger_invariant` rc=0（键集合与两 pins 无复核对象集合恰好相等）。
+- **到期项**：`TODO.md` 的 T-207 与 T-217 **同批**改为 `done`，各追记关闭证据。这正是 T-207 修复要证明的事——清偿批不再需要过渡批。
+- **检查器实测**（提交前）：`check_checker_pins` rc=0（问题 0）；`check_ledger_invariant` rc=0；`check_state` rc=0（HEAD=0154 的 trailer 引用 T-217，而 HEAD 快照中 T-217 仍 `open`，工作区已 `done` 不再误报）；`check_glossary_usage` rc=0；`test_state` 6/6。
+- **提交**：正常提交，**未使用 `--no-verify`**，全量钩子通过；本批提交不带任何 `Hook-Bypass` trailer。
+- **关联**：T-207（done）、T-217（done）。
+- **状态**：提交（全量钩子）
