@@ -35,7 +35,7 @@
     },
     "scripts/check_spec_pins.py": {
       "sha256": "24342eeee6883c91134fdfed12b2a0dfe2ac4cf6edbf36b611d90ca4ee984c5e",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第二十七轮复核腿（review-b25，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——五处改动逐条吻合（docstring 第7条、upgrade_basis、write_sections 内容未变分支、write_entries_section basis 链、完成消息），valid_basis/writable/history_errors/evaluate 均未动；spec 测试 56/56、checker 测试 21/21，复现脚本 upgraded=True 且指纹/history/anchor 不变、仅声明不误升级；复核产物：/home/wgz/projects/skills/2026-11-22/review-b25/check-spec-pins-basis-upgrade.md；sha256：b81949bcf5e44e3cdd38e764737f987d09f6ed9f94f514d9dbec7ffb580cce9b；复核基线：50a60c70dfcbc8e2071df043a6f27fc4e17cecb0；区段：scripts/check_spec_pins.py；结论：认可"
     },
     "scripts/check_state.py": {
       "sha256": "cb62284b0b5e813bd254deaa24fcb54a9d2a98f5b566feeedee6752796bea6e4",
@@ -59,7 +59,7 @@
     },
     "scripts/test_spec_pins.py": {
       "sha256": "bca95c6fe595d69e243bef92cd385ace383f3e59377ecd8eea5c8a60dd9cf201",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第二十七轮复核腿（review-b25，非执行方，2026-11-22），只依据原文、命令与哈希独立取证——70 行纯新增，docstring 仅加 SP48–SP50 说明，既有 SP01–SP47d 断言/期望/退出码零改动；SP48 声明升级指纹与 history 不变、SP49 旧 basis 合格不改写、SP50 entries 区段升级条目逐字保留；spec 测试 56/56、checker 测试 21/21，跑前跑后仓库只读未变；复核产物：/home/wgz/projects/skills/2026-11-22/review-b25/test-spec-pins-sp48-50.md；sha256：2b3eb3e713dac3372db1def61bc9a416ebb5806abe9e99dcc729f1ef25ca924c；复核基线：50a60c70dfcbc8e2071df043a6f27fc4e17cecb0；区段：scripts/test_spec_pins.py；结论：认可"
     },
     "scripts/validate_ontology.py": {
       "sha256": "e2a19ab00a0b81ede5eec545d4cbab6797b8ae9d85aa6db3cd02d9cc26bb9cb2",

@@ -2558,3 +2558,16 @@
 - **检查器实测**：`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0；`check_checker_pins` rc=1（仅两条 T-215 的无复核声明，预期）。
 - **关联**：T-213（open，待 0149 复核后关闭）、T-215（open，0149 落 basis，0150 关闭）。
 - **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-215）
+
+---
+
+### 批次 0149 — 2026-11-22 — 落 T-213 修复两份 basis（review-b25）＋关闭 T-213
+
+- **性质**：钉扎面复核落盘，不改对象内容。
+- **复核产物**：`review-b25/check-spec-pins-basis-upgrade.md`（sha256 `b81949bcf5e4…`）与 `review-b25/test-spec-pins-sp48-50.md`（sha256 `2b3eb3e713da…`），复核基线均为 `50a60c70dfcb…`，结论“认可”；覆盖批次 0148 的 `upgrade_basis` 路径与 SP48–SP50。
+- **落盘**：`scripts/checker-pins.json` 两对象 basis 由无复核声明替换为合格 basis（`sha256` 未动、未追加 history）；`scripts/no-review-declarations.json` 的 `checker` 组清空。因 `check_checker_pins.py --write` 同样只在内容变更时消费 basis（T-213 修复仅及 `check_spec_pins.py`），basis 按产物逐字手工写入，落前用 `valid_basis()` 回灌验证为真。
+- **T-213 关闭**：工具缺口已修复并经复核落 basis，本条关闭 T-213。父提交 `50a60c7` 的 trailer 只引用 T-215，不引用 T-213，满足 T-207 时序约束。
+- **T-215 不关闭**：父提交 `50a60c7` 的 `Hook-Bypass-Items` 引用 T-215，按 T-207 须先落地一个不带该引用的批次，再由下一批（0150）关闭。
+- **检查器实测**：`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0。
+- **关联**：T-213（done）、T-215（open，待 0150 关闭）。
+- **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
