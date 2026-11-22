@@ -18,6 +18,9 @@
 批次 0096 起在 `validate()` 入口先做整棵 schema 预扫描：无论实例是否走到该分支，
 `format` 等未实现关键字出现在任何位置（含 `properties`/`items`/`additionalProperties`
 与组合分支内部）都拒绝。
+批次 0158 起预扫描同时校验关键字容器形状：properties/definitions/$defs/propertyNames/
+items/if/then/else 必须为对象，allOf/anyOf/oneOf 必须为对象数组，required/enum 必须为
+数组，additionalProperties 必须为布尔或对象——非对象容器若被静默当空表，会使约束失效或假绿。
 
 用法（被 `scripts/pm_check.py` 与 `scripts/pm_config.py` 引用）：
   from pm_schema import validate, contract_errors, canonical_bytes, digest
@@ -166,6 +169,7 @@ SUBSCHEMA_KEYS = (
     "else",
 )
 SUBSCHEMA_LIST_KEYS = ("allOf", "anyOf", "oneOf")
+VALUE_ARRAY_KEYS = ("required", "enum")
 
 
 def _scan_schema(schema: Any, where: str, depth: int = 0) -> None:
@@ -183,21 +187,40 @@ def _scan_schema(schema: Any, where: str, depth: int = 0) -> None:
     _check_keywords(schema)
     for key in SUBSCHEMA_MAP_KEYS:
         sub = schema.get(key)
+        if key in schema and not isinstance(sub, dict):
+            raise SchemaError(
+                f"{where}.{key} 必须是对象，实得 {type(sub).__name__}"
+            )
         if isinstance(sub, dict):
             for name, child in sub.items():
                 _scan_schema(child, f"{where}.{key}.{name}", depth + 1)
     for key in SUBSCHEMA_KEYS:
         sub = schema.get(key)
+        if key == "additionalProperties":
+            if key in schema and not isinstance(sub, (bool, dict)):
+                raise SchemaError(
+                    f"{where}.{key} 必须是布尔或对象，实得 {type(sub).__name__}"
+                )
+        elif key in schema and not isinstance(sub, dict):
+            raise SchemaError(
+                f"{where}.{key} 必须是对象，实得 {type(sub).__name__}"
+            )
         if isinstance(sub, dict):
             _scan_schema(sub, f"{where}.{key}", depth + 1)
-        elif key == "items" and isinstance(sub, list):
-            for index, child in enumerate(sub):
-                _scan_schema(child, f"{where}.items[{index}]", depth + 1)
     for key in SUBSCHEMA_LIST_KEYS:
         sub = schema.get(key)
+        if key in schema and not isinstance(sub, list):
+            raise SchemaError(
+                f"{where}.{key} 必须是数组，实得 {type(sub).__name__}"
+            )
         if isinstance(sub, list):
             for index, child in enumerate(sub):
                 _scan_schema(child, f"{where}.{key}[{index}]", depth + 1)
+    for key in VALUE_ARRAY_KEYS:
+        if key in schema and not isinstance(schema[key], list):
+            raise SchemaError(
+                f"{where}.{key} 必须是数组，实得 {type(schema[key]).__name__}"
+            )
 
 
 def _validate(

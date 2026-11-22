@@ -2690,3 +2690,22 @@
 - **提交**：正常提交，**未使用 `--no-verify`**，全量钩子通过；本批提交不带任何 `Hook-Bypass` trailer。
 - **关联**：T-205（done）、T-218（done）。
 - **状态**：提交（全量钩子）
+
+---
+
+### 批次 0158 — 2026-11-22 — T-206：关键字容器形状校验统一进 `pm_schema` 预扫描
+
+- **性质**：执行层补丁（内核形状校验，需非同源复核）。
+- **缺陷**：`pm_schema._scan_schema` 对非对象的容器关键字静默跳过——`properties: []` 使属性约束全失效并滑到 rc=2，`$defs: []` / `definitions: []` 甚至假绿 rc=0。批次 0140 只在 `pm_check.validate_artifact` 对**选中契约的顶层**三键做局部预检，嵌套子 schema 与 `pm_config` 自带 schema 的同类问题未覆盖。
+- **范围**（关键字容器形状）：对象容器 `properties`／`definitions`／`$defs`／`propertyNames`／`items`／`if`／`then`／`else` 必须为对象；数组容器 `allOf`／`anyOf`／`oneOf` 必须为数组且元素为对象，`required`／`enum` 必须为数组；`additionalProperties` 必须为布尔或对象。**不在本批**：标量关键字值类型、`required` 元素是否全为字符串、`$ref` 解析／枚举语义／深度限制、`pm_config.py`／`spec/`／`contracts/`／`validation/`（均零改动）。
+- **代码**：
+  - `scripts/pm_schema.py`：模块 docstring 追加容器形状一段；新增 `VALUE_ARRAY_KEYS = ("required", "enum")`；`_scan_schema()` 三段下钻循环改为「先判形状、再下钻」并追加 `VALUE_ARRAY_KEYS` 形状段；删除 `SUBSCHEMA_KEYS` 循环中 `elif key == "items" and isinstance(sub, list)` 的不可达分支。`_check_keywords`／`_resolve_ref`／`_type_ok`／`_validate` 其余逻辑、`validate()`／`contract_errors()` 签名与语义零改动；`_validate` 中「只实现对象形式的 items」防御性报错保留不动。
+  - `scripts/pm_check.py`：删除 `validate_artifact()` 中批次 0140 的顶层三键局部预检（注释三行＋循环四行，原 L200–L207），原位留一行注释指向内核预扫描。顶部「工件顶层必须是对象」→ `InputInvalid`、`except (TypeError, AttributeError)` → `RuntimeBroken`、`main()` 的 `except SchemaError` → 4 三条出口均保留。
+  - `scripts/test_pm_runtime.py`：新增 **9 条**断言——内核级 5（对象容器 8 键、数组容器 5 键、`additionalProperties`、嵌套子 schema、合法容器对照），CLI 级 4（嵌套三键 `:[]` → 4 三条＋嵌套容器坏时工件顶层非对象仍 → 2 对照）。既有 146 条一条不删、不改期望，总数 **146 → 155**。
+- **事实基线**：本内核实际消费的 schema 共 **12 份**（`runtime/artifacts/` 7 份＋`contracts/schema/` 中 5 份不含 `x-prose-fields` 的），改动前后按范围表全量只读扫描均为「扫描 12 份，SchemaError 0」，零误伤。另 4 份含 `x-prose-fields` 的 `contracts/schema/*.json` 由 `check_no_raw_material.py` 用 `jsonschema` 校验，不经本内核，不纳入扫描（合计 16 份）。
+- **登记**：三对象均属钉扎面且改动无复核，`checker-pins.json` 重写三项 `sha256` 与 `basis`（固定字面量），diff 恰 6 行（3 处 `sha256`＋3 处 `basis`），其余 26 项逐字节不变；`no-review-declarations.json` 的 `checker` 组逐对象登记 3 条（五字段齐备，`due` 均为「批次 0159 复核完成前」，`todo` 均指向 T-219），`spec`／`date_unverified` 保持 `{}`。`TODO.md` 新建 **T-219**（`open`），**T-206** 追记实施进展并保持 `open`。
+- **术语基线**：`TODO.md` 新增一行导致行号后移，`check_glossary_usage.py --write` 同批重生成 `knowledge/glossary-usage.json`（仅行号平移，`GLOSSARY.md` 未变）。
+- **钩子绕过**：`Hook-Bypass: pin-review-debt`；`Hook-Bypass-Items: T-219`。原因：三个受钉扎脚本内容变更后尚未取得非同源复核，两个 pins 检查器按 `AGENTS.md` 3.5.3 必然 rc≠0。
+- **检查器实测**：`test_pm_runtime` 155/155；`check_checker_pins` rc=1（登记 29／工作区 29，错误恰 3 条，仅三对象声明）；`check_spec_pins` rc=0（区段 21，问题 0）；`check_ledger_invariant` rc=0；`test_checker_pins` 25/25；`test_spec_pins` 56/56；`test_state` 6/6；`check_state` rc=0；`check_glossary_usage` rc=0。
+- **关联**：T-206（open，本批实施）、T-219（open，待批次 0159）。
+- **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-219）

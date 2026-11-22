@@ -1,7 +1,29 @@
 {
   "version": 1,
   "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身不纳入内容钉扎（ADR-0026：派生物钉状态，不钉内容）：键集合不变量由 scripts/check_ledger_invariant.py 校验（登记键集合==两个 pins 中仍无复核声明的对象集合），改表仍须与对应 pins 改动同批提交。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
-  "checker": {},
+  "checker": {
+    "scripts/pm_schema.py": {
+      "reason": "批次 0158（T-206）：_scan_schema 新增容器形状预扫描——properties/definitions/$defs/propertyNames/items/if/then/else 必须为对象，allOf/anyOf/oneOf/required/enum 必须为数组，additionalProperties 必须为布尔或对象；模块 docstring 同步一句，尚无非同源复核",
+      "missing_review": "对容器形状预扫描做非同源复核：14 个关键字逐一非形状即 SchemaError、嵌套子 schema 同样拒绝、合法容器零误伤、_check_keywords/_resolve_ref/_validate 其余逻辑零改动",
+      "due": "批次 0159 复核完成前",
+      "owner": "本条线（worktree p1-1）",
+      "todo": "T-219"
+    },
+    "scripts/pm_check.py": {
+      "reason": "批次 0158（T-206）：删除 validate_artifact 中批次 0140 的顶层三键局部预检（已被内核预扫描覆盖），顶非对象仍先判 2、SchemaError 仍归 4，尚无非同源复核",
+      "missing_review": "对局部预检删除做非同源复核：顶层三键 :[] 仍→4（由内核兜住）、嵌套容器 :[]→4、坏契约下工件顶层非对象仍→2、InputInvalid/RuntimeBroken/SchemaError 三条出口未变",
+      "due": "批次 0159 复核完成前",
+      "owner": "本条线（worktree p1-1）",
+      "todo": "T-219"
+    },
+    "scripts/test_pm_runtime.py": {
+      "reason": "批次 0158（T-206）：新增 9 条断言（内核级 5：对象容器 8 键/数组容器 5 键/additionalProperties/嵌套/合法对照；CLI 级 4：嵌套三键→4 三条＋顶层非对象仍→2 对照），146→155，尚无非同源复核",
+      "missing_review": "对 9 条新增断言做非同源复核：均为可失败的形状否定用例、既有 146 条零改动、155/155，并确认 CLI 断言锁的是退出码而非内核返回值",
+      "due": "批次 0159 复核完成前",
+      "owner": "本条线（worktree p1-1）",
+      "todo": "T-219"
+    }
+  },
   "spec": {},
   "date_unverified": {}
 }

@@ -197,14 +197,7 @@ def validate_artifact(instance: object, config_state: pm_config.ConfigState | No
     if not isinstance(artifact_type, str) or artifact_type not in schemas:
         raise InputInvalid(f"未注册的工件类型：{artifact_type!r}")
     schema = schemas[artifact_type]
-    # 批次 0140：关键字容器形状局部预检（不改 pm_schema，它刚落 b3 basis）。
-    # 内核对非对象的 properties/$defs/definitions 静默当空表：properties:[]
-    # 滑到 2，$defs/definitions:[] 甚至假绿 0。统一进 pm_schema 预扫描见 T-206。
-    for key in ("properties", "$defs", "definitions"):
-        if key in schema and not isinstance(schema[key], dict):
-            raise RuntimeBroken(
-                f"{artifact_type} 契约的 {key} 必须是对象，实得 {type(schema[key]).__name__}"
-            )
+    # 关键字容器形状由 pm_schema._scan_schema 预扫描统一拒绝（T-206，批次 0158）。
     findings: list[dict] = []
     try:
         structural = validate(instance, schema)

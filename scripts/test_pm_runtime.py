@@ -524,6 +524,49 @@ def main() -> int:
                 keyword_errors.append(False)
         check("未实现关键字在任意分支均拒绝", keyword_errors, [True, True])
 
+        # 批次 0158（T-206）：关键字容器形状在预扫描阶段拒绝，不依赖实例是否触达该分支。
+        object_containers = (
+            "properties", "definitions", "$defs", "propertyNames", "items", "if", "then", "else",
+        )
+        list_containers = ("allOf", "anyOf", "oneOf", "required", "enum")
+        rejected = []
+        for key in object_containers:
+            try:
+                pm_schema.validate({}, {"type": "object", key: []})
+            except pm_schema.SchemaError:
+                rejected.append(key)
+        check("容器关键字非对象 → SchemaError（8 键）", rejected, list(object_containers))
+        rejected = []
+        for key in list_containers:
+            try:
+                pm_schema.validate({}, {"type": "object", key: {}})
+            except pm_schema.SchemaError:
+                rejected.append(key)
+        check("容器关键字非数组 → SchemaError（5 键）", rejected, list(list_containers))
+        bad_ap = False
+        try:
+            pm_schema.validate({}, {"type": "object", "additionalProperties": []})
+        except pm_schema.SchemaError:
+            bad_ap = True
+        check("additionalProperties 非布尔/对象 → SchemaError", bad_ap, True)
+        nested = False
+        try:
+            pm_schema.validate(
+                {}, {"type": "object", "$defs": {"x": {"type": "object", "properties": []}}}
+            )
+        except pm_schema.SchemaError:
+            nested = True
+        check("嵌套子 schema 的容器形状同样拒绝", nested, True)
+        legal = {
+            "type": "object",
+            "additionalProperties": True,
+            "properties": {"a": {"type": "string"}},
+            "$defs": {"s": {"type": "string"}},
+            "required": ["a"],
+            "enum": [{"a": "x"}],
+        }
+        check("合法容器形状不报错", pm_schema.validate({"a": "x"}, legal), [])
+
         # 批次 0137：$ref 与同级关键字合取生效（JSON Schema 2020-12）。
         # 旧实现 $ref 分支直接 return，同级 maxLength/enum/required 被静默丢弃。
         ref_schema = {
@@ -1316,6 +1359,53 @@ def main() -> int:
             )
         finally:
             pm_check.ARTIFACT_DIR = orig_dir_140
+
+        # 批次 0158（T-206）：形状校验下沉到内核后，嵌套子 schema 的容器形状同样归 4；
+        # 顶层的三条 0140 用例仍应保持 4（由内核而非局部预检兜住）。
+        for container_key in ("properties", "$defs", "definitions"):
+            bad_dir = temp / f"artifacts-nested-{container_key.lstrip('$')}"
+            shutil.copytree(ROOT / "runtime/artifacts", bad_dir)
+            mutate(
+                bad_dir / "dependency-graph.schema.json",
+                bad_dir / "dependency-graph.schema.json",
+                lambda b, k=container_key: b["properties"]["config_ref"].__setitem__(k, []),
+            )
+            orig_dir_158 = pm_check.ARTIFACT_DIR
+            pm_check.ARTIFACT_DIR = bad_dir
+            try:
+                check(
+                    f"嵌套子 schema {container_key}:[] → 4",
+                    cli_rc(
+                        lambda: pm_check.main(
+                            ["--artifact", str(INPUTS / "schedule.json"), "--config", str(CONFIG), "--lock", str(LOCK)]
+                        )
+                    ),
+                    4,
+                )
+            finally:
+                pm_check.ARTIFACT_DIR = orig_dir_158
+        # 负对照：嵌套容器坏时，工件顶层非对象仍 → 2（输入错先于内核扫描）。
+        bad_dir_ctrl_158 = temp / "artifacts-nested-props-ctrl"
+        shutil.copytree(ROOT / "runtime/artifacts", bad_dir_ctrl_158)
+        mutate(
+            bad_dir_ctrl_158 / "dependency-graph.schema.json",
+            bad_dir_ctrl_158 / "dependency-graph.schema.json",
+            lambda b: b["properties"]["config_ref"].__setitem__("properties", []),
+        )
+        orig_dir_158 = pm_check.ARTIFACT_DIR
+        pm_check.ARTIFACT_DIR = bad_dir_ctrl_158
+        try:
+            check(
+                "嵌套容器坏时工件顶层非对象仍 → 2",
+                cli_rc(
+                    lambda: pm_check.main(
+                        ["--artifact", str(array_artifact), "--config", str(CONFIG), "--lock", str(LOCK)]
+                    )
+                ),
+                2,
+            )
+        finally:
+            pm_check.ARTIFACT_DIR = orig_dir_158
 
         # ── 第九批 D-6：一个错误一条 finding（键=(code, path, kind)）──
         print("[第九批：D-6 一错一条 finding]")
