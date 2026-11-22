@@ -1,37 +1,7 @@
 {
   "version": 1,
   "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身不纳入内容钉扎（ADR-0026：派生物钉状态，不钉内容）：键集合不变量由 scripts/check_ledger_invariant.py 校验（登记键集合==两个 pins 中仍无复核声明的对象集合），改表仍须与对应 pins 改动同批提交。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
-  "checker": {
-    "scripts/check_checker_pins.py": {
-      "reason": "批次 0156（T-205）：删除 PY_EXCLUDE 常量与注释、discover() 改为 names = set(candidates)、模块与 discover() docstring 去掉 PY_EXCLUDE 字样、--write 的 note 改为「全仓 .py（含本脚本，无例外）」，尚无非同源复核",
-      "missing_review": "对四处文字/过滤改动做非同源复核，并确认 discover 的发现命令、EXTRA_PATHS、哈希比对、valid_basis、upgrade_basis、writable 与退出码语义零改动、无第五处改动",
-      "due": "批次 0157 复核完成前",
-      "owner": "本条线（worktree p1-1）",
-      "todo": "T-218"
-    },
-    "scripts/test_checker_pins.py": {
-      "reason": "批次 0156（T-205）：新增 CP25（临时仓放未登记的 check_ledger_invariant.py，期望 rc=1 且报「未登记」）与一行 docstring 说明，尚无非同源复核",
-      "missing_review": "对 CP25 断言与既有 CP01–CP24 零改动做非同源复核，并确认用例总数 25、常规与钩子等价环境均 25/25",
-      "due": "批次 0157 复核完成前",
-      "owner": "本条线（worktree p1-1）",
-      "todo": "T-218"
-    },
-    "scripts/check_ledger_invariant.py": {
-      "reason": "批次 0156（T-205）：首次登记进 checker-pins.json（内容自批次 0139 起未改），登记即主张其内容经复核，而该文件从未有非同源复核产物",
-      "missing_review": "对 check_ledger_invariant.py 全文（键集合不变量算法、差集报错方向、退出码 0/1/4、--self-test 八例）做首次非同源复核",
-      "due": "批次 0157 复核完成前",
-      "owner": "本条线（worktree p1-1）",
-      "todo": "T-218"
-    }
-  },
-  "spec": {
-    "AGENTS.md#3.5": {
-      "reason": "批次 0156（T-205）：§3.5.3 适用对象一句由「检查器脚本（全仓 .py 除 PY_EXCLUDE）」改为「检查器脚本（全仓 .py，无例外）」，区段指纹 b2bea6941a81 → 81f5cc044625，history 追加第 3 条，尚无非同源复核",
-      "missing_review": "对 §3.5 区段本次一句话改动做非同源复核，并确认该节其余文字与其它条款逐字未动、--no-verify 通道与撤除条件语义未变",
-      "due": "批次 0157 复核完成前",
-      "owner": "本条线（worktree p1-1）",
-      "todo": "T-218"
-    }
-  },
+  "checker": {},
+  "spec": {},
   "date_unverified": {}
 }

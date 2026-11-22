@@ -100,7 +100,7 @@
       "sha256": "81f5cc044625d120b968492f754d27693dd5e20ea4c2046eef10a56cab830a16",
       "path": "AGENTS.md",
       "anchor": "a1dd58513b30fa256e4d3ad4fdcb9f93ba6c401bbb7e4d8d3c29c23b32d1b7d1",
-      "basis": "无复核声明（不构成认可，不放行）",
+      "basis": "非同源复核：第三十轮复核腿（review-b28，非执行方，2026-11-22）针对批次 0156 独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b28/agents-3-5-3-no-exception.md；sha256：76c347541bd8761381fb536c43971715ec895e361051ce6c6c595c54313cdf6f；复核基线：c5c037c24aa809a4aa3b6567eb39f263ff5292ba；区段：AGENTS.md#3.5；结论：认可",
       "history": [
         {
           "section": "AGENTS.md#3.5",

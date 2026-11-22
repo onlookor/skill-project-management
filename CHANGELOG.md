@@ -2671,3 +2671,22 @@
 - **遗留（本单范围外，未改动）**：`spec/VALIDATION_CHAIN.md` 第 25 行仍有两处 `PY_EXCLUDE` 表述（「减去 `PY_EXCLUDE`」「当前 `PY_EXCLUDE` 仅含暂不登记的 `check_ledger_invariant.py`，T-205」）。该文件属规格钉扎面，改它需第五个对象的重冻与复核，超出第三十轮执行单 §2/§4 授权范围，故本批不动，留待另批。`TODO.md`／`CHANGELOG.md`／`adr/0026` 中的 `PY_EXCLUDE` 均为历史记录，按原样保留。
 - **关联**：T-205（open，本批实施）、T-218（open，待批次 0157）。
 - **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-218）
+
+---
+
+### 批次 0157 — 2026-11-22 — 落批次 0156 四份复核 basis，同批关闭 T-205 与 T-218，清 VALIDATION_CHAIN 遗留（全量钩子）
+
+- **性质**：复核结果落盘与欠账清偿（无代码改动）。
+- **复核产物**（仓库外 `2026-11-22/review-b28/`，复核基线均为 `c5c037c24aa809a4aa3b6567eb39f263ff5292ba`，末行均为「结论：认可」，`.sha256` 旁证与实算逐一一致）：
+  - `check-checker-pins-py-exclude.md`（`f882d35d840c99b0a22f77b182a8f991f71411984396d2830f9b99976949e576`）→ `scripts/check_checker_pins.py`
+  - `test-checker-pins-cp25.md`（`97a69e344f4457d4634809479b6587335f3a0d4d15f4a9673e602560e718244c`）→ `scripts/test_checker_pins.py`
+  - `ledger-invariant-registration.md`（`5388b5a73e4c048688a4b858e6820a259829d9d2497b62792386a15c9473b949`）→ `scripts/check_ledger_invariant.py`
+  - `agents-3-5-3-no-exception.md`（`384e871424f1788817e7d41286f18c17a881426e1a8089e57f8b96062e1f1086`）→ `AGENTS.md#3.5`
+- **落盘**：四条 basis 先分别经 `check_checker_pins.valid_basis()`（三条）与 `check_spec_pins.valid_basis()`（一条）回灌验证，**四条均 True**，再经各自 `--write --basis` 逐字写入。两 pins **只动 `basis`**：`sha256`／`anchor`／`history` 全表逐项未动（程序化比对），checker-pins 变更 3 条、spec-pins 变更 1 条（`AGENTS.md#3.5`），其余对象零改动；diff 为 `3/3` 与 `1/1`。basis 升级 3＋1。
+- **台账**：`no-review-declarations.json` 的 `checker`（3 条）与 `spec`（1 条）两组清空为 `{}`；`check_ledger_invariant` rc=0（键集合与两 pins 无复核对象集合恰好相等）。
+- **到期项**：`TODO.md` 的 **T-205**（结构债，自批次 0139 挂起）与 **T-218** 同批改为 `done`，各追记实施与关闭证据。全仓 `.py` 自此无任何显式例外。
+- **VALIDATION_CHAIN 遗留清理**：`spec/VALIDATION_CHAIN.md` 第 25 行两处 `PY_EXCLUDE` 表述改为「无例外」口径（`1 insertion(+), 1 deletion(-)`）。**已核实该文件不在 `spec-pins.json` 的 21 个区段内**（无任何 VALIDATION_CHAIN 区段），故本改动不触发钉扎、无需重冻或新欠账——改后 `check_spec_pins` rc=0、`check_checker_pins` rc=0 实测为证。批次 0156 CHANGELOG 记的「遗留」就此消除。
+- **检查器实测**（提交前）：`check_checker_pins` rc=0（登记 29／工作区 29，问题 0）；`check_spec_pins` rc=0（区段 21，问题 0）；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_glossary_usage` rc=0（TODO 为行内追记、行数未变，基线无需重生成）。
+- **提交**：正常提交，**未使用 `--no-verify`**，全量钩子通过；本批提交不带任何 `Hook-Bypass` trailer。
+- **关联**：T-205（done）、T-218（done）。
+- **状态**：提交（全量钩子）

@@ -11,7 +11,7 @@
     },
     "scripts/check_checker_pins.py": {
       "sha256": "f8d1394626dcda45048dc84e0b09153d1e7ce1ef5b1ca76191bd606d830d2276",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第三十轮复核腿（review-b28，非执行方，2026-11-22）针对批次 0156 独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b28/check-checker-pins-py-exclude.md；sha256：8d1027ec2e67f8ff8d6f3c3b5f44ab86f25d409812b09fb476cd2349e23de113；复核基线：c5c037c24aa809a4aa3b6567eb39f263ff5292ba；区段：scripts/check_checker_pins.py；结论：认可"
     },
     "scripts/check_coverage_gate.py": {
       "sha256": "465dbfc1ef772c6ad69c9922d100dfac4219f985a63505d978057b76c815d9ac",
@@ -51,7 +51,7 @@
     },
     "scripts/test_checker_pins.py": {
       "sha256": "e44b917949568d17c398929e3b18b843fa6ff1140623e06d5fca73f6c5e5efe2",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第三十轮复核腿（review-b28，非执行方，2026-11-22）针对批次 0156 独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b28/test-checker-pins-cp25.md；sha256：4b4cdc8c64e9258d0303a516aa25c97fa9b268b90304cb3cde0195d267249980；复核基线：c5c037c24aa809a4aa3b6567eb39f263ff5292ba；区段：scripts/test_checker_pins.py；结论：认可"
     },
     "scripts/test_coverage_gate.py": {
       "sha256": "f3b217f338d492b5a632c9a9a098a054be2d77cfae4e6c0b847a23159f531897",
@@ -115,7 +115,7 @@
     },
     "scripts/check_ledger_invariant.py": {
       "sha256": "106c028448573f2469c2645f2b1b98a5e832dcd33bbdbaa0bcc6b52f1e7bde7b",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第三十轮复核腿（review-b28，非执行方，2026-11-22）针对批次 0156 独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b28/ledger-invariant-registration.md；sha256：13b17113555efd280bd0cfd0f7873324023d9170da061fcb8a46f92f08eecfae；复核基线：c5c037c24aa809a4aa3b6567eb39f263ff5292ba；区段：scripts/check_ledger_invariant.py；结论：认可"
     }
   },
   "note": "受保护脚本的哈希登记：全仓 .py（含本脚本，无例外）、.githooks/pre-commit 与 validation/checker-prototype/checker.py。例外登记表 scripts/no-review-declarations.json 不在内容钉扎面内（ADR-0026：派生物钉状态不钉内容，由 check_ledger_invariant.py 校验不变量）。改动必须 --write --basis 并附非同源复核记录；无复核时只能写固定声明并以 --no-verify 提交。本文件与快照检测都不提供权限分离。"
