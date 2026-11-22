@@ -1133,6 +1133,151 @@ def main() -> int:
         check("enum+minItems 叠加：enum 仍 1 条", len(both_enum), 1)
         check("enum+minItems 叠加：minItems 仍 1 条", len(both_min), 1)
         check("enum+minItems 叠加共 2 条", len(both_enum) + len(both_min), 2)
+
+        # ── 第十一批（T-185）：0133 两处回归修复 + 不可解释值统一 3 ──
+        print("[第十一批：回归修复与不可解释值档位]")
+        # 必修一：值路只遍历在场键，missing＝在场对象必填子字段缺失＝配置不合法 2；
+        # 顶层判定性项缺失仍由 config_findings 汇总为 3（RULINGS §11 分界）。
+        ext_no_reason = mutate(
+            CONFIG,
+            temp / "cfg-ext-no-reason.json",
+            lambda b: b["config"]["CFG-18"].__setitem__(
+                "extensions", [{"category": "vendor", "maps_to": "external"}]
+            ),
+        )
+        check(
+            "CFG-18.extensions[0] 缺 reason → 2",
+            pm_config.main(["--check", str(ext_no_reason)]),
+            2,
+        )
+        empty16 = mutate(
+            CONFIG, temp / "cfg-16-empty.json", lambda b: b["config"].__setitem__("CFG-16", {})
+        )
+        check("CFG-16 为空对象 → 2", pm_config.main(["--check", str(empty16)]), 2)
+        no09 = mutate(
+            CONFIG, temp / "cfg-no-09.json", lambda b: b["config"].pop("CFG-09")
+        )
+        check("顶层缺 CFG-09 → 3", pm_config.main(["--check", str(no09)]), 3)
+        alien09 = mutate(
+            CONFIG, temp / "cfg-09-alien.json", lambda b: b["config"].__setitem__("CFG-09", "XXX")
+        )
+        check("CFG-09 不在 CFG-16 集合内 → 2", pm_config.main(["--check", str(alien09)]), 2)
+
+        # 必修二：名称来自 --procedure（输入）→ 2，与 --artifact 路同码；
+        # 程序自带模板文件不可读（名称合法）→ 4。
+        bad_schema = mutate(
+            ROOT / "runtime/procedures/schedule_baseline.json",
+            temp / "procedure-bad-schema.json",
+            lambda b: b["steps"][0].__setitem__("schema", "no-such-contract"),
+        )
+        check(
+            "工序引用未注册契约名 → 2",
+            pm_check.main(["--procedure", str(bad_schema), "--inputs", str(INPUTS), "--config", str(CONFIG), "--lock", str(LOCK)]),
+            2,
+        )
+        bad_check = mutate(
+            ROOT / "runtime/procedures/schedule_baseline.json",
+            temp / "procedure-bad-check.json",
+            lambda b: b["steps"][2].__setitem__("checks", ["no.such_check"]),
+        )
+        check(
+            "工序引用未注册检查名 → 2",
+            pm_check.main(["--procedure", str(bad_check), "--inputs", str(INPUTS), "--config", str(CONFIG), "--lock", str(LOCK)]),
+            2,
+        )
+        bad_template = mutate(
+            ROOT / "runtime/procedures/schedule_baseline.json",
+            temp / "procedure-bad-template.json",
+            lambda b: b["steps"][4].__setitem__("template", "no-such-template.md"),
+        )
+        check(
+            "模板名未注册（输入坏名字）→ 2",
+            pm_check.main(["--procedure", str(bad_template), "--inputs", str(INPUTS), "--config", str(CONFIG), "--lock", str(LOCK), "--out-dir", str(temp / "out-bt")]),
+            2,
+        )
+        tpl_missing = temp / "templates-missing"
+        tpl_missing.mkdir()
+        for item in pm_check.TEMPLATE_DIR.iterdir():
+            if item.name != "schedule_baseline.md":
+                shutil.copy2(item, tpl_missing / item.name)
+        orig_tpl = pm_check.TEMPLATE_DIR
+        pm_check.TEMPLATE_DIR = tpl_missing
+        try:
+            check(
+                "程序自带模板被移走（名称合法）→ 4",
+                pm_check.main(["--procedure", str(ROOT / "runtime/procedures/schedule_baseline.json"), "--inputs", str(INPUTS), "--config", str(CONFIG), "--lock", str(LOCK), "--out-dir", str(temp / "out-tm")]),
+                4,
+            )
+        finally:
+            pm_check.TEMPLATE_DIR = orig_tpl
+
+        # 不可解释值统一 3：null/数字/对象/数组/空串不得抛异常，不得判 1。
+        def cap_status(check_name: str, data: dict) -> str:
+            try:
+                findings = pm_caps.run_checks(
+                    [check_name], data, {"config": state.config, "artifacts": {}}
+                )
+                return findings[0]["status"]
+            except Exception as exc:  # 异常逃逸本身就是失败，转成可见值
+                return f"EXC:{type(exc).__name__}"
+
+        check(
+            "category null/123/{}/[] 全部 cannot_evaluate",
+            [
+                cap_status("risk.category_registered", {"risks": [{"id": "R1", "category": value}]})
+                for value in (None, 123, {}, [])
+            ],
+            ["cannot_evaluate"] * 4,
+        )
+        check(
+            "currency null/空串/123 全部 cannot_evaluate",
+            [
+                cap_status("budget.currency_match", {"currency": value})
+                for value in (None, "", 123)
+            ],
+            ["cannot_evaluate"] * 3,
+        )
+        # 端到端以工件 schema 的 2 为准（category 在 required 内且 type=string）：
+        # 能力层 3、端到端 2 不是矛盾——schema 先挡下不可解释值（RULINGS §11）。
+        null_category = mutate(
+            INPUTS / "risk.json",
+            temp / "risk-null-category.json",
+            lambda b: b["data"]["risks"][0].__setitem__("category", None),
+        )
+        check(
+            "端到端 category=null 以 schema 判 2",
+            pm_check.main(["--artifact", str(null_category), "--config", str(CONFIG), "--lock", str(LOCK)]),
+            2,
+        )
+
+        # 既有不一致收口：非 UTF-8 输入＝不可解析 2；程序自带任务目录缺失＝4。
+        bad_encoding = temp / "bad-encoding.json"
+        bad_encoding.write_bytes(b"\xff\xfe\x00not-utf8")
+        check(
+            "非 UTF-8 工件 → 2",
+            pm_check.main(["--artifact", str(bad_encoding), "--config", str(CONFIG), "--lock", str(LOCK)]),
+            2,
+        )
+        orig_catalog = pm_check.CATALOG
+        pm_check.CATALOG = temp / "no-such-catalog.json"
+        try:
+            check(
+                "程序自带任务目录缺失 → 4",
+                pm_check.main(["--catalog", "--config", str(CONFIG), "--lock", str(LOCK)]),
+                4,
+            )
+        finally:
+            pm_check.CATALOG = orig_catalog
+
+        # 未知键折叠例外：additionalProperties/patternProperties/unknown_key
+        # 对同一顶层未注册键是同一事实，按 (code, 归一化路径) 折叠为一条。
+        cfg99 = mutate(
+            CONFIG, temp / "cfg-99.json", lambda b: b["config"].__setitem__("CFG-99", {"x": 1})
+        )
+        st99 = pm_config.evaluate(cfg99, None)
+        hits99 = [f for f in st99.findings if "CFG-99" in f["detail"]]
+        check("未知键 CFG-99 只报一条 finding", len(hits99), 1)
+        check("未知键 CFG-99 退出码 2", pm_config.main(["--check", str(cfg99)]), 2)
     finally:
         shutil.rmtree(temp, ignore_errors=True)
 

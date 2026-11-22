@@ -222,9 +222,11 @@ TYPE_CHECKS = {
 def _value_errors(value: object, schema: dict, path: str) -> list[tuple[str, str, str, str]]:
     """按 schema 的 type/enum/required/范围校验单个值，返回 (类别, 约束关键字, 路径, 说明) 清单。
 
-    类别只有两种：`missing` 是判定性必填子字段缺失（对应 cannot_evaluate，
-    退出码 3，不得回落为通过）；`invalid` 是类型错误、未注册字段或取值越界
-    （对应 config_invalid，退出码 2）。只覆盖 config 用到的关键字。
+    类别只有两种：`missing` 是在场对象内部的必填子字段缺失，`invalid` 是
+    类型错误、未注册字段或取值越界；两者都对应 config_invalid（退出码 2，
+    配置自身不合法——配置是输入，不是判定对象）。顶层判定性配置项缺失
+    不经过值路（值路只遍历在场的键），由 config_findings 汇总为
+    cannot_evaluate（3）。只覆盖 config 用到的关键字。
     约束关键字（kind）与路径供调用方按 (code, path, kind) 去重（D-6），不入消息文本。
     """
     errors: list[tuple[str, str, str, str]] = []
@@ -439,8 +441,11 @@ def value_findings(config: dict, schema: dict) -> list[dict]:
         subschema = children.get(key)
         if not isinstance(subschema, dict):
             continue
-        for cls, kind, path, message in _value_errors(config[key], subschema, f"config.{key}"):
-            code = "cannot_evaluate" if cls == "missing" else "config_invalid"
+        for _cls, kind, path, message in _value_errors(config[key], subschema, f"config.{key}"):
+            # 值路只遍历在场的键：这里看到的 missing 必然是「在场对象内部的
+            # 必填子字段缺失」＝配置自身不合法（2），不是「判不出来」（3）。
+            # 顶层判定性项缺失由 config_findings 汇总为 3（RULINGS §11 分界）。
+            code = "config_invalid"
             results.append(
                 {
                     "code": code,
@@ -467,14 +472,22 @@ def config_findings(
     if not isinstance(config, dict):
         return [{"code": "config_invalid", "detail": "config 必须是对象"}]
 
+    # 未知键逐键出具，携带 path/kind：与 schema 校验路的
+    # additionalProperties/patternProperties 表达的是同一个事实（该键未注册），
+    # 由调用方按 (code, 归一化路径) 折叠为一条（RULINGS §11 例外）。
     unknown = sorted(key for key in config if key not in CFG_IDS)
-    if unknown:
+    for key in unknown:
         findings.append(
-            {"code": "config_invalid", "detail": f"未注册配置项：{unknown}"}
+            {
+                "code": "config_invalid",
+                "detail": f"未注册配置项：{key}",
+                "path": f"config.{key}",
+                "kind": "unknown_key",
+            }
         )
 
-    # 类型错误与取值越界：按 schema 逐项校验已出现的键。
-    # 判定性项的子字段缺失记 cannot_evaluate（缺项不取默认），其余记 config_invalid。
+    # 类型错误、取值越界与在场对象必填子字段缺失：按 schema 逐项校验已出现的键，
+    # 一律 config_invalid（配置自身不合法）；顶层判定性项缺失在下方汇总为 3。
     if isinstance(schema, dict):
         for item in value_findings(config, schema):
             findings.append({"code": item["code"], "detail": item["detail"]})

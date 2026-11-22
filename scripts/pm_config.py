@@ -384,7 +384,24 @@ def evaluate(
     entries: list[tuple[tuple, dict]] = []
 
     def add(code: str, detail: str, path: str = "", kind: str = "") -> None:
-        key = (code, path, kind) if kind else (code, detail)
+        # 未知键例外（RULINGS §11）：additionalProperties/pattern（patternProperties）/
+        # unknown_key 三种约束对同一顶层未注册键表达的是同一个事实，
+        # 按 (code, 归一化路径) 折叠、不按 kind 分——这不是「不同 kind 两个
+        # 缺陷」的情形。仅限 config.X 一层且 X 未注册；嵌套未注册字段不折叠。
+        name = path[len("config."):] if path.startswith("config.") else ""
+        # patternProperties 的路径形如 config.<key:CFG-99>，归一化为 config.CFG-99。
+        if name.startswith("<key:") and name.endswith(">"):
+            name = name[len("<key:"):-1]
+        if (
+            kind in ("additionalProperties", "pattern", "unknown_key")
+            and name
+            and name not in CFG_IDS
+            and "." not in name
+            and "[" not in name
+        ):
+            key = (code, f"config.{name}")
+        else:
+            key = (code, path, kind) if kind else (code, detail)
         entries.append((key, _finding(code, detail)))
 
     lock = None
@@ -401,8 +418,9 @@ def evaluate(
     for error in validate(raw, schema):
         path = str(error.get("path", ""))
         kind = str(error.get("kind", ""))
-        # 必填缺失统一交给值循环按“缺失=3”分类（判定性顶层缺失由
-        # config_findings 汇总），结构路不再对 $.config 下的缺失另报 2。
+        # 必填缺失统一交给值循环出具（在场对象必填子字段缺失＝配置不合法 2；
+        # 判定性顶层缺失由 config_findings 汇总为 3），结构路不再对
+        # $.config 下的缺失另报一条，避免同一缺失双路各记。
         if kind == "required" and path.startswith("$.config"):
             continue
         norm = path[2:] if path.startswith("$.") else path
@@ -413,7 +431,12 @@ def evaluate(
         add(item["code"], item["detail"], item["path"], item["kind"])
     for item in config_codes.config_findings(config, lock, None):
         if item.get("code"):
-            add(item["code"], str(item.get("detail", "")))
+            add(
+                item["code"],
+                str(item.get("detail", "")),
+                str(item.get("path", "")),
+                str(item.get("kind", "")),
+            )
     for item in _lock_item_findings(lock, config):
         add(item["code"], str(item.get("detail", "")))
     for item in _interpreter_findings(config):

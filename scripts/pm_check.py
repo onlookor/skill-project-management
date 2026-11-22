@@ -77,6 +77,8 @@ def load_json(path: Path) -> dict:
         raise InputInvalid(f"{path}：不可读取：{exc}") from exc
     except json.JSONDecodeError as exc:
         raise InputInvalid(f"{path}：不可解析：{exc}") from exc
+    except UnicodeDecodeError as exc:
+        raise InputInvalid(f"{path}：非 UTF-8，不可解析：{exc}") from exc
     except RecursionError as exc:
         raise InputInvalid(f"{path}：嵌套过深，无法解析：{exc}") from exc
 
@@ -393,6 +395,24 @@ def _procedure_errors(procedure: dict) -> list[str]:
     return errors
 
 
+def _known_templates() -> set[str]:
+    """程序自带工序声明过的模板名集合：区分「输入给了坏名字」（2）与
+    「名字合法但程序自带模板文件不可读」（4）两档来源。"""
+    names: set[str] = set()
+    for path in sorted(PROCEDURE_DIR.glob("*.json")):
+        try:
+            procedure = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        steps = procedure.get("steps", []) if isinstance(procedure, dict) else []
+        for step in steps:
+            if isinstance(step, dict) and step.get("op") == "render":
+                template = step.get("template")
+                if isinstance(template, str):
+                    names.add(template)
+    return names
+
+
 class ProcedureRunner:
     def __init__(
         self,
@@ -417,7 +437,8 @@ class ProcedureRunner:
         schema_name = step["schema"]
         schemas = _schema_cache()
         if schema_name not in schemas:
-            raise RuntimeBroken(f"{step['id']}：未注册工件契约：{schema_name}")
+            # 名称来自 --procedure（输入），与 --artifact 路的未注册类型同码 2。
+            raise InputInvalid(f"{step['id']}：未注册工件契约：{schema_name}")
         result = validate_artifact(instance, self.config_state)
         if result["artifact_type"] != schema_name:
             raise InputInvalid(
@@ -467,7 +488,8 @@ class ProcedureRunner:
     def _check(self, step: dict) -> tuple[str, str]:
         unknown = [name for name in step["checks"] if name not in pm_caps.CHECK_REGISTRY]
         if unknown:
-            raise RuntimeBroken(f"{step['id']}：检查未注册：{unknown}")
+            # 名称来自 --procedure（输入）：输入不合法 2，不是程序自带件缺失 4。
+            raise InputInvalid(f"{step['id']}：检查未注册：{unknown}")
         data = self._payload(step["input"])
         artifacts = {}
         for value in self.slots.values():
@@ -541,6 +563,12 @@ class ProcedureRunner:
             raise InputInvalid(f"{step['id']}：render.template 越出模板目录：{raw_template}")
         try:
             info = path.stat()
+        except FileNotFoundError as exc:
+            # 两档来源（RULINGS §11）：名字不在程序自带模板集合内＝输入不合法 2；
+            # 名字合法（工序声明过）但文件缺失＝程序自带件不可用 4。
+            if raw_template in _known_templates():
+                raise RuntimeBroken(f"{step['id']}：程序自带模板缺失：{path}") from exc
+            raise InputInvalid(f"{step['id']}：模板未注册：{raw_template}") from exc
         except OSError as exc:
             raise RuntimeBroken(f"{step['id']}：模板不可读：{path}：{exc}") from exc
         # 硬链接与模板目录内的普通文件同 inode，仅靠路径前缀拦不住；按链接计数拒绝。
@@ -604,7 +632,11 @@ class ProcedureRunner:
 
 def check_catalog(config_state: pm_config.ConfigState | None = None) -> dict:
     """任务目录的机械检查：无过程、无检查、无出口的任务不得存在。"""
-    catalog = load_json(CATALOG)
+    try:
+        catalog = load_json(CATALOG)
+    except InputInvalid as exc:
+        # CATALOG 是程序自带件，路径不来自输入：缺失/不可解析＝4，不是 2。
+        raise RuntimeBroken(f"程序自带任务目录不可用：{CATALOG}：{exc}") from exc
     tasks = catalog.get("tasks")
     findings: list[dict] = []
     if not isinstance(tasks, list) or not tasks:
