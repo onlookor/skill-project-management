@@ -53,6 +53,40 @@
 
 `v1.0.0` 在 `v0.9.0` 门槛之上**保留并必须满足 D6 验收要求**（分档口径、基准模型三要素、任务集、阈值、错题清单）。**1.0 的含义是“证明过了”**：发布说明里的文字不能替代测量结果；D6 未验收时不得打 `v1.0.0`。
 
+**v0.9.0 运行期缺口发布门槛（ADR-0028 决定二定稿，T-153）**
+
+**门槛含义**：
+
+- 打 annotated tag `v0.9.0` 前，下表 5 条缺口必须全部 `closed`；任一未关闭即不得打标。
+- 本清单是 ADR-0028 对「冻结后到期判据停止」的承接，**替代**按里程碑的机械到期；「到期未裁定即阻断」不再按里程碑适用于这 5 条。
+- 不得以「维护期」名义降级或关闭这 5 条（7.7 硬约束）；变更清单只能由人类责任方另开 ADR。
+- 关闭依据仍按 `spec/GAP_LEDGER_MECHANISM.md` §3.6.6：**仓库外**非同源复核产物（路径 + sha256 + 基线 + 区段 + 结论）或人工签收；同源重跑不构成关闭证据。
+
+**发布门槛表（5 条）**：
+
+| 编号 | 等级 | 所涉运行期对象（清单 id） | 现状 | 处置出口 | 关闭所需证据 | 裁定人 |
+|---|---|---|---|---|---|---|
+| G-023 | L2 | 工件 `status-snapshot`、`evm-record`；检查 `status.*` / `evm.*`（含 `status.currency_match`、`evm.currency_match`）与 `budget.currency_match`；配置 `CFG-09` | `open`：两类工件无币种字段，`CFG-09` 仅由 `budget.currency_match` 消费 | `check-change` | 币种字段进入 `status-snapshot` / `evm-record`，且 `CFG-09` 被这两类工件的检查消费；schema 属钉扎面，改动须另走复核；仓库外非同源复核产物或人工签收（§3.6.6） | 人类责任方批准关闭，执行方取证 |
+| G-024 | L2 | 工件 `dependency-graph`；检查 `schedule.critical_path` | `open`：`due_day` 上限 3650 天装不下长周期 | **待裁定**（扩上限 / 改日期或相对期限表示 / 规则声明仅支持十年内），裁定后再定 `rule-change` 或 `check-change` | 人类责任方三选一裁定后按裁定出口实施；仓库外非同源复核产物或人工签收（§3.6.6） | 人类责任方 |
+| G-027 | L2 | 配置 `CFG-03`；检查 `deviation.thresholds_configured`、`deviation.dimensions`、`deviation.custom_metric`；方法 `deviation.map` | `open`：修法已实现（deviation-report 契约绑定三项检查并新增 `deviation.band_consistent`，任务卡 D6-PUB-23），待复核 | `check-change`（修法已实现，待复核） | 仅凭非同源复核产物关闭，不得据实现即关闭（§3.6.6） | 人类责任方批准关闭，执行方取证 |
+| G-028 | L3 | 配置 `CFG-14`；检查 `risk.scale_in_range`、`risk.band_consistent`；方法 `risk.ranking` | `open`：修法已实现（补题 D6-PUB-24 + band 标签 doc-only），待复核 | `check-change`（修法已实现，待复核） | 同上；风险刻度标签的契约要求（band 标签仅展示、不参与判定）一并核对（§3.6.6） | 人类责任方批准关闭，执行方取证 |
+| G-029 | L2 | 工件 `dependency-graph`；检查 `dep.wbs_mapping`、`schedule.critical_path` | `open`：4 题题卡已补明 `wbs_node_ids` / `lag` 显式声明，契约可选字段与检查必须项的不一致仍在 | **待裁定**（`wbs_node_ids` / `lag` 必填化，或规则声明可选并调整检查），二选一由人类责任方裁定后执行 | 二选一裁定后实施；仓库外非同源复核产物或人工签收（§3.6.6） | 人类责任方 |
+
+**非门槛表（3 条）**：
+
+| 编号 | 等级 | 涉及对象 | 为何不进门槛 | 处置 | 裁定人 |
+|---|---|---|---|---|---|
+| G-017 | L2 | `scripts/check_three_table.py`（不在运行期清单） | 检查器能力边界：三表检查器不做全文语义等价，不改变运行期判定输出 | 维护期待办，等级保持 L2 | 架构负责人 |
+| G-025 | L3 | `risk-register`、`risk.*`（**在清单内**） | 对象在清单内不等于缺口涉运行期判定；判定结果为不涉运行期，属已接受的表示层限制。台账原句：「登记即可，不扩枚举——扩展会改动受钉扎 schema 并影响既有正负例。后续题目按现有五类就近归类，并在案例台账注明改写方式。」 | `accepted` 候选，等级保持 L3 | 架构负责人 |
+| G-026 | L3 | 32 题模型臂（S0/S1）、`validation/d6/acceptance.json`（不在运行期清单） | 本地权重口径已移出主档位、由 T-179 独立承接，不阻断编译主流程与最终发布 | `accepted` 候选，等级保持 L3 | 验收负责人 |
+
+**与既有口径的衔接**：
+
+- 发布口径 7.9 的五项条件**继续有效**，本清单为**追加**条件，不替代。
+- 冻结依据：`adr/0028-gap-ledger-freeze-and-runtime-exception.md` 与 `runtime/runtime-objects.json`。
+- 清单定稿依据：批次 0164 的清单（`runtime/runtime-objects.json`，sha256 `5a9191a38f7efc66ef06e5eb3ad3906132d852a83cd8a3f2910c6b1afaf5aa38`）+ 批次 0165 的复核（产物 /home/wgz/projects/skills/2026-11-23/review-b31/REPORT_eca77cb.md，sha256 `586bdb575c5123f9c77c72e7d4c8ee89eb007473a4c576f68b4bc0d61ca1b64f`，基线 `eca77cb`，结论认可）。
+- 本批为纯文档定稿：`GAP_LEDGER.md` 只读未动，8 条 `open` 缺口的状态、等级与处置出口列均未改。
+
 ## 2. 里程碑
 
 里程碑按依赖排序。每个里程碑的出口条件都必须是可运行的命令、可打开的文件或可核对的计数，不接受“完成编写”一类表述。工作量量级见第 5 节。

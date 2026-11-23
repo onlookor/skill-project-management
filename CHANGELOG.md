@@ -2812,3 +2812,19 @@
 - **检查器实测**：pins rc=0、invariant rc=0、check_state rc=0、test_state 6/6、anchors rc=0、spec_pins rc=0、glossary rc=0、`check_runtime_objects --check` rc=0、`--self-test` 6/6。
 - **关联**：T-151、T-153、T-221、ADR-0028。
 - **状态**：生效（全量钩子，未绕过）。
+
+### 批次 0166 — 2026-11-23 — T-153 第二批：定稿 v0.9.0 运行期缺口发布门槛（纯文档，全量钩子）
+
+- **性质**：T-153 第二批，纯文档定稿；不改缺口状态、不改钉扎、不关闭任何缺口。
+- **涉及文件**：`ROADMAP.md`、`spec/GAP_LEDGER_MECHANISM.md`、`TODO.md`、`CHANGELOG.md`、`knowledge/glossary-usage.json`。
+- **变更摘要**：
+  - `ROADMAP.md` 新增「v0.9.0 运行期缺口发布门槛」小节（第 1 节，发布口径 7.9 与 v1.0.0 段之后、里程碑之前）：5 条运行期缺口（G-023/G-024/G-027/G-028/G-029）进门槛，3 条（G-017/G-025/G-026）维持原等级转维护期。
+  - 分组取证：依据 `runtime/runtime-objects.json` 逐条落对象——G-023 命中 `status-snapshot`/`evm-record`、`status.*`/`evm.*`、`budget.currency_match`、`CFG-09`；G-024 命中 `dependency-graph`、`schedule.critical_path`；G-027 命中 `CFG-03`、`deviation.thresholds_configured`/`deviation.dimensions`/`deviation.custom_metric`、`deviation.map`；G-028 命中 `CFG-14`、`risk.scale_in_range`/`risk.band_consistent`、`risk.ranking`；G-029 命中 `dependency-graph`、`dep.wbs_mapping`/`schedule.critical_path`。G-017 对象 `scripts/check_three_table.py` 不在清单（检查器能力边界）；G-025 对象 `risk-register`/`risk.*` 在清单内但属已接受的表示层限制（台账：「登记即可，不扩枚举」）；G-026 的 32 题模型臂与 `validation/d6/acceptance.json` 不在清单（本地线已移交 T-179）。
+  - `spec/GAP_LEDGER_MECHANISM.md` §3.6.5 段末追加一句指针；`TODO.md` T-153 追加批次 0166 追记（状态保持 in-progress，T-151 未动）。
+  - 处置出口：G-023 `check-change`；G-027/G-028 `check-change`（修法已实现，待复核，仅凭非同源复核产物关闭）；G-024/G-029 待人类裁定（三选一 / 二选一）。
+- **附加**：`check_glossary_usage.py --write` 重生成 `knowledge/glossary-usage.json`（ROADMAP 行号位移：删 12 处、增 12 处，均为 +34 行位移），`GLOSSARY.md` 生成块无变化（该块只列文件、不列行号），`spec-pins` 不进入改动面。
+- **依据**：ADR-0028 决定二 + 批次 0164 清单（`runtime/runtime-objects.json`，sha256 `5a9191a3…`）+ 批次 0165 复核（基线 `eca77cb`，结论认可）。
+- **未动**：`GAP_LEDGER.md` 一字未改，8 条 open 的状态/等级/处置出口列均未改；`GLOSSARY.md`、`runtime/runtime-objects.json`、两个 pins、ADR-0028、钩子、contracts、validation 均未动。
+- **检查器实测**：check_glossary_usage rc=0、check_spec_pins rc=0（区段 21/21，问题 0）、anchors rc=0、runtime_objects --check rc=0、checker_pins rc=0（30/30）、invariant rc=0、check_state rc=0、全量钩子 rc=0。
+- **关联**：T-153、T-151、ADR-0028。
+- **状态**：生效（全量钩子，未绕过）。
