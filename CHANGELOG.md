@@ -2842,3 +2842,19 @@
 - **依据**：ADR-0028 决定二 + 批次 0164 运行期对象清单 + 批次 0166 发布门槛定稿。
 - **关联**：T-153、T-151、ADR-0028、ADR-0029。
 - **状态**：生效（全量钩子，未绕过）。
+
+### 批次 0168 — 2026-11-23 — T-153 第四批：修订 ADR-0029（补宪法准入边界与 D5 承接，仍 proposed；纯文档，全量钩子）
+
+- **性质**：T-153 第四批，纯文档（ADR proposed 修订）。摘要：修订 ADR-0029：补宪法准入边界与 D5 承接，状态仍 proposed；未改任何 pins、钩子、检查器。
+- **涉及文件**：`adr/0029-pin-shrink-and-release-path.md`、`TODO.md`、`CHANGELOG.md`。
+- **变更摘要**：
+  - 新增「宪法边界」小节，纠正 `check_no_raw_material.py` 归类：它是 CONSTITUTION 第 13 条原始资料入库禁令在提交口的机械执行体（13.3 非零即阻断提交，L321），落在第 5 条保护清单（L125），13.5（L329）禁降 13.3 阻断强度；**因此本 ADR 不把该检查器按普通治理检查降级**，降低强度须走第 5 条特殊程序或本 ADR 内替代承接并显式裁定。
+  - 候选发布路径改两案并列：**甲一（推荐）**门禁 5 条＝test_pm_runtime ＋ check_no_raw_material ＋ 3 trust root（均为现有钩子命令，无需新增接线）；check_runtime_objects 门禁转维护期但仍钉扎保留在 11 个运行期相关对象内，补偿三件（仍钉扎、维护期定期运行 --check、runtime/ 事实源变更后手工重跑 --check）；checker-pins 30→12（11 运行期相关＋宪法执行体）、spec-pins 21→3、pre-commit 29→5。**甲二（备选）**维持 0167 门禁集、check_no_raw_material 转维护期，明写「本仓把入库禁令的提交阻断降为人工核查，接受该风险」，须人类责任方按第 5 条以「显式接受降低」独立裁定（2026-11-15 分区准入裁定不构成先例，不得援引）。替代方案保留原乙/丙/丁，新增甲二。
+  - 新增「发布一致性承接（D5）」小节，把「须另行承接」落成可核对动作：v0.9.0 打标走 release-bootstrap 通道；发布提交附 `python3 scripts/check_state.py` rc=0 输出，粘贴位置二选一并固定为 CHANGELOG 发布条目「发布证据」行（STATE.md 是文件状态台账、不记录历史批次，故不选）；无证据不得打 tag，执行者（人类责任方）与三处核对位置（trailer Hook-Bypass-Verified / CHANGELOG 发布证据行 / manifest-tag 一致性）逐项写明；另建独立发布检查器须另开 ADR。
+  - 文末新增「修订记录」（0168 条目）；表一/表三对应行、汇总与候选清单、结果（正面/负面）、跟进事项同步对齐甲一。状态仍 proposed，决策者仍「人类责任方（待接受）」，未标 accepted。
+  - `TODO.md` T-153 追加批次 0168 追记（状态保持 in-progress，T-151 未动）。
+- **本批未做**：未改任何 pins、钩子、检查器、`scripts/check_state.py`、scripts/、contracts/、validation/、runtime/、AGENTS.md、CONSTITUTION.md；未标 accepted；未补 STATE 行；未改 GLOSSARY 生成块；未关闭任何缺口。
+- **检查器实测**：check_glossary_usage rc=0、check_spec_pins rc=0（21/21）、check_checker_pins rc=0（30/30）、check_ledger_invariant rc=0、check_anchors rc=0、check_state rc=0、全量钩子 rc=0。
+- **依据**：CONSTITUTION 第 13 条（13.3/13.5）与第 5 条保护清单 + ADR-0028 + 批次 0167 盘点。
+- **关联**：T-153、ADR-0029、ADR-0028。
+- **状态**：生效（全量钩子，未绕过）。
