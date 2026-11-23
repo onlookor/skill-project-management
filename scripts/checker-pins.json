@@ -119,7 +119,7 @@
     },
     "scripts/check_runtime_objects.py": {
       "sha256": "f2ade213c840ecf6e45f75cf73600241a29eb0dbfdde860af890371723d33706",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第三十四轮复核（复核单 round34-review.md），独立取证，2026-11-23；复核产物：/home/wgz/projects/skills/2026-11-23/review-b31/REPORT_eca77cb.md；sha256：586bdb575c5123f9c77c72e7d4c8ee89eb007473a4c576f68b4bc0d61ca1b64f；复核基线：eca77cb；区段：scripts/check_runtime_objects.py；结论：认可"
     }
   },
   "note": "受保护脚本的哈希登记：全仓 .py（含本脚本，无例外）、.githooks/pre-commit 与 validation/checker-prototype/checker.py。例外登记表 scripts/no-review-declarations.json 不在内容钉扎面内（ADR-0026：派生物钉状态不钉内容，由 check_ledger_invariant.py 校验不变量）。改动必须 --write --basis 并附非同源复核记录；无复核时只能写固定声明并以 --no-verify 提交。本文件与快照检测都不提供权限分离。"

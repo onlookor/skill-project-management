@@ -2799,3 +2799,16 @@
 - **检查器实测**：`check_runtime_objects --check` rc=0（汇总行与执行单 §2.5 逐字一致，W01 恰 4 条逐条列出）；`--self-test` 6/6；`check_checker_pins` rc=1（恰 1 条：新脚本无复核声明）；`check_ledger_invariant` rc=0；`check_state` rc=0；`test_state` 6/6；`check_anchors` rc=0；`check_spec_pins` rc=0（21 区段）；`check_glossary_usage` rc=0；`check_gap_ledger` rc=0（首行「缺口台账核查：29 条（open 8 / closed 21）；L1 12 / L2 11 / L3 6；到期 0；核查矩阵 0/17 consistent。」）。
 - **关联**：T-151、T-153、T-221、ADR-0028。
 - **状态**：生效（--no-verify 例外，复核债 T-221 未清偿）。
+
+### 批次 0165 — 2026-11-23 — 第三十四轮收尾：落复核 basis 并关闭 T-221（全量钩子）
+
+- **性质**：第三十四轮收尾，只落 basis 与状态，不改脚本、清单或运行期数据。
+- **涉及文件**：`scripts/checker-pins.json`（仅 1 个对象的 `basis` 一行）、`scripts/no-review-declarations.json`（`checker` 组清空）、`TODO.md`（T-221 `done`、T-151 `in-progress`）、`CHANGELOG.md`。
+- **变更摘要**：
+  - **落 basis**：对象 `scripts/check_runtime_objects.py`，复核基线 `eca77cb`，产物 `/home/wgz/projects/skills/2026-11-23/review-b31/REPORT_eca77cb.md`（244 行，sha256 `586bdb575c5123f9c77c72e7d4c8ee89eb007473a4c576f68b4bc0d61ca1b64f`，末行「认可」），结论认可。`--write --basis` 报「basis 升级 1 个」，`checker-pins.json` 仅该对象 `basis` 一行变化（`sha256` 未动），`validation/pinned/checker.py` 零 diff。
+  - **台账**：`no-review-declarations.json` 的 `checker` 组清空；`check_ledger_invariant` rc=0；`check_checker_pins` rc=0（30/30），由 0164 的 rc=1 恢复全绿。
+  - **任务**：T-221 `done`；T-151 `open` → `in-progress`（R1/R2/R3 未完成）；T-153 未动。
+  - **复核附注**：篡改磁盘 `counts` 时先由 E08（字节不一致）拦截；E07 只在再生成结果自身不自洽时触发，二者不重复，属设计内分工。
+- **检查器实测**：pins rc=0、invariant rc=0、check_state rc=0、test_state 6/6、anchors rc=0、spec_pins rc=0、glossary rc=0、`check_runtime_objects --check` rc=0、`--self-test` 6/6。
+- **关联**：T-151、T-153、T-221、ADR-0028。
+- **状态**：生效（全量钩子，未绕过）。
