@@ -1,8 +1,9 @@
 # ADR-0029: 钉扎缩减与发布路径
 
-- **状态**：proposed
+- **状态**：accepted
 - **日期**：2026-11-23
-- **决策者**：人类责任方（待接受）
+- **接受日期**：2026-11-23（接受甲一）
+- **决策者**：人类责任方（用户）
 - **serves_charter**：不修改承诺；服务于可机械检查与可审计（C6）——把发布门禁收敛到运行期判定、trust root 与运行期清单完整性，治理检查转维护期，缩小提交阻断面积，同时保留运行期判定与钉扎账目的机械守卫
 - **grounding_refs**：无（针对本仓机制自身）
 - **affected_files**：登记批（0167，本批）为 `adr/0029-pin-shrink-and-release-path.md`（新建）、`TODO.md`、`CHANGELOG.md`；执行批（本 ADR 采纳后另开「执行批 + 非同源复核 + 收尾批」）为 `scripts/checker-pins.json`、`scripts/spec-pins.json`、`scripts/check_checker_pins.py`、`scripts/check_spec_pins.py`、`.githooks/pre-commit`、`scripts/check_state.py`、`AGENTS.md` 3.5 与 7bis、`scripts/no-review-declarations.json`、`knowledge/glossary-usage.json`、本文件、`TODO.md`、`CHANGELOG.md`。本 ADR 自身（登记批 0167）不修改以上任何执行批文件。
@@ -35,7 +36,7 @@ T-153（治理降级）要求把缺口台账与全量钉扎降为维护期，具
 
 **把两个 pins 缩减到运行期相关对象，把发布路径检查器收敛到不超过 5 个；其余治理面对象转维护期（文件与命令保留，改为人工或定期运行，不进发布门禁）。**
 
-本决定状态为 proposed，**待人类责任方裁定采纳后方可生效**；本批不实施任何缩减，不改任何 pins、钩子或检查器。下列盘点与候选是裁定依据，不是已生效的变更。
+本决定已于 2026-11-23 由人类责任方接受（甲一），状态 accepted。接受不等于实施：两个 pins、钩子、检查器与 `check_state.py` 仍未改动，落地须另开执行批，按 3.5.3 走「执行批 + 非同源复核 + 收尾批」。
 
 ### 盘点口径与判定原则
 
@@ -231,17 +232,18 @@ check_runtime_objects 的门禁处置（甲一）：`scripts/check_runtime_objec
 
 - 不改任何 pins（`scripts/checker-pins.json`、`scripts/spec-pins.json`）、钩子（`.githooks/pre-commit`）、检查器、`scripts/check_state.py`、`scripts/`、`contracts/`、`validation/`、`runtime/` 一字。
 - 不删文件、不删检查器；不改 `GAP_LEDGER.md` 一字，不改 8 条 open 缺口的运行期/非运行期分组。
-- 不标 accepted；本 ADR 仅 proposed，待人类责任方裁定。
+- 批次 0167/0168 未标 accepted；本 ADR 于批次 0169 由人类责任方接受（甲一）。接受不改任何 pins、钩子或检查器。
 - 不补状态台账行（新 ADR 文件由 adr/ 目录默认值覆盖，状态台账对账不读文件内部状态标记）。
 - 不改术语表生成块（本 ADR 与追记不引入新的术语使用位置）。
 - 不关闭任何缺口，不改缺口状态、等级、处置出口；不虚构运行期清单（以批次 0164 清单为权威来源）。
 
 ## 效力声明
 
-1. 本 ADR 状态为 proposed，由人类责任方裁定采纳后方可生效；执行方未自行标记 accepted。
+1. 本 ADR 于 2026-11-23 由人类责任方接受（甲一），状态 accepted；接受依据是批次 0168 修订后的盘点与甲一/甲二对比。实施须另开执行批，接受本身不产生任何文件改动。
 2. 本批（0167）仅登记 ADR 与只读盘点，未实施任何缩减，未改任何钉扎面；三张盘点表为只读取证，判定依据均可按文件与调用链核对。
 3. 缩减与门禁收敛的实施须另开执行批，按 3.5.3 走「执行批 + 非同源复核 + 收尾批」，不得一批了结。
 
 ## 修订记录
 
 - 0168（2026-11-23）：补「宪法边界」小节，纠正 `check_no_raw_material.py` 的归类；候选集改为甲一（推荐）/甲二（备选）；新增「发布一致性承接（D5）」；状态仍为 proposed。
+- 0169（2026-11-23）：状态 proposed → accepted；决策者记为人类责任方（用户）；接受甲一（12/3/5）。

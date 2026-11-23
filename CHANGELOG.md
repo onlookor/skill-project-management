@@ -2858,3 +2858,18 @@
 - **依据**：CONSTITUTION 第 13 条（13.3/13.5）与第 5 条保护清单 + ADR-0028 + 批次 0167 盘点。
 - **关联**：T-153、ADR-0029、ADR-0028。
 - **状态**：生效（全量钩子，未绕过）。
+
+### 批次 0169 — 2026-11-23 — T-153 第五批：接受 ADR-0029（甲一），状态改 accepted（纯文档，全量钩子）
+
+- **性质**：T-153 第五批，纯文档（接受事实登记）。摘要：ADR-0029 由人类责任方接受（甲一），状态 proposed → accepted；未实施任何缩减。
+- **涉及文件**：`adr/0029-pin-shrink-and-release-path.md`、`TODO.md`、`CHANGELOG.md`。
+- **变更摘要**：
+  - ADR-0029 头部：状态 proposed → accepted；决策者记为人类责任方（用户）；新增接受日期 2026-11-23（接受甲一）。
+  - 「决定」首段、「本批不做的事」状态条、「效力声明」第 1 条同步为已接受：接受不等于实施，两个 pins、钩子、检查器与 check_state.py 仍未改动，落地须另开执行批，按 3.5.3 走「执行批 + 非同源复核 + 收尾批」。
+  - 「修订记录」追加 0169 条；全文一致性甄别：「待接受/待裁定采纳」表述改为已接受，「采纳后另开执行批」等实施约束保留；甲一/甲二实体内容、盘点表数据、D5 承接动作未改；0168 修订记录「状态仍为 proposed」属历史记录，不改。
+  - `TODO.md` T-153 追加批次 0169 追记（状态保持 in-progress，不关闭；剩余＝落地批：两个 pins 缩减、钩子压到 5 条、AGENTS.md 3.5/7bis 与 check_state.py 同步、维护期清单登记；须「执行 + 非同源复核 + 收尾」）。T-149、T-151、T-159 未动。
+- **本批未做**：未实施任何缩减——未改任何 pins、钩子、检查器、`scripts/check_state.py`、scripts/、contracts/、validation/、runtime/、AGENTS.md、CONSTITUTION.md；未关闭 T-153；未补 STATE 行；未改 GLOSSARY 生成块；未关闭任何缺口。
+- **检查器实测**：check_glossary_usage rc=0、check_spec_pins rc=0（21/21）、check_checker_pins rc=0（30/30）、check_ledger_invariant rc=0、check_anchors rc=0、check_state rc=0、全量钩子 rc=0。
+- **依据**：人类责任方 2026-11-23 裁定接受甲一（钉扎 30→12 / spec 21→3 / 门禁 29→5；门禁＝运行期自测 + 宪法入库禁令 + 3 trust root；check_runtime_objects 转维护期但仍钉扎）。
+- **关联**：T-153、ADR-0029、ADR-0028。
+- **状态**：生效（全量钩子，未绕过）。
