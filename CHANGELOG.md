@@ -2785,3 +2785,17 @@
 - **检查器实测**：`check_checker_pins` **rc=0（登记 29，问题 0）**；`check_ledger_invariant` rc=0；`check_gap_ledger` 首行与冻结前一致；`check_state` rc=0；`test_state` 6/6；`check_spec_pins` rc=0；`check_anchors` rc=0；`check_glossary_usage` rc=0；**`bash .githooks/pre-commit` rc=0**（0161 以来的首次全绿）。
 - **关联**：ADR-0028、T-132、T-153、T-220。
 - **状态**：生效（全量钩子，未绕过）。
+
+### 批次 0164 — 2026-11-23 — T-151 第一阶段：产出运行期对象清单（只读盘点，--no-verify 例外）
+
+- **性质**：T-151 第一阶段（运行期对象清单），只读盘点，不改运行期行为。
+- **涉及文件**：新增 `runtime/runtime-objects.json`、`scripts/check_runtime_objects.py`；修改 `scripts/checker-pins.json`（仅新增 1 条登记）、`scripts/no-review-declarations.json`（checker 组增 1 条）、`TODO.md`（新建 T-221、T-151 追记）、`CHANGELOG.md`。术语基线实测 rc=0，无需重生成，未入库。
+- **变更摘要**：
+  - **清单规模**：tasks 7 / procedures 5 / artifacts 7 / checks 38（引用 34，未引用 4）/ methods 7 / gates 5 / config 19。清单以现有文件与注册表为唯一事实源，可再生成、逐字节可校验；字段级路径不内联，按工件名回查对应 schema。
+  - **校验器**：`scripts/check_runtime_objects.py` 仅标准库，E01–E08 结构校验（缺工序、未登记工件、未实现检查/方法引用、counts 漂移、字节漂移）与 W01–W03 告警；`--write` / `--check` / `--self-test` / `--root` 四通道，自测在临时目录构造最小夹具、不读真实仓库文件。
+  - **告警事实（W01 恰 4 条，不在本批接入）**：`evm.currency_match`、`risk.category_registered`、`schedule.duration_limit`、`status.currency_match` 已实现但未被任何任务或工序引用，指向 G-023/G-024/G-025 的关闭工作，属另一批；本批如实记录，不改源文件凑数。
+  - **钉扎**：新增脚本以固定字面量「无复核声明（不构成认可，不放行）」登记（`check_checker_pins --write --basis`，30 对象、basis 升级 0），`no-review-declarations.json` checker 组增 T-221 条；未改任何既有钉扎对象，`validation/pinned/checker.py` 零 diff。按 AGENTS.md 3.5.3 以 `--no-verify` 提交（Hook-Bypass-Reason: pin-review-debt；Hook-Bypass-Items: T-221），复核债 T-221 到期「批次 0165 复核完成前」。
+  - **TODO**：新建 T-221（`open`，结果登记（非同源复核），依赖「批次 0164 提交落地」）；T-151 追记清单产出、保持不关闭（R1/R2/R3 未完成）；T-153 未动。
+- **检查器实测**：`check_runtime_objects --check` rc=0（汇总行与执行单 §2.5 逐字一致，W01 恰 4 条逐条列出）；`--self-test` 6/6；`check_checker_pins` rc=1（恰 1 条：新脚本无复核声明）；`check_ledger_invariant` rc=0；`check_state` rc=0；`test_state` 6/6；`check_anchors` rc=0；`check_spec_pins` rc=0（21 区段）；`check_glossary_usage` rc=0；`check_gap_ledger` rc=0（首行「缺口台账核查：29 条（open 8 / closed 21）；L1 12 / L2 11 / L3 6；到期 0；核查矩阵 0/17 consistent。」）。
+- **关联**：T-151、T-153、T-221、ADR-0028。
+- **状态**：生效（--no-verify 例外，复核债 T-221 未清偿）。

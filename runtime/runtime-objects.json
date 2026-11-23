@@ -1,0 +1,1020 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_from": [
+    "runtime/task-catalog.json",
+    "runtime/procedures/*.json",
+    "runtime/artifacts/*.schema.json",
+    "scripts/pm_caps.py::CHECK_REGISTRY",
+    "scripts/pm_caps.py::COMPUTE_REGISTRY",
+    "scripts/pm_config.py::CFG_IDS"
+  ],
+  "objects": {
+    "tasks": [
+      {
+        "id": "T01",
+        "domain": "schedule",
+        "procedure": "schedule_baseline",
+        "outputs": [
+          "dependency-graph"
+        ],
+        "gates": [
+          "GATE-SCHEDULE"
+        ],
+        "checks": [
+          "dep.acyclic",
+          "dep.endpoints_exist",
+          "dep.ids_unique",
+          "dep.types_valid",
+          "dep.wbs_mapping",
+          "schedule.critical_path"
+        ]
+      },
+      {
+        "id": "T02",
+        "domain": "cost",
+        "procedure": "cost_baseline",
+        "outputs": [
+          "cost-budget"
+        ],
+        "gates": [
+          "GATE-COST"
+        ],
+        "checks": [
+          "budget.accounts_registered",
+          "budget.currency_match",
+          "budget.package_unique",
+          "budget.time_phased_sum",
+          "budget.total_conserved"
+        ]
+      },
+      {
+        "id": "T03",
+        "domain": "risk",
+        "procedure": "risk_review",
+        "outputs": [
+          "risk-register"
+        ],
+        "gates": [
+          "GATE-RISK"
+        ],
+        "checks": [
+          "risk.band_consistent",
+          "risk.owner_registered",
+          "risk.required_fields",
+          "risk.residual_le_initial",
+          "risk.scale_in_range"
+        ]
+      },
+      {
+        "id": "T04",
+        "domain": "status",
+        "procedure": "status_review",
+        "outputs": [
+          "status-snapshot"
+        ],
+        "gates": [
+          "GATE-STATUS"
+        ],
+        "checks": [
+          "evm.budget_consistent",
+          "evm.eac_method",
+          "evm.ev_measurement",
+          "evm.formulas",
+          "evm.term_aliases",
+          "status.account_registered",
+          "status.dictionary_fields",
+          "status.no_implicit_zero",
+          "status.sample_grid"
+        ]
+      },
+      {
+        "id": "T05",
+        "domain": "evm",
+        "procedure": "status_review",
+        "outputs": [
+          "evm-record"
+        ],
+        "gates": [
+          "GATE-STATUS"
+        ],
+        "checks": [
+          "evm.budget_consistent",
+          "evm.eac_method",
+          "evm.ev_measurement",
+          "evm.formulas",
+          "evm.term_aliases",
+          "status.account_registered",
+          "status.dictionary_fields",
+          "status.no_implicit_zero",
+          "status.sample_grid"
+        ]
+      },
+      {
+        "id": "T06",
+        "domain": "status",
+        "procedure": "status_review",
+        "outputs": [
+          "deviation-report",
+          "evm-record"
+        ],
+        "gates": [
+          "GATE-STATUS"
+        ],
+        "checks": [
+          "deviation.band_consistent",
+          "deviation.custom_metric",
+          "deviation.dimensions",
+          "deviation.thresholds_configured",
+          "evm.budget_consistent",
+          "evm.eac_method",
+          "evm.ev_measurement",
+          "evm.formulas",
+          "evm.term_aliases",
+          "status.account_registered",
+          "status.dictionary_fields",
+          "status.no_implicit_zero",
+          "status.sample_grid"
+        ]
+      },
+      {
+        "id": "T07",
+        "domain": "audit",
+        "procedure": "audit_review",
+        "outputs": [
+          "audit-trail"
+        ],
+        "gates": [
+          "GATE-AUDIT"
+        ],
+        "checks": [
+          "audit.chain_digest",
+          "audit.evidence_present",
+          "audit.exit_code_valid",
+          "audit.required_fields",
+          "audit.sequence_strict"
+        ]
+      }
+    ],
+    "procedures": [
+      {
+        "id": "audit_review",
+        "schemas": [
+          "audit-trail"
+        ],
+        "checks": [
+          "audit.chain_digest",
+          "audit.evidence_present",
+          "audit.exit_code_valid",
+          "audit.required_fields",
+          "audit.sequence_strict"
+        ],
+        "methods": [
+          "audit.append"
+        ],
+        "steps": [
+          {
+            "id": "S1",
+            "op": "fill_schema"
+          },
+          {
+            "id": "S2",
+            "op": "check"
+          },
+          {
+            "id": "S3",
+            "op": "compute"
+          },
+          {
+            "id": "S4",
+            "op": "human_approve"
+          },
+          {
+            "id": "S5",
+            "op": "render"
+          }
+        ]
+      },
+      {
+        "id": "cost_baseline",
+        "schemas": [
+          "cost-budget"
+        ],
+        "checks": [
+          "budget.accounts_registered",
+          "budget.currency_match",
+          "budget.package_unique",
+          "budget.time_phased_sum",
+          "budget.total_conserved"
+        ],
+        "methods": [
+          "budget.rollup"
+        ],
+        "steps": [
+          {
+            "id": "S1",
+            "op": "fill_schema"
+          },
+          {
+            "id": "S2",
+            "op": "compute"
+          },
+          {
+            "id": "S3",
+            "op": "check"
+          },
+          {
+            "id": "S4",
+            "op": "human_approve"
+          },
+          {
+            "id": "S5",
+            "op": "render"
+          }
+        ]
+      },
+      {
+        "id": "risk_review",
+        "schemas": [
+          "risk-register"
+        ],
+        "checks": [
+          "risk.band_consistent",
+          "risk.owner_registered",
+          "risk.required_fields",
+          "risk.residual_le_initial",
+          "risk.scale_in_range"
+        ],
+        "methods": [
+          "risk.ranking"
+        ],
+        "steps": [
+          {
+            "id": "S1",
+            "op": "fill_schema"
+          },
+          {
+            "id": "S2",
+            "op": "lookup"
+          },
+          {
+            "id": "S3",
+            "op": "check"
+          },
+          {
+            "id": "S4",
+            "op": "compute"
+          },
+          {
+            "id": "S5",
+            "op": "human_approve"
+          },
+          {
+            "id": "S6",
+            "op": "render"
+          }
+        ]
+      },
+      {
+        "id": "schedule_baseline",
+        "schemas": [
+          "dependency-graph"
+        ],
+        "checks": [
+          "dep.acyclic",
+          "schedule.critical_path"
+        ],
+        "methods": [
+          "schedule.cpm"
+        ],
+        "steps": [
+          {
+            "id": "S1",
+            "op": "fill_schema"
+          },
+          {
+            "id": "S2",
+            "op": "compute"
+          },
+          {
+            "id": "S3",
+            "op": "check"
+          },
+          {
+            "id": "S4",
+            "op": "human_approve"
+          },
+          {
+            "id": "S5",
+            "op": "render"
+          }
+        ]
+      },
+      {
+        "id": "status_review",
+        "schemas": [
+          "evm-record",
+          "status-snapshot"
+        ],
+        "checks": [
+          "evm.budget_consistent",
+          "evm.eac_method",
+          "evm.ev_measurement",
+          "evm.formulas",
+          "evm.term_aliases",
+          "status.account_registered",
+          "status.dictionary_fields",
+          "status.no_implicit_zero",
+          "status.sample_grid"
+        ],
+        "methods": [
+          "deviation.map",
+          "evm.metrics",
+          "status.collect"
+        ],
+        "steps": [
+          {
+            "id": "S1",
+            "op": "fill_schema"
+          },
+          {
+            "id": "S10",
+            "op": "render"
+          },
+          {
+            "id": "S2",
+            "op": "check"
+          },
+          {
+            "id": "S3",
+            "op": "compute"
+          },
+          {
+            "id": "S4",
+            "op": "fill_schema"
+          },
+          {
+            "id": "S5",
+            "op": "check"
+          },
+          {
+            "id": "S6",
+            "op": "compute"
+          },
+          {
+            "id": "S7",
+            "op": "compute"
+          },
+          {
+            "id": "S8",
+            "op": "lookup"
+          },
+          {
+            "id": "S9",
+            "op": "human_approve"
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "audit-trail",
+        "schema": "runtime/artifacts/audit-trail.schema.json",
+        "artifact_type": "audit-trail"
+      },
+      {
+        "id": "cost-budget",
+        "schema": "runtime/artifacts/cost-budget.schema.json",
+        "artifact_type": "cost-budget"
+      },
+      {
+        "id": "dependency-graph",
+        "schema": "runtime/artifacts/dependency-graph.schema.json",
+        "artifact_type": "dependency-graph"
+      },
+      {
+        "id": "deviation-report",
+        "schema": "runtime/artifacts/deviation-report.schema.json",
+        "artifact_type": "deviation-report"
+      },
+      {
+        "id": "evm-record",
+        "schema": "runtime/artifacts/evm-record.schema.json",
+        "artifact_type": "evm-record"
+      },
+      {
+        "id": "risk-register",
+        "schema": "runtime/artifacts/risk-register.schema.json",
+        "artifact_type": "risk-register"
+      },
+      {
+        "id": "status-snapshot",
+        "schema": "runtime/artifacts/status-snapshot.schema.json",
+        "artifact_type": "status-snapshot"
+      }
+    ],
+    "checks": [
+      {
+        "id": "audit.chain_digest",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T07"
+          ],
+          "procedures": [
+            "audit_review"
+          ]
+        }
+      },
+      {
+        "id": "audit.evidence_present",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T07"
+          ],
+          "procedures": [
+            "audit_review"
+          ]
+        }
+      },
+      {
+        "id": "audit.exit_code_valid",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T07"
+          ],
+          "procedures": [
+            "audit_review"
+          ]
+        }
+      },
+      {
+        "id": "audit.required_fields",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T07"
+          ],
+          "procedures": [
+            "audit_review"
+          ]
+        }
+      },
+      {
+        "id": "audit.sequence_strict",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T07"
+          ],
+          "procedures": [
+            "audit_review"
+          ]
+        }
+      },
+      {
+        "id": "budget.accounts_registered",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T02"
+          ],
+          "procedures": [
+            "cost_baseline"
+          ]
+        }
+      },
+      {
+        "id": "budget.currency_match",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T02"
+          ],
+          "procedures": [
+            "cost_baseline"
+          ]
+        }
+      },
+      {
+        "id": "budget.package_unique",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T02"
+          ],
+          "procedures": [
+            "cost_baseline"
+          ]
+        }
+      },
+      {
+        "id": "budget.time_phased_sum",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T02"
+          ],
+          "procedures": [
+            "cost_baseline"
+          ]
+        }
+      },
+      {
+        "id": "budget.total_conserved",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T02"
+          ],
+          "procedures": [
+            "cost_baseline"
+          ]
+        }
+      },
+      {
+        "id": "dep.acyclic",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T01"
+          ],
+          "procedures": [
+            "schedule_baseline"
+          ]
+        }
+      },
+      {
+        "id": "dep.endpoints_exist",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T01"
+          ],
+          "procedures": []
+        }
+      },
+      {
+        "id": "dep.ids_unique",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T01"
+          ],
+          "procedures": []
+        }
+      },
+      {
+        "id": "dep.types_valid",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T01"
+          ],
+          "procedures": []
+        }
+      },
+      {
+        "id": "dep.wbs_mapping",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T01"
+          ],
+          "procedures": []
+        }
+      },
+      {
+        "id": "deviation.band_consistent",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T06"
+          ],
+          "procedures": []
+        }
+      },
+      {
+        "id": "deviation.custom_metric",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T06"
+          ],
+          "procedures": []
+        }
+      },
+      {
+        "id": "deviation.dimensions",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T06"
+          ],
+          "procedures": []
+        }
+      },
+      {
+        "id": "deviation.thresholds_configured",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T06"
+          ],
+          "procedures": []
+        }
+      },
+      {
+        "id": "evm.budget_consistent",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T04",
+            "T05",
+            "T06"
+          ],
+          "procedures": [
+            "status_review"
+          ]
+        }
+      },
+      {
+        "id": "evm.currency_match",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [],
+          "procedures": []
+        }
+      },
+      {
+        "id": "evm.eac_method",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T04",
+            "T05",
+            "T06"
+          ],
+          "procedures": [
+            "status_review"
+          ]
+        }
+      },
+      {
+        "id": "evm.ev_measurement",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T04",
+            "T05",
+            "T06"
+          ],
+          "procedures": [
+            "status_review"
+          ]
+        }
+      },
+      {
+        "id": "evm.formulas",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T04",
+            "T05",
+            "T06"
+          ],
+          "procedures": [
+            "status_review"
+          ]
+        }
+      },
+      {
+        "id": "evm.term_aliases",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T04",
+            "T05",
+            "T06"
+          ],
+          "procedures": [
+            "status_review"
+          ]
+        }
+      },
+      {
+        "id": "risk.band_consistent",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T03"
+          ],
+          "procedures": [
+            "risk_review"
+          ]
+        }
+      },
+      {
+        "id": "risk.category_registered",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [],
+          "procedures": []
+        }
+      },
+      {
+        "id": "risk.owner_registered",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T03"
+          ],
+          "procedures": [
+            "risk_review"
+          ]
+        }
+      },
+      {
+        "id": "risk.required_fields",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T03"
+          ],
+          "procedures": [
+            "risk_review"
+          ]
+        }
+      },
+      {
+        "id": "risk.residual_le_initial",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T03"
+          ],
+          "procedures": [
+            "risk_review"
+          ]
+        }
+      },
+      {
+        "id": "risk.scale_in_range",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T03"
+          ],
+          "procedures": [
+            "risk_review"
+          ]
+        }
+      },
+      {
+        "id": "schedule.critical_path",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T01"
+          ],
+          "procedures": [
+            "schedule_baseline"
+          ]
+        }
+      },
+      {
+        "id": "schedule.duration_limit",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [],
+          "procedures": []
+        }
+      },
+      {
+        "id": "status.account_registered",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T04",
+            "T05",
+            "T06"
+          ],
+          "procedures": [
+            "status_review"
+          ]
+        }
+      },
+      {
+        "id": "status.currency_match",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [],
+          "procedures": []
+        }
+      },
+      {
+        "id": "status.dictionary_fields",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T04",
+            "T05",
+            "T06"
+          ],
+          "procedures": [
+            "status_review"
+          ]
+        }
+      },
+      {
+        "id": "status.no_implicit_zero",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T04",
+            "T05",
+            "T06"
+          ],
+          "procedures": [
+            "status_review"
+          ]
+        }
+      },
+      {
+        "id": "status.sample_grid",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T04",
+            "T05",
+            "T06"
+          ],
+          "procedures": [
+            "status_review"
+          ]
+        }
+      }
+    ],
+    "methods": [
+      {
+        "id": "audit.append",
+        "implemented": true,
+        "referenced_by": [
+          "audit_review"
+        ]
+      },
+      {
+        "id": "budget.rollup",
+        "implemented": true,
+        "referenced_by": [
+          "cost_baseline"
+        ]
+      },
+      {
+        "id": "deviation.map",
+        "implemented": true,
+        "referenced_by": [
+          "status_review"
+        ]
+      },
+      {
+        "id": "evm.metrics",
+        "implemented": true,
+        "referenced_by": [
+          "status_review"
+        ]
+      },
+      {
+        "id": "risk.ranking",
+        "implemented": true,
+        "referenced_by": [
+          "risk_review"
+        ]
+      },
+      {
+        "id": "schedule.cpm",
+        "implemented": true,
+        "referenced_by": [
+          "schedule_baseline"
+        ]
+      },
+      {
+        "id": "status.collect",
+        "implemented": true,
+        "referenced_by": [
+          "status_review"
+        ]
+      }
+    ],
+    "gates": [
+      {
+        "id": "GATE-AUDIT",
+        "referenced_by": [
+          "T07"
+        ]
+      },
+      {
+        "id": "GATE-COST",
+        "referenced_by": [
+          "T02"
+        ]
+      },
+      {
+        "id": "GATE-RISK",
+        "referenced_by": [
+          "T03"
+        ]
+      },
+      {
+        "id": "GATE-SCHEDULE",
+        "referenced_by": [
+          "T01"
+        ]
+      },
+      {
+        "id": "GATE-STATUS",
+        "referenced_by": [
+          "T04",
+          "T05",
+          "T06"
+        ]
+      }
+    ],
+    "config_keys": [
+      {
+        "id": "CFG-01"
+      },
+      {
+        "id": "CFG-02"
+      },
+      {
+        "id": "CFG-03"
+      },
+      {
+        "id": "CFG-04"
+      },
+      {
+        "id": "CFG-05"
+      },
+      {
+        "id": "CFG-06"
+      },
+      {
+        "id": "CFG-07"
+      },
+      {
+        "id": "CFG-08"
+      },
+      {
+        "id": "CFG-09"
+      },
+      {
+        "id": "CFG-10"
+      },
+      {
+        "id": "CFG-11"
+      },
+      {
+        "id": "CFG-12"
+      },
+      {
+        "id": "CFG-13"
+      },
+      {
+        "id": "CFG-14"
+      },
+      {
+        "id": "CFG-15"
+      },
+      {
+        "id": "CFG-16"
+      },
+      {
+        "id": "CFG-17"
+      },
+      {
+        "id": "CFG-18"
+      },
+      {
+        "id": "CFG-19"
+      }
+    ]
+  },
+  "counts": {
+    "tasks": 7,
+    "procedures": 5,
+    "artifacts": 7,
+    "checks_implemented": 38,
+    "checks_referenced": 34,
+    "methods": 7,
+    "gates": 5,
+    "config_keys": 19
+  },
+  "unreferenced_checks": [
+    "evm.currency_match",
+    "risk.category_registered",
+    "schedule.duration_limit",
+    "status.currency_match"
+  ]
+}
