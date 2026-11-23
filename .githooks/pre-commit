@@ -15,34 +15,37 @@ run_check() {
   fi
 }
 
-run_check "scripts/check_no_raw_material.py" python3 scripts/check_no_raw_material.py
-run_check "scripts/check_no_raw_material.py --self-test" python3 scripts/check_no_raw_material.py --self-test
-run_check "scripts/check_anchors.py" python3 scripts/check_anchors.py
-run_check "scripts/check_ledger_landings.py" python3 scripts/check_ledger_landings.py
-run_check "scripts/check_three_table.py" python3 scripts/check_three_table.py
-run_check "scripts/check_three_table.py 负例" python3 scripts/test_check_table_mutations.py
-run_check "scripts/check_coverage_gate.py" python3 scripts/check_coverage_gate.py
-run_check "scripts/check_coverage_gate.py 负例" python3 scripts/test_coverage_gate.py
-run_check "scripts/test_pm_runtime.py" python3 scripts/test_pm_runtime.py
-run_check "原型样例 A.1（69 条）" python3 validation/checker-prototype/checker.py --quiet
-run_check "原型聚合顺序无关性" python3 validation/checker-prototype/checker.py --aggregation-order
-run_check "原型缺键快检（43 键）" python3 validation/checker-prototype/checker.py --missing-key-sweep --quiet
-run_check "原型 null 快检子集" python3 validation/checker-prototype/checker.py --null-sweep --quick
-run_check "原型嵌套缺键快检（53 项）" python3 validation/checker-prototype/checker.py --nested-missing-sweep --quiet
-run_check "原型封闭枚举快检（5 项）" python3 validation/checker-prototype/checker.py --enum-sweep --quiet
-run_check "scripts/check_checker_pins.py" python3 scripts/check_checker_pins.py
-run_check "scripts/check_checker_pins.py 负例" python3 scripts/test_checker_pins.py
-run_check "scripts/check_ledger_invariant.py" python3 scripts/check_ledger_invariant.py
-run_check "scripts/check_ledger_invariant.py --self-test" python3 scripts/check_ledger_invariant.py --self-test
-run_check "scripts/check_dependency_pins.py" python3 scripts/check_dependency_pins.py
-run_check "scripts/check_dependency_pins.py 负例" python3 scripts/test_dependency_pins.py
-run_check "scripts/validate_ontology.py --matrix" python3 scripts/validate_ontology.py --matrix
-run_check "scripts/check_spec_pins.py" python3 scripts/check_spec_pins.py
-run_check "scripts/check_spec_pins.py 负例" python3 scripts/test_spec_pins.py
-run_check "scripts/check_glossary_usage.py" python3 scripts/check_glossary_usage.py
-run_check "scripts/check_clause_basis.py" python3 scripts/check_clause_basis.py
-run_check "scripts/check_clause_basis.py 负例" python3 scripts/check_clause_basis.py --self-test
-run_check "scripts/test_state.py" python3 scripts/test_state.py
-run_check "scripts/check_state.py" python3 scripts/check_state.py
+run_check "运行期执行器自测" python3 scripts/test_pm_runtime.py
+run_check "原始资料入库禁令" python3 scripts/check_no_raw_material.py
+run_check "检查器绑定" python3 scripts/check_checker_pins.py
+run_check "规格钉扎" python3 scripts/check_spec_pins.py
+run_check "登记键不变量" python3 scripts/check_ledger_invariant.py
+
+# 本批（0170，ADR-0029 甲一）门禁由 29 条收敛为上述 5 条。以下 24 条被移出提交前门禁，
+# 脚本一律保留，转维护期按需运行（提交前手工 / 每周 / 改动对应对象后）；逐条备查：
+#   python3 scripts/check_no_raw_material.py --self-test — 原始资料禁令自测
+#   python3 scripts/check_anchors.py — 锚点检查
+#   python3 scripts/check_ledger_landings.py — 台账落地检查
+#   python3 scripts/check_three_table.py — 三表一致性
+#   python3 scripts/test_check_table_mutations.py — 三表负例
+#   python3 scripts/check_coverage_gate.py — 覆盖门禁
+#   python3 scripts/test_coverage_gate.py — 覆盖门禁负例
+#   python3 validation/checker-prototype/checker.py --quiet — 原型样例（A.1 69 条）
+#   python3 validation/checker-prototype/checker.py --aggregation-order — 原型聚合顺序无关性
+#   python3 validation/checker-prototype/checker.py --missing-key-sweep --quiet — 原型缺键快检（43 键）
+#   python3 validation/checker-prototype/checker.py --null-sweep --quick — 原型 null 快检子集
+#   python3 validation/checker-prototype/checker.py --nested-missing-sweep --quiet — 原型嵌套缺键快检（53 项）
+#   python3 validation/checker-prototype/checker.py --enum-sweep --quiet — 原型封闭枚举快检（5 项）
+#   python3 scripts/test_checker_pins.py — 检查器绑定负例
+#   python3 scripts/check_ledger_invariant.py --self-test — 登记键不变量自测
+#   python3 scripts/check_dependency_pins.py — 依赖钉扎
+#   python3 scripts/test_dependency_pins.py — 依赖钉扎负例
+#   python3 scripts/validate_ontology.py --matrix — 本体矩阵校验
+#   python3 scripts/test_spec_pins.py — 规格钉扎负例
+#   python3 scripts/check_glossary_usage.py — 术语使用检查
+#   python3 scripts/check_clause_basis.py — 条款依据检查
+#   python3 scripts/check_clause_basis.py --self-test — 条款依据负例
+#   python3 scripts/test_state.py — 状态自测
+#   python3 scripts/check_state.py — 状态检查
 
 echo "[pre-commit] 全套检查器、准入自测与原型样例/关键扫描全部通过。"

@@ -96,6 +96,18 @@
 - 发布提交的引导顺序固定：tag 只能指向已存在的提交，因此“把 `release_state` 改为 `released` 并递增版本”的提交需以 `git commit --no-verify` 提交，随后立即打 annotated tag 并运行全部检查器。除发布引导提交与 3.5.3 的钉扎面未复核例外外，其他提交不得使用 `--no-verify`。
 - 发布点仍只有一个：以 annotated tag 声明（ADR-0003）；`development` 只说明 `HEAD` 领先于最近发布点，不产生第二个发布点。
 
+**提交前门禁（批次 0170 起，ADR-0029 甲一）**：`.githooks/pre-commit` 固定运行以下 5 条命令（顺序固定）：
+
+```
+run_check "运行期执行器自测" python3 scripts/test_pm_runtime.py
+run_check "原始资料入库禁令" python3 scripts/check_no_raw_material.py
+run_check "检查器绑定" python3 scripts/check_checker_pins.py
+run_check "规格钉扎" python3 scripts/check_spec_pins.py
+run_check "登记键不变量" python3 scripts/check_ledger_invariant.py
+```
+
+钉扎面计数：`checker-pins.json` 登记 **12 个对象**（含本脚本与 `.githooks/pre-commit`）；`spec-pins.json` 只钉 **3 个运行期契约区段**——`contracts/schema/runtime-config.schema.json`、`contracts/schema/runtime-config-lock.schema.json`、`runtime/artifacts/deviation-report.schema.json`；门禁 **5 条**。其余检查器与规格区段退出门禁，转维护期按需运行（清单见 `.githooks/pre-commit` 注释与 `scripts/README.md`）。`AGENTS.md` 3.5（含 3.5.1–3.5.3）自本批起**不再受 spec-pins 钉扎**，其变更转人工审阅。依据：`adr/0029-pin-shrink-and-release-path.md`（accepted）。
+
 ##### 3.5.1 绕过留痕（硬要求）
 
 `--no-verify` 的合法用途只有两种：发布引导提交（本节）与钉扎面未复核例外（3.5.3）。git 不记录该标志（实测：提交对象只有 `tree` / `parent` / `author` / `committer` / `message`，没有任何钩子旁路标记），因此留痕改为固定 trailer，由 `check_state.py` 机械核查：
@@ -129,7 +141,7 @@ Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 仅 pin-review-debt，
 
 #### 3.5.3 钉扎面未复核例外（临时通道）
 
-**适用对象**：`scripts/checker-pins.json` 与 `scripts/spec-pins.json` 登记的一切对象——检查器脚本（全仓 `.py`，无例外）、`.githooks/pre-commit`，以及 `scripts/spec-pins.json` 登记的全部规格区段（清单与数量以该文件为准）。登记表 `scripts/no-review-declarations.json` 自身**不在内容钉扎面内**（ADR-0026：派生物钉状态，不钉内容），改由 `scripts/check_ledger_invariant.py` 校验键集合不变量。`contracts/schema/` 下新增文件由检查器自动发现并纳入，区段数随 schema 增加而增加，不写死。
+**适用对象**：`scripts/checker-pins.json` 与 `scripts/spec-pins.json` 登记的对象。检查器侧以 `checker-pins.json` 的 `scripts` 键为**唯一作用域**（批次 0170 起 12 个对象，含 `.githooks/pre-commit`）：`check_checker_pins.py` 不再 `git ls-files` 全仓枚举，`--write` 也不自动新增键，维护期脚本不在钉扎面内。规格侧只钉 `spec-pins.json` 登记的 **3 个运行期契约区段**（清单与数量以该文件为准）；新增运行期契约 schema **必须人工**加入 `check_spec_pins.py` 的 `SECTIONS` 并登记 `spec-pins.json`，检查器自本批起不再自动发现 schema（默认模式 rule 2 已整段删除，ADR-0029）。登记表 `scripts/no-review-declarations.json` 自身**不在内容钉扎面内**（ADR-0026：派生物钉状态，不钉内容），改由 `scripts/check_ledger_invariant.py` 校验键集合不变量。
 
 **硬规则**：
 
@@ -414,7 +426,7 @@ project-management-grounding/
 1. **提取产物一律落在仓库外**。约定目录为 `/tmp/pm-extract-<source-id>-<date>/`，存放 `pdftotext` 文本层输出、`pdftoppm` 渲染图、Tesseract OCR 结果与任何逐页转储。**不得**落在仓库目录内，也不得放进 `resources/`。
 2. **`resources/` 只在本地只读使用**。不复制、不打包、不 `git add`；`.gitignore` 已忽略 `resources/` 与文档类扩展名，但忽略规则不是许可。
 3. **引用外部文献只写可复核的定位与自己的话**。默认写法是“页码定位 + 自述摘要”；确需引证术语或条款措辞时，单条不超过一行或一句，并附来源 `id` 与页码（见 `CONSTITUTION.md` 第 13.2 条）。
-4. **提交前必须运行全部检查器与原型快检**：`check_no_raw_material.py`、`check_anchors.py`、`check_ledger_landings.py`、`check_three_table.py`、`check_coverage_gate.py`、`check_checker_pins.py`、`check_spec_pins.py`、`check_glossary_usage.py`、`check_state.py`；外加 `validation/checker-prototype/checker.py` 的 69 条样例、`--aggregation-order`、`--missing-key-sweep`、`--null-sweep --quick`、`--nested-missing-sweep`、`--enum-sweep`。本仓库已提供 `.githooks/pre-commit`，每个克隆需自行执行 `git config core.hooksPath .githooks` 启用；未启用钩子的部署必须在 `git add` 前手工逐个运行，等价命令见 `scripts/README.md`。
+4. **提交前门禁固定 5 条**（批次 0170 起，ADR-0029 甲一）：`test_pm_runtime.py`、`check_no_raw_material.py`、`check_checker_pins.py`、`check_spec_pins.py`、`check_ledger_invariant.py`（顺序与逐字命令见 3.5 门禁段与 `.githooks/pre-commit`）。其余检查器（`check_anchors.py`、`check_ledger_landings.py`、`check_three_table.py`、`check_coverage_gate.py`、`check_glossary_usage.py`、`check_state.py` 等）与 `validation/checker-prototype/checker.py` 的原型快检（69 条样例、`--aggregation-order`、`--missing-key-sweep`、`--null-sweep --quick`、`--nested-missing-sweep`、`--enum-sweep`）退出门禁，转维护期按需运行（时机见 `scripts/README.md`）。本仓库已提供 `.githooks/pre-commit`，每个克隆需自行执行 `git config core.hooksPath .githooks` 启用；未启用钩子的部署必须在 `git add` 前手工逐个运行门禁 5 条，等价命令见 `scripts/README.md`。
 5. **检查器命中即停止提交**，不得用 `--no-verify` 绕过。仅有的两个例外：一是第 3.5 条规定的发布引导提交（`release_state` 改为 `released` 并递增版本），该提交必须携带 3.5.1 的三项 `Hook-Bypass` trailer，并紧接 annotated tag 与全部检查器的复跑；二是 3.5.3 的钉扎面未复核例外，该提交必须携带 `Hook-Bypass: pin-review-debt` + `Hook-Bypass-Reason:` + `Hook-Bypass-Items:`，并在 `TODO.md` 与 `scripts/no-review-declarations.json` 逐对象登记到期项。两个通道分别按 3.5.2 的撤除条件关闭（`TODO.md` T-129 / T-149）。确需新增其他例外（例如将来要提交一张合法图片资产），走 ADR 并在检查器中登记路径豁免，而不是删除规则或放宽阈值。
 6. **发现已跟踪内容违规时**：先报告文件与位置，再改为“页码定位 + 自述摘要”或移出仓库，并在 `ERRATA.md` 登记；不静默删除他人的内容。
 7. **自建本体（`CONSTITUTION.md` 第 13.6 条）**：

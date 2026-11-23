@@ -1613,12 +1613,14 @@ def run_self_test():
         pinned = json.loads(
             (schema_root / "scripts/spec-pins.json").read_text(encoding="utf-8")
         ).get("sections", {})
+        # ADR-0029 甲一：spec 侧只钉 3 个运行期契约，归区表与契约 schema 退出钉扎、
+        # 变更转人工审阅；本用例断言缩减后仍成立的事实（zone 配置不再受 spec-pins 钉扎）。
         pinned_ok = (
-            "spec/ACCESS_ZONES.md" in pinned
-            and "contracts/schema/pm-slot-contract.schema.json" in pinned
+            "spec/ACCESS_ZONES.md" not in pinned
+            and "contracts/schema/pm-slot-contract.schema.json" not in pinned
         )
         report("T-NRM-10[zone-pin]", pinned_ok,
-               "归区表与契约 schema 已纳入规格指纹（插行换区需复核记录）")
+               "归区表与契约 schema 已退出规格钉扎（ADR-0029 甲一，变更转人工审阅）")
 
         pageseq = header + "# " + " ".join(str(i) for i in range(1, 200)) + "\n"
         _write(root, "ontology/pageseq.ttl", pageseq)

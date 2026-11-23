@@ -1,7 +1,36 @@
 {
   "version": 1,
   "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身不纳入内容钉扎（ADR-0026：派生物钉状态，不钉内容）：键集合不变量由 scripts/check_ledger_invariant.py 校验（登记键集合==两个 pins 中仍无复核声明的对象集合），改表仍须与对应 pins 改动同批提交。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
-  "checker": {},
+  "checker": {
+    "scripts/check_checker_pins.py": {
+      "reason": "钉扎面收缩未复核（ADR-0029 甲一，批次 0170）",
+      "missing_review": "钉扎面改动未复核（枚举收窄为 registry 作用域）",
+      "due": "M7（0171 立即清）",
+      "owner": "人类责任方（指派非同源复核方）",
+      "todo": "T-222"
+    },
+    ".githooks/pre-commit": {
+      "reason": "钉扎面收缩未复核（ADR-0029 甲一，批次 0170）",
+      "missing_review": "钉扎面改动未复核（29→5 条）",
+      "due": "M7（0171 立即清）",
+      "owner": "人类责任方（指派非同源复核方）",
+      "todo": "T-223"
+    },
+    "scripts/check_spec_pins.py": {
+      "reason": "钉扎面收缩未复核（ADR-0029 甲一，批次 0170）",
+      "missing_review": "钉扎面改动未复核（硬编码 SECTIONS 21→3）",
+      "due": "M7（0171 立即清）",
+      "owner": "人类责任方（指派非同源复核方）",
+      "todo": "T-224"
+    },
+    "scripts/check_no_raw_material.py": {
+      "reason": "钉扎面收缩未复核（ADR-0029 甲一，批次 0170）",
+      "missing_review": "钉扎面改动未复核（自测用例对齐缩减后的钉扎面）",
+      "due": "M7（0171 立即清）",
+      "owner": "人类责任方（指派非同源复核方）",
+      "todo": "T-225"
+    }
+  },
   "spec": {},
   "date_unverified": {}
 }

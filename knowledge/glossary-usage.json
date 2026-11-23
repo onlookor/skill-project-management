@@ -150,8 +150,8 @@
       "term": "Actor",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 181,
+          "file": "CHANGELOG-archive.md",
+          "line": 186,
           "form": "code"
         },
         {
@@ -305,18 +305,18 @@
       "term": "Commitment",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 181,
+          "file": "CHANGELOG-archive.md",
+          "line": 186,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 338,
+          "file": "CHANGELOG-archive.md",
+          "line": 343,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 423,
+          "file": "CHANGELOG-archive.md",
+          "line": 428,
           "form": "code"
         },
         {
@@ -586,12 +586,12 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 386,
+          "line": 398,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 423,
+          "file": "CHANGELOG-archive.md",
+          "line": 428,
           "form": "code"
         },
         {
@@ -766,12 +766,12 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 386,
+          "line": 398,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 181,
+          "file": "CHANGELOG-archive.md",
+          "line": 186,
           "form": "code"
         },
         {
@@ -1010,8 +1010,8 @@
       "term": "Outcome",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 338,
+          "file": "CHANGELOG-archive.md",
+          "line": 343,
           "form": "code"
         },
         {
@@ -1176,7 +1176,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 386,
+          "line": 398,
           "form": "code"
         },
         {
@@ -1345,18 +1345,18 @@
       "term": "Accountable",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 623,
+          "file": "CHANGELOG-archive.md",
+          "line": 628,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2016,
+          "file": "CHANGELOG-archive.md",
+          "line": 2021,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2137,
+          "file": "CHANGELOG-archive.md",
+          "line": 2142,
           "form": "term_id"
         },
         {
@@ -1571,7 +1571,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 386,
+          "line": 398,
           "form": "code"
         },
         {
@@ -1610,13 +1610,13 @@
       "term": "HumanActor",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 706,
+          "file": "CHANGELOG-archive.md",
+          "line": 711,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2019,
+          "file": "CHANGELOG-archive.md",
+          "line": 2024,
           "form": "code"
         },
         {
@@ -1670,13 +1670,13 @@
       "term": "LegalEntity",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 706,
+          "file": "CHANGELOG-archive.md",
+          "line": 711,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2019,
+          "file": "CHANGELOG-archive.md",
+          "line": 2024,
           "form": "code"
         },
         {
@@ -1931,17 +1931,17 @@
         },
         {
           "file": "AGENTS.md",
-          "line": 344,
+          "line": 356,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 347,
+          "line": 359,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 390,
+          "line": 402,
           "form": "code"
         },
         {
@@ -2051,72 +2051,72 @@
         },
         {
           "file": "AGENTS.md",
-          "line": 345,
+          "line": 357,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 347,
+          "line": 359,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 387,
+          "line": 399,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 390,
+          "line": 402,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 405,
+          "line": 417,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 407,
+          "line": 419,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 8,
+          "file": "CHANGELOG-archive.md",
+          "line": 13,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 275,
+          "file": "CHANGELOG-archive.md",
+          "line": 280,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 353,
+          "file": "CHANGELOG-archive.md",
+          "line": 358,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 354,
+          "file": "CHANGELOG-archive.md",
+          "line": 359,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 459,
+          "file": "CHANGELOG-archive.md",
+          "line": 464,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 534,
+          "file": "CHANGELOG-archive.md",
+          "line": 539,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 549,
+          "file": "CHANGELOG-archive.md",
+          "line": 554,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 989,
+          "file": "CHANGELOG-archive.md",
+          "line": 994,
           "form": "code"
         },
         {
@@ -2751,82 +2751,82 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 344,
+          "line": 356,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 424,
+          "line": 436,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 429,
+          "line": 441,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 168,
+          "file": "CHANGELOG-archive.md",
+          "line": 173,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 215,
+          "file": "CHANGELOG-archive.md",
+          "line": 220,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 229,
+          "file": "CHANGELOG-archive.md",
+          "line": 234,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 230,
+          "file": "CHANGELOG-archive.md",
+          "line": 235,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 844,
+          "file": "CHANGELOG-archive.md",
+          "line": 849,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 846,
+          "file": "CHANGELOG-archive.md",
+          "line": 851,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 853,
+          "file": "CHANGELOG-archive.md",
+          "line": 858,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 860,
+          "file": "CHANGELOG-archive.md",
+          "line": 865,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 861,
+          "file": "CHANGELOG-archive.md",
+          "line": 866,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 862,
+          "file": "CHANGELOG-archive.md",
+          "line": 867,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 864,
+          "file": "CHANGELOG-archive.md",
+          "line": 869,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 998,
+          "file": "CHANGELOG-archive.md",
+          "line": 1003,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1261,
+          "file": "CHANGELOG-archive.md",
+          "line": 1266,
           "form": "code"
         },
         {
@@ -3261,7 +3261,7 @@
         },
         {
           "file": "scripts/README.md",
-          "line": 11,
+          "line": 24,
           "form": "code"
         },
         {
@@ -3488,8 +3488,8 @@
       "term": "待对齐映射（alignment mapping）",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 109,
+          "file": "CHANGELOG-archive.md",
+          "line": 114,
           "form": "term_id"
         }
       ]
@@ -3550,8 +3550,8 @@
       "term": "可选插件",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 109,
+          "file": "CHANGELOG-archive.md",
+          "line": 114,
           "form": "term_id"
         }
       ]
@@ -3576,173 +3576,173 @@
       "term": "check_id",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 229,
+          "file": "CHANGELOG-archive.md",
+          "line": 234,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 336,
+          "file": "CHANGELOG-archive.md",
+          "line": 341,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 352,
+          "file": "CHANGELOG-archive.md",
+          "line": 357,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 353,
+          "file": "CHANGELOG-archive.md",
+          "line": 358,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 391,
+          "file": "CHANGELOG-archive.md",
+          "line": 396,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 392,
-          "form": "code"
-        },
-        {
-          "file": "CHANGELOG.md",
+          "file": "CHANGELOG-archive.md",
           "line": 397,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 426,
+          "file": "CHANGELOG-archive.md",
+          "line": 402,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
+          "file": "CHANGELOG-archive.md",
           "line": 431,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 433,
+          "file": "CHANGELOG-archive.md",
+          "line": 436,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 443,
+          "file": "CHANGELOG-archive.md",
+          "line": 438,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 468,
+          "file": "CHANGELOG-archive.md",
+          "line": 448,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 469,
+          "file": "CHANGELOG-archive.md",
+          "line": 473,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 493,
+          "file": "CHANGELOG-archive.md",
+          "line": 474,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 496,
+          "file": "CHANGELOG-archive.md",
+          "line": 498,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 517,
+          "file": "CHANGELOG-archive.md",
+          "line": 501,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 520,
+          "file": "CHANGELOG-archive.md",
+          "line": 522,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 533,
+          "file": "CHANGELOG-archive.md",
+          "line": 525,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 546,
+          "file": "CHANGELOG-archive.md",
+          "line": 538,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 556,
+          "file": "CHANGELOG-archive.md",
+          "line": 551,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 558,
+          "file": "CHANGELOG-archive.md",
+          "line": 561,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 571,
+          "file": "CHANGELOG-archive.md",
+          "line": 563,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 580,
+          "file": "CHANGELOG-archive.md",
+          "line": 576,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 582,
+          "file": "CHANGELOG-archive.md",
+          "line": 585,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 626,
+          "file": "CHANGELOG-archive.md",
+          "line": 587,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 639,
+          "file": "CHANGELOG-archive.md",
+          "line": 631,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 680,
+          "file": "CHANGELOG-archive.md",
+          "line": 644,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 742,
+          "file": "CHANGELOG-archive.md",
+          "line": 685,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 764,
+          "file": "CHANGELOG-archive.md",
+          "line": 747,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 780,
+          "file": "CHANGELOG-archive.md",
+          "line": 769,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1182,
+          "file": "CHANGELOG-archive.md",
+          "line": 785,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1206,
+          "file": "CHANGELOG-archive.md",
+          "line": 1187,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1208,
+          "file": "CHANGELOG-archive.md",
+          "line": 1211,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1978,
+          "file": "CHANGELOG-archive.md",
+          "line": 1213,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 1983,
           "form": "code"
         },
         {
@@ -3987,12 +3987,7 @@
         },
         {
           "file": "scripts/README.md",
-          "line": 17,
-          "form": "code"
-        },
-        {
-          "file": "scripts/README.md",
-          "line": 76,
+          "line": 90,
           "form": "code"
         },
         {
@@ -4227,27 +4222,27 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 390,
+          "line": 402,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 181,
+          "file": "CHANGELOG-archive.md",
+          "line": 186,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 275,
+          "file": "CHANGELOG-archive.md",
+          "line": 280,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 353,
+          "file": "CHANGELOG-archive.md",
+          "line": 358,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 391,
+          "file": "CHANGELOG-archive.md",
+          "line": 396,
           "form": "code"
         },
         {
@@ -4451,8 +4446,8 @@
       "term": "退化路径（degradation path）",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 109,
+          "file": "CHANGELOG-archive.md",
+          "line": 114,
           "form": "term_id"
         }
       ]
@@ -4477,8 +4472,8 @@
       "term": "CONSTITUTION",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 85,
+          "file": "CHANGELOG-archive.md",
+          "line": 90,
           "form": "code"
         }
       ]
@@ -4527,8 +4522,8 @@
       "term": "ADR",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 109,
+          "file": "CHANGELOG-archive.md",
+          "line": 114,
           "form": "term_id"
         }
       ]
@@ -4537,13 +4532,13 @@
       "term": "CHANGELOG",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 243,
+          "file": "CHANGELOG-archive.md",
+          "line": 248,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1745,
+          "file": "CHANGELOG-archive.md",
+          "line": 1750,
           "form": "code"
         },
         {
@@ -4562,13 +4557,13 @@
       "term": "TODO",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 85,
+          "file": "CHANGELOG-archive.md",
+          "line": 90,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 243,
+          "file": "CHANGELOG-archive.md",
+          "line": 248,
           "form": "code"
         }
       ]
@@ -4594,18 +4589,18 @@
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 8,
+          "file": "CHANGELOG-archive.md",
+          "line": 13,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 181,
+          "file": "CHANGELOG-archive.md",
+          "line": 186,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 242,
+          "file": "CHANGELOG-archive.md",
+          "line": 247,
           "form": "code"
         },
         {
@@ -4735,12 +4730,12 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 369,
+          "line": 381,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 8,
+          "file": "CHANGELOG-archive.md",
+          "line": 13,
           "form": "code"
         },
         {
@@ -4795,7 +4790,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 369,
+          "line": 381,
           "form": "code"
         },
         {
@@ -4829,13 +4824,13 @@
       "term": "数据区",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 943,
+          "file": "CHANGELOG-archive.md",
+          "line": 948,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1048,
+          "file": "CHANGELOG-archive.md",
+          "line": 1053,
           "form": "term_id"
         },
         {
@@ -4899,8 +4894,8 @@
       "term": "豁免",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 943,
+          "file": "CHANGELOG-archive.md",
+          "line": 948,
           "form": "term_id"
         },
         {
@@ -4918,8 +4913,8 @@
       "term": "PMBOK",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 109,
+          "file": "CHANGELOG-archive.md",
+          "line": 114,
           "form": "term_id"
         }
       ]
@@ -4932,8 +4927,8 @@
       "term": "ISO 21502:2020",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 109,
+          "file": "CHANGELOG-archive.md",
+          "line": 114,
           "form": "term_id"
         }
       ]
@@ -4946,8 +4941,8 @@
       "term": "WBS",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 109,
+          "file": "CHANGELOG-archive.md",
+          "line": 114,
           "form": "term_id"
         },
         {
@@ -4971,8 +4966,8 @@
       "term": "EVM / EVA",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 109,
+          "file": "CHANGELOG-archive.md",
+          "line": 114,
           "form": "term_id"
         }
       ]
@@ -5118,8 +5113,8 @@
       "term": "subject_group_extension",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 570,
+          "file": "CHANGELOG-archive.md",
+          "line": 575,
           "form": "code"
         },
         {
@@ -5191,13 +5186,13 @@
       "term": "工件契约（artifact contract）",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 1607,
+          "file": "CHANGELOG-archive.md",
+          "line": 1612,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1625,
+          "file": "CHANGELOG-archive.md",
+          "line": 1630,
           "form": "term_id"
         }
       ]
@@ -5206,8 +5201,8 @@
       "term": "任务目录（task catalog）",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 1625,
+          "file": "CHANGELOG-archive.md",
+          "line": 1630,
           "form": "term_id"
         }
       ]
@@ -5216,8 +5211,8 @@
       "term": "工序卡（procedure card）",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 1625,
+          "file": "CHANGELOG-archive.md",
+          "line": 1630,
           "form": "term_id"
         }
       ]
@@ -5226,8 +5221,8 @@
       "term": "签字关口（approval gate）",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 1625,
+          "file": "CHANGELOG-archive.md",
+          "line": 1630,
           "form": "term_id"
         }
       ]
@@ -5236,8 +5231,8 @@
       "term": "算子闭集（operator closed set）",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 1625,
+          "file": "CHANGELOG-archive.md",
+          "line": 1630,
           "form": "term_id"
         }
       ]
@@ -5246,8 +5241,8 @@
       "term": "配置摘要（config digest）",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 1625,
+          "file": "CHANGELOG-archive.md",
+          "line": 1630,
           "form": "term_id"
         }
       ]
@@ -5256,93 +5251,93 @@
       "term": "五值退出码",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 1607,
+          "file": "CHANGELOG-archive.md",
+          "line": 1612,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1612,
+          "file": "CHANGELOG-archive.md",
+          "line": 1617,
           "form": "code"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1625,
+          "file": "CHANGELOG-archive.md",
+          "line": 1630,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1650,
+          "file": "CHANGELOG-archive.md",
+          "line": 1655,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1651,
+          "file": "CHANGELOG-archive.md",
+          "line": 1656,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1685,
+          "file": "CHANGELOG-archive.md",
+          "line": 1690,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1702,
+          "file": "CHANGELOG-archive.md",
+          "line": 1707,
           "form": "glossary_link"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1704,
+          "file": "CHANGELOG-archive.md",
+          "line": 1709,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1733,
+          "file": "CHANGELOG-archive.md",
+          "line": 1738,
           "form": "glossary_link"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 1747,
+          "file": "CHANGELOG-archive.md",
+          "line": 1752,
           "form": "glossary_link"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2176,
+          "file": "CHANGELOG-archive.md",
+          "line": 2181,
           "form": "glossary_link"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2177,
+          "file": "CHANGELOG-archive.md",
+          "line": 2182,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2244,
+          "file": "CHANGELOG-archive.md",
+          "line": 2249,
           "form": "glossary_link"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2244,
+          "file": "CHANGELOG-archive.md",
+          "line": 2249,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2260,
+          "file": "CHANGELOG-archive.md",
+          "line": 2265,
           "form": "glossary_link"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2260,
+          "file": "CHANGELOG-archive.md",
+          "line": 2265,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2270,
+          "file": "CHANGELOG-archive.md",
+          "line": 2275,
           "form": "glossary_link"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2333,
+          "file": "CHANGELOG-archive.md",
+          "line": 2338,
           "form": "glossary_link"
         },
         {
@@ -5391,23 +5386,23 @@
       "term": "technical（技术风险类别）",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 2240,
+          "file": "CHANGELOG-archive.md",
+          "line": 2245,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2244,
+          "file": "CHANGELOG-archive.md",
+          "line": 2249,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2333,
+          "file": "CHANGELOG-archive.md",
+          "line": 2338,
           "form": "term_id"
         },
         {
-          "file": "CHANGELOG.md",
-          "line": 2346,
+          "file": "CHANGELOG-archive.md",
+          "line": 2351,
           "form": "term_id"
         },
         {
@@ -5441,8 +5436,8 @@
       "term": "resource（资源风险类别）",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 2240,
+          "file": "CHANGELOG-archive.md",
+          "line": 2245,
           "form": "term_id"
         }
       ]
@@ -5451,8 +5446,8 @@
       "term": "external（外部风险类别）",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 2240,
+          "file": "CHANGELOG-archive.md",
+          "line": 2245,
           "form": "term_id"
         }
       ]
@@ -5461,8 +5456,8 @@
       "term": "organizational（组织风险类别）",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 2240,
+          "file": "CHANGELOG-archive.md",
+          "line": 2245,
           "form": "term_id"
         }
       ]
@@ -5471,8 +5466,8 @@
       "term": "scope（范围风险类别）",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 2240,
+          "file": "CHANGELOG-archive.md",
+          "line": 2245,
           "form": "term_id"
         }
       ]
@@ -5481,8 +5476,8 @@
       "term": "governance（治理风险类别）",
       "locations": [
         {
-          "file": "CHANGELOG.md",
-          "line": 2240,
+          "file": "CHANGELOG-archive.md",
+          "line": 2245,
           "form": "term_id"
         },
         {

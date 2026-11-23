@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""规格区段绑定：GRAMMAR.md 全文、A.2、A.1、CHECKER_INPUT_SCHEMA.md **整文件**、
-全部数据 schema、coverage.json 与 ACCESS_ZONES.md。
+"""规格区段绑定：本批起（ADR-0029 甲一）只钉 3 个运行期契约区段（均整文件）——
+contracts/schema/runtime-config.schema.json、contracts/schema/runtime-config-lock.schema.json
+与 runtime/artifacts/deviation-report.schema.json。其余规格区段退出钉扎，转人工审阅。
 
 规则：
   1. 任一区段当前指纹与 scripts/spec-pins.json 不一致 → 阻断（先 --write）；
-  2. `contracts/schema/` 下任何文件未登记为区段 → 阻断（自动发现，取代人工清单）；
+  2. （已退役，ADR-0029 甲一）原 `contracts/schema/` 全量自动发现强制登记已整段删除；
+     新增运行期契约 schema 必须人工加入 `SECTIONS` 并登记 `spec-pins.json`，检查器不再自动发现；
   3. 区段相对 HEAD 有改动时，同一提交必须附合格的非同源复核记录，否则阻断；
   4. basis 只有两种合法形态：(a) 合格的非同源复核记录——指向**仓库外**存在的产物、
      `sha256：` 与之一致、`复核基线：` 是 HEAD 的祖先提交、唯一且等值的 `区段：`、
@@ -47,7 +49,7 @@
      `--change-reason`，否则 rc=2。`history` 只追加不覆盖，`evaluate()` 核对
      `anchor → history[].to` 的链与登记指纹首尾相接；无复核声明下的变更会作为**持续
      报错**保留（“已变更 N 次”），使“改动后重冻”与“未改动”可被区分。
-  9. 按条钉扎（`mode: "entries"`，批次 0134/T-191，现仅 GLOSSARY 接口契约术语区段）：
+  9. 按条钉扎（`mode: "entries"`，批次 0134/T-191；机制保留备用，本批后无区段使用该模式）：
      词条以标题行 `**T-F-0xx …**` 识别，每条指纹取“标题起至下一个词条标题前”
      （尾空行剥离，条间空行不参与指纹）；去掉全部词条后的剩余文字（组标题、
      前言、说明）单独登记为 `__residual__`，否则非词条文字成为钉扎盲区。
@@ -84,9 +86,6 @@ from pathlib import Path
 PINS = Path("scripts/spec-pins.json")
 REGISTRY = Path("scripts/no-review-declarations.json")
 METHOD = "spec/methods/deterministic-checker.md"
-SCHEMA = "spec/CHECKER_INPUT_SCHEMA.md"
-AGENTS = "AGENTS.md"
-SCHEMA_DIR = "contracts/schema"
 CONCLUSIONS = ("实质收敛", "认可", "通过")
 # 唯一允许的“无复核”字面量：它记录事实，但不构成认可、也不放行。
 DECLARATION = "无复核声明（不构成认可，不放行）"
@@ -102,59 +101,6 @@ def load_registry(root: Path) -> dict:
 
 
 SECTIONS = (
-    {"key": "GRAMMAR.md", "path": "GRAMMAR.md", "start": None, "end": None},
-    {"key": f"{METHOD}#A.2", "path": METHOD, "start": "### A.2 ", "end": "### A.1 "},
-    {"key": f"{METHOD}#A.1", "path": METHOD, "start": "### A.1 ", "end": None},
-    {"key": SCHEMA, "path": SCHEMA, "start": None, "end": None},
-    {"key": f"{AGENTS}#3.5", "path": AGENTS, "start": "#### 3.5 ", "end": "#### 3.6 "},
-    {
-        "key": "validation/checker-prototype/coverage.json",
-        "path": "validation/checker-prototype/coverage.json",
-        "start": None,
-        "end": None,
-    },
-    {
-        "key": "contracts/schema/knowledge-entry.schema.json",
-        "path": "contracts/schema/knowledge-entry.schema.json",
-        "start": None,
-        "end": None,
-    },
-    {
-        "key": "contracts/schema/pilot-conflict.schema.json",
-        "path": "contracts/schema/pilot-conflict.schema.json",
-        "start": None,
-        "end": None,
-    },
-    {
-        "key": "contracts/schema/pm-slot-contract.schema.json",
-        "path": "contracts/schema/pm-slot-contract.schema.json",
-        "start": None,
-        "end": None,
-    },
-    {
-        "key": "contracts/schema/package-manifest.schema.json",
-        "path": "contracts/schema/package-manifest.schema.json",
-        "start": None,
-        "end": None,
-    },
-    {
-        "key": "contracts/schema/ontology-fixtures-manifest.schema.json",
-        "path": "contracts/schema/ontology-fixtures-manifest.schema.json",
-        "start": None,
-        "end": None,
-    },
-    {
-        "key": "contracts/schema/pilot-artifact.schema.json",
-        "path": "contracts/schema/pilot-artifact.schema.json",
-        "start": None,
-        "end": None,
-    },
-    {
-        "key": "contracts/schema/pilot-id-map.schema.json",
-        "path": "contracts/schema/pilot-id-map.schema.json",
-        "start": None,
-        "end": None,
-    },
     {
         "key": "contracts/schema/runtime-config.schema.json",
         "path": "contracts/schema/runtime-config.schema.json",
@@ -164,39 +110,6 @@ SECTIONS = (
     {
         "key": "contracts/schema/runtime-config-lock.schema.json",
         "path": "contracts/schema/runtime-config-lock.schema.json",
-        "start": None,
-        "end": None,
-    },
-    {
-        "key": "spec/ACCESS_ZONES.md",
-        "path": "spec/ACCESS_ZONES.md",
-        "start": None,
-        "end": None,
-    },
-    {
-        "key": "spec/D6_REBASELINE_PROPOSAL.md",
-        "path": "spec/D6_REBASELINE_PROPOSAL.md",
-        "start": None,
-        "end": None,
-    },
-    {
-        "key": f"{AGENTS}#1bis",
-        "path": AGENTS,
-        "start": "### 1bis ",
-        "end": "### 2. ",
-    },
-    {
-        # 按条钉扎（批次 0134/T-191）：key 保留原区段名以匹配既有 basis 的 `区段：`；
-        # 起点扩至组标题，使前言/组标题落入残余段而非盲区。
-        "key": "GLOSSARY.md#T-F-015",
-        "path": "GLOSSARY.md",
-        "start": "#### F. 接口契约术语",
-        "end": "### 4. ",
-        "mode": "entries",
-    },
-    {
-        "key": "spec/clause-registry.json",
-        "path": "spec/clause-registry.json",
         "start": None,
         "end": None,
     },
@@ -428,18 +341,6 @@ def baseline_section(root: Path, sha: str, spec: dict) -> str | None:
         return comparable_text(spec, shown.stdout.decode("utf-8"))
     except (UnicodeDecodeError, ValueError):
         return None
-
-
-def discover_schema_files(root: Path) -> list[str]:
-    """`contracts/schema/` 下全部文件（含子目录）；未登记为区段即视为漏钉。"""
-    directory = root / SCHEMA_DIR
-    if not directory.is_dir():
-        return []
-    return sorted(
-        path.relative_to(root).as_posix()
-        for path in directory.rglob("*")
-        if path.is_file()
-    )
 
 
 def valid_basis(root: Path, text: str, key: str) -> tuple[bool, str]:
@@ -1212,13 +1113,6 @@ def evaluate(
         missing = [field for field in REGISTRY_FIELDS if not info.get(field)]
         if missing:
             errors.append(f"{REGISTRY}：{key} 缺少字段 {', '.join(missing)}")
-    declared = {spec["path"] for spec in SECTIONS}
-    for path in discover_schema_files(root):
-        if path not in declared:
-            errors.append(
-                f"{path}：`{SCHEMA_DIR}/` 下的文件未登记为规格区段（自动发现；"
-                "新增 schema 必须同批登记）"
-            )
     for key in sorted(set(pins) - {spec["key"] for spec in SECTIONS}):
         errors.append(f"{key}：登记项指向未定义的区段")
     return errors

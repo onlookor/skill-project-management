@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""检查器绑定：受保护脚本的哈希必须与 registry 登记一致。
+"""检查器绑定：受保护对象的哈希必须与 registry 登记一致。
 
-受保护对象包括：
-  - 全仓全部 `.py`（`git ls-files --cached --others` 发现），无例外，含本脚本自身；
-    新增 helper 脚本默认受保护，不再依赖文件名 glob；
-  - `.githooks/pre-commit`（钩子本身就是验证链的一环）。
+受保护对象以 `scripts/checker-pins.json` 的 `scripts` 键为**唯一作用域**（ADR-0029 甲一）：
+当前登记 12 个运行期相关对象（含本脚本自身）与 `.githooks/pre-commit`（钩子本身就是
+验证链的一环）。不再 `git ls-files` 全仓枚举强制登记；未登记的维护期脚本只以信息行
+报数（`维护期脚本 N 个（未钉扎）`），不计入错误，`--write` 也不自动新增键。
 
 `scripts/no-review-declarations.json`（例外登记表）**不在内容钉扎面内**（ADR-0026：
 派生物钉状态，不钉内容）——它改由 `scripts/check_ledger_invariant.py` 校验不变量
@@ -33,7 +33,7 @@ basis 只有两种合法形态：
 用法：
   python3 scripts/check_checker_pins.py
   python3 scripts/check_checker_pins.py --write --basis "非同源复核：... 复核产物：validation/reviews/x.md 复核基线：d8bf413"
-退出码：0 = 一致；1 = 哈希不一致/未登记；2 = 登记缺失或 basis 不合格。
+退出码：0 = 一致；1 = 哈希不一致/对象缺失/basis 不合格；2 = 登记缺失或 basis 不合格。
 """
 
 from __future__ import annotations
@@ -71,7 +71,7 @@ def load_registry(root: Path) -> dict:
 
 
 def discover(root: Path) -> list[str]:
-    """全仓 `.py`（含未跟踪但未被忽略者）+ 显式附加对象，无例外。"""
+    """全仓 `.py`（含未跟踪但未被忽略者）+ 显式附加对象；仅用于统计维护期脚本数。"""
     listed = subprocess.run(
         ["git", "ls-files", "--cached", "--others", "--exclude-standard", "*.py"],
         cwd=root,
@@ -234,18 +234,21 @@ def main() -> int:
 
     pins = load_pins(pins_path)
     entries = pins.setdefault("scripts", {})
-    names = discover(root)
+    # 受保护面以 registry 键为唯一作用域（ADR-0029 甲一）；全仓枚举只用于统计维护期脚本。
+    names = sorted(entries)
+    maintenance = sorted(set(discover(root)) - set(names))
     changed: list[str] = []
     changed_keys: list[str] = []
     for name in names:
-        actual = digest(root / name)
-        entry = entries.get(name)
-        if entry is None:
-            changed.append(f"{name}：未登记")
+        target = root / name
+        if not target.is_file():
+            changed.append(f"{name}：受保护对象不存在")
             changed_keys.append(name)
-        elif entry.get("sha256") != actual:
+            continue
+        actual = digest(target)
+        if entries[name].get("sha256") != actual:
             changed.append(
-                f"{name}：哈希不一致（登记 {entry.get('sha256', '')[:12]}，工作区 {actual[:12]}）"
+                f"{name}：哈希不一致（登记 {entries[name].get('sha256', '')[:12]}，工作区 {actual[:12]}）"
             )
             changed_keys.append(name)
 
@@ -267,8 +270,12 @@ def main() -> int:
                 return 2
             chosen[key] = match.strip()
         for name in names:
-            actual = digest(root / name)
-            entry = entries.setdefault(name, {})
+            target = root / name
+            if not target.is_file():
+                print(f"[错误] {name}：受保护对象不存在，无法重冻")
+                return 2
+            actual = digest(target)
+            entry = entries[name]
             if entry.get("sha256") != actual:
                 entry["sha256"] = actual
                 entry["basis"] = chosen[name]
@@ -280,12 +287,11 @@ def main() -> int:
                 if replacement is not None:
                     entry["basis"] = replacement
                     upgraded.append(name)
-        for name in sorted(set(entries) - set(names)):
-            del entries[name]
+        # registry 作用域：--write 不自动新增键，也不删除登记键。
         pins["version"] = 1
         pins["note"] = (
-            "受保护脚本的哈希登记：全仓 .py（含本脚本，无例外）、"
-            ".githooks/pre-commit 与 validation/checker-prototype/checker.py。"
+            "受保护对象的哈希登记：以本文件 scripts 键为唯一作用域（ADR-0029 甲一），"
+            "当前 12 个运行期相关对象（含本脚本）与 .githooks/pre-commit；维护期脚本未钉扎。"
             "例外登记表 scripts/no-review-declarations.json 不在内容钉扎面内"
             "（ADR-0026：派生物钉状态不钉内容，由 check_ledger_invariant.py 校验不变量）。"
             "改动必须 --write --basis 并附非同源复核记录；无复核时只能写固定声明并以 "
@@ -296,14 +302,13 @@ def main() -> int:
             snapshot.parent.mkdir(parents=True, exist_ok=True)
             snapshot.write_bytes(source.read_bytes())
         print(
-            f"[完成] 已登记 {len(entries)} 个受保护对象"
+            f"[完成] 已登记 {len(entries)} 个对象（含本脚本），"
+            f"维护期脚本 {len(maintenance)} 个未钉扎"
             f"（basis 升级 {len(upgraded)} 个）；快照已同步。"
         )
         return 0
 
     errors = list(changed)
-    for name in sorted(set(entries) - set(names)):
-        errors.append(f"{name}：登记项指向不存在的脚本")
     for name, entry in sorted(entries.items()):
         basis = entry.get("basis")
         if not basis:
@@ -356,8 +361,10 @@ def main() -> int:
 
     for error in errors:
         print(f"[错误] {error}")
+    print(f"维护期脚本 {len(maintenance)} 个（未钉扎）")
     print(
-        f"检查器绑定：登记 {len(entries)}，工作区 {len(names)}，"
+        f"检查器绑定：登记 {len(entries)} 个对象（含本脚本），"
+        f"维护期脚本 {len(maintenance)} 个未钉扎，"
         f"快照 {'一致' if source.exists() and snapshot.exists() and digest(source) == digest(snapshot) else '不一致'}，"
         f"问题 {len(errors)}"
     )

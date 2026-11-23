@@ -4,41 +4,55 @@
 
 ### 脚本清单
 
+**批次 0170（ADR-0029 甲一）起**，提交前门禁固定 **5 条**（见下表与 `.githooks/pre-commit`）；其余检查器退出门禁，转**维护期按需**运行，对应脚本一律保留。钉扎面：`checker-pins.json` 登记 **12 个对象**；`spec-pins.json` 只钉 **3 个运行期契约区段**（`contracts/schema/runtime-config.schema.json`、`contracts/schema/runtime-config-lock.schema.json`、`runtime/artifacts/deviation-report.schema.json`），其余规格区段（含 `AGENTS.md` 3.5）退出钉扎、转人工审阅。**新增运行期契约 schema 必须人工加入 `check_spec_pins.py` 的 `SECTIONS` 并登记 `spec-pins.json`；检查器自本批起不再自动发现 schema**（默认模式 rule 2 已整段删除）。责任方：人类责任方（改动者同批登记并安排非同源复核）。触发条件：新增或改动运行期契约 schema。
+
+#### 门禁 5 条（`.githooks/pre-commit` 固定顺序）
+
 | 脚本 | 用途 | 规格文件 | 实现状态 |
 |---|---|---|---|
-| `check_state.py` | 以 `git ls-files` 核对 `STATE.md`：漏登、登了不存在的文件、状态值非法；并核对 `manifest.json` 的 `package_version` / `release_tag` 与最新 annotated tag 一致，且该 tag 指向 `HEAD`；`release_state=development` 时仅把“HEAD 领先于 tag”降为警告；`v0.5.2` 起发布提交必须携带 `Hook-Bypass` 三项 trailer；`--no-verify` 留痕核对时，`Hook-Bypass-Items` 对照 **HEAD 提交中的 `TODO.md` 快照** | 无独立规格（规则见 `STATE.md`、`AGENTS.md` 3.5 / 3.5.1 与本文件“脚本的定位”） | 已实现 |
-| `check_ledger_landings.py` | 核对 `SOURCE_LEDGER.md` 每个 active 来源条目是否声明编译落点，且落点在 `GRAMMAR.md`、`knowledge/`、方法条目或检查项中真实存在 | 无独立规格（规则见 `CONSTITUTION.md` 第 2.6 条） | 已实现 |
-| `check_anchors.py` | 解析并校验全仓锚点：禁止行号 locator、文件/稳定 ID/章节号/标题路径可解析、规则 `grounding_ref` 与知识条目 `evidence.source_id` 指向 active 来源、规则与来源文本块指纹未漂移 | `spec/ANCHOR_SPEC.md` | 已实现 |
-| `anchor_baseline.json` | `check_anchors.py` 的指纹基线（`rule:*` 与 `source:*`），内容变更后重冻 | `spec/ANCHOR_SPEC.md` 第 5 节 | 数据文件 |
-| `check_clause_basis.py` | 条款依据检查：`spec/clause-registry.json` 每条按（源文件、章节、锚点或 JSON 指针）从原文逐字提取，运行期重新提取并比对；用例只认 `条款：<id>` 标记，引用未登记条款、判定性条款无覆盖、依据行缺标记、原文漂移均退出 1；`--write` 重提取，`--self-test` 五条正负例。**它只证明条款文字与源文件一致，不证明用例真的覆盖了该条款语义** | `spec/clause-registry.json` 的 `note`、`AGENTS.md` 3.6 | 已实现（未复核） |
-| `check_glossary_sync` | 检查 `GLOSSARY.md` 的 A 类条目与 `knowledge/anchored-entries.jsonl` 的定义一致性 | `check_glossary_sync.md` | 未实现（T-090） |
+| `test_pm_runtime.py` | 运行期解释器与七能力正反例自测（批次 0095 起为门禁第 1 条） | 无独立规格（运行期事实源见 `runtime/`） | 已实现 |
 | `check_no_raw_material.py` | 按目录分区执行原始资料准入（`CONSTITUTION.md` 第 13.3 条）：未归类路径 fail-closed；数据区必须过 schema 与字段配额；散文区只执行硬约束；本体区按 13.6 的谓词分档。形态推断判据（行长/行数/句末标点/空格比例）已退役 | `CONSTITUTION.md` 第 13 条、`spec/ACCESS_ZONES.md` | 已实现 |
-| `check_gap_ledger.py` | 核查 `GAP_LEDGER.md`：字段枚举、核查矩阵与附录 A 全覆盖、`open` 缺口被矩阵引用、TODO 交叉引用、按里程碑计算到期；`closed` 的关闭依据必须是 `外部复核：<路径>；sha256：<64hex>`，机械核对路径存在、是文件、哈希一致（`--self-test` 的 E01–E05 为正负例）；**“需求缺口（RG）与配置改判”表**：改判列与剩余缺口列非空、状态合法且不得 `closed`（关闭只能走主表关闭依据）、`RG→CFG` 必须指向配置 schema 真实存在的键、RG 行引用 `G-NNN` 时与缺口主表状态一致（R01–R05 为正负例）；`--staged` 要求规则/判定文件与台账同批更新。到期未裁定退出 1。**已冻结（ADR-0028）：不再接入 pre-commit 与 `check_state.py`，仅作历史核查工具手工运行** | `AGENTS.md` 3.6 / 3.6.6、`adr/0012-gap-ledger-and-adjudication.md`、`adr/0028-gap-ledger-freeze-and-runtime-exception.md` | 已实现（已冻结） |
-| `check_three_table.py` | 三表机械对照：正文（规则 → 条款与子句范围）、判定列（`check_id` → 子句与原因码）、输入 schema（`check_id` → 输入域、具名枚举、原因码）。覆盖“正文 ↔ 判定列”“判定列 ↔ schema”“正文 ↔ schema”三对关系，核对子句闭合、枚举封闭、判定列不含叙述性短语、G-B1/G-B2 条件归属、原因码与子句映射。**深度边界**：它保证结构一致与已列举的语义短语规则，不保证规则正文与子句表的全文语义等价 | `adr/0013-unified-adjudication-of-check-semantics.md`、`spec/CHECKER_INPUT_SCHEMA.md` | 已实现 |
-| `check_coverage_gate.py` | 覆盖闸门：`validation/checker-prototype/coverage.json` 登记 A.2 每个子句的正例与负例，负例必须声明单一 `expected_clause`，闸门用生产 `evaluate_trace()` 核对 verdict/reason 与子句归属（“归属是真的”，不是“归属非空”），并核对样例 reason 已登记在 A.2 该子句的原因码列。入口归一化与无子句的全局枚举样例登记在 `global_normalization` 分区（`expected_clause: null`），不挂子句但必须被消费。缺正/负例、负例改成正例、负例指错子句、全局样例挂子句、样例未被引用均阻断。负例测试见 `test_coverage_gate.py` | `adr/0014-validation-chain-self-attestation.md`、`GAP_LEDGER.md` G-018 | 已实现 |
-| `check_checker_pins.py` | 检查器绑定：比对 `scripts/checker-pins.json` 登记哈希与工作区脚本，覆盖面为**仓库内全部 `.py`**（`git ls-files --cached --others --exclude-standard '*.py'`，无例外（全仓 `.py` 一律受保护）），另含 `.githooks/pre-commit` 与验收原型。例外登记表 `scripts/no-review-declarations.json` 不在内容钉扎面内（ADR-0026：派生物钉状态不钉内容），由 `check_ledger_invariant.py` 校验键集合不变量。改动须 `--write --basis`：`basis` 只接受两类——五要素齐全的非同源复核记录（`复核产物：` 在仓库外真实存在、`sha256：` 实算一致、`复核基线：` 是 `HEAD` 的祖先提交且**该基线处的对象内容与当前工作区字节一致**、`区段：` 精确等值且只一条、结论词后只能是行尾或 `；`/`。`），或固定字面量 `无复核声明（不构成认可，不放行）`。**后者可写入但不放行**：默认模式仍退出 1，只能走 `--no-verify`（`AGENTS.md` 3.5.3）。已取消白名单与“待复核”自我声明；任何自由文本一律拒绝（退出 2）。默认模式还交叉校验登记表：登记项必须是受保护对象、字段齐全、已有合格复核却仍登记即报错。同时校验验收快照 `validation/pinned/checker.py` 与工作区副本一致（漂移检测，不是权限分离）。负例见 `test_checker_pins.py`（25 项） | `adr/0014-validation-chain-self-attestation.md`、`adr/0026-ledger-invariant-not-content.md`、`AGENTS.md` 3.5.3 / 3.6.8 | 已实现 |
+| `check_checker_pins.py` | 检查器绑定：以 `scripts/checker-pins.json` 的 `scripts` 键为**唯一作用域**（批次 0170 起 12 个对象，含本脚本与 `.githooks/pre-commit`），比对登记哈希与工作区对象；**不再 `git ls-files` 全仓枚举，`--write` 也不自动新增键**，维护期脚本未钉扎（信息行不计错误）。例外登记表 `scripts/no-review-declarations.json` 不在内容钉扎面内（ADR-0026：派生物钉状态不钉内容），由 `check_ledger_invariant.py` 校验键集合不变量。改动须 `--write --basis`：`basis` 只接受两类——五要素齐全的非同源复核记录（`复核产物：` 在仓库外真实存在、`sha256：` 实算一致、`复核基线：` 是 `HEAD` 的祖先提交且**该基线处的对象内容与当前工作区字节一致**、`区段：` 精确等值且只一条、结论词后只能是行尾或 `；`/`。`），或固定字面量 `无复核声明（不构成认可，不放行）`。**后者可写入但不放行**：默认模式仍退出 1，只能走 `--no-verify`（`AGENTS.md` 3.5.3）。任何自由文本一律拒绝（退出 2）。默认模式还交叉校验登记表，并校验验收快照 `validation/pinned/checker.py` 与工作区副本一致（漂移检测，不是权限分离）。负例见 `test_checker_pins.py` | `adr/0014-validation-chain-self-attestation.md`、`adr/0026-ledger-invariant-not-content.md`、`AGENTS.md` 3.5.3 | 已实现 |
+| `check_spec_pins.py` | 规格区段绑定：硬编码 `SECTIONS` **3 个运行期契约区段**（`contracts/schema/runtime-config.schema.json`、`contracts/schema/runtime-config-lock.schema.json`、`runtime/artifacts/deviation-report.schema.json`），区段清单与数量以 `scripts/spec-pins.json` 登记为准；**不再自动发现 `contracts/schema/` 下文件**（默认模式 rule 2 已整段删除，ADR-0029），新增运行期契约 schema 须人工加入 `SECTIONS` 并登记。`AGENTS.md` 3.5 及其余规格区段已退出钉扎、转人工审阅。区段新增或改动须 `--write --basis`，`basis` 与 `check_checker_pins` 同一标准（五要素 + 基线须为 `HEAD` 祖先 + **基线处的同一区段文本与当前一致** + 结论词后只能行尾或 `；`/`。`，仓库内转录件只作索引）；或固定字面量 `无复核声明（不构成认可，不放行）`——可写入但不放行，只能 `--no-verify`（`AGENTS.md` 3.5.3）。**改动留痕**：每个登记项持内容锚 `anchor`；内容变动时 `--write` 只追加 `history`（`section`/`path`/`from`/`to`/`reason`/`at`/`commit`/`summary`，旧指纹永不丢弃），basis 为无复核字面量时还必须显式 `--change-reason`，否则 rc=2；`evaluate` 核对历史链，无复核声明下的变更以“已变更 N 次”持续报错。负例见 `test_spec_pins.py`（SP37–SP40 覆盖内容锚与变更历史） | `adr/0014-validation-chain-self-attestation.md`、`adr/0029-pin-shrink-and-release-path.md`、`AGENTS.md` 3.5.3 | 已实现 |
 | `check_ledger_invariant.py` | 台账不变量（ADR-0026）：`no-review-declarations.json` 的 `checker` / `spec` 两组键集合必须恰好等于两个 pins 中 basis 仍为 `无复核声明（不构成认可，不放行）` 的对象集合；多一条、少一条、组别错位都报差集（具体键名与方向）。不读台账内容哈希、不要求复核产物。退出码：0 一致；1 不一致；4 程序自身不可用（pins 或台账缺失/不可解析/条目缺字段）。`--self-test` 内置正负例（一致/多/少/错位/缺字段/缺失/不可解析） | `adr/0026-ledger-invariant-not-content.md` | 已实现（已登记进 checker-pins） |
-| `check_dependency_pins.py` | 外部校验依赖指纹：`scripts/dependency-pins.json` 登记 `jsonschema`、`rdflib`、`pyshacl` 的版本、分发产物 sha256 与安装树计数；**三重均为强制项**。安装树按 wheel 内 `RECORD` 逐文件重算内容哈希核对，并断言导入路径落在分发目录内（影子包、`PYTHONPATH` 劫持、保留原 `RECORD` 的改动均阻断）。wheel 默认从仓库外持久路径 `~/.local/share/pm-governance/wheels/` 读取（`<包名>_WHEEL` 或 `--artifact <包名>=<wheel>` 可覆盖）；产物缺失、版本或安装树不符一律阻断。**威胁模型**：能发现误装与非恶意不一致，不构成对有权写本机 Python 环境者的防护（ADR-0019、G-022）。负例见 `test_dependency_pins.py`（16 项） | ADR-0019 | 已实现 |
-| `check_spec_pins.py` | 规格区段绑定：区段清单与数量以 `scripts/spec-pins.json` 登记为准——`GRAMMAR.md` 全文、方法 A.2/A.1、`spec/CHECKER_INPUT_SCHEMA.md` **整文件**（不再只钉 §1.11/§2bis/§3/§4，末尾追加一行同样命中）、**`AGENTS.md` §3.5（含 3.5.1–3.5.3 的 `--no-verify` 通道与撤除条件）**、`coverage.json`、两份运行期配置 schema（`runtime-config.schema.json`、`runtime-config-lock.schema.json`），以及 `contracts/schema/` 下**全部** schema（自动发现：目录里出现未登记文件即阻断）。区段新增或改动须 `--write --basis`，`basis` 与 `check_checker_pins` 同一标准（五要素 + 基线须为 `HEAD` 祖先 + **基线处的同一区段文本与当前一致** + 结论词后只能行尾或 `；`/`。`，仓库内转录件只作索引）；或固定字面量 `无复核声明（不构成认可，不放行）`——可写入但不放行，只能 `--no-verify`（`AGENTS.md` 3.5.3）。已取消白名单与“待复核”自我声明。**改动留痕**：每个登记项持内容锚 `anchor`；内容变动时 `--write` 只追加 `history`（`section`/`path`/`from`/`to`/`reason`/`at`/`commit`/`summary`，旧指纹永不丢弃），basis 为无复核字面量时还必须显式 `--change-reason`，否则 rc=2；`evaluate` 核对历史链，无复核声明下的变更以“已变更 N 次”持续报错。负例见 `test_spec_pins.py`（每个区段至少一条，条数以该文件为准；SP37–SP40 覆盖内容锚与变更历史） | `adr/0014-validation-chain-self-attestation.md`、`AGENTS.md` 3.5.3 / 3.6.8 | 已实现 |
-| `config_codes.py` | 配置层错误分类与配置摘要：固定 `cannot_evaluate=3` / `config_invalid=2` / `config_incomplete=2` / `config_drift=1` 四类与优先顺序；`config_findings()` 只做结构分类（未注册键、跨项矛盾、摘要漂移、判定性项缺失），不执行配置求值；`build_snapshot()` 产出 `config_digest`、`item_digests`、`defaulted`；`--self-check` 核验配置 schema 的四条设计约束（四类归属可区分、判定性项无默认、无关闭开关、摘要字段齐备）。规则见 `spec/CHECKER_INPUT_SCHEMA.md` 第 7 节、`spec/D6_REBASELINE_PROPOSAL.md` 第 9 节 | `spec/CHECKER_INPUT_SCHEMA.md` 第 7 节 | 已实现 |
-| `no-review-declarations.json` | 钉扎面无复核例外登记表（`checker` / `spec` 两分区），每项含 `reason` / `missing_review` / `due` / `owner` / `todo`。**本文件本身不纳入内容钉扎**（ADR-0026：派生物钉状态不钉内容）：键集合不变量由 `check_ledger_invariant.py` 校验，改表仍须与对应 pins 改动同批提交。两个 pins 检查器交叉校验登记项与 `basis` 的一致性；通道规则与撤除条件见 `AGENTS.md` 3.5.3 / 3.5.2 | `AGENTS.md` 3.5.3、`adr/0026-ledger-invariant-not-content.md` | 数据文件 |
-| `check_glossary_usage.py` | 从 `git ls-files` 的 Markdown / JSONL 生成每条术语的使用位置基线 `knowledge/glossary-usage.json`，并在 `GLOSSARY.md` 第 4 节生成位置表；默认模式校验位置存在、行号有效、该行含术语、生成块未被手改、术语集合一致。`--write` 重生成 | `AGENTS.md` 5bis.1 | 已实现 |
-| `validate_ontology.py` | 用 `rdflib` + `pyshacl` 校验 `ontology/` 本体与 24 条 SHACL 形状；`--matrix` 逐条运行违规 fixture，确认每条形状能判出违规 | 无独立规格（边界见 `CONSTITUTION.md` 第 13.6 条与 `ontology/README.md`） | 已实现（可选依赖） |
+
+#### 维护期按需（退出门禁，对应脚本一律保留）
+
+| 脚本 | 命令 | 原用途 | 运行时机 |
+|---|---|---|---|
+| `check_state.py` | `python3 scripts/check_state.py` | 以 `git ls-files` 核对 `STATE.md`（漏登/悬空/非法状态），核对 `manifest.json` ↔ 最新 annotated tag、发布留痕 trailer ↔ `TODO.md` 到期项。**自批次 0170 起不再复跑维护期或门禁检查器**（解耦，ADR-0029），仍是 D5 发布证据的 rc=0 来源 | 改动 `STATE.md`/`manifest.json`/发布点后；提交前手工 |
+| `check_anchors.py` | `python3 scripts/check_anchors.py` | 全仓锚点校验（禁行号 locator、可解析、`grounding_ref`/`source_id` 指向 active 来源、指纹未漂移）；规格 `spec/ANCHOR_SPEC.md` | 改动规则/来源锚点后（`--write-baseline` 重冻） |
+| `check_ledger_landings.py` | `python3 scripts/check_ledger_landings.py` | `SOURCE_LEDGER.md` active 来源编译落点存在性（`CONSTITUTION.md` 2.6） | 改动来源落点后 |
+| `check_three_table.py` | `python3 scripts/check_three_table.py` | 三表机械对照（正文 ↔ 判定列 ↔ schema），ADR-0013 交付物；**自批次 0170 起不再被 pre-commit 与 `check_state.py` 调用**，转维护期 | 改动规则/判定列/输入 schema 后 |
+| `check_coverage_gate.py` | `python3 scripts/check_coverage_gate.py` | 覆盖闸门（`coverage.json` 正负例归属与原因码，ADR-0014） | 改动 `coverage.json`/子句后 |
+| `check_glossary_usage.py` | `python3 scripts/check_glossary_usage.py` | 术语使用位置基线 `knowledge/glossary-usage.json` 与 `GLOSSARY.md` 第 4 节位置表（`AGENTS.md` 5bis.1） | 新增/删除/移动文件后 `--write` 同批提交 |
+| `check_gap_ledger.py` | `python3 scripts/check_gap_ledger.py` | 缺口台账核查；**已冻结（ADR-0028）**，仅作历史核查工具 | 历史核查手工 |
+| `check_dependency_pins.py` | `python3 scripts/check_dependency_pins.py` | 外部校验依赖三重指纹（版本/wheel sha256/安装树，ADR-0019） | 升级依赖后（`--write --artifact`） |
+| `check_clause_basis.py` | `python3 scripts/check_clause_basis.py` | 条款依据逐字提取比对（`spec/clause-registry.json`）；只证文字一致，不证语义覆盖 | 改动条款/源文件后（`--write`） |
+| `check_runtime_objects.py` | `python3 scripts/check_runtime_objects.py --check` | 运行期对象清单校验（E01–E08/W01–W03，**仍钉扎**） | `runtime/` 事实源变更后手工 |
+| `validate_ontology.py` | `python3 scripts/validate_ontology.py --matrix` | `rdflib`+`pyshacl` 校验本体与 24 条 SHACL 形状（可选依赖） | 改动本体后 |
+| `config_codes.py` | `python3 scripts/config_codes.py --self-check` | 配置层错误分类与配置摘要、配置 schema 四条设计约束自核 | 改动配置 schema 后 |
+| 原型快检（6 扫描） | `python3 validation/checker-prototype/checker.py --quiet` 及 `--aggregation-order`/`--missing-key-sweep`/`--null-sweep --quick`/`--nested-missing-sweep`/`--enum-sweep` | T-107 最小原型 69 条样例与关键扫描 | 改动原型/子句后 |
+| `check_glossary_sync` | —（未实现，T-090） | `GLOSSARY.md` A 类条目与 `knowledge/anchored-entries.jsonl` 定义一致性 | 实现后 |
+
+数据文件（非检查器）：`anchor_baseline.json`（`check_anchors.py` 指纹基线，`rule:*` 与 `source:*`，内容变更后重冻，规格 `spec/ANCHOR_SPEC.md` 第 5 节）；`no-review-declarations.json`（钉扎面无复核例外登记表，`checker`/`spec` 两分区，每项 `reason`/`missing_review`/`due`/`owner`/`todo`；**本身不纳入内容钉扎**，ADR-0026，键集合不变量由 `check_ledger_invariant.py` 校验，改表须与对应 pins 改动同批提交；通道规则见 `AGENTS.md` 3.5.3 / 3.5.2）。
 
 ### 测试脚本与执行入口
 
-`scripts/test_*.py` 是检查器的负例/正例测试。**自批次 0074（2026-11-15）起**，以下测试明确列入 `.githooks/pre-commit`，与对应检查器并列执行，任一失败即阻断提交：
+`scripts/test_*.py` 是检查器的负例/正例测试。**批次 0170（ADR-0029 甲一）起**，门禁只固定 5 条命令，其中 `test_pm_runtime.py`（运行期解释器与七能力正反例自测）为门禁第 1 条；其余测试退出钩子，转维护期按需运行（改动对应检查器后手工跑）。本仓库无 CI 配置。
 
 | 测试 | 对应检查器 | 接入情况 |
 |---|---|---|
-| `test_checker_pins.py` | `check_checker_pins.py` | 批次 0074 接入（此前从未被钩子或 CI 执行） |
-| `test_dependency_pins.py` | `check_dependency_pins.py` | 批次 0074 之前已接入 |
-| `test_spec_pins.py` | `check_spec_pins.py` | 批次 0074 接入（此前从未被钩子或 CI 执行） |
-| `test_coverage_gate.py` | `check_coverage_gate.py` | 批次 0075 接入 |
-| `test_check_table_mutations.py` | `check_three_table.py` | 批次 0075 接入 |
-| `validate_ontology.py --matrix` | 本体与负例样例 | 批次 0075 接入（缺 `rdflib`/`pyshacl` 时退出 2，按“无法评估”阻断） |
+| `test_pm_runtime.py` | 运行期解释器（七能力） | 门禁第 1 条（批次 0095 起） |
+| `test_checker_pins.py` | `check_checker_pins.py` | 维护期（批次 0170 退出钩子） |
+| `test_dependency_pins.py` | `check_dependency_pins.py` | 维护期（批次 0170 退出钩子） |
+| `test_spec_pins.py` | `check_spec_pins.py` | 维护期（批次 0170 退出钩子） |
+| `test_coverage_gate.py` | `check_coverage_gate.py` | 维护期（批次 0170 退出钩子） |
+| `test_check_table_mutations.py` | `check_three_table.py` | 维护期（批次 0170 退出钩子） |
+| `test_state.py` | `check_state.py` | 维护期（改动 `check_state.py` 后手工） |
+| `validate_ontology.py --matrix` | 本体与负例样例 | 维护期（缺 `rdflib`/`pyshacl` 时退出 2，按“无法评估”阻断） |
 
-**尚未接入**：无。本仓库无 CI 配置，钩子是唯一的自动执行入口。`validate_ontology.py --matrix` 的依赖按 `scripts/dependency-pins.json` 登记版本、wheel sha256 与逐文件安装树；缺依赖不是“跳过”，而是阻断。
+`validate_ontology.py --matrix` 的依赖按 `scripts/dependency-pins.json` 登记版本、wheel sha256 与逐文件安装树；缺依赖不是“跳过”，而是阻断。
 
 ### 运行方式
 
@@ -73,7 +87,7 @@ python3 scripts/check_dependency_pins.py
 
 `check_gap_ledger.py` 退出码：`0` 通过；`1` 结构非法或存在到期未裁定（含规则/判定文件与台账未同批暂存）；`2` 台账或方法注册表无法解析。输出首行给出总数、`open`/`closed`、按级与到期计数、核查矩阵 `consistent` 比例。`--staged` 原用于 pre-commit，ADR-0028 冻结后不再接入钩子；独立运行时省略该参数。只有 `open` 缺口必须被核查矩阵引用——`closed` 缺口已记录处置出口，不再锚定矩阵，否则矩阵永远无法达到撤除条件要求的 17/17 `consistent`。
 
-`check_three_table.py` 退出码：`0` 通过；`1` 对照失败（规则未映射到 `check_id`、`check_id` 无判定行或无 schema 输入域、子句未被引用、机制术语未定义、判定列含叙述性短语、G-B1 写了枚举条件、G-B2#1 未写枚举、原因码未在 schema 定义或与子句不一致）；`2` 三张表之一无法解析。输出首行给出规则数、`check_id` 数、子句数与 schema 输入域数；失败时逐条列出关系与对象。它是 ADR-0013 的交付物，pre-commit 与 `check_state.py` 双重调用，失败即阻断提交与发布。**它不保证语义闭合**：绿字只表示结构、枚举、子句归属与原因码映射一致；规则正文是否被子句忠实表达，仍须由非同源复核或人工逐条签收（`AGENTS.md` 3.6.6）。
+`check_three_table.py` 退出码：`0` 通过；`1` 对照失败（规则未映射到 `check_id`、`check_id` 无判定行或无 schema 输入域、子句未被引用、机制术语未定义、判定列含叙述性短语、G-B1 写了枚举条件、G-B2#1 未写枚举、原因码未在 schema 定义或与子句不一致）；`2` 三张表之一无法解析。输出首行给出规则数、`check_id` 数、子句数与 schema 输入域数；失败时逐条列出关系与对象。它是 ADR-0013 的交付物；**自批次 0170（ADR-0029）起退出 pre-commit 与 `check_state.py` 调用链**，转维护期按需运行（改动三表后手工），失败仍阻断该次手工核查。**它不保证语义闭合**：绿字只表示结构、枚举、子句归属与原因码映射一致；规则正文是否被子句忠实表达，仍须由非同源复核或人工逐条签收（`AGENTS.md` 3.6.6）。
 
 `check_glossary_usage.py` 退出码：`0` 通过（零使用术语只输出警告）；`1` 校验失败（基线中的位置不存在、行号越界、该行不含术语、生成块被手改、术语集合与 `GLOSSARY.md` 不一致）；`2` 无法解析 `GLOSSARY.md` 或基线。`--write` 重生成基线与生成块，位置按 `path:line` 排序且幂等。新增、删除、移动文件或改行后必须 `--write` 并与改动同批提交；该检查器与缺口台账不是平行机制——它只做引用完整性核对，不承担语义裁定。
 
@@ -117,30 +131,19 @@ python3 scripts/check_dependency_pins.py
 
 **结构化数据边界**：JSONL 逐行解析、JSON 数组逐元素过 schema；解析前先剥 UTF-8 BOM；`.yaml` 用安全加载后过同一份契约 schema。键白名单改由 schema 的 `additionalProperties: false` 表达，不再在检查器里维护手写键表。配额只挡“单条整页”与最明显的滥用，不证明来源；均分切块仍可能落在配额内，这是已登记的残余风险。
 
-**自测**：`python3 scripts/check_no_raw_material.py --self-test` 覆盖 83 项合成用例——合法 15 条 JSONL 与 BOM、退役启发式不再误杀长散文/硬换行/中文页/长定义、对象包裹的 `text`/`content`/`chunk` 被 schema 拦下、未知键/缺必填/超长字段/单文件配额、30 万字符单行、base64 PDF 头、单条长引用、PDF/gzip 魔数改名、禁止扩展名、未归类与未登记 fail-closed、本体定义分档与注释上限、页码序列与来源存在性、全本体扩展名头注释、归区最长前缀与全仓覆盖；复核补漏的 13 项覆盖 300 KB 散文塞 manifest、5 万字符契约字段与 statement、200 键 `relations`、100 条 `evidence`/`claim_mapping`、非法 `definitionStatus`、合法 2800 字符定义不被误杀、归区表与契约 schema 已在规格指纹内；r3 补漏的 12 项覆盖仓库内 7 份 schema 的完整性 lint、`package-manifest` 削弱为 `additionalProperties: true` 的 lint 与 fail-closed、三类缺上限各报一条、拼错与未实现关键字、`$ref` 同级关键字、`oneOf` 排他、3 条假设 × 1400 与 12 条 `notes`（6200）不被误杀、`positions` 300×400 与 `recorded_fields` 200×120 被拦；`source_pages: n/a` 的 7 项覆盖“只写 n/a 无依据”“依据为空串”“占位符”“指向不存在的 ADR”均阻断，附自写理由与仓库内 ADR 引用放行，`n/a` 与正文页码值矛盾仍阻断；r4 补漏的 11 项覆盖 `items: true` 与元组 `items` 被 lint 拦下、`enum`/`const` 不跳过 `maxLength`、`x-prose-fields` 路径拼错即报错、子目录 schema 同样被 lint、schema 未过官方元 schema 即失败、依赖缺失 fail-closed 并给出安装命令、20 条假设（28,000）与 8 条 `positions`（3,200）不再被单文件配额与路径预算误杀；r5 补漏的 6 项覆盖缺失本地 `$ref` 报错而不抛 `_WrappedReferencingError`、1500 层嵌套转为可诊断失败、空实现校验器被运行时探测拦下（`sitecustomize` 类替换）、`additionalProperties` 指针恢复为 `$.x`/`$.a.x`、`propertyNames` 指针恢复为 `$.m.<键>`；r6 改写 1 项、新增 1 项：撤掉 `pattern` 嵌套量词启发式后，官方 semver、dotted-id、dotted-version、list-of-pairs 与 `^(a|aa)+$` 五种写法全部放行，仍只按 512 字符上限拒绝超长 `pattern`。全部用例不依赖外部资源。
+**自测**：`python3 scripts/check_no_raw_material.py --self-test` 覆盖 83 项合成用例——合法 15 条 JSONL 与 BOM、退役启发式不再误杀长散文/硬换行/中文页/长定义、对象包裹的 `text`/`content`/`chunk` 被 schema 拦下、未知键/缺必填/超长字段/单文件配额、30 万字符单行、base64 PDF 头、单条长引用、PDF/gzip 魔数改名、禁止扩展名、未归类与未登记 fail-closed、本体定义分档与注释上限、页码序列与来源存在性、全本体扩展名头注释、归区最长前缀与全仓覆盖；复核补漏的 13 项覆盖 300 KB 散文塞 manifest、5 万字符契约字段与 statement、200 键 `relations`、100 条 `evidence`/`claim_mapping`、非法 `definitionStatus`、合法 2800 字符定义不被误杀、归区表与契约 schema 已退出规格指纹（ADR-0029 甲一，zone-pin 用例断言反转）；r3 补漏的 12 项覆盖仓库内 7 份 schema 的完整性 lint、`package-manifest` 削弱为 `additionalProperties: true` 的 lint 与 fail-closed、三类缺上限各报一条、拼错与未实现关键字、`$ref` 同级关键字、`oneOf` 排他、3 条假设 × 1400 与 12 条 `notes`（6200）不被误杀、`positions` 300×400 与 `recorded_fields` 200×120 被拦；`source_pages: n/a` 的 7 项覆盖“只写 n/a 无依据”“依据为空串”“占位符”“指向不存在的 ADR”均阻断，附自写理由与仓库内 ADR 引用放行，`n/a` 与正文页码值矛盾仍阻断；r4 补漏的 11 项覆盖 `items: true` 与元组 `items` 被 lint 拦下、`enum`/`const` 不跳过 `maxLength`、`x-prose-fields` 路径拼错即报错、子目录 schema 同样被 lint、schema 未过官方元 schema 即失败、依赖缺失 fail-closed 并给出安装命令、20 条假设（28,000）与 8 条 `positions`（3,200）不再被单文件配额与路径预算误杀；r5 补漏的 6 项覆盖缺失本地 `$ref` 报错而不抛 `_WrappedReferencingError`、1500 层嵌套转为可诊断失败、空实现校验器被运行时探测拦下（`sitecustomize` 类替换）、`additionalProperties` 指针恢复为 `$.x`/`$.a.x`、`propertyNames` 指针恢复为 `$.m.<键>`；r6 改写 1 项、新增 1 项：撤掉 `pattern` 嵌套量词启发式后，官方 semver、dotted-id、dotted-version、list-of-pairs 与 `^(a|aa)+$` 五种写法全部放行，仍只按 512 字符上限拒绝超长 `pattern`。全部用例不依赖外部资源。
 
-提交前接入：每个克隆需自行执行 `git config core.hooksPath .githooks`（只对当前克隆生效）。钩子依次运行全套检查器、准入自测与原型快检，任一失败即阻断提交：
+提交前接入：每个克隆需自行执行 `git config core.hooksPath .githooks`（只对当前克隆生效）。**批次 0170（ADR-0029 甲一）起**钩子固定运行门禁 5 条（顺序固定），任一失败即阻断提交：
 
 ```
+python3 scripts/test_pm_runtime.py
 python3 scripts/check_no_raw_material.py
-python3 scripts/check_no_raw_material.py --self-test
-python3 scripts/check_anchors.py
-python3 scripts/check_ledger_landings.py
-python3 scripts/check_three_table.py
-python3 scripts/check_coverage_gate.py
-python3 validation/checker-prototype/checker.py --quiet
-python3 validation/checker-prototype/checker.py --aggregation-order
-python3 validation/checker-prototype/checker.py --missing-key-sweep --quiet
-python3 validation/checker-prototype/checker.py --null-sweep --quick
-python3 validation/checker-prototype/checker.py --nested-missing-sweep --quiet
-python3 validation/checker-prototype/checker.py --enum-sweep --quiet
 python3 scripts/check_checker_pins.py
-python3 scripts/check_ledger_invariant.py
-python3 scripts/check_ledger_invariant.py --self-test
 python3 scripts/check_spec_pins.py
-python3 scripts/check_glossary_usage.py
-python3 scripts/check_state.py
+python3 scripts/check_ledger_invariant.py
 ```
+
+其余检查器、准入自测（`check_no_raw_material.py --self-test`）与原型快检退出门禁，转维护期按需运行（清单与运行时机见上文「维护期按需」表）。
 
 未启用钩子时，在 `git add` 前手工按上述顺序运行，效果等价。检查器命中时不得用 `--no-verify` 绕过；仅有两个例外：`AGENTS.md` 第 3.5 条规定的发布引导提交（tag 只能指向已存在提交），该提交后必须立即打 tag 并复跑全套检查器；以及 3.5.3 的钉扎面未复核例外，必须携带 `Hook-Bypass: pin-review-debt` + Reason + Items，并逐对象登记到期项。新增其他例外须走 ADR 并在脚本中登记路径豁免。
 
