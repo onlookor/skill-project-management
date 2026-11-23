@@ -1,0 +1,212 @@
+# ADR-0029: 钉扎缩减与发布路径
+
+- **状态**：proposed
+- **日期**：2026-11-23
+- **决策者**：人类责任方（待接受）
+- **serves_charter**：不修改承诺；服务于可机械检查与可审计（C6）——把发布门禁收敛到运行期判定、trust root 与运行期清单完整性，治理检查转维护期，缩小提交阻断面积，同时保留运行期判定与钉扎账目的机械守卫
+- **grounding_refs**：无（针对本仓机制自身）
+- **affected_files**：登记批（0167，本批）为 `adr/0029-pin-shrink-and-release-path.md`（新建）、`TODO.md`、`CHANGELOG.md`；执行批（本 ADR 采纳后另开「执行批 + 非同源复核 + 收尾批」）为 `scripts/checker-pins.json`、`scripts/spec-pins.json`、`scripts/check_checker_pins.py`、`scripts/check_spec_pins.py`、`.githooks/pre-commit`、`scripts/check_state.py`、`AGENTS.md` 3.5 与 7bis、`scripts/no-review-declarations.json`、`knowledge/glossary-usage.json`、本文件、`TODO.md`、`CHANGELOG.md`。本 ADR 自身（登记批 0167）不修改以上任何执行批文件。
+
+## 背景
+
+T-153（治理降级）要求把缺口台账与全量钉扎降为维护期，具体三件事：`check_gap_ledger` 冻结、`spec-pins.json` 与 `checker-pins.json` 缩减到运行期相关对象、发布路径检查器压到不超过 5 个。其中第一件已由 ADR-0028 裁定并执行（accepted，批次 0161 落地，台账转只读、检查器移出钩子与 `check_state.py`）；运行期缺口发布门槛清单已由批次 0166 在 `ROADMAP.md` 定稿（5 条进门槛、3 条非门槛）。剩余两件——两个 pins 缩减与发布路径不超过 5——都涉及钉扎面，须先有可核对的逐项盘点与裁定依据，再另开执行批。
+
+治理降级有一条明文边界：7.7 例外——凡影响运行期判定结果的缺口不得降级，必须按原等级裁定，不得以维护期名义冻结或降低等级。同时须认清钉扎的既有边界：钉扎只证明对象内容一致（哈希与复核绑定），不证明权限分离。因此缩减钉扎面不等于放弃守卫——trust root 与运行期自测必须保留，作为缩减后仍机械守住内容一致性与运行期判定正确性的最小集；治理面对象转维护期是降级而非撤除。
+
+本批的前置事实（均已实测）：
+
+- 运行期对象清单已产出并取得非同源复核：`runtime/runtime-objects.json` 与 `scripts/check_runtime_objects.py`（批次 0164 产出、0165 落 basis）。清单含 7 类对象（tasks 7 / procedures 5 / artifacts 7 / checks 38 / methods 7 / gates 5 / config 19），是「运行期相关对象」集合的权威来源。
+- 当前钉扎与门禁规模：`scripts/checker-pins.json` 登记 30 个对象，`scripts/spec-pins.json` 登记 21 个区段，`.githooks/pre-commit` 有 29 条 run_check 调用命令（run_check 函数定义行不计入命令）。
+- 运行期判定的执行链已厘清：`scripts/pm_check.py` 是运行期解释器，import `config_codes`、`pm_caps`、`pm_config`、`pm_schema` 四模块，运行时读取 `runtime/artifacts/` 下的工件 schema、`runtime/procedures/`、`runtime/templates/`、`runtime/glossary.json`、`runtime/task-catalog.json`；`scripts/pm_config.py` 与 `scripts/config_codes.py` 运行时加载 `contracts/schema/runtime-config.schema.json` 与 `contracts/schema/runtime-config-lock.schema.json`；`scripts/test_pm_runtime.py` import 全部五个运行期模块做正反例自测。
+
+促使本决策的具体治理失败：发布门禁当前把 29 条命令全部压在每次提交上，其中绝大多数是治理元检查、语义原型快检、文档与归档检查、内容安全检查，它们并不出具运行期判定，却与运行期判定共享同一条阻断通道。治理面对象的任何漂移都会阻断与运行期无关的提交，门禁面积过大、维护成本过高，与 T-153 的治理降级目标相悖。需要把「发布门禁」与「维护期治理核查」分开：前者只保留运行期判定与 trust root，后者转人工或定期运行。
+
+## 决定
+
+**把两个 pins 缩减到运行期相关对象，把发布路径检查器收敛到不超过 5 个；其余治理面对象转维护期（文件与命令保留，改为人工或定期运行，不进发布门禁）。**
+
+本决定状态为 proposed，**待人类责任方裁定采纳后方可生效**；本批不实施任何缩减，不改任何 pins、钩子或检查器。下列盘点与候选是裁定依据，不是已生效的变更。
+
+### 盘点口径与判定原则
+
+「是否影响运行期判定结果」的判据：对象内容若漂移，会不会改变 `scripts/pm_check.py` 对运行期工件出具的退出码与 findings。据此分三类事实作为判定依据（每行至少给一条）：
+
+1. 被 `scripts/pm_check.py` 或 `scripts/test_pm_runtime.py` 的调用链直接 import 或调用；
+2. 运行时消费 `runtime/` 下的工件、工序或 check_id；
+3. 属于 trust root（两个 pins 检查器自身、`.githooks/pre-commit`、`scripts/check_ledger_invariant.py`）。
+
+注意区分「消费 runtime/ 文件作输入」与「出具运行期判定」：若干治理检查器（如三表对照、运行期清单校验、分区准入）会读取 `runtime/` 文件作为核查输入，但它们的输出是治理一致性结论，不是 `pm_check.py` 对工件的判定，故仍记「否」，并在依据中写明消费关系。trust root 检查器校验的是钉扎账目完整性，亦不直接出具运行期判定，记「否」但必须保留。
+
+术语表按条钉扎区段在表二中以描述性标签指代（entries 模式、22 条加残余覆盖），不写术语字面编号，以避免引入新的术语使用位置、改动术语表生成块（本批不做钉扎面改动）。
+
+### 表一：checker-pins 30 项逐项盘点
+
+| 对象 | 类别 | 是否影响运行期判定结果 | 判定依据 | 建议归属 |
+|---|---|---|---|---|
+| `.githooks/pre-commit` | 治理元检查器（trust root） | 否 | trust root：编排 29 条检查命令，是发布门禁载体；不直接出具运行期判定 | 保留（trust root，门禁载体；命令面缩减见汇总） |
+| `scripts/check_anchors.py` | 文档与归档检查 | 否 | 解析锚点与指纹漂移，读 GRAMMAR、术语表、方法文件；不被运行期调用链消费，不消费 runtime/ 工件 | 转维护期 |
+| `scripts/check_checker_pins.py` | 治理元检查器（trust root） | 否 | trust root：全仓 .py 与 pre-commit 的哈希钉扎与 basis 复核绑定 | 保留（trust root，候选发布路径） |
+| `scripts/check_coverage_gate.py` | 治理元检查器 | 否 | A.2 每子句一正一负与生产路径取证；消费 A.2 的 check_id，不消费 runtime/，不被运行期调用链消费 | 转维护期 |
+| `scripts/check_gap_ledger.py` | 治理元检查器 | 否 | 缺口台账结构、覆盖、到期核查；已由 ADR-0028 冻结移出钩子；读配置 schema 仅作台账核查 | 转维护期（已冻结，手工工具） |
+| `scripts/check_glossary_usage.py` | 文档与归档检查 | 否 | 术语表术语使用位置基线；不消费 runtime/，不被运行期调用链消费 | 转维护期 |
+| `scripts/check_ledger_landings.py` | 文档与归档检查 | 否 | 来源表编译落点存在性；不读缺口台账，不消费 runtime/ | 转维护期 |
+| `scripts/check_no_raw_material.py` | 内容安全 | 否 | 访问分区准入阻断；扫描含 runtime/ 的跟踪文件仅作准入，不改变运行期判定 | 转维护期 |
+| `scripts/check_spec_pins.py` | 治理元检查器（trust root） | 否 | trust root：规格区段指纹与复核绑定 | 保留（trust root，候选发布路径） |
+| `scripts/check_state.py` | 治理元检查器 | 否 | 状态台账对账与 manifest/tag 发布一致性；内部复跑三表对照与术语使用核查；不被运行期调用链消费 | 转维护期（发布一致性须另行承接，见跟进） |
+| `scripts/check_three_table.py` | 治理元检查器 | 否 | GRAMMAR、A.2、输入 schema 三表对照；读 runtime/artifacts 的 x-checks 作对照输入，输出是三表一致性而非运行期判定 | 转维护期 |
+| `scripts/test_check_table_mutations.py` | 治理元检查器（负例） | 否 | A.2 固定变异负例；不被运行期调用链消费 | 转维护期 |
+| `scripts/test_checker_pins.py` | 治理元检查器（负例） | 否 | 钉扎检查器 CP01–CP21 正负例 | 转维护期 |
+| `scripts/test_coverage_gate.py` | 治理元检查器（负例） | 否 | 覆盖闸门 N01–N04 四负例 | 转维护期 |
+| `scripts/test_spec_pins.py` | 治理元检查器（负例） | 否 | 规格钉扎 SP 正负例 | 转维护期 |
+| `scripts/validate_ontology.py` | 治理元检查器 | 否 | pyshacl 本体与负例矩阵；读 fixtures 清单，不消费 runtime/；本体已休眠（T-152） | 转维护期 |
+| `validation/checker-prototype/checker.py` | 语义原型与快照 | 否 | 执行 A.1 的 69 个样例（语义原型）；消费 A.1 的 check_id，不消费 runtime/，不被运行期调用链消费 | 转维护期 |
+| `scripts/check_dependency_pins.py` | 治理元检查器 | 否 | jsonschema、rdflib、pyshacl 版本与 sha256、安装树钉扎 | 转维护期 |
+| `scripts/test_dependency_pins.py` | 治理元检查器（负例） | 否 | 依赖钉扎负例 | 转维护期 |
+| `validation/pinned/checker.py` | 语义原型与快照 | 否 | 原型检查器的只读快照（与原型同哈希），供漂移检测 | 转维护期 |
+| `scripts/config_codes.py` | 运行期执行器 | 是 | 被 pm_check import；配置错误分类与退出码常量；运行时读两份配置 schema | 保留（运行期，经运行期自测覆盖） |
+| `scripts/pm_caps.py` | 运行期执行器 | 是 | 被 pm_check import；七项机械能力实现与 check_id 注册表 | 保留（运行期） |
+| `scripts/pm_check.py` | 运行期执行器 | 是 | 运行期解释器本体：六算子与五值退出码；消费 runtime/artifacts、procedures、templates、glossary.json、task-catalog.json | 保留（运行期核心） |
+| `scripts/pm_config.py` | 运行期执行器 | 是 | 被 pm_check import；CFG-01 至 CFG-19 求值；运行时读两份配置 schema | 保留（运行期） |
+| `scripts/pm_schema.py` | 运行期执行器 | 是 | 被 pm_check import；JSON Schema 子集内核，校验运行期工件 | 保留（运行期） |
+| `scripts/test_pm_runtime.py` | 运行期执行器（自测） | 是 | import 全部五个运行期模块；运行期正反例自测，直接验证五值退出码 | 保留（运行期，候选发布路径） |
+| `scripts/check_clause_basis.py` | 治理元检查器 | 否 | 条款引用存在性与登记原文逐字一致；消费条款登记 json 与测试文件 | 转维护期 |
+| `scripts/test_state.py` | 治理元检查器（负例） | 否 | 状态台账绕过留痕负例 | 转维护期 |
+| `scripts/check_ledger_invariant.py` | 治理元检查器（trust root） | 否 | trust root：台账键集合等于两 pins 无复核集合的不变量 | 保留（trust root，候选发布路径） |
+| `scripts/check_runtime_objects.py` | 其他（运行期清单） | 否 | 消费 runtime/ 的 task-catalog、procedures、artifacts 与 pm_caps、pm_config 注册表，生成并校验运行期对象清单；产出清单而非运行期判定；当前不在钩子与运行期调用链内 | 保留（运行期清单完整性，候选发布路径） |
+
+小结：记「是」者 6 项（五个运行期模块加运行期自测）；trust root 4 项；运行期清单校验器 1 项（记「否」但消费 runtime/ 事实源）。其余 19 项为治理元检查、语义原型与快照、文档与归档检查、内容安全，均不改变运行期判定输出。
+
+### 表二：spec-pins 21 区段逐项盘点
+
+| 区段 | 类别 | 是否影响运行期判定结果 | 判定依据 | 建议归属 |
+|---|---|---|---|---|
+| `GRAMMAR.md` | 治理条款 | 否 | 仅锚点、三表对照、来源落点、规格钉扎检查器加载；运行期代码不加载 | 转维护期 |
+| `spec/methods/deterministic-checker.md` A.2 | 治理条款 | 否 | 覆盖闸门、三表对照、变异负例、语义原型消费；运行期代码不加载 | 转维护期 |
+| `spec/methods/deterministic-checker.md` A.1 | 治理条款（语义原型） | 否 | 语义原型取样例与锚点检查器消费；运行期代码不加载 | 转维护期 |
+| `spec/CHECKER_INPUT_SCHEMA.md` | 治理条款 | 否 | 语义原型、三表对照、规格钉扎检查器加载；pm_check 不加载 | 转维护期 |
+| `AGENTS.md` 3.5 | 治理条款 | 否 | 发布闸门与开发态豁免、绕过通道治理文档；无运行期加载 | 转维护期（执行批同步） |
+| `validation/checker-prototype/coverage.json` | 治理条款（语义原型） | 否 | 覆盖闸门与其负例消费；运行期代码不加载 | 转维护期 |
+| `contracts/schema/knowledge-entry.schema.json` | 治理条款（数据契约） | 否 | 分区准入检查器经访问分区登记加载并校验数据；运行期代码不加载 | 转维护期 |
+| `contracts/schema/pilot-conflict.schema.json` | 治理条款（数据契约） | 否 | 同上，分区准入检查器消费；运行期代码不加载 | 转维护期 |
+| `contracts/schema/pm-slot-contract.schema.json` | 治理条款（数据契约） | 否 | 同上，分区准入检查器消费；运行期代码不加载 | 转维护期 |
+| `contracts/schema/package-manifest.schema.json` | 治理条款（数据契约） | 否 | 同上，分区准入检查器消费；运行期代码不加载 | 转维护期 |
+| `contracts/schema/ontology-fixtures-manifest.schema.json` | 治理条款（数据契约） | 否 | 同上，分区准入检查器消费；运行期代码不加载 | 转维护期 |
+| `contracts/schema/pilot-artifact.schema.json` | 治理条款（数据契约） | 否 | 同上，分区准入检查器消费；运行期代码不加载 | 转维护期 |
+| `contracts/schema/pilot-id-map.schema.json` | 治理条款（数据契约） | 否 | 同上，分区准入检查器消费；运行期代码不加载 | 转维护期 |
+| `contracts/schema/runtime-config.schema.json` | 运行期规则与契约 | 是 | pm_config 与 config_codes 运行时加载；漂移改变配置求值与退出码 | 保留（运行期） |
+| `contracts/schema/runtime-config-lock.schema.json` | 运行期规则与契约 | 是 | pm_config 与 config_codes 运行时加载；漂移改变配置锁校验 | 保留（运行期） |
+| `spec/ACCESS_ZONES.md` | 治理条款 | 否 | 分区准入检查器消费；无运行期加载 | 转维护期 |
+| `spec/D6_REBASELINE_PROPOSAL.md` | 文档与归档 | 否 | 仅运行期模块 docstring 引用与规格钉扎登记；无运行期加载（算子闭集硬编码于 pm_check） | 转维护期 |
+| `AGENTS.md` 1bis | 治理条款 | 否 | 可配置优先元规则（先判可配置性、未配置即不能评估、不写死默认值）；无运行期加载 | 转维护期（执行批同步） |
+| 术语表按条钉扎区段（entries 模式，22 条加残余覆盖） | 治理条款 | 否 | pm_check 读 runtime/glossary.json 而非术语表正文；五值退出码语义硬编码于运行期代码；六个核心风险类目词条与 config_codes 核心类目常量的语义一致性无机械检查（T-194、T-195 已登记） | 转维护期 |
+| `spec/clause-registry.json` | 治理条款 | 否 | 条款依据检查器消费与规格钉扎登记；运行期代码不加载 | 转维护期 |
+| `runtime/artifacts/deviation-report.schema.json` | 运行期规则与契约 | 是 | pm_check 经 runtime/artifacts 工件 schema glob 运行时加载；漂移改变偏差件判定 | 保留（运行期） |
+
+小结：记「是」者 3 项（两份配置 schema 与偏差件契约），均被运行期代码运行时加载；其余 18 项为治理条款、数据契约、文档与归档，运行期代码不加载，漂移不改变运行期判定输出。七个数据 schema 由分区准入检查器消费而非运行期执行器，故记「否」。
+
+### 表三：pre-commit 29 条命令逐项盘点
+
+| 命令 | 覆盖对象 | 是否影响运行期判定结果 | 建议归属 |
+|---|---|---|---|
+| `scripts/check_no_raw_material.py`（主命令） | 访问分区准入 | 否 | 转维护期 |
+| `scripts/check_no_raw_material.py --self-test`（自测） | 分区准入自测 | 否 | 转维护期 |
+| `scripts/check_anchors.py`（主命令） | 锚点与指纹 | 否 | 转维护期 |
+| `scripts/check_ledger_landings.py`（主命令） | 来源表落点 | 否 | 转维护期 |
+| `scripts/check_three_table.py`（主命令） | 三表对照 | 否 | 转维护期 |
+| `scripts/test_check_table_mutations.py`（负例） | A.2 变异负例 | 否 | 转维护期 |
+| `scripts/check_coverage_gate.py`（主命令） | A.2 覆盖闸门 | 否 | 转维护期 |
+| `scripts/test_coverage_gate.py`（负例） | 覆盖闸门负例 | 否 | 转维护期 |
+| `scripts/test_pm_runtime.py`（运行期自测） | 运行期五模块正反例 | 是 | 保留（候选发布路径） |
+| `validation/checker-prototype/checker.py --quiet`（原型快检） | A.1 全部 69 样例 | 否 | 转维护期 |
+| `validation/checker-prototype/checker.py --aggregation-order`（原型快检） | 冲突子句顺序无关 | 否 | 转维护期 |
+| `validation/checker-prototype/checker.py --missing-key-sweep --quiet`（原型快检） | 43 个必需键单删 | 否 | 转维护期 |
+| `validation/checker-prototype/checker.py --null-sweep --quick`（原型快检） | 顶层、嵌套、数组元素置 null | 否 | 转维护期 |
+| `validation/checker-prototype/checker.py --nested-missing-sweep --quiet`（原型快检） | 53 项嵌套缺键 | 否 | 转维护期 |
+| `validation/checker-prototype/checker.py --enum-sweep --quiet`（原型快检） | 5 个受控枚举非法值 | 否 | 转维护期 |
+| `scripts/check_checker_pins.py`（主命令） | 全仓 .py 钉扎 | 否（trust root） | 保留（候选发布路径） |
+| `scripts/test_checker_pins.py`（负例） | 钉扎 CP 正负例 | 否 | 转维护期 |
+| `scripts/check_ledger_invariant.py`（主命令） | 台账键不变量 | 否（trust root） | 保留（候选发布路径） |
+| `scripts/check_ledger_invariant.py --self-test`（自测） | 台账不变量自测 | 否 | 转维护期 |
+| `scripts/check_dependency_pins.py`（主命令） | 依赖钉扎 | 否 | 转维护期 |
+| `scripts/test_dependency_pins.py`（负例） | 依赖钉扎负例 | 否 | 转维护期 |
+| `scripts/validate_ontology.py --matrix`（矩阵） | 本体逐形状负例矩阵 | 否 | 转维护期 |
+| `scripts/check_spec_pins.py`（主命令） | 规格区段钉扎 | 否（trust root） | 保留（候选发布路径） |
+| `scripts/test_spec_pins.py`（负例） | 规格 SP 正负例 | 否 | 转维护期 |
+| `scripts/check_glossary_usage.py`（主命令） | 术语使用基线 | 否 | 转维护期 |
+| `scripts/check_clause_basis.py`（主命令） | 条款依据 | 否 | 转维护期 |
+| `scripts/check_clause_basis.py --self-test`（自测，负例） | 条款依据负例 | 否 | 转维护期 |
+| `scripts/test_state.py`（负例） | 状态台账绕过留痕负例 | 否 | 转维护期 |
+| `scripts/check_state.py`（主命令） | 状态台账对账与发布一致性 | 否 | 转维护期（发布一致性须承接） |
+
+小结：29 条中，主命令 12 条、自测 3 条、负例 7 条、矩阵 1 条、原型快检 6 条。直接验证运行期判定的仅运行期自测 1 条；trust root 主命令 3 条；其余 25 条为治理、原型、文档、内容安全核查。
+
+### 汇总与候选发布路径
+
+- checker-pins 30 → 11：保留 6 个运行期执行器与自测、4 个 trust root、1 个运行期清单校验器；其余 19 转维护期。
+- spec-pins 21 → 3：保留两份配置 schema 与偏差件契约（均被运行期代码运行时加载）；其余 18 转维护期。
+- pre-commit 29 → ≤5（建议集恰 5 条）：候选发布路径检查器如下，每个均为上表真实对象。
+
+候选发布路径检查器（不超过 5，建议集）：
+
+1. `scripts/test_pm_runtime.py`：唯一直接验证运行期五值退出码与六算子的正反例自测，import 全部五个运行期模块；保住运行期判定正确性，是 7.7 例外（影响运行期判定者不得降级）的机械落点。
+2. `scripts/check_checker_pins.py`：trust root，全仓 .py 与 pre-commit 哈希钉扎完整性；缩减后仍须保证受钉对象不被未复核改动。
+3. `scripts/check_spec_pins.py`：trust root，规格区段指纹完整性；保护保留的 3 个运行期 schema 区段不被未复核漂移。
+4. `scripts/check_ledger_invariant.py`：trust root，台账键集合等于两 pins 无复核集合的不变量；冻结后仍是钉扎账目一致性的机械守卫。
+5. `scripts/check_runtime_objects.py`：运行期对象清单结构校验，消费 runtime/ 三类事实源与两个注册表；保证运行期判定所依赖的对象清单完整一致（当前不在钩子，执行批新增为门禁命令）。
+
+未入选的对象一律转维护期：文件与命令保留，改为人工或定期运行，不进发布门禁。
+
+## 考虑过的替代方案
+
+| 方案 | 内容 | 后果与取舍 |
+|---|---|---|
+| 甲（建议） | 11 / 3 / 5 缩减：保留运行期执行器与自测、4 trust root、运行期清单校验器；spec 保留 3 个运行期 schema；门禁 5 条 | 门禁收敛到运行期判定与 trust root，阻断面积大幅缩小；代价是治理漂移不再在提交时机械捕获，须维护期兜底 |
+| 乙 | 门禁只保留 4 条（运行期自测加 3 trust root），不加运行期清单校验器 | 拒绝：运行期对象清单失去机械守卫，T-151 产出的清单可能漂移而不被发现，运行期判定的对象基础不再受保护 |
+| 丙 | 第 5 条保留 `scripts/check_state.py` 而非运行期清单校验器，以承接发布一致性 | 取舍：check_state 内部复跑三表对照与术语使用核查（两者均转维护期），且状态台账对账属治理；保留须先解耦其内部调用，执行批成本更高。发布一致性改由发布引导提交单独承接更清晰 |
+| 丁 | 不缩减，维持 30 / 21 / 29 | 拒绝：与 T-153 治理降级目标相悖，门禁面积过大，治理检查持续阻断与运行期无关的提交 |
+
+推荐甲。理由：甲把发布门禁严格限定在「运行期判定正确性 + 钉扎 trust root + 运行期清单完整性」，与 7.7 例外一致；治理检查转维护期不是删除，文件与命令保留，可人工或定期运行，符合 T-153「降为维护期」而非「撤除」的口径。
+
+## 结果
+
+### 正面
+
+- 发布门禁从 29 条收敛到 5 条，提交阻断面积大幅缩小，运行期无关的治理漂移不再阻断每次提交。
+- 运行期判定正确性（运行期自测）、钉扎账目完整性（3 trust root）、运行期清单完整性（清单校验器）三类机械守卫保留。
+- 两个 pins 缩减到运行期相关对象，钉扎面与运行期判定对齐，复核资源集中到真正影响判定的对象。
+- 治理检查转维护期人工或定期运行，符合 T-153 治理降级口径，文件与命令不删除。
+
+### 负面
+
+- 治理漂移（锚点、三表对照、覆盖闸门、术语使用、条款依据、依赖钉扎、本体、状态台账）不再在提交时机械捕获，须靠维护期人工或定期运行兜底，存在被遗忘的风险。
+- `scripts/check_state.py` 移出后，manifest 与 tag 的发布一致性须另行承接（见跟进），否则发布点一致性失去机械守卫。
+- spec-pins 缩减后，GRAMMAR、A.1、A.2、AGENTS 3.5 与 1bis 等立法与治理区段不再受指纹保护，漂移风险上升；这是治理降级的显式代价，须由维护期核查与 ADR 通道兜底。
+- 运行期清单校验器当前不在钩子，执行批须新增接线并取复核，增加一次钉扎面改动。
+
+### 需要跟进的事项
+
+登记到 T-153（保持 in-progress），采纳后另开「执行批 + 非同源复核 + 收尾批」两拍：
+
+1. `scripts/checker-pins.json` 缩减到 11 个运行期相关对象（含 trust root），`scripts/spec-pins.json` 缩减到 3 个运行期 schema 区段；两者均涉钉扎面，须执行批加非同源复核加收尾批。
+2. `.githooks/pre-commit` 命令压到 5 条（候选集），新增运行期清单校验器接线；该文件受钉扎，须复核。
+3. `AGENTS.md` 3.5 与 7bis 同步缩减后的门禁口径与 trust root 定义；`scripts/check_state.py` 同步（移出后的发布一致性承接方案、内部复跑调用解耦）。
+4. 发布一致性（manifest 与 tag）承接方案：明确由发布引导提交或独立检查承接，不得静默丢失。
+5. 维护期治理核查清单与运行频率：把转维护期的 19 个检查器与 18 个区段登记为人工或定期运行项，明确责任方与周期，避免被遗忘。
+6. `scripts/no-review-declarations.json` 与 `knowledge/glossary-usage.json` 随执行批同步；台账键集合不变量须与两 pins 缩减同批保持一致。
+
+与既有工作项的关系：T-149（钉扎体系甲方案整改的复核债，open）名下对象正是本 ADR 落地批要改动的 `scripts/check_checker_pins.py`、`scripts/check_spec_pins.py`、`scripts/check_state.py` 等受钉对象；落地批须按 3.5.3 走执行加非同源复核加收尾，清偿而非新增绕过，不得借缩减之名豁免 T-149 的复核要求。T-159（钉扎面到期判据未实现，open）拟在 `scripts/check_state.py` 或新增独立检查器实现 due 到期阻断；本 ADR 把 check_state 转维护期并解耦其内部复跑调用，T-159 的实现位置与到期阻断的承接须与缩减后的门禁口径协调——若 check_state 移出发布门禁，到期判定须明确由独立检查器承接或转维护期，不得静默丢失。
+
+## 本批不做的事
+
+- 不改任何 pins（`scripts/checker-pins.json`、`scripts/spec-pins.json`）、钩子（`.githooks/pre-commit`）、检查器、`scripts/check_state.py`、`scripts/`、`contracts/`、`validation/`、`runtime/` 一字。
+- 不删文件、不删检查器；不改 `GAP_LEDGER.md` 一字，不改 8 条 open 缺口的运行期/非运行期分组。
+- 不标 accepted；本 ADR 仅 proposed，待人类责任方裁定。
+- 不补状态台账行（新 ADR 文件由 adr/ 目录默认值覆盖，状态台账对账不读文件内部状态标记）。
+- 不改术语表生成块（本 ADR 与追记不引入新的术语使用位置）。
+- 不关闭任何缺口，不改缺口状态、等级、处置出口；不虚构运行期清单（以批次 0164 清单为权威来源）。
+
+## 效力声明
+
+1. 本 ADR 状态为 proposed，由人类责任方裁定采纳后方可生效；执行方未自行标记 accepted。
+2. 本批（0167）仅登记 ADR 与只读盘点，未实施任何缩减，未改任何钉扎面；三张盘点表为只读取证，判定依据均可按文件与调用链核对。
+3. 缩减与门禁收敛的实施须另开执行批，按 3.5.3 走「执行批 + 非同源复核 + 收尾批」，不得一批了结。

@@ -2828,3 +2828,17 @@
 - **检查器实测**：check_glossary_usage rc=0、check_spec_pins rc=0（区段 21/21，问题 0）、anchors rc=0、runtime_objects --check rc=0、checker_pins rc=0（30/30）、invariant rc=0、check_state rc=0、全量钩子 rc=0。
 - **关联**：T-153、T-151、ADR-0028。
 - **状态**：生效（全量钩子，未绕过）。
+
+### 批次 0167 — 2026-11-23 — T-153 第三批：登记钉扎缩减与发布路径 ADR（proposed）+ 30/21/29 只读盘点（纯文档，全量钩子）
+
+- **性质**：T-153 第三批，纯文档（ADR proposed + 只读盘点）；不改 pins、钩子、检查器，不关闭任何缺口。
+- **涉及文件**：`adr/0029-pin-shrink-and-release-path.md`（新建）、`TODO.md`、`CHANGELOG.md`。
+- **变更摘要**：
+  - 新增 **ADR-0029**，状态 `proposed`，决策者为**待人类责任方裁定**。含 checker-pins 30 / spec-pins 21 / pre-commit 29 三张逐项盘点表（每行带可核对判定依据）；汇总 checker-pins 30→11、spec-pins 21→3、pre-commit 29→≤5；给出 5 个候选发布路径检查器（运行期自测 + 3 trust root + 运行期清单校验器）与理由；替代方案 4 个（甲建议／乙仅 4 条／丙保留 check_state／丁不缩减）逐项写后果与拒绝理由；含采纳后待改清单 6 项、与 T-149/T-159 的关系、「本批不做的事」与「效力声明」。
+  - 盘点口径：以「对象漂移是否改变 pm_check 对运行期工件的退出码与 findings」为判据，依据运行期调用链（pm_check import config_codes/pm_caps/pm_config/pm_schema，读 runtime/ 工件与工序；pm_config/config_codes 读两份配置 schema；test_pm_runtime import 五模块）与 `runtime/runtime-objects.json`（批次 0164，sha256 `5a9191a3…`）。记「是」者：checker 6 项运行期执行器/自测、spec 3 个运行期 schema；trust root 4 项与运行期清单校验器保留。
+  - `TODO.md` T-153 追加批次 0167 追记（状态保持 in-progress，T-151 未动）。
+- **本批未做**：未改任何 pins、钩子、检查器、`scripts/check_state.py`、scripts/、contracts/、validation/、runtime/；未标 accepted；未补 STATE 行；未改 GLOSSARY 生成块；未关闭任何缺口。
+- **检查器实测**：check_glossary_usage rc=0、check_spec_pins rc=0（21/21）、check_anchors rc=0、check_ledger_invariant rc=0、checker_pins rc=0（30/30）、check_state rc=0、全量钩子 rc=0。
+- **依据**：ADR-0028 决定二 + 批次 0164 运行期对象清单 + 批次 0166 发布门槛定稿。
+- **关联**：T-153、T-151、ADR-0028、ADR-0029。
+- **状态**：生效（全量钩子，未绕过）。
