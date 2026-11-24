@@ -8,13 +8,15 @@
 变异集是固定的（见 MUTATIONS）；脚本只读原文件，变异副本写入临时目录，不改
 工作区。重复执行结论一致。
 
-A.2 签收正负例（S01–S10 及 S08b/S09b）在仓库的一次性克隆里构造提交：A.2 已退出
+A.2 签收正负例（S01–S12 及 S05b/S07b/S08b/S09b）在仓库的一次性克隆里构造提交：A.2 已退出
 `scripts/spec-pins.json` 钉扎面（ADR-0029 甲一），`check_three_table.py` 规则 8 直接向
 git 核验签收行基线的存在性、祖先关系与“基线处 A.2 区段文本 == 当前”，这些事实
 只能在带提交的仓库里造出来。规则 8 另有一道与基线无关的签收行形状检查（模板签收行
 至多一行、须为区段最后一条非空行）：S08b/S09b 把形状违规提交进基线再以其为基线签收，
-此时基线两侧文本相同、内容一致性放行，只有形状检查能拦。克隆放在系统临时目录，
-原仓库只读。
+此时基线两侧文本相同、内容一致性放行，只有形状检查能拦。S11/S12 在签收行前后插入
+`### A.20` 诱饵标题并在其下新增子句、同步指纹：区段边界若按 `### ` 前缀判定，后续内容
+会落到区段之外，形成「内容已改、指纹已同步」的假合规；规则 8 的区段边界按标题判定。
+克隆放在系统临时目录，原仓库只读。
 
 用法：python3 scripts/test_check_table_mutations.py [--root DIR]
 退出码：0 = 全部变异被抓到；1 = 至少一条未抓到；2 = 基线或结构异常。
@@ -52,6 +54,8 @@ SIGNOFF_SCENES = (
     ("S09", "签收行之后插入正文（签收行不在区段尾部）"),
     ("S09b", "签收行后的正文已提交进基线，再以其为基线签收"),
     ("S10", "签收行内注入叙述文字（不再匹配模板）"),
+    ("S11", "诱饵标题 `### A.20` 插在签收行之前，其下新增子句并同步指纹"),
+    ("S12", "诱饵标题 `### A.20` 插在签收行之后，其下新增子句并同步指纹"),
 )
 
 # (编号, 类别, 变异说明, 原文片段, 替换为, 预期证据)
@@ -397,6 +401,13 @@ def main() -> int:
             lines.insert(index + 1, extra)
             return "\n".join(lines)
 
+        def fingerprint_of(text: str) -> str | None:
+            """把文本写进克隆，取检查器报出的“当前 A.2 指纹”；拿不到返回 None。"""
+            target.write_text(text, encoding="utf-8")
+            shown = run_checker(root, target, base=repo).stdout
+            found = re.search(r"当前 A\.2 指纹 `([0-9a-f]{12})`", shown)
+            return None if found is None else found.group(1)
+
         def signoff_case(
             case_id: str, text: str, pass_expected: bool, expected: str
         ) -> None:
@@ -546,6 +557,39 @@ def main() -> int:
                         False,
                         "A.2 区段缺少复核签收行",
                     )
+                    # 区段边界负例：诱饵标题是 `### A.2` 的前缀串，与真标题只差一位。
+                    # 它插在签收行之前（S11）或之后（S12），其下的子句仍属 A.2；指纹同步
+                    # 之后必须仍被内容一致性拦下——“只更新签收行与指纹”不得成为通过路径。
+                    decoy_row = (
+                        "| `G-A1#9` | G-A1 | 诱饵标题之下的新子句 | `missing_input` |"
+                        " `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active |"
+                        " mechanical | — |"
+                    )
+                    decoy = "### A.20 内插\n\n" + decoy_row + "\n"
+                    for case_id, before in (("S11", True), ("S12", False)):
+                        if before:
+                            decoyed = updated.replace(signoff_line, decoy + signoff_line, 1)
+                        else:
+                            decoyed = updated.replace(signoff_line, signoff_line + "\n" + decoy, 1)
+                        # 先 --write 让 A 表自洽，把判据收到规则 8：此时只剩签收行可拦。
+                        target.write_text(decoyed, encoding="utf-8")
+                        run_checker(root, target, write=True, base=repo)
+                        decoyed = target.read_text(encoding="utf-8")
+                        decoy_fp = fingerprint_of(decoyed)
+                        if decoy_fp is None:
+                            skip_rest(case_id, "未取得诱饵场景的当前 A.2 指纹")
+                            continue
+                        signoff_case(
+                            case_id,
+                            re.sub(
+                                r"(A\.2 指纹 `)[0-9a-f]{12}(`)",
+                                rf"\g<1>{decoy_fp}\g<2>",
+                                decoyed,
+                                count=1,
+                            ),
+                            False,
+                            drift,
+                        )
 
     print("| 编号 | 场景 | 预期 | 实际 | 退出码 | 证据 |")
     print("|---|---|---|---|---|---|")

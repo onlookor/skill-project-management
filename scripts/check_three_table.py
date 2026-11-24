@@ -13,21 +13,25 @@
 6. 引用标注：§2 声明的每个字段必须出现在 §2bis.1（引用）或 §2bis.2（非引用），
    新增字段未标注即报错。
 7. 输入域闭包：样例中实际出现的引用目标集合必须在 §3 的必需顶层键中声明。
-8. A.2 复核签收：A.2 区段内的“复核签收”行（应为区段最后一条非空行）必须携带当前
-   A.2 区段指纹；所载基线必须是仓库内存在且为 HEAD 祖先的提交，且**该基线提交处的
-   A.2 区段文本与当前 A.2 区段文本逐字一致**；所载日期须为合法日历日期。只改 A.2
+8. A.2 复核签收：A.2 区段内（严格匹配的 `### A.2` 标题起，至 `### A.1` 标题前；
+   无 A.1 时到文件尾）的“复核签收”行（应为区段最后一条非空行）必须携带当前 A.2
+   区段指纹；所载基线必须是仓库内存在且为 HEAD 祖先的提交，且**该基线提交处的 A.2
+   区段文本与当前 A.2 区段文本逐字一致**；所载日期须为合法日历日期。只改 A.2
    再跑 `--write` 会使 A 表自洽，本条是唯一能阻断该绕过的机械检查（AGENTS 3.6.7）。
    A.2 已退出 `scripts/spec-pins.json` 钉扎面（ADR-0029 甲一），没有登记项可比对：
-   内容一致性由本条直接向 git 取证（`git show <基线>:<方法文件>`），区段边界与签收行
-   定位相同（`### A.2` 起至下一个 `### ` 标题前），比较时只剔除那一条固定模板签收行
-   并忽略区段末尾空行，其余逐字比较（签收行是复核记录本身，基线处的签收行必然指向
-   更早的基线；多出的第二条模板签收行不在剔除之列，照常参与比较）。
+   内容一致性由本条直接向 git 取证（`git show <基线>:<方法文件>`）。区段边界只由
+   `a2_region` 一处定义，签收行定位、内容比较、子句解析与 A 表重建共用；边界按标题
+   判定而非 `### ` 前缀，`### A.20` 之类插入标题不得把后续内容截到区段之外。
+   比较时只剔除那一条固定模板签收行并忽略区段末尾空行，其余逐字比较（签收行是复核
+   记录本身，基线处的签收行必然指向更早的基线；多出的第二条模板签收行不在剔除之列，
+   照常参与比较）。
    签收行形状另做本地检查，与基线无关：A.2 区段内的模板签收行至多一行，且必须是
    区段最后一条非空行。内容一致性只相对基线：形状违规若已随内容提交进基线、再以该
    提交为基线签收，基线两侧文本相同，内容一致性放行，由形状检查阻断。
    日期只校验格式与日历合法性，不再与登记项 `review_date` 交叉比对，也不核验证据
    （原证据核验在 `scripts/check_spec_pins.py`，随登记项一并失去对象）：日期现为
-   仅校验格式的字段，不构成复核发生的证据。
+   仅校验格式的字段，不构成复核发生的证据。git 不可调用时给出可读错误并以退出码 1
+   结束，不抛 traceback。
    签收行只接受固定模板整行匹配：`> 复核签收：外部复核基线 `<7–40 hex>`；`
    `<YYYY-MM-DD>；A.2 指纹 `<12 hex>``，行内不得含自由文本（批次 0088 甲方案）。
 
@@ -94,9 +98,15 @@ NOMINAL_WHITELIST = {
 
 
 def repo_root() -> Path:
-    result = subprocess.run(
-        ["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True
-    )
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True
+        )
+    except OSError as error:
+        raise SystemExit(
+            f"[错误] 无法调用 git（{error.strerror or error}）；"
+            "本检查器需要 git，请确认 git 在 PATH 中"
+        )
     if result.returncode != 0:
         print("[错误] 当前目录不在 git 仓库中，无法定位三表文件。")
         sys.exit(2)
@@ -129,7 +139,8 @@ def parse_method(text: str):
     """返回 (A 表 {check_id: {...}}, A.2 子句 {clause: {...}})。"""
     checks: dict[str, dict] = {}
     clauses: dict[str, dict] = {}
-    for line in text.splitlines():
+    region = a2_region(text)
+    for index, line in enumerate(text.splitlines()):
         cells = split_row(line)
         if not cells:
             continue
@@ -145,7 +156,12 @@ def parse_method(text: str):
                 "reason": cells[5],
                 "status": cells[6],
             }
-        elif clause_match and len(cells) == 10:
+        elif (
+            clause_match
+            and len(cells) == 10
+            and region is not None
+            and region[0] < index < region[1]
+        ):
             clauses[clause_match.group(1)] = {
                 "rule": cells[1],
                 "clause": cells[2],
@@ -260,6 +276,39 @@ A2_SIGNOFF_RE = re.compile(
 )
 
 
+A2_HEADING_RE = re.compile(r"### A\.2(?:[ \t]|$)")
+A1_HEADING_RE = re.compile(r"### A\.1(?:[ \t]|$)")
+
+
+def is_a2_heading(line: str) -> bool:
+    """A.2 标题行：`### A.2` 之后只能接空白或行尾，避免 `### A.20` 之类前缀误匹配。"""
+    return A2_HEADING_RE.match(line) is not None
+
+
+def is_a1_heading(line: str) -> bool:
+    return A1_HEADING_RE.match(line) is not None
+
+
+def a2_region(text: str) -> tuple[int, int] | None:
+    """A.2 区段的半开行区间 [start, end)。
+
+    起点为严格匹配的 A.2 标题，终点为紧随其后的 A.1 标题（文档结构固定为 A.2 后接
+    A.1），找不到 A.1 时到文件尾。签收行定位、内容比较、子句解析与 A 表重建共用这一处
+    定义：任何一处取不同边界，都会让“内容已变而指纹未变”或反之成为可能。
+    """
+    lines = text.splitlines()
+    start = next(
+        (index for index, line in enumerate(lines) if is_a2_heading(line)), None
+    )
+    if start is None:
+        return None
+    end = next(
+        (index for index in range(start + 1, len(lines)) if is_a1_heading(lines[index])),
+        len(lines),
+    )
+    return start, end
+
+
 def a2_block_fingerprint(clauses: dict[str, dict]) -> str:
     """A.2 区段指纹：全部子句指纹按 clause id 排序后聚合。"""
     return hashlib.sha256(
@@ -275,17 +324,13 @@ def parse_a2_signoff(text: str) -> tuple[str, str, str] | None:
     只接受固定模板整行匹配（批次 0088 甲方案），行内不得含自由文本；
     任何不符合模板的行都不算签收行。
     """
-    in_section = False
-    for line in text.splitlines():
-        if line.startswith("### A.2"):
-            in_section = True
-            continue
-        if in_section and line.startswith("### "):
-            break
-        if in_section:
-            match = A2_SIGNOFF_RE.fullmatch(line)
-            if match:
-                return match.group("baseline"), match.group("date"), match.group("fingerprint")
+    region = a2_region(text)
+    if region is None:
+        return None
+    for line in text.splitlines()[region[0] + 1 : region[1]]:
+        match = A2_SIGNOFF_RE.fullmatch(line)
+        if match:
+            return match.group("baseline"), match.group("date"), match.group("fingerprint")
     return None
 
 
@@ -301,18 +346,11 @@ def resolve_commit(root: Path, ref: str) -> str | None:
 
 
 def a2_section_lines(text: str) -> list[str] | None:
-    """A.2 区段的逐行原文：`### A.2` 起至下一个 `### ` 标题前（与签收行定位同一边界）。"""
-    lines = text.splitlines()
-    start = next(
-        (index for index, line in enumerate(lines) if line.startswith("### A.2")), None
-    )
-    if start is None:
+    """A.2 区段的逐行原文，边界取自 `a2_region`（与签收行定位、子句解析同一定义）。"""
+    region = a2_region(text)
+    if region is None:
         return None
-    end = next(
-        (index for index in range(start + 1, len(lines)) if lines[index].startswith("### ")),
-        len(lines),
-    )
-    return lines[start:end]
+    return text.splitlines()[region[0] : region[1]]
 
 
 def a2_content_lines(text: str) -> list[str] | None:
@@ -385,11 +423,19 @@ def a2_signoff_fact_issues(
     """
     baseline, signed_at, _ = signoff
     errors: list[str] = []
-    if resolve_commit(root, baseline) is None:
+    try:
+        resolved = resolve_commit(root, baseline)
+        ancestor = is_head_ancestor(root, baseline) if resolved else False
+        base_text = baseline_method_text(root, baseline) if resolved else None
+    except OSError as error:
+        return [
+            f"无法调用 git（{error.strerror or error}）；规则 8 依赖 git 取证，"
+            "请确认 git 在 PATH 中"
+        ]
+    if resolved is None:
         return [f"A.2 签收行基线不存在于仓库：{baseline}"]
-    if not is_head_ancestor(root, baseline):
+    if not ancestor:
         errors.append(f"A.2 签收行基线不是 HEAD 的祖先提交：{baseline}")
-    base_text = baseline_method_text(root, baseline)
     base_lines = None if base_text is None else a2_content_lines(base_text)
     if base_lines is None:
         errors.append(f"A.2 签收行基线 `{baseline}` 处取不到 A.2 区段文本")
@@ -524,7 +570,7 @@ def replace_check_table(text: str, derived: dict[str, dict]) -> str:
         end = next(
             index
             for index in range(start + 1, len(lines))
-            if lines[index].startswith("### A.2")
+            if is_a2_heading(lines[index])
         )
     except StopIteration:
         raise SystemExit("[错误] 找不到 A 表或 A.2 标题，无法重建。")

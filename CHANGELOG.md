@@ -432,3 +432,54 @@ rc=0
 - **检查器实测**：`check_checker_pins` rc=0（登记 12 对象，维护期脚本 19 未钉扎〔18→19 即新增归档脚本〕，快照一致，问题 0）；`check_spec_pins` rc=0（区段 3，问题 0）；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_glossary_usage` 本批 `--write` 前 rc=1（43 项陈旧位置，AGENTS/README 插行致行号漂移）→ `--write` 重生成基线后 rc=0；`check_anchors` rc=0；`check_clause_basis`/`check_coverage_gate` rc=0（与改前同）。
 - **关联**：T-153、T-226、T-227、ADR-0029。
 - **状态**：提交（常规提交，全量钩子绿）
+
+### 批次 0174 — 2026-11-24 — T-228 修复：规则 8 的 A.2 区段边界统一
+
+- **性质**：维护期脚本回归修复（T-228）。只改 `scripts/check_three_table.py` 与 `scripts/test_check_table_mutations.py` 两个不在钉扎面的脚本，零受钉对象改动、零钉扎面改动；全量钩子常规提交。
+- **涉及文件**（恰 4 文件）：`scripts/check_three_table.py`、`scripts/test_check_table_mutations.py`、`TODO.md`、`CHANGELOG.md`。
+- **复核发现**：第四十三轮非同源复核（报告 `2026-11-24/review-r43/REPORT_0a9e92.md`，sha256 `150ef6200358ae27766a53e3f33f34437aaa04e91d3712ffe1a170c8b7fa6a9e`）判「不认可」。绕过复现命令（克隆副本中）：
+
+```
+# A.2 签收行前插 `### A.20 内插` 标题及其下新子句（`| `G-A1#9` | … |`）
+python3 scripts/check_three_table.py --root "$PWD" --write   # 使 A 表自洽
+# 再把签收行 `A.2 指纹` 替换为检查器报出的「当前 A.2 指纹」：
+python3 scripts/check_three_table.py --root "$PWD"           # 旧实现 rc=0（放行）；新实现 rc=1（阻断）
+```
+
+  复核方只测「诱饵在签收行之前」；起草方另测「诱饵在签收行之后」，只收紧起始谓词仍放行。
+- **根因**：签收行定位（遇 `### A.2` 前缀重进）、内容比较（下一个 `### ` 或前缀截断）、子句解析（全文件扫描）三处边界不一致。诱饵标题把新内容截到内容比较区段之外，同时把其下子句送进指纹与 A 表，形成「内容已改、指纹已同步」的假合规。
+- **修法**（上层定稿补丁 sha256 `06a0a6ad38414b9e04b80caadc1a373fdfb972df11f0941b19edd063108a63c0`，15240 字节，2 文件 132+/42−）：新增 `a2_region` 一处定义 A.2 区段（严格 `### A.2` 标题起，至 `### A.1` 标题前，无 A.1 到文件尾），签收行定位、内容比较、子句解析、A 表重建共用；`is_a2_heading`/`is_a1_heading` 按标题判定而非 `### ` 前缀，`### A.20` 不算 A.2 标题；子句解析收敛到区段内；`git` 不可调用时输出可读错误并退出 1（原为 traceback）。
+- **S11/S12**：`test_check_table_mutations.py` 增 S11（诱饵在签收行前）/S12（诱饵在签收行后），先 `--write` 后同步指纹，把判据收到规则 8。旧实现未阻断（rc=0），新实现阻断（rc=1，证据 `A.2 区段文本与当前不一致`）；A.2 签收正负例由 14 条增至 16 条，16/16 符合预期。
+- **检查器实测**：`check_three_table` rc=0（指纹仍 `599889ae8c0e`，41 子句）；`test_check_table_mutations` 16/16；`test_checker_pins` 25/25；`test_spec_pins` 29/29。git 不可调用两次均 rc=1、`[错误] 无法调用 git` 开头、无 Traceback。克隆副本重演攻击 rc=1（证据含「A.2 区段文本与当前不一致」）。
+- **维护期命令矩阵（24 行全 rc=0）**：
+
+```
+rc=0 check_state
+rc=0 check_anchors
+rc=0 check_ledger_landings
+rc=0 check_three_table
+rc=0 check_coverage_gate
+rc=0 check_glossary_usage
+rc=0 check_gap_ledger
+rc=0 check_dependency_pins
+rc=0 check_clause_basis
+rc=0 check_runtime_objects
+rc=0 validate_ontology
+rc=0 config_codes
+rc=0 test_checker_pins
+rc=0 test_spec_pins
+rc=0 test_coverage_gate
+rc=0 test_check_table_mutations
+rc=0 test_dependency_pins
+rc=0 test_state
+rc=0 proto --quiet
+rc=0 proto --aggregation-order
+rc=0 proto --missing-key-sweep
+rc=0 proto --null-sweep --quick
+rc=0 proto --nested-missing-sweep
+rc=0 proto --enum-sweep
+```
+
+- **台账**：T-228 以 `done`（2026-11-24，批次 0174）登记关闭；T-227 状态不动（`done`），工作项追记复核发现与 0174 修复；T-153/T-226 不动（`in-progress`）。
+- **关联**：T-228、T-227、ADR-0029。
+- **状态**：提交（常规提交，全量钩子绿）。待第四十五轮复核（只覆 A2/A8/A10/A11/B1/B4/B7）。
