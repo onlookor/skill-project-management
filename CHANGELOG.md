@@ -323,3 +323,17 @@
 - **依据**：ADR-0029（accepted，甲一）＋ AGENTS 3.5.3 钉扎面未复核例外通道 ＋ 人类责任方裁定（解耦 `check_state`、zone-pin 自测回归本批修）。
 - **关联**：T-153、T-149、T-222、T-223、T-224、T-225、T-226、ADR-0029、ADR-0026。
 - **状态**：生效（`--no-verify` + `pin-review-debt` 三 trailer；钉扎面未复核，T-222–T-225 待第四十轮复核 + 第四十一轮收尾）。
+
+---
+
+### 批次 0172 — 2026-11-24 — 第四十一轮收尾：落第四十轮复核 basis 并清偿 0170 复核债（全量钩子）
+
+- **性质**：复核结果落盘与欠账清偿（无代码改动，无行为变更）。
+- **涉及文件**（恰 4 文件）：`scripts/checker-pins.json`、`scripts/no-review-declarations.json`、`TODO.md`、`CHANGELOG.md`。
+- **摘要**：四个对象（`.githooks/pre-commit`、`scripts/check_checker_pins.py`、`scripts/check_no_raw_material.py`、`scripts/check_spec_pins.py`）的 basis 由「无复核声明（不构成认可，不放行）」升级为第四十轮非同源复核记录（复核单 round40-review.md，独立取证，2026-11-24；产物 `2026-11-23/review-b40/REPORT_8837f2.md`，sha256 `1546140b7467742527527f57cc7a8750461a60234944be7895b300c72d826d1e`，复核基线 `8837f2745de9063004ead03fce96e895a559b779`，结论认可）；`no-review-declarations.json` 的 `checker` 组清空（`spec` 组保持 `{}`，其余键一字不动）；T-222–T-225 关闭；`check_checker_pins` 由 rc=1（4 条无复核声明）恢复 rc=0（12/12，问题 0）。`checker-pins.json` diff 恰 4 行 basis（4 增 4 删），四个 `sha256` 指纹未动、键数 12 不变、`validation/pinned/checker.py` 零 diff；落盘前 `valid_basis()` 回灌自检 4 键均 `(True, '')`。
+- **两处记录更正**（来自第四十轮复核问题清单，按「历史不改写、偏差记新条」处理，0170 条目原文不动）：
+  - 0170 条目写「91 条 E-FILE-MISSING」不准确：91 是归档触发的**全量错误行数**，其中 `E-FILE-MISSING` 55、`E-AMBIGUOUS` 28、`E-LINE-LOCATOR` 8（复核实测）。
+  - 0170 单据与条目称 anchors 豁免「只影响文件存在性」不准确：`is_historical()` 是父提交已有的 as-of 降级，作用于行号定位、文件存在、稳定 ID 目标、ID 编号 4 处判定；0170 只把 `CHANGELOG-archive.md` 加入集合，未新增规则逻辑。
+- **检查器实测**：`check_checker_pins` rc=0（登记 12 对象，维护期脚本 18 未钉扎，快照一致，问题 0）；`check_spec_pins` rc=0（区段 3，问题 0）；`check_ledger_invariant` rc=0（checker/spec 两组恰好相等）；`check_state` rc=0（开发态警告：HEAD 领先 v0.5.1）；`test_state` 6/6；`check_glossary_usage` rc=0（术语基线未刷新，无 `knowledge/glossary-usage.json` 改动）。
+- **关联**：T-222、T-223、T-224、T-225、ADR-0029。
+- **状态**：提交（常规提交，全量钩子绿，未走 `--no-verify`）

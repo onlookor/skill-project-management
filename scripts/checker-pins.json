@@ -3,19 +3,19 @@
   "scripts": {
     ".githooks/pre-commit": {
       "sha256": "8e9d671f966e6cddf98c4e1aa75a6c6bffbaac1b3b6dd8fd0a69be3c63e96810",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第四十轮复核（复核单 round40-review.md），独立取证，2026-11-24；复核产物：/home/wgz/projects/skills/2026-11-23/review-b40/REPORT_8837f2.md；sha256：1546140b7467742527527f57cc7a8750461a60234944be7895b300c72d826d1e；复核基线：8837f2745de9063004ead03fce96e895a559b779；区段：.githooks/pre-commit；结论：认可"
     },
     "scripts/check_checker_pins.py": {
       "sha256": "495ef2072928213616799f2fe9d7071638d1c5280efb24ef2ffe98e3224ce9aa",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第四十轮复核（复核单 round40-review.md），独立取证，2026-11-24；复核产物：/home/wgz/projects/skills/2026-11-23/review-b40/REPORT_8837f2.md；sha256：1546140b7467742527527f57cc7a8750461a60234944be7895b300c72d826d1e；复核基线：8837f2745de9063004ead03fce96e895a559b779；区段：scripts/check_checker_pins.py；结论：认可"
     },
     "scripts/check_no_raw_material.py": {
       "sha256": "986fe49b6adde5708ed4b867a1517423598923556b4ba6da441f95f0671ae713",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第四十轮复核（复核单 round40-review.md），独立取证，2026-11-24；复核产物：/home/wgz/projects/skills/2026-11-23/review-b40/REPORT_8837f2.md；sha256：1546140b7467742527527f57cc7a8750461a60234944be7895b300c72d826d1e；复核基线：8837f2745de9063004ead03fce96e895a559b779；区段：scripts/check_no_raw_material.py；结论：认可"
     },
     "scripts/check_spec_pins.py": {
       "sha256": "2d60e295fed8c5eaa9c872d326d15f1270d6f5eca9e361f26a8e00910e22fbf6",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第四十轮复核（复核单 round40-review.md），独立取证，2026-11-24；复核产物：/home/wgz/projects/skills/2026-11-23/review-b40/REPORT_8837f2.md；sha256：1546140b7467742527527f57cc7a8750461a60234944be7895b300c72d826d1e；复核基线：8837f2745de9063004ead03fce96e895a559b779；区段：scripts/check_spec_pins.py；结论：认可"
     },
     "scripts/config_codes.py": {
       "sha256": "ce7e88d6254d1e60c8132f3200716f4f04c6fd0b6c9ae141470b63ed469831ba",
