@@ -26,6 +26,7 @@
 | `check_three_table.py` | `python3 scripts/check_three_table.py` | 三表机械对照（正文 ↔ 判定列 ↔ schema），ADR-0013 交付物；**自批次 0170 起不再被 pre-commit 与 `check_state.py` 调用**，转维护期 | 改动规则/判定列/输入 schema 后 |
 | `check_coverage_gate.py` | `python3 scripts/check_coverage_gate.py` | 覆盖闸门（`coverage.json` 正负例归属与原因码，ADR-0014） | 改动 `coverage.json`/子句后 |
 | `check_glossary_usage.py` | `python3 scripts/check_glossary_usage.py` | 术语使用位置基线 `knowledge/glossary-usage.json` 与 `GLOSSARY.md` 第 4 节位置表（`AGENTS.md` 5bis.1） | 新增/删除/移动文件后 `--write` 同批提交 |
+| `check_changelog_archive.py` | `python3 scripts/check_changelog_archive.py <归档批的父提交> <截止批次>` | CHANGELOG 滚动归档的字节守恒五项核对（`AGENTS.md` 3.1「滚动归档」） | 每次归档后 |
 | `check_gap_ledger.py` | `python3 scripts/check_gap_ledger.py` | 缺口台账核查；**已冻结（ADR-0028）**，仅作历史核查工具 | 历史核查手工 |
 | `check_dependency_pins.py` | `python3 scripts/check_dependency_pins.py` | 外部校验依赖三重指纹（版本/wheel sha256/安装树，ADR-0019） | 升级依赖后（`--write --artifact`） |
 | `check_clause_basis.py` | `python3 scripts/check_clause_basis.py` | 条款依据逐字提取比对（`spec/clause-registry.json`）；只证文字一致，不证语义覆盖 | 改动条款/源文件后（`--write`） |
@@ -34,6 +35,35 @@
 | `config_codes.py` | `python3 scripts/config_codes.py --self-check` | 配置层错误分类与配置摘要、配置 schema 四条设计约束自核 | 改动配置 schema 后 |
 | 原型快检（6 扫描） | `python3 validation/checker-prototype/checker.py --quiet` 及 `--aggregation-order`/`--missing-key-sweep`/`--null-sweep --quick`/`--nested-missing-sweep`/`--enum-sweep` | T-107 最小原型 69 条样例与关键扫描 | 改动原型/子句后 |
 | `check_glossary_sync` | —（未实现，T-090） | `GLOSSARY.md` A 类条目与 `knowledge/anchored-entries.jsonl` 定义一致性 | 实现后 |
+
+#### 维护期核查清单
+
+- **触发型**：上表各行按「运行时机」列同批运行；责任方＝执行方；rc 逐条写进回执。
+- **周期型**：每个发布点前（打 annotated tag 的那个提交之前）对上表**全部行**逐条运行一次（`check_glossary_sync` 未实现，记「不适用」）；责任方＝执行方运行、人类责任方核对；结果表逐条记入发布批次的 CHANGELOG 条目。
+- **退出门禁的 18 个规格区段**：自批次 0170 起无机械指纹核查，变更走人工审阅与 ADR 通道，不设周期项。区段清单（18 个键）：
+
+```
+GRAMMAR.md
+spec/methods/deterministic-checker.md#A.2
+spec/methods/deterministic-checker.md#A.1
+spec/CHECKER_INPUT_SCHEMA.md
+AGENTS.md#3.5
+validation/checker-prototype/coverage.json
+contracts/schema/knowledge-entry.schema.json
+contracts/schema/pilot-conflict.schema.json
+contracts/schema/pm-slot-contract.schema.json
+contracts/schema/package-manifest.schema.json
+contracts/schema/ontology-fixtures-manifest.schema.json
+contracts/schema/pilot-artifact.schema.json
+contracts/schema/pilot-id-map.schema.json
+spec/ACCESS_ZONES.md
+spec/D6_REBASELINE_PROPOSAL.md
+AGENTS.md#1bis
+GLOSSARY.md#T-F-015
+spec/clause-registry.json
+```
+
+- **新增运行期契约 schema**的人工登记责任句已在 0170 写明，本处只引用，不重复。
 
 数据文件（非检查器）：`anchor_baseline.json`（`check_anchors.py` 指纹基线，`rule:*` 与 `source:*`，内容变更后重冻，规格 `spec/ANCHOR_SPEC.md` 第 5 节）；`no-review-declarations.json`（钉扎面无复核例外登记表，`checker`/`spec` 两分区，每项 `reason`/`missing_review`/`due`/`owner`/`todo`；**本身不纳入内容钉扎**，ADR-0026，键集合不变量由 `check_ledger_invariant.py` 校验，改表须与对应 pins 改动同批提交；通道规则见 `AGENTS.md` 3.5.3 / 3.5.2）。
 

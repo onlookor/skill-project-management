@@ -14,16 +14,22 @@
    新增字段未标注即报错。
 7. 输入域闭包：样例中实际出现的引用目标集合必须在 §3 的必需顶层键中声明。
 8. A.2 复核签收：A.2 区段内的“复核签收”行（应为区段最后一条非空行）必须携带当前
-   A.2 区段指纹，且所载基线/日期须与 `scripts/spec-pins.json` 中 A.2 登记项自洽
-   （基线等于 `复核基线：` 且存在于仓库；日期为合法日历日期且等于同级字段
-   `review_date.value`）；只改 A.2 再跑 `--write` 会使 A 表自洽，本条是唯一能阻断该
-   绕过的机械检查（AGENTS 3.6.7）。日期**证据**（复核产物中的专用记号）只在
-   `scripts/check_spec_pins.py` 单点核验，不在这里重复：若这里也报“日期未核验”，
-   “改 A.2 + 更新签收 → 通过”会结构性不可达。
+   A.2 区段指纹；所载基线必须是仓库内存在且为 HEAD 祖先的提交，且**该基线提交处的
+   A.2 区段文本与当前 A.2 区段文本逐字一致**；所载日期须为合法日历日期。只改 A.2
+   再跑 `--write` 会使 A 表自洽，本条是唯一能阻断该绕过的机械检查（AGENTS 3.6.7）。
+   A.2 已退出 `scripts/spec-pins.json` 钉扎面（ADR-0029 甲一），没有登记项可比对：
+   内容一致性由本条直接向 git 取证（`git show <基线>:<方法文件>`），区段边界与签收行
+   定位相同（`### A.2` 起至下一个 `### ` 标题前），比较时只剔除那一条固定模板签收行
+   并忽略区段末尾空行，其余逐字比较（签收行是复核记录本身，基线处的签收行必然指向
+   更早的基线；多出的第二条模板签收行不在剔除之列，照常参与比较）。
+   签收行形状另做本地检查，与基线无关：A.2 区段内的模板签收行至多一行，且必须是
+   区段最后一条非空行。内容一致性只相对基线：形状违规若已随内容提交进基线、再以该
+   提交为基线签收，基线两侧文本相同，内容一致性放行，由形状检查阻断。
+   日期只校验格式与日历合法性，不再与登记项 `review_date` 交叉比对，也不核验证据
+   （原证据核验在 `scripts/check_spec_pins.py`，随登记项一并失去对象）：日期现为
+   仅校验格式的字段，不构成复核发生的证据。
    签收行只接受固定模板整行匹配：`> 复核签收：外部复核基线 `<7–40 hex>`；`
    `<YYYY-MM-DD>；A.2 指纹 `<12 hex>``，行内不得含自由文本（批次 0088 甲方案）。
-   A.2 登记为无复核声明时没有可比对的基线/日期，事实核验交 `check_spec_pins.py`；
-   本条仍要求签收行指纹与当前 A.2 同步。
 
 P0（ADR-0022）新增判定登记规则。设计与实现的口径差异只在
 `spec/PREDICATION_DESIGN.md` §11 登记，本文件不另立第二份：
@@ -294,61 +300,108 @@ def resolve_commit(root: Path, ref: str) -> str | None:
     return result.stdout.strip() or None if result.returncode == 0 else None
 
 
-NO_REVIEW_DECLARATION = "无复核声明（不构成认可，不放行）"
+def a2_section_lines(text: str) -> list[str] | None:
+    """A.2 区段的逐行原文：`### A.2` 起至下一个 `### ` 标题前（与签收行定位同一边界）。"""
+    lines = text.splitlines()
+    start = next(
+        (index for index, line in enumerate(lines) if line.startswith("### A.2")), None
+    )
+    if start is None:
+        return None
+    end = next(
+        (index for index in range(start + 1, len(lines)) if lines[index].startswith("### ")),
+        len(lines),
+    )
+    return lines[start:end]
 
 
-def a2_signoff_fact_issues(root: Path, signoff: tuple[str, str, str]) -> list[str]:
-    """签收行基线须与 A.2 basis 一致且存在；日期须等于登记日期（批次 0092）。
+def a2_content_lines(text: str) -> list[str] | None:
+    """参与内容一致性比较的 A.2 文本：区段逐行原文，只剔除那一条固定模板签收行。
 
-    日期证据（复核产物中的专用记号）由 `check_spec_pins.py` 单点核验；这里只做
-    内部一致性：签收行日期 == `spec-pins.json` 同级字段 `review_date.value`。
-    无复核声明下没有可比对的复核基线，事实核验由 `check_spec_pins.py` 承接；
-    本条只保留指纹同步要求（见调用方）。
+    签收行是复核记录本身而不是被签收的内容（基线提交处的签收行必然指向更早的
+    基线），剔除后其余文本逐字比较；区段末尾空行不计（签收行的增删会带动尾空行
+    数变化）。只剔除解析到的那一条：多出的第二条模板签收行仍留在比较范围内。
+    """
+    lines = a2_section_lines(text)
+    if lines is None:
+        return None
+    signoff_index = next(
+        (index for index, line in enumerate(lines) if A2_SIGNOFF_RE.fullmatch(line)),
+        None,
+    )
+    if signoff_index is not None:
+        del lines[signoff_index]
+    while lines and not lines[-1].strip():
+        lines.pop()
+    return lines
+
+
+def baseline_method_text(root: Path, ref: str) -> str | None:
+    """`git show <ref>:<METHOD>` 的文本；提交或路径取不到返回 None。"""
+    shown = subprocess.run(
+        ["git", "show", f"{ref}:{METHOD}"], cwd=root, capture_output=True
+    )
+    if shown.returncode != 0:
+        return None
+    try:
+        return shown.stdout.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+
+
+def is_head_ancestor(root: Path, ref: str) -> bool:
+    result = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", ref, "HEAD"],
+        cwd=root,
+        capture_output=True,
+    )
+    return result.returncode == 0
+
+
+def a2_signoff_shape_issues(method_text: str) -> list[str]:
+    """签收行形状（本地检查，与基线无关）：模板签收行至多一行，且是 A.2 区段最后一条非空行。"""
+    lines = a2_section_lines(method_text) or []
+    template = [index for index, line in enumerate(lines) if A2_SIGNOFF_RE.fullmatch(line)]
+    last_text = max(
+        (index for index, line in enumerate(lines) if line.strip()), default=None
+    )
+    errors: list[str] = []
+    if len(template) > 1:
+        errors.append(f"A.2 区段有 {len(template)} 行模板复核签收行（至多一行）")
+    if template and last_text is not None and template[0] != last_text:
+        errors.append("A.2 复核签收行不是区段最后一条非空行")
+    return errors
+
+
+def a2_signoff_fact_issues(
+    root: Path, signoff: tuple[str, str, str], method_text: str
+) -> list[str]:
+    """签收行基线须存在、是 HEAD 的祖先，且基线处 A.2 区段文本与当前逐字一致；
+    日期须为合法日历日期。
+
+    A.2 已退出 `scripts/spec-pins.json` 钉扎面（ADR-0029 甲一），没有登记项可比对：
+    原先经登记项 basis 取得的内容一致性改由这里直接向 git 取证；日期不再与
+    `review_date` 交叉比对，只校验格式（证据核验随登记项一并失去对象）。
     """
     baseline, signed_at, _ = signoff
-    pins_path = root / "scripts" / "spec-pins.json"
-    key = f"{METHOD}#A.2"
-    try:
-        pins = json.loads(pins_path.read_text(encoding="utf-8"))
-        entry = (pins.get("sections") or {}).get(key, {})
-        basis = entry.get("basis") if isinstance(entry, dict) else None
-    except (OSError, json.JSONDecodeError) as exc:
-        return [f"无法读取 {pins_path.name} 核验 A.2 签收行：{exc}"]
-    if isinstance(basis, str) and basis.strip() == NO_REVIEW_DECLARATION:
-        return []
-    if not basis:
-        return [f"A.2 未登记 basis，签收行基线 `{baseline}` 与日期 `{signed_at}` 无法核验"]
     errors: list[str] = []
-    recorded = re.search(r"复核基线：`?([0-9a-f]{7,40})`?", basis)
-    if recorded is None:
-        return [f"A.2 basis 无 `复核基线：`，签收行基线 `{baseline}` 无法核验"]
-    if baseline != recorded.group(1):
-        signed_id = resolve_commit(root, baseline)
-        recorded_id = resolve_commit(root, recorded.group(1))
-        if signed_id != recorded_id:
-            errors.append(
-                f"A.2 签收行基线 `{baseline}` 与 spec-pins.json 中 basis 的 "
-                f"`复核基线：{recorded.group(1)}` 不一致"
-            )
     if resolve_commit(root, baseline) is None:
-        errors.append(f"A.2 签收行基线不存在于仓库：{baseline}")
+        return [f"A.2 签收行基线不存在于仓库：{baseline}"]
+    if not is_head_ancestor(root, baseline):
+        errors.append(f"A.2 签收行基线不是 HEAD 的祖先提交：{baseline}")
+    base_text = baseline_method_text(root, baseline)
+    base_lines = None if base_text is None else a2_content_lines(base_text)
+    if base_lines is None:
+        errors.append(f"A.2 签收行基线 `{baseline}` 处取不到 A.2 区段文本")
+    elif a2_content_lines(method_text) != base_lines:
+        errors.append(
+            f"A.2 签收行基线 `{baseline}` 处的 A.2 区段文本与当前不一致；"
+            "改 A.2 后须以含当前内容的提交为新基线重新签收，不得只更新签收行指纹"
+        )
     try:
         date.fromisoformat(signed_at)
     except ValueError:
         errors.append(f"A.2 签收行日期不是合法日历日期：{signed_at}")
-    registered = entry.get("review_date")
-    value = registered.get("value") if isinstance(registered, dict) else None
-    if not value:
-        errors.append("A.2 登记项缺少 `review_date`，签收行日期无法核验")
-    else:
-        try:
-            date.fromisoformat(value)
-        except (TypeError, ValueError):
-            errors.append(f"A.2 登记的 `review_date.value` 不是合法日历日期：{value}")
-        if value != signed_at:
-            errors.append(
-                f"A.2 签收行日期 `{signed_at}` 与登记日期 `{value}` 不一致"
-            )
     return errors
 
 
@@ -715,7 +768,10 @@ def main() -> int:
     for issue in input_domain_issues(root):
         errors.append(f"[错误] {issue}")
 
-    # 8. A.2 复核签收：A.2 任何改动必须同步更新区段指纹（AGENTS 3.6.7）
+    # 8. A.2 复核签收：A.2 任何改动必须同步更新区段指纹，基线处 A.2 与当前逐字一致，
+    #    且签收行形状合规（至多一行、位于区段尾部；本地检查，与基线无关）（AGENTS 3.6.7）
+    for issue in a2_signoff_shape_issues(method_text):
+        errors.append(f"[错误] {issue}")
     signoff = parse_a2_signoff(method_text)
     current_a2 = a2_block_fingerprint(clauses)
     if signoff is None:
@@ -732,7 +788,7 @@ def main() -> int:
                 f"`{signed_fingerprint}`，当前 A.2 指纹 `{current_a2}`；"
                 "改 A.2 后必须由非同源复核更新签收行，不得只跑 --write"
             )
-        for issue in a2_signoff_fact_issues(root, signoff):
+        for issue in a2_signoff_fact_issues(root, signoff, method_text):
             errors.append(f"[错误] {issue}")
 
     # 9. 判定登记：10 列完整、类型闭集、两列非空（ADR-0022 P0）
@@ -876,7 +932,7 @@ def main() -> int:
             print(error)
         print(f"[失败] {len(errors)} 项错误。")
         return 1
-    print("[通过] 正文、判定列、schema 三表一致；A 表与 A.2 派生结果一致；A.2 签收与指纹同步；引用标注与输入域闭合。")
+    print("[通过] 正文、判定列、schema 三表一致；A 表与 A.2 派生结果一致；A.2 签收与指纹同步、形状合规且基线处区段文本一致；引用标注与输入域闭合。")
     return 0
 
 

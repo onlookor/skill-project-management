@@ -56,6 +56,7 @@
 - **不登记**：错别字修正、排版调整、`README.md` 与 `AGENTS.md` 自身的措辞微调（除非改变其约束范围）。
 - **格式**：按批次追加。每批包含：`{批次号, 日期, 涉及文件, 变更摘要, 关联 ADR 编号（若有）}`。
 - **纪律**：**禁止改写已登记批次**。发现登记错误时，追加一条更正条目并引用原批次，不改原批次。批次号一经发布永不复用。批次号由发布里程碑统一分配；已占用但未形成条目的编号不复用（批次 0017 为既有先例）。
+- **滚动归档（ADR-0029 跟进，批次 0170 首次执行、0173 成文）**：`CHANGELOG.md` 体积使下一批次条目无法满足 `RM-SIZE`（512 KiB，以 `scripts/check_no_raw_material.py` 现行阈值为准）时，把**早于截止批次**的条目按原顺序逐字搬入 `CHANGELOG-archive.md`；**不调阈值、不改写、不重排、不修正**。文件头（标题与登记规则行）与指针行留在 `CHANGELOG.md`，`CHANGELOG.md` 仍是唯一追加区，归档文件不得手改。截止批次由执行该归档的批次决定并记入 CHANGELOG，原则是现文件保留不少于最近 20 个批次。每次归档后必须运行 `python3 scripts/check_changelog_archive.py <归档批的父提交> <截止批次>`（五项全过、rc=0）与 `python3 scripts/check_no_raw_material.py`，并在当批 CHANGELOG 条目贴出输出。
 - **版本载体**：文件不写版本号、不携带版本头；包版本只有一个，以 annotated tag 声明发布点（ADR-0003）。外部引用读根目录 `manifest.json`。
 - **与 ADR 的分工**：ADR 记录的是“为什么这样治理”；CHANGELOG 记录的是“什么时候、哪些文件、以什么批次被修改了”。一条实质性变更通常同时产生一条 ADR 和一个 CHANGELOG 批次；CHANGELOG 批次引用 ADR 编号，ADR 不引用 CHANGELOG 批次号（避免双向维护）。
 
@@ -106,7 +107,7 @@ run_check "规格钉扎" python3 scripts/check_spec_pins.py
 run_check "登记键不变量" python3 scripts/check_ledger_invariant.py
 ```
 
-钉扎面计数：`checker-pins.json` 登记 **12 个对象**（含本脚本与 `.githooks/pre-commit`）；`spec-pins.json` 只钉 **3 个运行期契约区段**——`contracts/schema/runtime-config.schema.json`、`contracts/schema/runtime-config-lock.schema.json`、`runtime/artifacts/deviation-report.schema.json`；门禁 **5 条**。其余检查器与规格区段退出门禁，转维护期按需运行（清单见 `.githooks/pre-commit` 注释与 `scripts/README.md`）。`AGENTS.md` 3.5（含 3.5.1–3.5.3）自本批起**不再受 spec-pins 钉扎**，其变更转人工审阅。依据：`adr/0029-pin-shrink-and-release-path.md`（accepted）。
+钉扎面计数：`checker-pins.json` 登记 **12 个对象**（含本脚本与 `.githooks/pre-commit`）；`spec-pins.json` 只钉 **3 个运行期契约区段**——`contracts/schema/runtime-config.schema.json`、`contracts/schema/runtime-config-lock.schema.json`、`runtime/artifacts/deviation-report.schema.json`；门禁 **5 条**。其余检查器与规格区段退出门禁，转维护期按需运行（清单见 `.githooks/pre-commit` 注释与 `scripts/README.md`）。`AGENTS.md` 3.5（含 3.5.1–3.5.3）自本批起**不再受 spec-pins 钉扎**，其变更转人工审阅。依据：`adr/0029-pin-shrink-and-release-path.md`（accepted）。维护期检查器的触发条件、周期与责任方见 `scripts/README.md`「维护期核查清单」。
 
 ##### 3.5.1 绕过留痕（硬要求）
 
@@ -290,7 +291,7 @@ project-management-grounding/
 │   ├── no-review-declarations.json # 钉扎面无复核例外登记（键集合不变量校验，ADR-0026；见 3.5.3）
 │   ├── test_check_table_mutations.py   # A.2 固定变异集 + 签收正负例（可运行）
 │   ├── test_coverage_gate.py       # 覆盖闸门四条负例（可运行）
-│   ├── test_checker_pins.py        # 检查器绑定 CP01–CP21 正负例（可运行）
+│   ├── test_checker_pins.py        # 检查器绑定 CP01–CP25 正负例（可运行）
 │   ├── test_spec_pins.py           # 规格区段绑定正负例（条数以该文件为准，可运行）
 │   ├── check_glossary_usage.py     # 术语使用位置生成与陈旧引用校验（可运行）
 │   ├── validate_ontology.py        # 本体与 SHACL 形状校验，含逐形状负例矩阵（可选依赖）

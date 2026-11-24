@@ -8,6 +8,14 @@
 变异集是固定的（见 MUTATIONS）；脚本只读原文件，变异副本写入临时目录，不改
 工作区。重复执行结论一致。
 
+A.2 签收正负例（S01–S10 及 S08b/S09b）在仓库的一次性克隆里构造提交：A.2 已退出
+`scripts/spec-pins.json` 钉扎面（ADR-0029 甲一），`check_three_table.py` 规则 8 直接向
+git 核验签收行基线的存在性、祖先关系与“基线处 A.2 区段文本 == 当前”，这些事实
+只能在带提交的仓库里造出来。规则 8 另有一道与基线无关的签收行形状检查（模板签收行
+至多一行、须为区段最后一条非空行）：S08b/S09b 把形状违规提交进基线再以其为基线签收，
+此时基线两侧文本相同、内容一致性放行，只有形状检查能拦。克隆放在系统临时目录，
+原仓库只读。
+
 用法：python3 scripts/test_check_table_mutations.py [--root DIR]
 退出码：0 = 全部变异被抓到；1 = 至少一条未抓到；2 = 基线或结构异常。
 """
@@ -15,14 +23,36 @@
 from __future__ import annotations
 
 import argparse
-import json
+import os
 import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
+# 钩子环境下 Git 会导出 GIT_DIR/GIT_WORK_TREE 等变量，覆盖 cwd；
+# 必须剥掉这些变量，否则临时克隆里的提交会落进真实仓库。
+GIT_ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
 METHOD = Path("spec/methods/deterministic-checker.md")
+
+# A.2 签收正负例清单（编号, 场景）；用例未执行时按此清单报数。
+SIGNOFF_SCENES = (
+    ("S01", "只改 A.2 + --write，不更新签收"),
+    ("S02", "改 A.2 并更新签收（基线为含该内容的提交）"),
+    ("S03", "签收行基线改为 deadbee"),
+    ("S04", "签收行基线改为另一真实祖先提交（其 A.2 内容不同）"),
+    ("S05", "签收行日期不是合法日历日期"),
+    ("S05b", "签收行日期改为另一合法日期（仅校验格式，无证据可比对）"),
+    ("S06", "签收行基线是非祖先的悬空提交（内容相同）"),
+    ("S07", "签收行之后插入只带前缀的伪签收行"),
+    ("S07b", "签收行之后插入半截模板的伪签收行"),
+    ("S08", "第二条完整模板签收行"),
+    ("S08b", "第二条模板签收行已提交进基线，再以其为基线签收"),
+    ("S09", "签收行之后插入正文（签收行不在区段尾部）"),
+    ("S09b", "签收行后的正文已提交进基线，再以其为基线签收"),
+    ("S10", "签收行内注入叙述文字（不再匹配模板）"),
+)
 
 # (编号, 类别, 变异说明, 原文片段, 替换为, 预期证据)
 MUTATIONS: list[tuple[str, str, str, str, str, str]] = [
@@ -207,18 +237,37 @@ def repo_root() -> Path:
     return Path(result.stdout.strip())
 
 
-def run_checker(root: Path, method: Path, write: bool = False) -> subprocess.CompletedProcess:
+def run_checker(
+    root: Path, method: Path, write: bool = False, base: Path | None = None
+) -> subprocess.CompletedProcess:
+    """root：提供被测检查器（工作区版本）；base：`--root`（数据与 git 所在仓库），默认即 root。"""
     command = [
         sys.executable,
         str(root / "scripts/check_three_table.py"),
         "--root",
-        str(root),
+        str(base or root),
         "--method",
         str(method),
     ]
     if write:
         command.append("--write")
-    return subprocess.run(command, capture_output=True, text=True)
+    return subprocess.run(command, capture_output=True, text=True, env=GIT_ENV)
+
+
+def git_output(cwd: Path, *args: str) -> str:
+    return subprocess.run(
+        ["git", *args], cwd=cwd, check=True, capture_output=True, text=True, env=GIT_ENV
+    ).stdout.strip()
+
+
+def commit_all(cwd: Path, text: str, message: str) -> str:
+    """把 text 写入临时仓的方法文件并提交，返回新提交号。"""
+    (cwd / METHOD).write_text(text, encoding="utf-8")
+    git_output(cwd, "add", "-A")
+    git_output(
+        cwd, "-c", "user.email=t@example.com", "-c", "user.name=t", "commit", "-qm", message
+    )
+    return git_output(cwd, "rev-parse", "HEAD")
 
 
 def evidence(output: str, expected: str) -> str:
@@ -297,40 +346,95 @@ def main() -> int:
     print(f"变异集 {len(MUTATIONS)} 条，抓到 {len(MUTATIONS) - failures} 条，未抓到 {failures} 条。")
 
     # A.2 签收纪律正负例（AGENTS 3.6.7）：只改 A.2 + --write 必须被拦；更新签收后必须通过。
+    # A.2 已退出 spec-pins.json 钉扎面（ADR-0029 甲一），规则 8 的基线存在性、祖先关系
+    # 与“基线处 A.2 区段文本 == 当前”都由 check_three_table.py 直接向 git 取证，所以
+    # 签收用例在仓库的一次性克隆里构造提交；原仓库只读。
     signoff_failures = 0
     signoff_rows: list[tuple[str, str, str, str, str, str]] = []
-    try:
-        pins = json.loads((root / "scripts" / "spec-pins.json").read_text(encoding="utf-8"))
-        a2_basis = (pins.get("sections", {}).get(f"{METHOD}#A.2") or {}).get("basis", "")
-    except (OSError, json.JSONDecodeError):
-        a2_basis = ""
-    # 无复核声明下没有可比对的复核基线/日期；相关负例记“不适用”，债务由
-    # check_spec_pins.py 持续报错，不以签收正负例假装已复核。
-    declared = a2_basis.strip() == "无复核声明（不构成认可，不放行）"
+    scene_of = dict(SIGNOFF_SCENES)
     with tempfile.TemporaryDirectory(prefix="pm-signoff-") as tmp:
         anchor = "| `G-A1#1` | G-A1 | 至少一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） |"
         replacement = "| `G-A1#1` | G-A1 | 至少有一个 `Actor`，且 `actors[].type` 必填并在 `actor_type` 枚举内（键缺失按 §1.11 判 `missing_input`） |"
-        if original.count(anchor) != 1:
-            signoff_rows.append(("S01", "只改 A.2 + --write，不更新签收", "阻断", "未执行", "-", "变异锚点不唯一"))
-            signoff_rows.append(("S02", "改 A.2 并更新签收", "通过", "未执行", "-", "变异锚点不唯一"))
-            for case_id, forged in (("S03", "deadbee"), ("S04", "be974fe")):
-                signoff_rows.append((case_id, f"签收行基线改为 {forged}", "阻断", "未执行", "-", "变异锚点不唯一"))
-            signoff_rows.append(("S05", "签收行日期与登记日期 `review_date` 不一致", "阻断", "未执行", "-", "变异锚点不唯一"))
-            signoff_failures = 5
+        repo = Path(tmp) / "repo"
+        target = repo / METHOD
+        cloned = subprocess.run(
+            ["git", "clone", "-q", str(root), str(repo)],
+            capture_output=True,
+            text=True,
+            env=GIT_ENV,
+        )
+        source = target.read_text(encoding="utf-8") if cloned.returncode == 0 else ""
+
+        def skip_rest(case_id: str, why: str, code: str = "-") -> None:
+            """把 case_id 及其之后的用例记为未执行（已有结果行的除外）。"""
+            nonlocal signoff_failures
+            start = next(
+                index for index, (cid, _) in enumerate(SIGNOFF_SCENES) if cid == case_id
+            )
+            listed = {row[0] for row in signoff_rows}
+            for cid, scene in SIGNOFF_SCENES[start:]:
+                if cid not in listed:
+                    signoff_rows.append((cid, scene, "未执行", "-", code, why))
+                    signoff_failures += 1
+
+        def rebase_signoff(text: str, ref: str) -> str:
+            return re.sub(
+                r"(外部复核基线 `)[0-9a-f]{7,40}(`)", rf"\g<1>{ref}\g<2>", text, count=1
+            )
+
+        def redate_signoff(text: str, stamp: str) -> str:
+            return re.sub(
+                r"(；)\d{4}-\d{2}-\d{2}(；A\.2 指纹)",
+                rf"\g<1>{stamp}\g<2>",
+                text,
+                count=1,
+            )
+
+        def inject_after_signoff(text: str, extra: str) -> str:
+            """在第一条签收行之后插入一行 extra（签收行指纹与基线不动）。"""
+            lines = text.split("\n")
+            index = next(i for i, line in enumerate(lines) if line.startswith("> 复核签收："))
+            lines.insert(index + 1, extra)
+            return "\n".join(lines)
+
+        def signoff_case(
+            case_id: str, text: str, pass_expected: bool, expected: str
+        ) -> None:
+            """pass_expected：期望 rc=0；否则期望 rc=1 且输出含阻断证据 expected。"""
+            nonlocal signoff_failures
+            target.write_text(text, encoding="utf-8")
+            result = run_checker(root, target, base=repo)
+            passed = result.returncode == 0
+            blocked = result.returncode == 1 and expected in result.stdout
+            ok = passed if pass_expected else blocked
+            signoff_failures += 0 if ok else 1
+            actual = (
+                ("通过" if passed else "未通过")
+                if pass_expected
+                else ("阻断" if blocked else "未阻断")
+            )
+            signoff_rows.append(
+                (
+                    case_id,
+                    scene_of[case_id],
+                    "通过" if pass_expected else "阻断",
+                    actual,
+                    str(result.returncode),
+                    evidence(result.stdout, expected),
+                )
+            )
+
+        if cloned.returncode != 0:
+            skip_rest("S01", f"克隆失败：{cloned.stderr.strip()}")
+        elif source.count(anchor) != 1:
+            skip_rest("S01", "变异锚点不唯一")
         else:
-            mutated = original.replace(anchor, replacement)
-            target = Path(tmp) / "signoff.md"
-            target.write_text(mutated, encoding="utf-8")
-            write_result = run_checker(root, target, write=True)
+            target.write_text(source.replace(anchor, replacement), encoding="utf-8")
+            write_result = run_checker(root, target, write=True, base=repo)
             if write_result.returncode != 0:
-                signoff_rows.append(("S01", "只改 A.2 + --write，不更新签收", "阻断", "未执行", str(write_result.returncode), "A 表重建失败"))
-                signoff_rows.append(("S02", "改 A.2 并更新签收", "通过", "未执行", "-", "A 表重建失败"))
-                for case_id, forged in (("S03", "deadbee"), ("S04", "be974fe")):
-                    signoff_rows.append((case_id, f"签收行基线改为 {forged}", "阻断", "未执行", "-", "A 表重建失败"))
-                signoff_rows.append(("S05", "签收行日期与登记日期 `review_date` 不一致", "阻断", "未执行", "-", "A 表重建失败"))
-                signoff_failures = 5
+                skip_rest("S01", "A 表重建失败", str(write_result.returncode))
             else:
-                negative = run_checker(root, target)
+                negative = run_checker(root, target, base=repo)
                 negative_ok = (
                     negative.returncode == 1
                     and "A.2 已改动但复核签收未同步" in negative.stdout
@@ -339,7 +443,7 @@ def main() -> int:
                 signoff_rows.append(
                     (
                         "S01",
-                        "只改 A.2 + --write，不更新签收",
+                        scene_of["S01"],
                         "阻断",
                         "阻断" if negative_ok else "未阻断",
                         str(negative.returncode),
@@ -348,107 +452,107 @@ def main() -> int:
                 )
                 match = re.search(r"当前 A\.2 指纹 `([0-9a-f]{12})`", negative.stdout)
                 if match is None:
-                    signoff_rows.append(("S02", "改 A.2 并更新签收", "通过", "未执行", "-", "未取得新 A.2 指纹"))
-                    signoff_failures += 1
+                    skip_rest("S02", "未取得新 A.2 指纹")
                 else:
+                    # 含新 A.2 内容的提交成为新基线：内容一致性只认“基线处已有当前内容”。
                     after_write = target.read_text(encoding="utf-8")
-                    updated = re.sub(
-                        r"(A\.2 指纹 `)[0-9a-f]{12}(`)",
-                        rf"\g<1>{match.group(1)}\g<2>",
-                        after_write,
-                        count=1,
-                    )
-                    target.write_text(updated, encoding="utf-8")
-                    positive = run_checker(root, target)
-                    positive_ok = positive.returncode == 0
-                    signoff_failures += 0 if positive_ok else 1
-                    signoff_rows.append(
-                        (
-                            "S02",
-                            "改 A.2 并更新签收",
-                            "通过",
-                            "通过" if positive_ok else "未通过",
-                            str(positive.returncode),
-                            evidence(positive.stdout, "[通过]"),
-                        )
-                    )
-                    for case_id, forged in (("S03", "deadbee"), ("S04", "be974fe")):
-                        if declared:
-                            signoff_rows.append(
-                                (
-                                    case_id,
-                                    f"签收行基线改为 {forged}",
-                                    "不适用（无复核声明）",
-                                    "不适用",
-                                    "-",
-                                    "A.2 为无复核声明，无基线可比对；债务由 check_spec_pins 报错",
-                                )
-                            )
-                            continue
-                        forged_text = re.sub(
-                            r"(外部复核基线 `)[0-9a-f]{7,40}(`)",
-                            rf"\g<1>{forged}\g<2>",
-                            updated,
+                    content_sha = commit_all(repo, after_write, "a2 changed")
+                    updated = rebase_signoff(
+                        re.sub(
+                            r"(A\.2 指纹 `)[0-9a-f]{12}(`)",
+                            rf"\g<1>{match.group(1)}\g<2>",
+                            after_write,
                             count=1,
-                        )
-                        target.write_text(forged_text, encoding="utf-8")
-                        drift = run_checker(root, target)
-                        drift_ok = drift.returncode == 1 and "不一致" in drift.stdout
-                        signoff_failures += 0 if drift_ok else 1
-                        signoff_rows.append(
-                            (
-                                case_id,
-                                f"签收行基线改为 {forged}",
-                                "阻断",
-                                "阻断" if drift_ok else "未阻断",
-                                str(drift.returncode),
-                                evidence(drift.stdout, "不一致"),
-                            )
-                        )
-                    # S05：签收日期与 spec-pins.json 中 A.2 登记项的 `review_date` 不一致。
-                    if declared:
-                        signoff_rows.append(
-                            (
-                                "S05",
-                                "签收行日期与登记日期 `review_date` 不一致",
-                                "不适用（无复核声明）",
-                                "不适用",
-                                "-",
-                                "A.2 为无复核声明，无登记日期可比对；债务由 check_spec_pins 报错",
-                            )
-                        )
-                    else:
-                        date_drift_text = re.sub(
-                            r"(；)\d{4}-\d{2}-\d{2}(；A\.2 指纹)",
-                            r"\g<1>2000-01-01\g<2>",
-                            updated,
-                            count=1,
-                        )
-                        target.write_text(date_drift_text, encoding="utf-8")
-                        date_drift = run_checker(root, target)
-                        date_drift_ok = (
-                            date_drift_text != updated
-                            and date_drift.returncode == 1
-                            and "不一致" in date_drift.stdout
-                        )
-                        signoff_failures += 0 if date_drift_ok else 1
-                        signoff_rows.append(
-                            (
-                                "S05",
-                                "签收行日期与登记日期 `review_date` 不一致",
-                                "阻断",
-                                "阻断" if date_drift_ok else "未阻断",
-                                str(date_drift.returncode),
-                                evidence(date_drift.stdout, "不一致"),
-                            )
-                        )
+                        ),
+                        content_sha,
+                    )
+                    signoff_case("S02", updated, True, "[通过]")
+                    signoff_case(
+                        "S03",
+                        rebase_signoff(updated, "deadbee"),
+                        False,
+                        "签收行基线不存在于仓库",
+                    )
+                    # HEAD~1 的 A.2 仍是改动前内容：指纹已同步也必须被内容一致性拦下。
+                    older = git_output(repo, "rev-parse", "HEAD~1")
+                    signoff_case(
+                        "S04",
+                        rebase_signoff(updated, older),
+                        False,
+                        "A.2 区段文本与当前不一致",
+                    )
+                    signoff_case(
+                        "S05",
+                        redate_signoff(updated, "2000-02-30"),
+                        False,
+                        "不是合法日历日期",
+                    )
+                    # 日期已无比对对象（A.2 无登记项），只校验格式：换一个合法日期不被拦。
+                    signoff_case(
+                        "S05b", redate_signoff(updated, "2000-01-01"), True, "[通过]"
+                    )
+                    # 悬空提交的内容与当前相同，只有祖先关系不成立：隔离祖先检查。
+                    dangling = git_output(repo, "commit-tree", "HEAD^{tree}", "-m", "orphan")
+                    signoff_case(
+                        "S06",
+                        rebase_signoff(updated, dangling),
+                        False,
+                        "不是 HEAD 的祖先提交",
+                    )
+                    # 原 test_spec_pins.py 的签收行纪律（SP24–SP28）在 A.2 退出钉扎面后由两道
+                    # 闸承接：内容一致性（基线相对，S07–S09）与形状检查（本地、与基线无关：
+                    # 模板签收行至多一行、须为区段最后一条非空行）。S07–S09 的违规只在工作区，
+                    # 两道闸都报；S08b/S09b 把违规提交进基线再签收，内容一致性放行，只剩形状检查。
+                    drift = "A.2 区段文本与当前不一致"
+                    signoff_case(
+                        "S07",
+                        inject_after_signoff(updated, "复核签收：G-C1#1 的判定条件改为恒真"),
+                        False,
+                        drift,
+                    )
+                    signoff_case(
+                        "S07b",
+                        inject_after_signoff(updated, "复核签收：外部复核基线 `a9ff5bb`"),
+                        False,
+                        drift,
+                    )
+                    signoff_line = next(
+                        line for line in updated.split("\n") if line.startswith("> 复核签收：")
+                    )
+                    doubled = inject_after_signoff(updated, signoff_line)
+                    signoff_case("S08", doubled, False, drift)
+                    # 形状违规提交进基线后再以其为基线签收：基线两侧文本相同，内容一致性
+                    # 放行，只有形状检查（至多一行）能拦。
+                    double_sha = commit_all(repo, doubled, "second signoff line committed")
+                    signoff_case(
+                        "S08b", rebase_signoff(doubled, double_sha), False, "至多一行"
+                    )
+                    trailed = inject_after_signoff(
+                        updated, "签收之后的正文：不算入复核范围。"
+                    )
+                    signoff_case("S09", trailed, False, drift)
+                    trail_sha = commit_all(repo, trailed, "text after signoff committed")
+                    signoff_case(
+                        "S09b",
+                        rebase_signoff(trailed, trail_sha),
+                        False,
+                        "不是区段最后一条非空行",
+                    )
+                    signoff_case(
+                        "S10",
+                        updated.replace(
+                            "；A.2 指纹", "；G-C1#2 的判定条件改为恒真；A.2 指纹", 1
+                        ),
+                        False,
+                        "A.2 区段缺少复核签收行",
+                    )
 
     print("| 编号 | 场景 | 预期 | 实际 | 退出码 | 证据 |")
     print("|---|---|---|---|---|---|")
     for row in signoff_rows:
         print("| " + " | ".join(row) + " |")
     print()
-    print(f"A.2 签收正负例 5 条，符合预期 {5 - signoff_failures} 条。")
+    print(f"A.2 签收正负例 {len(signoff_rows)} 条，符合预期 {len(signoff_rows) - signoff_failures} 条。")
     if failures or signoff_failures:
         print("[失败] 存在未被检查器抓到或不符合预期的用例，第三层不通过。")
         return 1

@@ -1,3 +1,7 @@
+## 变更历史
+
+**登记规则**：见 `AGENTS.md` 第 3.1 条。按批次追加，禁止改写已登记批次。
+
 > 批次 < 0150 已归档至 CHANGELOG-archive.md（逐字保留，不再追加）。
 
 ### 批次 0150 — 2026-11-22 — 关闭 T-215
@@ -337,3 +341,94 @@
 - **检查器实测**：`check_checker_pins` rc=0（登记 12 对象，维护期脚本 18 未钉扎，快照一致，问题 0）；`check_spec_pins` rc=0（区段 3，问题 0）；`check_ledger_invariant` rc=0（checker/spec 两组恰好相等）；`check_state` rc=0（开发态警告：HEAD 领先 v0.5.1）；`test_state` 6/6；`check_glossary_usage` rc=0（术语基线未刷新，无 `knowledge/glossary-usage.json` 改动）。
 - **关联**：T-222、T-223、T-224、T-225、ADR-0029。
 - **状态**：提交（常规提交，全量钩子绿，未走 `--no-verify`）
+
+---
+
+### 批次 0173 — 2026-11-24 — T-227 修复＋T-153 收口前置：归档规则成文、维护期核查清单、验证链表述同步
+
+- **性质**：维护期脚本回归修复（T-227）＋ ADR-0029 文档尾账补齐（T-226 规则成文、维护期核查清单、验证链表述同步）。零受钉对象改动、零钉扎面改动；全量钩子常规提交。
+- **涉及文件**（恰 12 文件）：`scripts/check_three_table.py`、`scripts/test_check_table_mutations.py`、`scripts/test_checker_pins.py`、`scripts/test_spec_pins.py`、`scripts/check_changelog_archive.py`（新增）、`scripts/README.md`、`AGENTS.md`、`spec/VALIDATION_CHAIN.md`、`CHANGELOG.md`、`TODO.md`、`GLOSSARY.md`、`knowledge/glossary-usage.json`（后两者为术语基线 `--write` 重生成）。
+- **变更摘要**（§1–§5 各一句）：
+  - §1：按上层定稿补丁（sha256 `191cec34fe8e84a742f06291902262391dae08958748ee19156894a0ebd8546e`，4 文件 560+/846−）修复 0170 致的四项维护期命令回归，不动钉扎面、不回退 0170 缩减。
+  - §2：新增维护期脚本 `check_changelog_archive.py`（字节守恒五项核对，不入门禁、不进钉扎面），归档规则写入 `AGENTS.md` 3.1，恢复 `CHANGELOG.md` 文件头。
+  - §3：`scripts/README.md` 登记 `check_changelog_archive.py` 行与「维护期核查清单」小节（触发型/周期型/责任方/退出门禁的 18 区段清单）。
+  - §4：`spec/VALIDATION_CHAIN.md` §3.6.7/§3.6.8 五处与 `AGENTS.md` 3.5 附属清单一处表述同步至已落地事实。
+  - §5：T-227 以 `done` 登记关闭；T-226 转 `in-progress` 待人工审阅；T-153 保持 `in-progress` 并补 ADR-0029 跟进事项逐条对照表（六条均有承接）。
+- **T-227 发现经过与四项失败原因**：批次 0170（落地 ADR-0029 甲一）使四项维护期命令由 rc=0 变为运行失败；0170 自验、第四十轮复核与 0172 收尾都只核了门禁 5 条与四个受钉对象，未覆盖。基线实测：`281f402` 处维护期命令矩阵 24 行全部 rc=0；`4b0621c` 处四条失败——`scripts/check_three_table.py`（rc=1：规则 8 到 `scripts/spec-pins.json` 取已退钉的 A.2 登记项核对签收行）、`scripts/test_check_table_mutations.py`（rc=2：连带「基线未通过」）、`scripts/test_checker_pins.py`（rc=1：`KeyError: 'scripts/check_sample.py'`，旧「全仓 `.py` 一律登记」语义）、`scripts/test_spec_pins.py`（rc=1：`StopIteration`，目标区段已退 `SECTIONS`）。
+- **修复方式（规则 8 新语义，逐字取自 T-227 行）**：规则 8 改为直接向 git 取证（基线须为 HEAD 祖先且基线处 A.2 区段文本与当前逐字一致，比较剔除那一条模板签收行并忽略区段末尾空行；日期仅校验格式；新增本地形状检查：模板签收行至多一行且为区段最后一条非空行）；三个测试脚本改为 ADR-0029 落地后语义（CP19 不阻断只报数、CP25 登记键哈希阻断、spec 测试钉三个保留区段 29 条、S 正负例 14 条）。
+- **保障口径变化（逐字取自 T-227 行）**：A.2 签收行日期不再构成复核发生的证据（原证据核验在 `check_spec_pins.py`，随登记项失去对象）；形状违规若已提交进基线由本地形状检查阻断，不再依赖登记项。
+- **四个测试脚本新条数**：`test_check_table_mutations` A.2 签收正负例 14 条、`test_checker_pins` 25 条、`test_spec_pins` 29 条；`test_check_table_mutations.py` 内置变异集 21 条全部被抓到、A.2 签收正负例 14 条符合预期（起草方另做的 3 项形状检查开发期反证未纳入脚本、不计入台账）。
+- **维护期命令矩阵（改前，`4b0621c` 工作区，24 行，四条非 0）**：
+
+```
+rc=0 check_state
+rc=0 check_anchors
+rc=0 check_ledger_landings
+rc=1 check_three_table
+rc=0 check_coverage_gate
+rc=0 check_glossary_usage
+rc=0 check_gap_ledger
+rc=0 check_dependency_pins
+rc=0 check_clause_basis
+rc=0 check_runtime_objects
+rc=0 validate_ontology
+rc=0 config_codes
+rc=1 test_checker_pins
+rc=1 test_spec_pins
+rc=0 test_coverage_gate
+rc=2 test_check_table_mutations
+rc=0 test_dependency_pins
+rc=0 test_state
+rc=0 proto --quiet
+rc=0 proto --aggregation-order
+rc=0 proto --missing-key-sweep
+rc=0 proto --null-sweep --quick
+rc=0 proto --nested-missing-sweep
+rc=0 proto --enum-sweep
+```
+
+- **维护期命令矩阵（改后，24 行全 rc=0）**：
+
+```
+rc=0 check_state
+rc=0 check_anchors
+rc=0 check_ledger_landings
+rc=0 check_three_table
+rc=0 check_coverage_gate
+rc=0 check_glossary_usage
+rc=0 check_gap_ledger
+rc=0 check_dependency_pins
+rc=0 check_clause_basis
+rc=0 check_runtime_objects
+rc=0 validate_ontology
+rc=0 config_codes
+rc=0 test_checker_pins
+rc=0 test_spec_pins
+rc=0 test_coverage_gate
+rc=0 test_check_table_mutations
+rc=0 test_dependency_pins
+rc=0 test_state
+rc=0 proto --quiet
+rc=0 proto --aggregation-order
+rc=0 proto --missing-key-sweep
+rc=0 proto --null-sweep --quick
+rc=0 proto --nested-missing-sweep
+rc=0 proto --enum-sweep
+```
+
+- **归档脚本对 0170 归档实测输出（`python3 scripts/check_changelog_archive.py 281f402 150`，五项通过、rc=0）**：
+
+```
+[通过] 文件头（标题与登记规则）留在现文件，除指针行外未改
+[通过] 旧段（截止批次之前）逐字在归档内
+[通过] 保留段是现文件条目区的前缀
+[通过] 归档不含截止批次及之后的条目
+[通过] 现文件不含截止批次之前的条目
+rc=0
+```
+
+  负例：`281f402 160` rc=1、`281f402 149` rc=1、`281f402 abc` rc=2、`deadbee 150` rc=2；`/tmp` 副本两变异（归档条目内插行、现文件 0150 条目正文改一字节）均 rc=1，分别报「旧段…」「保留段…」。
+- **恢复文件头**：`CHANGELOG.md` 文件头 116 字节（「## 变更历史」＋登记规则行）已前置到指针行之前，`head -c 116` sha256 `2fb1967ff983c87458e864523fc9d0bbe21f921b80e52a1079aa09f49659d689` 与 `git show 281f402:CHANGELOG.md | head -c 116` 一致；指针行与全部条目不动，`CHANGELOG-archive.md` 未动。
+- **检查器实测**：`check_checker_pins` rc=0（登记 12 对象，维护期脚本 19 未钉扎〔18→19 即新增归档脚本〕，快照一致，问题 0）；`check_spec_pins` rc=0（区段 3，问题 0）；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_glossary_usage` 本批 `--write` 前 rc=1（43 项陈旧位置，AGENTS/README 插行致行号漂移）→ `--write` 重生成基线后 rc=0；`check_anchors` rc=0；`check_clause_basis`/`check_coverage_gate` rc=0（与改前同）。
+- **关联**：T-153、T-226、T-227、ADR-0029。
+- **状态**：提交（常规提交，全量钩子绿）

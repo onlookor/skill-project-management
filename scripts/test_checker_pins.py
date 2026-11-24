@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """检查器绑定的负例/正例测试（可重复执行，只读工作区）。
 
+钉扎面自 ADR-0029 甲一起以 `checker-pins.json` 的 `scripts` 键为唯一作用域：
+`--write` 不再自动登记新对象，未登记的维护期脚本只报数不阻断。测试因此先把
+受保护对象的空条目骨架写进临时登记表（PROTECTED_KEYS），再由 `--write` 填哈希
+与 basis；下列用例凡涉及“登记键”，都指这组骨架键。
+
 CP01 改普通检查器但不更新登记 → 阻断；
 CP02 更新登记但不给 basis → 拒绝（退出 2）；
 CP03 `--write --basis "测试"`（自由文本）→ 拒绝（退出 2）；
@@ -22,7 +27,7 @@ CP21 对象在复核基线之后被改过（基线内容 ≠ 当前内容）→ 
 CP22 哈希未变、旧 basis 为无复核声明、提供合格复核记录 → basis 升级，指纹不变；
 CP23 旧 basis 已合格时，提供另一份合格记录也不无谓改写；
 CP24 仅给无复核字面量时不误升级（声明不是升级候选）。
-CP25 `check_ledger_invariant.py` 未登记 → 阻断（T-205 撤除例外后该文件名不再被豁免）。
+CP25 `check_ledger_invariant.py` 是登记键：改动不更新登记 → 阻断（T-205 之后该对象名不再豁免于钉扎面）。
 
 用法：python3 scripts/test_checker_pins.py [--root DIR]
 退出码：0 = 全部符合预期；1 = 至少一例不符。
@@ -44,6 +49,17 @@ from pathlib import Path
 GIT_ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
 
 CHECKER = Path("scripts/check_checker_pins.py")
+
+# 临时登记表的骨架键：钉扎面以 checker-pins.json 的 scripts 键为唯一作用域，
+# --write 不自动新增键，所以测试要自己把受保护对象登记进来。
+PROTECTED_KEYS = (
+    "scripts/check_sample.py",
+    ".githooks/pre-commit",
+    "validation/checker-prototype/checker.py",
+    "validation/pinned/checker.py",
+    "scripts/check_state.py",
+    "scripts/check_ledger_invariant.py",
+)
 
 
 def run(root: Path, base: Path, *extra: str) -> subprocess.CompletedProcess:
@@ -98,6 +114,17 @@ def main() -> int:
         sample.write_text("print('checker v1')\n", encoding="utf-8")
         guarded = base / "scripts" / "check_state.py"
         guarded.write_text("print('state v1')\n", encoding="utf-8")
+        ledger = base / "scripts" / "check_ledger_invariant.py"
+        ledger.write_text("print('ledger invariant v1')\n", encoding="utf-8")
+        (base / "scripts" / "checker-pins.json").write_text(
+            json.dumps(
+                {"version": 1, "scripts": {key: {} for key in PROTECTED_KEYS}},
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
         precommit = base / ".githooks" / "pre-commit"
         precommit.write_text(
             "#!/bin/sh\npython3 scripts/check_state.py\npython3 scripts/check_anchors.py\n",
@@ -138,16 +165,11 @@ def main() -> int:
             root,
             base,
             "--write",
-            "--basis",
-            basis_for("scripts/check_sample.py"),
-            "--basis",
-            basis_for(".githooks/pre-commit"),
-            "--basis",
-            basis_for("validation/checker-prototype/checker.py"),
-            "--basis",
-            basis_for("scripts/check_state.py"),
-            "--basis",
-            basis_for("validation/pinned/checker.py"),
+            *[
+                argument
+                for key in PROTECTED_KEYS
+                for argument in ("--basis", basis_for(key))
+            ],
         )
         if baseline.returncode != 0:
             print("[错误] 绑定基线未建立。")
@@ -269,7 +291,7 @@ def main() -> int:
                          str(result.returncode), evidence(result.stdout, expected)))
         mutate_basis(current_basis)
 
-        # 自我声明不再放行：无复核字面量、括号补充、无关基线、新增 helper；
+        # 自我声明不再放行：无复核字面量、括号补充、无关基线；
         # 登记表已移出钉扎面（ADR-0026），改表不再触发哈希阻断。
         mutate_basis("无复核声明（不构成认可，不放行）")
         result = run(root, base)
@@ -302,13 +324,16 @@ def main() -> int:
                      str(result.returncode), evidence(result.stdout, expected)))
         mutate_basis(current_basis)
 
+        # 钉扎面以登记键为唯一作用域（ADR-0029 甲一）：未登记的 helper 不阻断，
+        # 但必须被看见——维护期脚本报数 +1。登记键的哈希阻断仍照常（CP01）。
         helper = base / "scripts" / "helper_util.py"
         helper.write_text("print('helper')\n", encoding="utf-8")
         result = run(root, base)
-        expected = "scripts/helper_util.py：未登记"
-        ok = result.returncode == 1 and expected in result.stdout
+        expected = "维护期脚本 1 个（未钉扎）"
+        ok = result.returncode == 0 and expected in result.stdout
         failures += 0 if ok else 1
-        rows.append(("CP19", "新增 helper 脚本未登记", "阻断" if ok else "未阻断",
+        rows.append(("CP19", "新增 helper 脚本未登记 → 不阻断，只计入维护期脚本报数（钉扎面以登记键为作用域）",
+                     "不阻断" if ok else "不符",
                      str(result.returncode), evidence(result.stdout, expected)))
         helper.unlink()
 
@@ -426,15 +451,15 @@ def main() -> int:
                      str(result.returncode),
                      f"仍为声明={entry.get('basis') == declaration}"))
 
-        # CP25：撤除 PY_EXCLUDE 后，该文件名与任何 .py 一样未登记即阻断（T-205）。
-        (base / "scripts" / "check_ledger_invariant.py").write_text(
-            "print('ledger invariant')\n", encoding="utf-8"
-        )
+        # CP25：check_ledger_invariant.py 是登记键（真实登记表 12 对象之一），T-205 之后
+        # 该对象名不再豁免于钉扎面；未登记对象不再阻断（ADR-0029 甲一，见 CP19），
+        # 所以这里验的是它作为登记键照常受哈希阻断。
+        ledger.write_text("print('ledger invariant v2')\n", encoding="utf-8")
         result = run(root, base)
-        expected = "scripts/check_ledger_invariant.py：未登记"
+        expected = "scripts/check_ledger_invariant.py：哈希不一致"
         ok = result.returncode == 1 and expected in result.stdout
         failures += 0 if ok else 1
-        rows.append(("CP25", "check_ledger_invariant.py 未登记即阻断（无豁免）",
+        rows.append(("CP25", "check_ledger_invariant.py（登记键）改动不更新登记 → 阻断",
                      "阻断" if ok else "未阻断",
                      str(result.returncode), evidence(result.stdout, expected)))
 
