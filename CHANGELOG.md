@@ -566,3 +566,14 @@ rc=0 proto --enum-sweep
 - **涉及文件**：`ROADMAP.md`、`spec/PREDICATION_RULINGS.md`、`runtime/artifacts/CONTRACTS.md`、`CHANGELOG.md`（术语基线位移时加 `knowledge/glossary-usage.json`）。
 - **关联**：G-029。
 - **状态**：提交（常规提交，全量钩子绿，未走 `--no-verify`）。
+
+### 批次 0180 — 2026-12-10 — 登记 ADR-0030（工件契约改由绑定拓扑断言保护）
+
+- **性质**：治理决策登记，不改受钉对象、不改代码、不改判定行为。
+- **决策**：工件契约默认不做内容钉扎；`spec-pins.json` 维持 3 个区段（两份配置 schema 与 `deviation-report`，不增不删）；7 个工件契约的 `x-checks` 绑定拓扑改由 `scripts/test_pm_runtime.py` 的三条断言保护（绑定完整、无死检查、绑定可执行）。
+- **依据**：第五十轮复核实测"删掉 `dependency-graph` 的 `schedule.duration_limit` 绑定，五条门禁全部通过"；`git log -S'dependency-graph' -- scripts/spec-pins.json` 为空，确认 6 个工件契约从未被钉。
+- **当前基线**：7 个契约 38 条绑定（`audit-trail` 5、`cost-budget` 5、`dependency-graph` 7、`deviation-report` 4、`evm-record` 6、`risk-register` 6、`status-snapshot` 5），`CHECK_REGISTRY` 38 项，双向无差集。
+- **涉及文件**：`adr/0030-artifact-contract-binding-assertions.md`、`TODO.md`、`validation/cases/MANIFEST.md`、`CHANGELOG.md`。
+- **关联**：`ADR-0030`；T-229/T-230/T-231（0181 执行批的绕过到期项）。
+- **状态**：提交（常规提交，全量钩子绿，未走 `--no-verify`）
+- **附带修正**：`validation/cases/MANIFEST.md` 第 34 行恢复 0178 规定措辞——原句把"已下沉到 CFG-17"插在"2028 目标无法表达"之前，使后者成为现在时断言，与 0129 后事实相反。
