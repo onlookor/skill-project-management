@@ -119,7 +119,7 @@
 | T-113 | M4 | 来源核验 | 核对本地 ISO 21502:2020 副本的“过程组/主题组”结构，决定 G-B1、G-B2 是否解除 `pending_reanchor` | 来源治理（ADR） | 无（本地副本已具备） | `done`（2026-11-12：逐页核对确认无该矩阵；G-B1/G-B2 按第 6/7 章改写并解除 `pending_reanchor`，ADR-0008，CHANGELOG 批次 0015） |
 | T-115 | M4 | 来源核验 | 复核 `SPRINGER-PMBOK-2024` 的 `pending:T-112` 状态；正文长期不可得时，决定是保留为待落点条目还是移出登记表 | 来源治理（ADR） | T-112 | `blocked-external`（解锁条件：T-112 取得全文或确认不可得） |
 | T-119 | M4 | 来源核验 | 取得 ProjectCO 论文外部附录（`bit.ly/ProjectCO_Appendices`）与本体文件，核对 `Actor`、`Commitment`、`Constraint` 是否有原文依据；若确无，则改写 `knowledge/anchored-entries.jsonl` 中三个条目的来源表述并复核 G-A1、G-D1、G-E1 的锚定 | 来源治理（ADR） | 附录与本体文件可获取 | `blocked-external`（解锁条件：附录与本体文件可获得） |
-| T-121 | M4 | 治理 | 由用户经网页端手动发送请求全文的邮件：收件人 `silega@sfedu.ru`，发信人 `wgzhi@hotmail.com`，署名 Gengzhi Wei。正文见下方附录。SMTP 客户端通道因服务器停用基础认证（`535 5.7.139`）不可用，本项**未发送**；不得记为已发送 | 无（人工操作） | 用户手动发送 | `blocked-external`（解锁条件：用户完成手动发送并回填发送结果） |
+| T-121 | M4 | 治理 | 由用户经网页端手动发送请求全文的邮件：收件人 `silega@sfedu.ru`，发信人 `wgzhi@hotmail.com`，署名 Gengzhi Wei。正文原稿于 2026-12-10 按人类责任方要求从本文件移除，仓库内不再保留副本（历史版本仍可回溯）。SMTP 客户端通道因服务器停用基础认证（`535 5.7.139`）不可用，本项**未发送**；不得记为已发送 | 无（人工操作） | 用户手动发送 | `blocked-external`（解锁条件：用户完成手动发送并回填发送结果） |
 | T-123 | M4 | 来源治理 | 评估是否修订 `SOURCE_LEDGER.md` 中 `PMBOK8-2025` 的 `allowed_uses` 与 `claim_mapping`，使其可作为概念层（而非仅原则层交叉验证）依据；修订需 ADR，并说明对 P1a 与 `check_ledger_landings.py` 的影响。**试点证据（T-138）**：15 条草稿的来源证据全部指向该来源，`allowed_uses` 未放开前，放量条目会集体处于“有 grounding_ref 但无概念层使用授权”的状态 | 来源治理（ADR） | T-122 | `done`（2026-11-14：用户授权，ADR-0016 `accepted`；`allowed_uses` 放宽至概念层，仍禁成段摘录、原文替代定义、未核页批量引用与规则直接锚定；批次 0048） |
 | T-125 | M4 | 接入建议 | 若将来把本体接成 `grounding_ref`：优先评估 G-A1（项目最小存在）、G-A2（断言主体）、G-C1（可交付物与断言）、G-D1（承诺链）、G-E1（约束锚定）与对应知识条目 `Project`、`Assertion`、`Deliverable`、`Commitment`、`Constraint`；先做“形状 ↔ 规则文本”逐条对照（P1c），再决定是否改来源用途 | 规范层（ADR） | T-123、P1c 对照 | `open` |
 
@@ -220,38 +220,3 @@
 | T-226 | M7 | 治理 | 批次 0170（ADR-0029 甲一）CHANGELOG 滚动归档的规则追认。本批已把批次 < 0150 的条目逐字搬入新建 `CHANGELOG-archive.md`，`CHANGELOG.md` 只留 0150–0170（字节守恒已证：归档正文 + 现正文去指针行与 HEAD 基准逐字相同）。**待办**：把归档规则写入文档并接受审阅——① 截止批次（< 0150）；② 滚动周期（再次归档的触发阈值与口径，RM-SIZE 512KB 硬阈值）；③ 索引（`CHANGELOG.md` 顶部指针与归档文件的对应关系）；④ 校验命令（字节守恒比对、`check_no_raw_material` 体积核对）。**不得以「已在 0170 做过」为由关闭**：本条追认的是规则文档化与人工审阅，不是归档动作本身。本条为普通 `open` 工作项，非钉扎面复核债：不入 `Hook-Bypass-Items`（仍 T-222–T-225）、不入 `no-review-declarations.json`。**批次 0173 追记**：归档规则已写入 `AGENTS.md` 3.1（截止批次、触发阈值、文件头与指针、校验命令与留痕）；校验脚本 `scripts/check_changelog_archive.py` 已落盘并对 0170 归档实测通过。**待人类责任方审阅规则文本后关闭。** **批次 0176 关闭**：人类责任方 `onlookor` 于 2026-12-10 审阅 `AGENTS.md` 3.1 第 5 条（滚动归档：`RM-SIZE` 512 KiB 触发、早于截止批次逐字搬入、不调阈值不改写不重排、文件头与指针行留在 `CHANGELOG.md`、现文件保留不少于最近 20 个批次、每次归档后跑 `check_changelog_archive.py` 与 `check_no_raw_material.py` 并贴输出）与 `CHANGELOG-archive.md` 文件头（截止批次 0149 含、归档文件不再新增条目）后，批准关闭。本项关闭；归档动作本身仍按规则在满足 `RM-SIZE` 时触发，不以本条关闭为已归档依据。 | 治理（归档规则文档化 + 审阅） | 批次 0170 归档落地 | `done`（2026-12-10，批次 0176） |
 | T-227 | M7 | 回归修复 | 批次 0170（落地 ADR-0029 甲一）使四项维护期命令由 rc=0 变为运行失败；0170 自验、第四十轮复核与 0172 收尾都只核了门禁 5 条与四个受钉对象，未覆盖。基线实测：`281f402` 处维护期命令矩阵 24 行全部 rc=0；`4b0621c` 处 `scripts/check_three_table.py`（rc=1：规则 8 到 `scripts/spec-pins.json` 取已退钉的 A.2 登记项核对签收行）、`scripts/test_check_table_mutations.py`（rc=2：连带「基线未通过」）、`scripts/test_checker_pins.py`（rc=1：`KeyError: 'scripts/check_sample.py'`，旧「全仓 `.py` 一律登记」语义）、`scripts/test_spec_pins.py`（rc=1：`StopIteration`，目标区段已退 `SECTIONS`）四条失败。**批次 0173 修复并关闭**：按上层定稿补丁修这四个维护期脚本——规则 8 改为直接向 git 取证（基线须为 HEAD 祖先且基线处 A.2 区段文本与当前逐字一致，比较剔除那一条模板签收行并忽略区段末尾空行；日期仅校验格式；新增本地形状检查：模板签收行至多一行且为区段最后一条非空行）；三个测试脚本改为 ADR-0029 落地后语义（CP19 不阻断只报数、CP25 登记键哈希阻断、spec 测试钉三个保留区段 29 条、S 正负例 14 条）；不动钉扎面、不回退 0170 缩减。证据：修复前矩阵四条非 0（1/2/1/1）、修复后同矩阵 24 行全 rc=0；`check_three_table` rc=0、`test_check_table_mutations` 14/14、`test_checker_pins` 25/25、`test_spec_pins` 29/29；`test_check_table_mutations.py` 内置变异集 21 条全部被抓到（`变异集 21 条，抓到 21 条，未抓到 0 条。`），A.2 签收正负例 14 条符合预期（起草方另做的 3 项形状检查开发期反证未纳入脚本、不计入台账）。保障口径变化如实登记：A.2 签收行日期不再构成复核发生的证据（原证据核验在 `check_spec_pins.py`，随登记项失去对象）；形状违规若已提交进基线由本地形状检查阻断，不再依赖登记项。第四十三轮复核发现规则 8 区段边界绕过，0174 以 T-228 修复并复验；0173 的四脚本修复本身未回退。 | 执行层补丁（维护期脚本，不在钉扎面，无需 ADR） | 批次 0170 | `done`（2026-11-24，批次 0173） |
 | T-228 | M7 | 回归修复 | 第四十三轮复核（报告 `2026-11-24/review-r43/REPORT_0a9e92.md`，sha256 `150ef6200358ae27766a53e3f33f34437aaa04e91d3712ffe1a170c8b7fa6a9e`）判不认可：在 A.2 内插 `### A.20` 诱饵标题并在其下新增子句、跑 `--write`、只同步签收行指纹，规则 8 放行（rc=0）——A.2 内容已变而未重新签收。根因：签收行定位（前缀重进）、内容比较（下一个 `### ` 或前缀）、子句解析（全文件扫描）三处边界不一致，诱饵标题把新内容截到比较区段之外，同时把子句送进指纹。复核方只测了「诱饵在签收行前」，起草方另测「诱饵在签收行后」，只收紧起始谓词仍放行。**批次 0174 修复**：新增 `a2_region`（严格 A.2 标题至 `### A.1` 标题前，无 A.1 到文件尾），签收行定位、内容比较、子句解析、A 表重建共用；`git` 不可调用时输出可读错误并退出 1（原为 traceback）。`test_check_table_mutations.py` 增 S11/S12，先 `--write` 后同步指纹，把判据收到规则 8，共 16 条。证据：S11/S12 在旧实现上 rc=0（未阻断），新实现 rc=1 且证据为 `A.2 区段文本与当前不一致`；16/16、25/25、29/29；维护期矩阵 24 行全 rc=0。**待第四十五轮复核（只覆 A2/A8/A10/A11/B1/B4/B7）。** 第四十五轮复核认可（`2026-11-24/review-t228/REPORT_694a47.md`，sha256 `5aa17cb3bfae48629c90237fc0404d6883b6e26a32e5396f24cc1311558822a1`；0 阻断 0 需修、6 条提示）。其中 P-1（docstring 共用关系口径）、P-2/P-3（起点、子句收敛、git 捕获三闸零敏感）于 0175 收口：口径改为 `is_a2_heading` 判定＋`a2_region` 取区间，S 套件增 S13/S14/S15（19 条），三个变异各由对应用例转红。P-4（stat 口径）、P-5（成功文案）、P-6（C7 从严）按复核建议保留不动。 | 执行层补丁（维护期脚本，不在钉扎面，无需 ADR） | 批次 0173 | `done`（2026-11-24，批次 0174） |
-
-
-#### 附录：T-121 邮件正文（英文）
-
-```text
-To: silega@sfedu.ru
-From: wgzhi@hotmail.com
-Subject: Request for full text — "A Formal Representation of Standards for Project Management: Case PMBOK" (DOI 10.1007/978-3-031-50495-2_13)
-
-Dear Dr. Silega,
-
-I am Gengzhi Wei, working on an open-source project-management grounding skill:
-https://github.com/onlookor/skill-project-management
-
-The project turns general project-management knowledge into mechanically checkable
-rules, and every rule must be anchored to a source that can be verified.
-
-Your chapter "A Formal Representation of Standards for Project Management: Case
-PMBOK" (Silega, Lapshin, Rogozov, et al., Springer, 2024,
-DOI 10.1007/978-3-031-50495-2_13) is directly relevant to this work: the OWL
-representation of PMBOK and the reasoner-based consistency checking you describe
-are the closest prior art we have found for grounding rules in a formal ontology.
-The full text is behind a paywall, so I can currently see only the abstract and
-metadata.
-
-Would you be willing to share a copy of the full text (a preprint or accepted
-manuscript is fine) for research use? It would let us check the ontology's classes
-and axioms against our source ledger instead of relying on the abstract.
-
-Thank you for your time.
-
-Best regards,
-Gengzhi Wei
-wgzhi@hotmail.com
-```
