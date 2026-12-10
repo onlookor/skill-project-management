@@ -22,3 +22,7 @@
 ### 期限与工期上限
 
 依赖图的 `activities[].duration_days` 与 `activities[].due_day` 只由契约规定形状（整数、单位天、`due_day` 从项目开始日计），**契约不设上限**；上限是项目参数，取 `CFG-17 duration_limit_days`（推荐 36500 天，无 schema 默认值）。超限判违规（退出码 1，报实际值与阈值）；`CFG-17` 缺失判 `cannot_evaluate`（退出码 3）。依据：`spec/PREDICATION_RULINGS.md` §3（R2 / G-024）。
+
+### 契约严格度（CFG-19）
+
+`dependency-graph` 的 `data.wbs_node_ids` 与 `dependencies[].lag` 在契约里**保持可选**，必填性由项目配置 `CFG-19 artifact_strictness` 决定：`strict`（缺失等价此档）下缺任一字段即入口拒绝（退出码 2，finding `artifact.strict_required` 列出全部缺失路径）；`lenient` 下不拒绝，由 `dep.wbs_mapping` / `schedule.critical_path` 判 `cannot_evaluate`（3）。依据：`spec/PREDICATION_RULINGS.md` §5、§7（R4 / G-029）。

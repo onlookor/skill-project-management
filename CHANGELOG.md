@@ -555,3 +555,14 @@ rc=0 proto --enum-sweep
 - **涉及文件**（7 个）：`ROADMAP.md`、`spec/PREDICATION_RULINGS.md`、`runtime/artifacts/CONTRACTS.md`、`validation/cases/NAO-UNIVERSAL-CREDIT/inputs/dependency-graph.json`、`.../dependency-graph-no-lag.json`、`validation/cases/MANIFEST.md`、`CHANGELOG.md`（术语基线未位移，未加 `knowledge/glossary-usage.json`）。
 - **关联**：G-024、T-150。
 - **状态**：提交（常规提交，全量钩子绿，未走 `--no-verify`）
+
+### 批次 0179 — 2026-12-10 — 关闭 G-029（契约严格度下沉到 CFG-19）
+
+- **性质**：文档收口，不改受钉对象与判定行为。
+- **关闭 G-029**：第五十二轮非同源复核认可（0 阻断、需修 2、提示 5；A1、B1/B2、B4、B5、B6、D2、D3 七项最低条件全满足）；证据见 `ROADMAP.md` 门槛表。`GAP_LEDGER.md` 保持 ADR-0028 只读，状态行不更新。
+- **证据哈希口径**：G-029 行与复核报告引用均取**整文件** sha256 `fd6c834edd954d1bd5ab6c7af77eca2dd887c689690fd8e6e6939972b2c0e3cc`（`sha256sum` 可直接核对，与同目录侧车 `REPORT_2369d5.md.sha256` 同值）。报告表头自述的 `b3ef7fba…20de` 按其 §9 约定是「去掉该自哈希行后」的值，不作为关闭证据。
+- **收口复核两条需修**：M-1 `ROADMAP.md` 的 G-029 行不再呈「待裁定」；M-2 `CONTRACTS.md` 增「契约严格度（CFG-19）」一节。
+- **登记不复核的提示**：H-1（D6 验收配置无 `CFG-17`，当前 HEAD 下依赖图题全判 3）、H-2（`D6-PUB-08`/`D6-SYN-03` 由 3 变 2，题卡 `expected` 未加注）、H-3（`CFG-19` 缺失时 finding 的 `config_ref` 为空）、H-4（`wbs_node_ids: []` 被当缺失）、H-5（`config_drift` 退出码为 1，第五十二轮单卡误写 2）。**均不在本批修改**，H-1/H-2 随 D6 恢复批、H-3/H-4 按需另议。
+- **涉及文件**：`ROADMAP.md`、`spec/PREDICATION_RULINGS.md`、`runtime/artifacts/CONTRACTS.md`、`CHANGELOG.md`（术语基线位移时加 `knowledge/glossary-usage.json`）。
+- **关联**：G-029。
+- **状态**：提交（常规提交，全量钩子绿，未走 `--no-verify`）。
