@@ -8,7 +8,7 @@
 变异集是固定的（见 MUTATIONS）；脚本只读原文件，变异副本写入临时目录，不改
 工作区。重复执行结论一致。
 
-A.2 签收正负例（S01–S12 及 S05b/S07b/S08b/S09b）在仓库的一次性克隆里构造提交：A.2 已退出
+A.2 签收正负例（S01–S15 及 S05b/S07b/S08b/S09b）在仓库的一次性克隆里构造提交：A.2 已退出
 `scripts/spec-pins.json` 钉扎面（ADR-0029 甲一），`check_three_table.py` 规则 8 直接向
 git 核验签收行基线的存在性、祖先关系与“基线处 A.2 区段文本 == 当前”，这些事实
 只能在带提交的仓库里造出来。规则 8 另有一道与基线无关的签收行形状检查（模板签收行
@@ -56,6 +56,9 @@ SIGNOFF_SCENES = (
     ("S10", "签收行内注入叙述文字（不再匹配模板）"),
     ("S11", "诱饵标题 `### A.20` 插在签收行之前，其下新增子句并同步指纹"),
     ("S12", "诱饵标题 `### A.20` 插在签收行之后，其下新增子句并同步指纹"),
+    ("S13", "真标题前插入 `### A.20` 前置诱饵，内容未变"),
+    ("S14", "A.2 区段之外（A.1 之下）插入子句行"),
+    ("S15", "git 不可调用"),
 )
 
 # (编号, 类别, 变异说明, 原文片段, 替换为, 预期证据)
@@ -242,7 +245,11 @@ def repo_root() -> Path:
 
 
 def run_checker(
-    root: Path, method: Path, write: bool = False, base: Path | None = None
+    root: Path,
+    method: Path,
+    write: bool = False,
+    base: Path | None = None,
+    env: dict[str, str] | None = None,
 ) -> subprocess.CompletedProcess:
     """root：提供被测检查器（工作区版本）；base：`--root`（数据与 git 所在仓库），默认即 root。"""
     command = [
@@ -255,7 +262,7 @@ def run_checker(
     ]
     if write:
         command.append("--write")
-    return subprocess.run(command, capture_output=True, text=True, env=GIT_ENV)
+    return subprocess.run(command, capture_output=True, text=True, env=env or GIT_ENV)
 
 
 def git_output(cwd: Path, *args: str) -> str:
@@ -409,12 +416,16 @@ def main() -> int:
             return None if found is None else found.group(1)
 
         def signoff_case(
-            case_id: str, text: str, pass_expected: bool, expected: str
+            case_id: str,
+            text: str,
+            pass_expected: bool,
+            expected: str,
+            env: dict[str, str] | None = None,
         ) -> None:
             """pass_expected：期望 rc=0；否则期望 rc=1 且输出含阻断证据 expected。"""
             nonlocal signoff_failures
             target.write_text(text, encoding="utf-8")
-            result = run_checker(root, target, base=repo)
+            result = run_checker(root, target, base=repo, env=env)
             passed = result.returncode == 0
             blocked = result.returncode == 1 and expected in result.stdout
             ok = passed if pass_expected else blocked
@@ -590,6 +601,42 @@ def main() -> int:
                             False,
                             drift,
                         )
+
+                    # 起点闸：`### A.20` 是真标题的前缀串，但不算 A.2 起点。内容未变，必须
+                    # 放行；起点谓词若退回前缀匹配，区段会从诱饵开始而误判为内容不一致。
+                    signoff_case(
+                        "S13",
+                        updated.replace(
+                            "### A.2 子句表",
+                            "### A.20 前置诱饵\n\n### A.2 子句表",
+                            1,
+                        ),
+                        True,
+                        "[通过]",
+                    )
+                    # 子句收敛：区段之外（A.1 之下）的行不得进入指纹与 A 表。若子句解析
+                    # 退回全文件扫描，指纹会变化而签收未同步，本用例转红。
+                    signoff_case(
+                        "S14",
+                        updated.replace(
+                            "### A.1 参考样例（T-011）",
+                            "### A.1 参考样例（T-011）\n\n" + decoy_row,
+                            1,
+                        ),
+                        True,
+                        "[通过]",
+                    )
+                    # git 捕获：PATH 里没有 git 时必须给可读错误。去掉捕获会退化为 traceback，
+                    # 输出不含“无法调用 git”，本用例转红。
+                    empty_path = Path(tempfile.mkdtemp())
+                    signoff_case(
+                        "S15",
+                        updated,
+                        False,
+                        "无法调用 git",
+                        env={**GIT_ENV, "PATH": str(empty_path)},
+                    )
+                    empty_path.rmdir()
 
     print("| 编号 | 场景 | 预期 | 实际 | 退出码 | 证据 |")
     print("|---|---|---|---|---|---|")

@@ -483,3 +483,47 @@ rc=0 proto --enum-sweep
 - **台账**：T-228 以 `done`（2026-11-24，批次 0174）登记关闭；T-227 状态不动（`done`），工作项追记复核发现与 0174 修复；T-153/T-226 不动（`in-progress`）。
 - **关联**：T-228、T-227、ADR-0029。
 - **状态**：提交（常规提交，全量钩子绿）。待第四十五轮复核（只覆 A2/A8/A10/A11/B1/B4/B7）。
+
+### 批次 0175 — 2026-12-10 — 收口第四十五轮复核提示
+
+- **性质**：维护期脚本的文档口径改写与用例收口。只改 `scripts/check_three_table.py` 与 `scripts/test_check_table_mutations.py` 两个不在钉扎面的脚本，零受钉对象改动、零钉扎面改动；全量钩子常规提交。三处均不改规则 8 的判定口径。
+- **涉及文件**（恰 4 文件）：`scripts/check_three_table.py`、`scripts/test_check_table_mutations.py`、`TODO.md`、`CHANGELOG.md`。
+- **复核报告**：第四十五轮非同源复核 `2026-11-24/review-t228/REPORT_694a47.md`（sha256 `5aa17cb3bfae48629c90237fc0404d6883b6e26a32e5396f24cc1311558822a1`），判「认可」，0 阻断 0 需修、6 条提示。
+- **三处处置**：
+  - P-1（docstring 共用关系口径）：`check_three_table.py` 的 docstring 第 8 条与 `a2_region` 说明改写为实际共用关系——`is_a2_heading` 一处判定、`a2_region` 据此给出区间；签收行定位、内容比较、子句解析共用 `a2_region`，A 表重建共用 `is_a2_heading`。无行为改动。
+  - P-2（三闸零敏感）：`run_checker` 与 `signoff_case` 增加可选 `env`（默认 `GIT_ENV`）；`SIGNOFF_SCENES` 增 S13（真标题前插入 `### A.20 前置诱饵`、内容未变，期望通过）、S14（A.1 之下插入一行子句，期望通过）、S15（`PATH` 指向空目录，期望阻断且证据含 `无法调用 git`）。
+  - P-3：A.2 签收正负例由 16 条增至 19 条。
+- **检查器实测**：`check_three_table` rc=0（指纹仍 `599889ae8c0e`，41 子句）；`test_check_table_mutations` `19 条，符合预期 19 条`；`test_checker_pins` 25/25；`test_spec_pins` 29/29。S13 `通过/通过/0`、S14 `通过/通过/0`、S15 `阻断/阻断/1`（证据 `[错误] 无法调用 git（No such file or directory）；规则 8 依赖 git 取证，请确认 git 在 PATH 中`）。
+- **三变异对应关系**（`/tmp` 克隆内单点变异，逐条还原后回到 19/19）：起点谓词退回前缀匹配 → 仅 S13 转「未通过」；子句解析退回全文件扫描 → 仅 S14 转「未通过」；去掉 git 捕获 → 仅 S15 转「未阻断」；三次计数均为 `19 条，符合预期 18 条` 且末行 `[失败]`。
+- **维护期命令矩阵（24 行全 rc=0）**：
+
+```
+rc=0 check_state
+rc=0 check_anchors
+rc=0 check_ledger_landings
+rc=0 check_three_table
+rc=0 check_coverage_gate
+rc=0 check_glossary_usage
+rc=0 check_gap_ledger
+rc=0 check_dependency_pins
+rc=0 check_clause_basis
+rc=0 check_runtime_objects
+rc=0 validate_ontology
+rc=0 config_codes
+rc=0 test_checker_pins
+rc=0 test_spec_pins
+rc=0 test_coverage_gate
+rc=0 test_check_table_mutations
+rc=0 test_dependency_pins
+rc=0 test_state
+rc=0 proto --quiet
+rc=0 proto --aggregation-order
+rc=0 proto --missing-key-sweep
+rc=0 proto --null-sweep --quick
+rc=0 proto --nested-missing-sweep
+rc=0 proto --enum-sweep
+```
+
+- **台账**：T-228 状态不动（`done`），工作项列追记第四十五轮复核结论与本批收口范围（P-1/P-2/P-3）；T-227/T-153/T-226 不动。
+- **关联**：T-228。
+- **状态**：提交（常规提交，全量钩子绿）。
