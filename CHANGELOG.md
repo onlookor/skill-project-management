@@ -577,3 +577,14 @@ rc=0 proto --enum-sweep
 - **关联**：`ADR-0030`；T-229/T-230/T-231（0181 执行批的绕过到期项）。
 - **状态**：提交（常规提交，全量钩子绿，未走 `--no-verify`）
 - **附带修正**：`validation/cases/MANIFEST.md` 第 34 行恢复 0178 规定措辞——原句把"已下沉到 CFG-17"插在"2028 目标无法表达"之前，使后者成为现在时断言，与 0129 后事实相反。
+
+### 批次 0181 — 2026-12-10 — 绑定拓扑断言落地（ADR-0030）＋ G-024 批次号更正
+
+- **性质**：受钉面改动，无现成复核，以「无复核声明」重写 pins 并登记。
+- **实现 ADR-0030 决定 2**：`scripts/test_pm_runtime.py` 新增 9 条断言（契约集合一致、7 个契约绑定表逐条相等、绑定并集 == `CHECK_REGISTRY`），通过数 155 → 164。
+- **批次号更正**：`runtime-config.schema.json`、`pm_caps.py`、`CHECKER_INPUT_SCHEMA.md` 三处「批次 0122」改为「批次 0129 契约 / 0130 运行时」。`runtime/demo/config.lock.json` 的历史 `reason` **按历史记录保留不改**，此处登记为已知错标。
+- **文档同步**：`check_spec_pins.py` docstring 与 `AGENTS.md` 3.5.3 改为「工件契约不内容钉扎、绑定拓扑由断言保护」。
+- **不改判定行为**：不新增/删除/改名任何检查，不改退出码，不改任何工件契约形状；`spec-pins.json` 仍 3 个区段。
+- **涉及文件**：`contracts/schema/runtime-config.schema.json`、`scripts/pm_caps.py`、`scripts/test_pm_runtime.py`、`scripts/check_spec_pins.py`、`spec/CHECKER_INPUT_SCHEMA.md`、`AGENTS.md`、`TODO.md`、`scripts/checker-pins.json`、`scripts/spec-pins.json`、`scripts/no-review-declarations.json`、`CHANGELOG.md`（术语基线位移时加 `knowledge/glossary-usage.json`）。
+- **钩子绕过**：`--no-verify`，`Hook-Bypass: pin-review-debt`，`Hook-Bypass-Items: T-229,T-230,T-231,T-232`；四个受钉对象均以「无复核声明（不构成认可，不放行）」登记，**不构成认可**，待第五十五轮复核后由收尾批落 basis。
+- **关联**：ADR-0030、T-229、T-230、T-231、T-232。

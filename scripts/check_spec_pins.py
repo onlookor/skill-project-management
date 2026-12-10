@@ -6,7 +6,7 @@ contracts/schema/runtime-config.schema.json、contracts/schema/runtime-config-lo
 规则：
   1. 任一区段当前指纹与 scripts/spec-pins.json 不一致 → 阻断（先 --write）；
   2. （已退役，ADR-0029 甲一）原 `contracts/schema/` 全量自动发现强制登记已整段删除；
-     新增运行期契约 schema 必须人工加入 `SECTIONS` 并登记 `spec-pins.json`，检查器不再自动发现；
+     工件契约（`runtime/artifacts/*.schema.json`）正文不做内容钉扎，其 `x-checks` 绑定拓扑由 `scripts/test_pm_runtime.py` 的断言保护（ADR-0030）；新增工件契约时同步更新该断言的绑定基线。配置 schema 两份与 `deviation-report` 仍按 `SECTIONS` 登记。
   3. 区段相对 HEAD 有改动时，同一提交必须附合格的非同源复核记录，否则阻断；
   4. basis 只有两种合法形态：(a) 合格的非同源复核记录——指向**仓库外**存在的产物、
      `sha256：` 与之一致、`复核基线：` 是 HEAD 的祖先提交、唯一且等值的 `区段：`、

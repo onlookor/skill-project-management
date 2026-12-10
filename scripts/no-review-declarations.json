@@ -1,7 +1,37 @@
 {
   "version": 1,
   "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身不纳入内容钉扎（ADR-0026：派生物钉状态，不钉内容）：键集合不变量由 scripts/check_ledger_invariant.py 校验（登记键集合==两个 pins 中仍无复核声明的对象集合），改表仍须与对应 pins 改动同批提交。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
-  "checker": {},
-  "spec": {},
+  "checker": {
+    "scripts/pm_caps.py": {
+      "reason": "批次 0181 更正 G-024 描述批次号（0122→0129/0130）",
+      "missing_review": "该对象改动未复核（docstring 批次号更正）",
+      "due": "M7（第五十五轮复核立即清）",
+      "owner": "人类责任方（指派非同源复核方）",
+      "todo": "T-229"
+    },
+    "scripts/test_pm_runtime.py": {
+      "reason": "批次 0181 新增工件契约绑定拓扑断言（ADR-0030）",
+      "missing_review": "该对象改动未复核（新增 9 条断言，155→164）",
+      "due": "M7（第五十五轮复核立即清）",
+      "owner": "人类责任方（指派非同源复核方）",
+      "todo": "T-230"
+    },
+    "scripts/check_spec_pins.py": {
+      "reason": "批次 0181 docstring 同步 ADR-0030",
+      "missing_review": "该对象改动未复核（docstring 措辞）",
+      "due": "M7（第五十五轮复核立即清）",
+      "owner": "人类责任方（指派非同源复核方）",
+      "todo": "T-232"
+    }
+  },
+  "spec": {
+    "contracts/schema/runtime-config.schema.json": {
+      "reason": "批次 0181 更正 CFG-17 描述批次号（0122→0129/0130）",
+      "missing_review": "该区段改动未复核（description 批次号更正）",
+      "due": "M7（第五十五轮复核立即清）",
+      "owner": "人类责任方（指派非同源复核方）",
+      "todo": "T-231"
+    }
+  },
   "date_unverified": {}
 }

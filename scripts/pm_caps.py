@@ -232,7 +232,7 @@ def _check_dep_wbs(data: dict, ctx: dict) -> list[dict]:
 
 
 def _check_duration_limit(data: dict, ctx: dict) -> list[dict]:
-    """工期与期限上限核对（G-024 裁定，批次 0122）。
+    """工期与期限上限核对（G-024 裁定，批次 0129 契约 / 0130 运行时）。
 
     契约只定“整数天”的形状；上限由 CFG-17 定为本项目阈值。缺失即
     `cannot_evaluate`，超限判违规并报实际值与阈值，不静默截断。

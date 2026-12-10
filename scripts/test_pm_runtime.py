@@ -34,6 +34,24 @@ INPUTS = DEMO / "inputs"
 CONFIG = DEMO / "config.json"
 LOCK = DEMO / "config.lock.json"
 
+# ADR-0030：工件契约 x-checks 绑定拓扑基线（7 契约 / 38 条）
+EXPECTED_BINDINGS = {
+    "audit-trail": ["audit.chain_digest", "audit.evidence_present", "audit.exit_code_valid",
+                    "audit.required_fields", "audit.sequence_strict"],
+    "cost-budget": ["budget.accounts_registered", "budget.currency_match", "budget.package_unique",
+                    "budget.time_phased_sum", "budget.total_conserved"],
+    "dependency-graph": ["dep.acyclic", "dep.endpoints_exist", "dep.ids_unique", "dep.types_valid",
+                         "dep.wbs_mapping", "schedule.critical_path", "schedule.duration_limit"],
+    "deviation-report": ["deviation.band_consistent", "deviation.custom_metric",
+                         "deviation.dimensions", "deviation.thresholds_configured"],
+    "evm-record": ["evm.budget_consistent", "evm.currency_match", "evm.eac_method",
+                   "evm.ev_measurement", "evm.formulas", "evm.term_aliases"],
+    "risk-register": ["risk.band_consistent", "risk.category_registered", "risk.owner_registered",
+                      "risk.required_fields", "risk.residual_le_initial", "risk.scale_in_range"],
+    "status-snapshot": ["status.account_registered", "status.currency_match", "status.dictionary_fields",
+                        "status.no_implicit_zero", "status.sample_grid"],
+}
+
 PASSED = 0
 FAILED: list[str] = []
 
@@ -64,6 +82,14 @@ def mutate(source: Path, target: Path, change) -> Path:
 
 
 def main() -> int:
+    schemas = pm_check._schema_cache()
+    check("工件契约集合与基线一致", sorted(schemas), sorted(EXPECTED_BINDINGS))
+    for name in sorted(EXPECTED_BINDINGS):
+        check(f"契约绑定表一致：{name}",
+              sorted(schemas[name]["x-checks"]), sorted(EXPECTED_BINDINGS[name]))
+    union = sorted({c for s in schemas.values() for c in s["x-checks"]})
+    check("绑定并集 == CHECK_REGISTRY", union, sorted(pm_caps.CHECK_REGISTRY))
+
     temp = Path(tempfile.mkdtemp(prefix="pm-runtime-test-"))
     try:
         print("[配置求值]")

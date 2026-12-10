@@ -677,7 +677,7 @@
         "CFG-17": {
           "$comment": "cfg=CFG-17; class=project_parameter; defaultable=false; absent=cannot_evaluate",
           "title": "工期与期限上限（天）",
-          "description": "单个活动 duration_days 与 due_day 的项目上限（G-024 裁定，批次 0122）。默认推荐 36500，属项目参数、无外部标准来源，不写进 schema default。判定性：缺失即 cannot_evaluate（退出码 3）；超限由运行时判违规并报实际值与阈值。上限 365000 亦为项目参数（约 1000 年＝1000×365 天），非外部标准，只防荒谬值；实际阈值由各项目的 CFG-17 取值决定（R2 下沉）。推导与归属见 PREDICATION_RULINGS.md §1 项目参数登记，待 ADR 固定。",
+          "description": "单个活动 duration_days 与 due_day 的项目上限（G-024 裁定，批次 0129 契约 / 0130 运行时）。默认推荐 36500，属项目参数、无外部标准来源，不写进 schema default。判定性：缺失即 cannot_evaluate（退出码 3）；超限由运行时判违规并报实际值与阈值。上限 365000 亦为项目参数（约 1000 年＝1000×365 天），非外部标准，只防荒谬值；实际阈值由各项目的 CFG-17 取值决定（R2 下沉）。推导与归属见 PREDICATION_RULINGS.md §1 项目参数登记，待 ADR 固定。",
           "type": "integer",
           "minimum": 1,
           "maximum": 365000

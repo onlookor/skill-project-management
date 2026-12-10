@@ -142,7 +142,7 @@ Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 仅 pin-review-debt，
 
 #### 3.5.3 钉扎面未复核例外（临时通道）
 
-**适用对象**：`scripts/checker-pins.json` 与 `scripts/spec-pins.json` 登记的对象。检查器侧以 `checker-pins.json` 的 `scripts` 键为**唯一作用域**（批次 0170 起 12 个对象，含 `.githooks/pre-commit`）：`check_checker_pins.py` 不再 `git ls-files` 全仓枚举，`--write` 也不自动新增键，维护期脚本不在钉扎面内。规格侧只钉 `spec-pins.json` 登记的 **3 个运行期契约区段**（清单与数量以该文件为准）；新增运行期契约 schema **必须人工**加入 `check_spec_pins.py` 的 `SECTIONS` 并登记 `spec-pins.json`，检查器自本批起不再自动发现 schema（默认模式 rule 2 已整段删除，ADR-0029）。登记表 `scripts/no-review-declarations.json` 自身**不在内容钉扎面内**（ADR-0026：派生物钉状态，不钉内容），改由 `scripts/check_ledger_invariant.py` 校验键集合不变量。
+**适用对象**：`scripts/checker-pins.json` 与 `scripts/spec-pins.json` 登记的对象。检查器侧以 `checker-pins.json` 的 `scripts` 键为**唯一作用域**（批次 0170 起 12 个对象，含 `.githooks/pre-commit`）：`check_checker_pins.py` 不再 `git ls-files` 全仓枚举，`--write` 也不自动新增键，维护期脚本不在钉扎面内。规格侧只钉 `spec-pins.json` 登记的 **3 个运行期契约区段**（清单与数量以该文件为准）；新增运行期工件契约（`runtime/artifacts/*.schema.json`）时，必须在其 `x-checks` 落定后同步更新 `scripts/test_pm_runtime.py` 的绑定基线；工件契约正文**不做内容钉扎**（ADR-0030）。`contracts/schema/` 两份配置 schema 与 `runtime/artifacts/deviation-report.schema.json` 的既有钉扎不变。登记表 `scripts/no-review-declarations.json` 自身**不在内容钉扎面内**（ADR-0026：派生物钉状态，不钉内容），改由 `scripts/check_ledger_invariant.py` 校验键集合不变量。
 
 **硬规则**：
 
