@@ -588,3 +588,13 @@ rc=0 proto --enum-sweep
 - **涉及文件**：`contracts/schema/runtime-config.schema.json`、`scripts/pm_caps.py`、`scripts/test_pm_runtime.py`、`scripts/check_spec_pins.py`、`spec/CHECKER_INPUT_SCHEMA.md`、`AGENTS.md`、`TODO.md`、`scripts/checker-pins.json`、`scripts/spec-pins.json`、`scripts/no-review-declarations.json`、`CHANGELOG.md`（术语基线位移时加 `knowledge/glossary-usage.json`）。
 - **钩子绕过**：`--no-verify`，`Hook-Bypass: pin-review-debt`，`Hook-Bypass-Items: T-229,T-230,T-231,T-232`；四个受钉对象均以「无复核声明（不构成认可，不放行）」登记，**不构成认可**，待第五十五轮复核后由收尾批落 basis。
 - **关联**：ADR-0030、T-229、T-230、T-231、T-232。
+
+### 批次 0182 — 2026-12-10 — 第五十五轮复核落盘并关闭 T-229–T-232
+
+- **性质**：钉扎面复核落盘，不改任何受钉对象内容。
+- **复核产物**：`review-r55/REPORT_c491db4_pm_caps.md`（`22f8902fff70…`）、`REPORT_c491db4_test_pm_runtime.md`（`aec17d4becab…`）、`REPORT_c491db4_check_spec_pins.md`（`7914e72fa488…`）、`REPORT_c491db4_runtime_schema.md`（`0aed9743a43c…`）；复核基线 `c491db4`，四对象结论均「认可」，0 阻断 / 0 需修 / 4 提示（提示不影响放行）。
+- **落盘**：`scripts/checker-pins.json` 三对象与 `scripts/spec-pins.json` 一区段的 basis 由无复核声明替换为合格 basis；`sha256`、`anchor`、`history` 均未动。`scripts/no-review-declarations.json` 两组清空。
+- **关闭**：T-229 / T-230 / T-231 / T-232 → done，证据为本条与四份复核产物。
+- **检查器实测**：`test_pm_runtime` 164 通过；`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_no_raw_material` rc=0；`check_state` rc=0。
+- **关联**：ADR-0030；批次 0181。
+- **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
