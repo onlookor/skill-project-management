@@ -24,7 +24,7 @@
     "defaulted": []
   },
   "provenance": {
-    "schedule.activities": "case:NAO-UNIVERSAL-CREDIT#/reset-and-rollout（阶段与工期为改造值；due_day 上限 3650 天，未设 2028 期限）",
+    "schedule.activities": "case:NAO-UNIVERSAL-CREDIT#/reset-and-rollout（阶段与工期为改造值；当时 due_day 上限 3650 天，已由批次 0129 下沉到 CFG-17，未设 2028 期限）",
     "schedule.dependencies": "case:NAO-UNIVERSAL-CREDIT#/reset-and-rollout（FS 顺序）"
   },
   "data": {

@@ -67,7 +67,7 @@
 | 编号 | 等级 | 所涉运行期对象（清单 id） | 现状 | 处置出口 | 关闭所需证据 | 裁定人 |
 |---|---|---|---|---|---|---|
 | G-023 | L2 | 工件 `status-snapshot`、`evm-record`；检查 `status.*` / `evm.*`（含 `status.currency_match`、`evm.currency_match`）与 `budget.currency_match`；配置 `CFG-09` | `open`：两类工件无币种字段，`CFG-09` 仅由 `budget.currency_match` 消费 | `check-change` | 币种字段进入 `status-snapshot` / `evm-record`，且 `CFG-09` 被这两类工件的检查消费；schema 属钉扎面，改动须另走复核；仓库外非同源复核产物或人工签收（§3.6.6） | 人类责任方批准关闭，执行方取证 |
-| G-024 | L2 | 工件 `dependency-graph`；检查 `schedule.critical_path` | `open`：`due_day` 上限 3650 天装不下长周期 | **待裁定**（扩上限 / 改日期或相对期限表示 / 规则声明仅支持十年内），裁定后再定 `rule-change` 或 `check-change` | 人类责任方三选一裁定后按裁定出口实施；仓库外非同源复核产物或人工签收（§3.6.6） | 人类责任方 |
+| G-024 | L2 | 工件 `dependency-graph`；检查 `schedule.critical_path` | `closed`（2026-12-10）：契约不再写死上限，阈值改由 `CFG-17 duration_limit_days` 在运行时比较（契约 0129、运行时 0130、修订 0132） | `check-change`（已实施） | 仓库外非同源复核产物 `/home/wgz/projects/skills/2026-12-10/review-g024/REPORT_2369d5.md`，sha256 `dca17b166ced50a2807e2fbb38464d748d7b021c319abcf0fdcfe819d2c65ea6`，复核基线 `2369d59`，区段 `runtime/artifacts/dependency-graph.schema.json`，结论「认可」 | 人类责任方（2026-12-10 确认维持下沉） |
 | G-027 | L2 | 配置 `CFG-03`；检查 `deviation.thresholds_configured`、`deviation.dimensions`、`deviation.custom_metric`；方法 `deviation.map` | `open`：修法已实现（deviation-report 契约绑定三项检查并新增 `deviation.band_consistent`，任务卡 D6-PUB-23），待复核 | `check-change`（修法已实现，待复核） | 仅凭非同源复核产物关闭，不得据实现即关闭（§3.6.6） | 人类责任方批准关闭，执行方取证 |
 | G-028 | L3 | 配置 `CFG-14`；检查 `risk.scale_in_range`、`risk.band_consistent`；方法 `risk.ranking` | `open`：修法已实现（补题 D6-PUB-24 + band 标签 doc-only），待复核 | `check-change`（修法已实现，待复核） | 同上；风险刻度标签的契约要求（band 标签仅展示、不参与判定）一并核对（§3.6.6） | 人类责任方批准关闭，执行方取证 |
 | G-029 | L2 | 工件 `dependency-graph`；检查 `dep.wbs_mapping`、`schedule.critical_path` | `open`：4 题题卡已补明 `wbs_node_ids` / `lag` 显式声明，契约可选字段与检查必须项的不一致仍在 | **待裁定**（`wbs_node_ids` / `lag` 必填化，或规则声明可选并调整检查），二选一由人类责任方裁定后执行 | 二选一裁定后实施；仓库外非同源复核产物或人工签收（§3.6.6） | 人类责任方 |
@@ -86,6 +86,7 @@
 - 冻结依据：`adr/0028-gap-ledger-freeze-and-runtime-exception.md` 与 `runtime/runtime-objects.json`。
 - 清单定稿依据：批次 0164 的清单（`runtime/runtime-objects.json`，sha256 `5a9191a38f7efc66ef06e5eb3ad3906132d852a83cd8a3f2910c6b1afaf5aa38`）+ 批次 0165 的复核（产物 /home/wgz/projects/skills/2026-11-23/review-b31/REPORT_eca77cb.md，sha256 `586bdb575c5123f9c77c72e7d4c8ee89eb007473a4c576f68b4bc0d61ca1b64f`，基线 `eca77cb`，结论认可）。
 - 本批为纯文档定稿：`GAP_LEDGER.md` 只读未动，8 条 `open` 缺口的状态、等级与处置出口列均未改。
+- **台账与本表的状态口径**：`GAP_LEDGER.md` 已按 ADR-0028 冻结为只读，其 `G-0NN` 状态行保留冻结时取值（含 `open`），**不再更新**；缺口的现行状态一律以本表「现状」列为准。G-024 是第一条按此口径关闭的门槛缺口。
 
 ## 2. 里程碑
 

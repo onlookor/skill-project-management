@@ -545,3 +545,13 @@ rc=0 proto --enum-sweep
 - **涉及文件**：`TODO.md`、`CHANGELOG.md`（术语基线未位移，未加 `knowledge/glossary-usage.json`）。
 - **关联**：T-121。
 - **状态**：提交（常规提交，全量钩子绿，未走 `--no-verify`）
+
+### 批次 0178 — 2026-12-10 — 关闭 G-024（期限上限下沉）并收口复核偏差
+
+- **性质**：文档与案例说明收口，不改任何受钉对象、不改判定行为。
+- **关闭 G-024**：第五十轮非同源复核认可（产物 `/home/wgz/projects/skills/2026-12-10/review-g024/REPORT_2369d5.md`，sha256 `dca17b166ced50a2807e2fbb38464d748d7b021c319abcf0fdcfe819d2c65ea6`，基线 `2369d59`，区段 `runtime/artifacts/dependency-graph.schema.json`，结论「认可」；0 阻断 3 需修 5 提示）；`GAP_LEDGER.md` 按 ADR-0028 保持只读、状态行不更新，现行状态以 `ROADMAP.md` 门槛表为准（该口径已写入该表下方说明）。
+- **收口复核的三条需修**：M-2 `spec/PREDICATION_RULINGS.md` §3 首句改为历史叙述（§1 表 R2 裁定列同步记为「维持下沉（2026-12-10 人类责任方确认，按此关闭 G-024）」）；M-3 两件 UC 依赖图输入的 `provenance` 改写为「当时上限、已由批次 0129 下沉到 CFG-17」，同句过时断言在 `validation/cases/MANIFEST.md` 一并收口（该文件不在原单范围，经人类责任方裁定纳入）；M-1（四处「批次 0122」错号）**本批不修**——其中 `contracts/schema/runtime-config.schema.json` 在受钉面，须走「执行＋复核＋落 basis」，已登记为待办。
+- **补记 H-2**：`runtime/artifacts/CONTRACTS.md` 增「期限与工期上限」一节。
+- **涉及文件**（7 个）：`ROADMAP.md`、`spec/PREDICATION_RULINGS.md`、`runtime/artifacts/CONTRACTS.md`、`validation/cases/NAO-UNIVERSAL-CREDIT/inputs/dependency-graph.json`、`.../dependency-graph-no-lag.json`、`validation/cases/MANIFEST.md`、`CHANGELOG.md`（术语基线未位移，未加 `knowledge/glossary-usage.json`）。
+- **关联**：G-024、T-150。
+- **状态**：提交（常规提交，全量钩子绿，未走 `--no-verify`）
