@@ -94,7 +94,7 @@
 
 - **不得自动推断**。缺省（字段缺失）按 `released` 严格处理；非法值按结构错误（退出码 2）处理。不得根据分支名、提交数量或人工口头说明推断状态。
 - 状态切换必须写入 `manifest.json` 并随提交生效，不得只改工作区。
-- 发布提交的引导顺序固定：tag 只能指向已存在的提交，因此“把 `release_state` 改为 `released` 并递增版本”的提交需以 `git commit --no-verify` 提交，随后立即打 annotated tag 并运行全部检查器。除发布引导提交与 3.5.3 的钉扎面未复核例外外，其他提交不得使用 `--no-verify`。
+- 发布提交不再使用 `--no-verify`：提交信息写 `Release-Target: <tag>`，manifest 同步为 `released` 且 `release_tag` / `package_version` 与声明一致；`.githooks/commit-msg` 在提交阶段校验声明与 manifest 的一致性（目标 tag 尚未创建时放行，目标 tag 已存在即阻断），提交后立即打 annotated tag 并复跑全部检查器；`.githooks/pre-push` 在推送阶段严格拦截（tag 必须存在、annotated、指向 `HEAD`，禁止删除 tag）。除 3.5.3 的钉扎面未复核例外外，其他提交不得使用 `--no-verify`。
 - 发布点仍只有一个：以 annotated tag 声明（ADR-0003）；`development` 只说明 `HEAD` 领先于最近发布点，不产生第二个发布点。
 
 **提交前门禁（批次 0170 起，ADR-0029 甲一）**：`.githooks/pre-commit` 固定运行以下 5 条命令（顺序固定）：
@@ -109,30 +109,30 @@ run_check "登记键不变量" python3 scripts/check_ledger_invariant.py
 
 钉扎面计数：`checker-pins.json` 登记 **12 个对象**（含本脚本与 `.githooks/pre-commit`）；`spec-pins.json` 只钉 **3 个运行期契约区段**——`contracts/schema/runtime-config.schema.json`、`contracts/schema/runtime-config-lock.schema.json`、`runtime/artifacts/deviation-report.schema.json`；门禁 **5 条**。其余检查器与规格区段退出门禁，转维护期按需运行（清单见 `.githooks/pre-commit` 注释与 `scripts/README.md`）。`AGENTS.md` 3.5（含 3.5.1–3.5.3）自本批起**不再受 spec-pins 钉扎**，其变更转人工审阅。依据：`adr/0029-pin-shrink-and-release-path.md`（accepted）。维护期检查器的触发条件、周期与责任方见 `scripts/README.md`「维护期核查清单」。
 
-##### 3.5.1 绕过留痕（硬要求）
+##### 3.5.1 钉扎面未复核例外的绕过留痕（硬要求）
 
-`--no-verify` 的合法用途只有两种：发布引导提交（本节）与钉扎面未复核例外（3.5.3）。git 不记录该标志（实测：提交对象只有 `tree` / `parent` / `author` / `committer` / `message`，没有任何钩子旁路标记），因此留痕改为固定 trailer，由 `check_state.py` 机械核查：
+`--no-verify` 的合法用途只剩一种：钉扎面未复核例外（3.5.3）。发布引导通道已于批次 0186 撤除（见 3.5.2），发布提交不得再使用 `--no-verify`。git 不记录该标志（实测：提交对象只有 `tree` / `parent` / `author` / `committer` / `message`，没有任何钩子旁路标记），因此留痕改为固定 trailer：
 
 ```
-Hook-Bypass: release-bootstrap | pin-review-debt
+Hook-Bypass: pin-review-debt
 Hook-Bypass-Reason: <为什么 pre-commit 无法通过>
-Hook-Bypass-Verified: <tag 名；全部检查器的复跑结果>      # 仅 release-bootstrap
-Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 仅 pin-review-debt，必填
+Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 必填
 ```
 
-- `v0.5.2` 及以后的发布提交必须齐备前三项，且 `Hook-Bypass` 的值固定为 `release-bootstrap`；缺失任一项即错误。
-- 非发布提交只能携带 `Hook-Bypass: pin-review-debt`，且必须同时给出非空 `Hook-Bypass-Reason:` 与 `Hook-Bypass-Items:`；`Items` 中每个 `T-xxx` 必须在 `TODO.md` 存在且未关闭，否则错误。其他值一律错误。
-- `v0.5.1` 及以前为机制引入前的历史发布，不追溯、不回填。
+- 钉扎面例外提交只能携带 `Hook-Bypass: pin-review-debt`，且必须同时给出非空 `Hook-Bypass-Reason:` 与 `Hook-Bypass-Items:`；`Items` 中每个 `T-xxx` 必须在 `TODO.md` 存在且未关闭，否则错误。其他值一律错误。
+- `Hook-Bypass: release-bootstrap` 与 `Hook-Bypass-Verified:` 已被 `.githooks/commit-msg` 拒绝（通道已撤除）；`Hook-Bypass: pin-review-debt` 仍被接受。
+- 自批次 0186 起 `check_state.py` 不再机械核查 trailer（trailer 强制随发布引导通道一并移除），本条由执行者与复核方人工核对；`Items` 的到期项仍须在 `TODO.md` 与 `scripts/no-review-declarations.json` 逐对象登记。
+- 历史提交里的 `release-bootstrap` trailer 保留，不追溯、不回填。
 - trailer 是权威留痕；`CHANGELOG.md` 对应批次以 `**钩子绕过**` 字段引用同一提交与 `Items` 编号，供人阅读，检查器不解析 CHANGELOG。
 
-##### 3.5.2 撤除条件（可判定）
+##### 3.5.2 已撤除：发布引导通道（批次 0186 / T-129）
 
-通道不能永久存在。目标：发布引导提交本身能通过钩子，取消 `--no-verify`。
+发布引导的 `--no-verify` 通道已于批次 0186 撤除，本节只记录撤除事实与替代机制。
 
-- **方向**：发布点校验拆成两段。`check_state.py` 在 pre-commit 识别显式待发布声明——提交信息含 `Release-Target: <tag>`，且 manifest 为 `release_state=released` / `release_tag=<tag>`；目标 tag 尚不存在时只告警，不报错。`.githooks/pre-push` 运行严格检查：tag 必须存在、annotated、指向 `HEAD`，否则阻断推送。
-- **关闭时点**：不晚于 `v0.5.2` 的发布提交；若 `v0.5.2` 仍使用 `--no-verify`，通道在该发布后立即冻结，下一次发布前必须先完成撤除。
-- **关闭动作**：删除本条 `--no-verify` 例外（3.5 与 7bis 第 5 条）；新增 pre-push 钩子与待发布识别；移除 `Hook-Bypass` trailer 强制（历史提交保留）；`TODO.md` T-129 标 `done` 并记 CHANGELOG。
-- **次数上限**：机制生效后最多允许 1 次豁免（即 `v0.5.2`）；第 2 次豁免即违规，必须先完成撤除再发布。
+- **撤除动作**（三项，缺一不算关闭 T-129）：① `scripts/check_state.py` 识别待发布声明——HEAD 提交信息含独立行 `Release-Target: <tag>`、manifest 为 `released` 且 `release_tag` / `package_version` 与声明一致、目标 tag 尚未创建时只告警不报错；目标 tag 已存在却不指向 `HEAD` 仍报错；`HEAD` 就是 tag 提交时不因声明放宽任何校验。新增 `--declaration-file <path>` 入口供 `commit-msg` 调用（目标 tag 只要已存在即报错，发布 tag 不可复用），并拒绝 `Hook-Bypass: release-bootstrap` 与 `Hook-Bypass-Verified:`。② 新增 `.githooks/commit-msg`，在提交阶段校验声明与 manifest 的一致性。③ 新增 `.githooks/pre-push`，在推送阶段严格校验 tag 存在、annotated、指向 `HEAD`，并禁止删除 tag。`check_state.py` 的 trailer 强制（`check_bypass_trailer` / `parse_bypass_trailers` / `check_debt_items` 及相关常量）同时删除；历史提交里的 trailer 保留，不追溯、不回填。
+- **替代机制**：`Release-Target` 待发布声明 + `.githooks/commit-msg`（提交阶段）+ `.githooks/pre-push`（推送阶段）。
+- **与原方向的差异**：原方向写“`check_state.py` 在 pre-commit 识别待发布声明”，但 `pre-commit` 钩子拿不到待提交的 commit message（只有 `commit-msg` 拿得到），因此提交阶段的识别落在 `commit-msg`；`pre-commit` 保持门禁 5 条不变，不新增门禁。
+- **发布证据位置不变**：发布提交仍须附 `python3 scripts/check_state.py` 的 rc=0 输出，粘贴位置固定为 `CHANGELOG.md` 对应发布批次的「发布证据」行（ADR-0029 D5 第 2 项）。
 
 **钉扎面通道的撤除条件**（与发布引导通道各自独立，见 3.5.3）：
 
@@ -269,7 +269,9 @@ project-management-grounding/
 │   └── 0015-trust-root-external-infrastructure.md
 │
 ├── .githooks/
-│   └── pre-commit                  # 提交前检查器 + 原型样例/关键扫描（清单见 scripts/README.md）
+│   ├── pre-commit                  # 提交前检查器 + 原型样例/关键扫描（清单见 scripts/README.md）
+│   ├── commit-msg                  # 提交阶段：校验 Release-Target 待发布声明（批次 0186，T-129）
+│   └── pre-push                    # 推送阶段：严格校验发布 tag（批次 0186，T-129）
 │
 ├── scripts/
 │   ├── README.md                   # 辅助脚本目录说明
@@ -347,6 +349,7 @@ project-management-grounding/
 | `validation/` | 交付方 | 规则变化时由 `spec/COMPILATION_META.md` + 启用的方法声明重建 | 随规则演进 |
 | `validation/test-cases/` | 交付方 | 用例新增/修正 | 随用例更新 |
 | `scripts/` | 交付方 | 脚本规格变化；新增/修改检查器须同步接入 `.githooks/pre-commit`、`scripts/README.md` 与 `check_state.py` | 随规格更新 |
+| `.githooks/` | 交付方 | 钩子接线与发布路径判定变化 | 发布路径判定变化时随 CHANGELOG；改变判定语义时需 ADR |
 
 **为什么目录结构的权威放在本文件而非 README**：目录结构不是“给新读者的介绍”，而是“对执行者的约束”——它规定了哪些文件可以被修改、由谁修改、更新频率如何。这些属于执行约定，与第 1 条的资料获取纪律、第 2 条的检查机械化同层。`README.md` 的职责是**让读者尽快找到入口**，它保留一份导航表即可；两份文档的职责边界因此清晰：**README 回答“我该读什么”，AGENTS 回答“这个仓库怎么运转”**。
 
@@ -428,7 +431,7 @@ project-management-grounding/
 2. **`resources/` 只在本地只读使用**。不复制、不打包、不 `git add`；`.gitignore` 已忽略 `resources/` 与文档类扩展名，但忽略规则不是许可。
 3. **引用外部文献只写可复核的定位与自己的话**。默认写法是“页码定位 + 自述摘要”；确需引证术语或条款措辞时，单条不超过一行或一句，并附来源 `id` 与页码（见 `CONSTITUTION.md` 第 13.2 条）。
 4. **提交前门禁固定 5 条**（批次 0170 起，ADR-0029 甲一）：`test_pm_runtime.py`、`check_no_raw_material.py`、`check_checker_pins.py`、`check_spec_pins.py`、`check_ledger_invariant.py`（顺序与逐字命令见 3.5 门禁段与 `.githooks/pre-commit`）。其余检查器（`check_anchors.py`、`check_ledger_landings.py`、`check_three_table.py`、`check_coverage_gate.py`、`check_glossary_usage.py`、`check_state.py` 等）与 `validation/checker-prototype/checker.py` 的原型快检（69 条样例、`--aggregation-order`、`--missing-key-sweep`、`--null-sweep --quick`、`--nested-missing-sweep`、`--enum-sweep`）退出门禁，转维护期按需运行（时机见 `scripts/README.md`）。本仓库已提供 `.githooks/pre-commit`，每个克隆需自行执行 `git config core.hooksPath .githooks` 启用；未启用钩子的部署必须在 `git add` 前手工逐个运行门禁 5 条，等价命令见 `scripts/README.md`。
-5. **检查器命中即停止提交**，不得用 `--no-verify` 绕过。仅有的两个例外：一是第 3.5 条规定的发布引导提交（`release_state` 改为 `released` 并递增版本），该提交必须携带 3.5.1 的三项 `Hook-Bypass` trailer，并紧接 annotated tag 与全部检查器的复跑；二是 3.5.3 的钉扎面未复核例外，该提交必须携带 `Hook-Bypass: pin-review-debt` + `Hook-Bypass-Reason:` + `Hook-Bypass-Items:`，并在 `TODO.md` 与 `scripts/no-review-declarations.json` 逐对象登记到期项。两个通道分别按 3.5.2 的撤除条件关闭（`TODO.md` T-129 / T-149）。确需新增其他例外（例如将来要提交一张合法图片资产），走 ADR 并在检查器中登记路径豁免，而不是删除规则或放宽阈值。
+5. **检查器命中即停止提交**，不得用 `--no-verify` 绕过。唯一的例外是 3.5.3 的钉扎面未复核例外，该提交必须携带 `Hook-Bypass: pin-review-debt` + `Hook-Bypass-Reason:` + `Hook-Bypass-Items:`，并在 `TODO.md` 与 `scripts/no-review-declarations.json` 逐对象登记到期项；该通道按 3.5.2 的钉扎面撤除条件关闭（`TODO.md` T-149）。发布路径自批次 0186 起不再使用 `--no-verify`（改用 `Release-Target` + `.githooks/commit-msg` + `.githooks/pre-push`，见 3.5.2 与 `TODO.md` T-129）。确需新增其他例外（例如将来要提交一张合法图片资产），走 ADR 并在检查器中登记路径豁免，而不是删除规则或放宽阈值。
 6. **发现已跟踪内容违规时**：先报告文件与位置，再改为“页码定位 + 自述摘要”或移出仓库，并在 `ERRATA.md` 登记；不静默删除他人的内容。
 7. **自建本体（`CONSTITUTION.md` 第 13.6 条）**：
    - 只放 `ontology/`；主格式为 Turtle（`.ttl`、`.shacl.ttl`），`.owl`/`.rdf`/`.nt`/`.n3`/`.jsonld` 仅作生成导出，仍受同一内容检查。
@@ -490,7 +493,7 @@ project-management-grounding/
 
 #### 9.5 与既有条款的口径边界
 
-- 本节不产生第三种绕过理由；`--no-verify` 仍只允许 3.5 的发布引导与 3.5.3 的钉扎面未复核两种。
+- 本节不产生第三种绕过理由；`--no-verify` 仍只允许 3.5.3 的钉扎面未复核一种（发布引导通道已于批次 0186 撤除，见 3.5.2）。
 - “复核记录合格”与“缺口可关闭”是两把锁：前者由两个 pins 检查器判，后者由 3.6.6 判；不得用前者替代后者。
 - 引用形态缺陷（如 `check_anchors.py` 报的缺失文件锚点）属独立技术债，须单独登记与修复，不能作为复核循环的豁免理由。
 - 原 `AGENTS.md` §3.6.1–3.6.6 已迁至 `spec/GAP_LEDGER_MECHANISM.md`，§3.6.7–3.6.8 已迁至 `spec/VALIDATION_CHAIN.md`；编号保持不变，路径以新文件为准。

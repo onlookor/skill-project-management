@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""以 git ls-files 为准核对 STATE.md，并核对 manifest.json 与最新 annotated tag 的一致性。
+"""以 git ls-files 为准核对 STATE.md，核对 manifest.json 与最新 annotated tag 的一致性，
+并识别提交信息中的 `Release-Target` 待发布声明（批次 0186，T-129）。
 
 用法：python3 scripts/check_state.py
+      python3 scripts/check_state.py --declaration-file <提交信息文件>
 退出码：0 = 通过；1 = 存在错误；2 = STATE.md 或 manifest.json 结构无法解析。
 """
 
+import argparse
 import json
 import re
 import subprocess
@@ -85,16 +88,9 @@ def resolve(path: str, defaults: list[tuple[str, str]]):
 
 RELEASE_STATES = {"development", "released"}
 
-# 发布引导提交的绕过留痕（AGENTS.md 3.5.1）。git 不记录 --no-verify 标志，
-# 因此改为要求发布提交携带固定 trailer，由本脚本机械核查。
-BYPASS_TRAILER = "Hook-Bypass"
-BYPASS_REASON = "Hook-Bypass-Reason"
-BYPASS_VERIFIED = "Hook-Bypass-Verified"
-BYPASS_ITEMS = "Hook-Bypass-Items"
-BYPASS_VALUE = "release-bootstrap"
-BYPASS_DEBT_VALUE = "pin-review-debt"
-TODO_FILE = "TODO.md"
-BYPASS_POLICY_SINCE = (0, 5, 2)  # v0.5.1 及以前为机制引入前的历史发布，不追溯
+RELEASE_TARGET_PREFIX = "Release-Target:"
+# 发布引导通道已于批次 0186（T-129）撤除：这两个 trailer 一律拒绝。
+RETIRED_TRAILER_PREFIXES = ("Hook-Bypass: release-bootstrap", "Hook-Bypass-Verified:")
 
 
 def parse_tag_version(tag: str):
@@ -102,98 +98,55 @@ def parse_tag_version(tag: str):
     return tuple(int(part) for part in match.groups()) if match else None
 
 
-def parse_bypass_trailers(message: str) -> dict[str, str]:
-    trailers: dict[str, str] = {}
+def git_output(root: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+
+
+def head_message(root: Path) -> str:
+    result = git_output(root, "log", "-1", "--format=%B")
+    return result.stdout if result.returncode == 0 else ""
+
+
+def tag_exists(root: Path, tag: str) -> bool:
+    result = git_output(root, "rev-parse", "--verify", "--quiet", f"refs/tags/{tag}")
+    return result.returncode == 0
+
+
+def read_declaration(message: str) -> tuple[str | None, list[str]]:
+    """取出提交信息中的 `Release-Target` 声明；值须匹配 `v<major>.<minor>.<patch>`。"""
+    values = [
+        line[len(RELEASE_TARGET_PREFIX):].strip()
+        for line in message.splitlines()
+        if line.startswith(RELEASE_TARGET_PREFIX)
+    ]
+    if not values:
+        return None, []
+    if len(set(values)) > 1:
+        return None, [
+            f"[错误] 提交信息含多个不一致的 `{RELEASE_TARGET_PREFIX}` 声明："
+            + "、".join(values)
+        ]
+    value = values[0]
+    if parse_tag_version(value) is None:
+        return None, [
+            f"[错误] `{RELEASE_TARGET_PREFIX}` 的值 `{value}` 不符合 `v<major>.<minor>.<patch>`"
+        ]
+    return value, []
+
+
+def retired_trailer_errors(message: str) -> list[str]:
+    """发布引导通道已撤除（批次 0186，T-129）：残留 trailer 一律拒绝。"""
     for line in message.splitlines():
-        for key in (BYPASS_TRAILER, BYPASS_REASON, BYPASS_VERIFIED, BYPASS_ITEMS):
-            prefix = f"{key}:"
-            if line.startswith(prefix):
-                trailers[key] = line[len(prefix):].strip()
-    return trailers
+        if line.startswith(RETIRED_TRAILER_PREFIXES):
+            return [
+                "[错误] 发布引导通道已撤除（批次 0186，T-129），发布改用 `Release-Target` + `pre-push`；"
+                f"`{line.split(':', 1)[0]}` 不再被接受"
+            ]
+    return []
 
 
-def check_debt_items(root: Path, items: str) -> list[str]:
-    """`Hook-Bypass-Items` 必须引用 **HEAD 提交中**仍未关闭的到期项。
-
-    只读 HEAD 提交里的 TODO.md 快照：trailer 与台账同属那个提交，同一时点才自洽。
-    工作区那份可能已经把这批到期项标为 done（正是清偿批要做的事），拿它比对必误报。
-    """
-    snapshot = subprocess.run(
-        ["git", "show", f"HEAD:{TODO_FILE}"], cwd=root, capture_output=True, text=True
-    )
-    if snapshot.returncode != 0:
-        return [f"[错误] 无法读取 HEAD 提交中的 {TODO_FILE}，无法核对 {BYPASS_ITEMS} 引用"]
-    text = snapshot.stdout
-    errors: list[str] = []
-    for item in [part.strip() for part in re.split(r"[,，]", items) if part.strip()]:
-        if re.fullmatch(r"T-\d{3}", item) is None:
-            errors.append(f"[错误] {BYPASS_ITEMS} 含非法编号：{item}")
-            continue
-        row = re.search(rf"^\|\s*{re.escape(item)}\s*\|.*$", text, re.M)
-        if row is None:
-            errors.append(f"[错误] {BYPASS_ITEMS} 引用的 {item} 不在 {TODO_FILE} 中")
-            continue
-        status = row.group(0).rstrip().rstrip("|").rsplit("|", 1)[-1].strip()
-        if status.startswith("`done`") or status.startswith("`dropped`"):
-            errors.append(
-                f"[错误] {BYPASS_ITEMS} 引用的 {item} 已关闭，不能作为待复核到期项"
-            )
-    return errors
-
-
-def check_bypass_trailer(root: Path, tag: str, release_state: str, head_is_tag: bool) -> list[str]:
-    """核对留痕：发布引导提交用 release-bootstrap；钉扎面未复核例外用 pin-review-debt。
-
-    v0.5.1 及以前不追溯。钉扎面例外必须给出非空 `Hook-Bypass-Items:` 并引用
-    **HEAD 提交中** TODO.md 未关闭的到期项（AGENTS.md 3.5.3），不得批量豁免。
-    """
-    message = subprocess.run(
-        ["git", "log", "-1", "--format=%B"], cwd=root, capture_output=True, text=True
-    )
-    if message.returncode != 0:
-        return ["[错误] 无法读取 HEAD 提交信息，无法核对绕过留痕"]
-
-    trailers = parse_bypass_trailers(message.stdout)
-    version = parse_tag_version(tag)
-    policy_applies = version is None or version >= BYPASS_POLICY_SINCE
-    is_release_commit = release_state == "released" and head_is_tag
-
-    errors: list[str] = []
-    if is_release_commit and policy_applies:
-        if trailers.get(BYPASS_TRAILER) != BYPASS_VALUE:
-            errors.append(
-                f"[错误] 发布引导提交缺少 `{BYPASS_TRAILER}: {BYPASS_VALUE}` trailer；"
-                "该通道要求可机械核查的留痕（AGENTS.md 3.5.1）"
-            )
-        if not trailers.get(BYPASS_REASON):
-            errors.append(f"[错误] 发布引导提交缺少非空 `{BYPASS_REASON}:` trailer")
-        if not trailers.get(BYPASS_VERIFIED):
-            errors.append(f"[错误] 发布引导提交缺少非空 `{BYPASS_VERIFIED}:` trailer")
-    elif trailers:
-        if trailers.get(BYPASS_TRAILER) != BYPASS_DEBT_VALUE:
-            errors.append(
-                f"[错误] 非发布提交只允许 `{BYPASS_TRAILER}: {BYPASS_DEBT_VALUE}`"
-                "（钉扎面未复核例外，AGENTS.md 3.5.3）；其他绕过用途一律阻断"
-            )
-        if not trailers.get(BYPASS_REASON):
-            errors.append(f"[错误] 钉扎面例外提交缺少非空 `{BYPASS_REASON}:` trailer")
-        items = trailers.get(BYPASS_ITEMS, "")
-        if not items:
-            errors.append(
-                f"[错误] 钉扎面例外提交缺少 `{BYPASS_ITEMS}: <T-xxx,T-yyy>`；"
-                "每次绕过都必须在 TODO.md 生成到期项，不得批量豁免"
-            )
-        else:
-            errors.extend(check_debt_items(root, items))
-    return errors
-
-
-def check_release(root: Path) -> tuple[list[str], list[str], str]:
-    """核对 manifest.json 与最新 annotated tag。结构无法解析时以 2 退出。
-
-    release_state 必须显式声明：development 或 released；缺失按 released 严格处理。
-    development 只把“HEAD 领先于 tag”降为警告，tag 名/版本号/annotated/祖先关系仍严格校验。
-    """
+def load_manifest(root: Path) -> tuple[str, str, str]:
+    """返回 (package_version, release_tag, release_state)；结构问题以 2 退出。"""
     manifest_path = root / MANIFEST_FILE
     if not manifest_path.is_file():
         print(f"[错误] 未找到 {MANIFEST_FILE}，无法核对发布点。")
@@ -217,19 +170,129 @@ def check_release(root: Path) -> tuple[list[str], list[str], str]:
             "（只允许 development / released）。"
         )
         sys.exit(2)
+    return version, release_tag, release_state
 
-    result = subprocess.run(
-        ["git", "describe", "--abbrev=0"], cwd=root, capture_output=True, text=True
+
+def check_declaration(
+    root: Path,
+    declared: str,
+    version: str,
+    release_tag: str,
+    release_state: str,
+    *,
+    commit_stage: bool,
+) -> tuple[list[str], list[str], bool]:
+    """核对 `Release-Target` 声明与 manifest、目标 tag 的关系。
+
+    返回 (错误, 警告, 是否待发布)。`commit_stage=True` 表示提交阶段：目标 tag 只要已存在即报错
+    （发布 tag 不可复用）；否则（读 HEAD 提交信息）只有「已存在却不指向 HEAD」才报错。
+    """
+    if release_state != "released":
+        return (
+            [
+                f"[错误] 提交信息声明 `Release-Target: {declared}`，但 manifest 的 "
+                f"release_state 为 `{release_state}`；待发布声明只适用于 released"
+            ],
+            [],
+            False,
+        )
+    if release_tag != declared or version != declared[1:]:
+        return (
+            [
+                f"[错误] 待发布声明 `Release-Target: {declared}` 与 manifest 不一致"
+                f"（release_tag `{release_tag}`、package_version `{version}`）"
+            ],
+            [],
+            False,
+        )
+    if not tag_exists(root, declared):
+        if commit_stage:
+            return [], [], False
+        return (
+            [],
+            [
+                f"[警告] 待发布声明已登记（`Release-Target: {declared}`），目标 tag 尚未创建；"
+                "创建 annotated tag 后须复跑本检查"
+            ],
+            True,
+        )
+    if commit_stage:
+        return (
+            [
+                f"[错误] 待发布声明的 tag `{declared}` 已存在；发布 tag 不可复用，"
+                "提交阶段的声明要求目标 tag 尚未创建"
+            ],
+            [],
+            False,
+        )
+    declared_commit = git_output(root, "rev-parse", f"{declared}^{{commit}}")
+    head = git_output(root, "rev-parse", "HEAD")
+    if declared_commit.returncode != 0 or head.returncode != 0:
+        return ([f"[错误] 无法解析 HEAD 或 tag `{declared}` 的提交，无法确认发布点"], [], False)
+    if declared_commit.stdout.strip() != head.stdout.strip():
+        return (
+            [
+                f"[错误] 待发布声明的 tag `{declared}` 已存在却不指向 HEAD"
+                f"（当前 {head.stdout.strip()[:12]}）；待发布声明不能豁免已存在的 tag"
+            ],
+            [],
+            False,
+        )
+    return [], [], False
+
+
+def check_declaration_file(root: Path, path: Path) -> tuple[list[str], list[str]]:
+    """提交阶段入口：只核对给定提交信息文件中的 `Release-Target` 声明。"""
+    try:
+        message = path.read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        return [f"[错误] 无法读取提交信息文件 {path}：{exc}"], []
+
+    errors = retired_trailer_errors(message)
+    declared, decl_errors = read_declaration(message)
+    errors.extend(decl_errors)
+    if declared is None:
+        return errors, []
+
+    version, release_tag, release_state = load_manifest(root)
+    decl_errors, _, _ = check_declaration(
+        root, declared, version, release_tag, release_state, commit_stage=True
     )
-    if result.returncode != 0:
-        return (["[错误] 仓库中没有可用的 annotated tag，无法核对发布点。"], [], "")
+    errors.extend(decl_errors)
+    return errors, []
 
-    tag = result.stdout.strip()
+
+def check_release(root: Path) -> tuple[list[str], list[str], str]:
+    """核对 manifest.json 与最新 annotated tag，并识别待发布声明。结构无法解析时以 2 退出。
+
+    release_state 必须显式声明：development 或 released；缺失按 released 严格处理。
+    development 只把“HEAD 领先于 tag”降为警告，tag 名/版本号/annotated/祖先关系仍严格校验。
+    HEAD 提交信息含 `Release-Target: <tag>` 且与 manifest 一致、目标 tag 尚未创建时只输出警告
+    （待发布）；目标 tag 已存在却不指向 HEAD 仍报错；HEAD 就是 tag 提交时不因声明放宽任何校验。
+    """
+    version, release_tag, release_state = load_manifest(root)
+
     errors: list[str] = []
     warnings: list[str] = []
-    tag_type = subprocess.run(
-        ["git", "cat-file", "-t", f"refs/tags/{tag}"], cwd=root, capture_output=True, text=True
-    )
+
+    declared, decl_errors = read_declaration(head_message(root))
+    errors.extend(decl_errors)
+    if declared is not None and not decl_errors:
+        decl_errors, decl_warnings, pending = check_declaration(
+            root, declared, version, release_tag, release_state, commit_stage=False
+        )
+        errors.extend(decl_errors)
+        warnings.extend(decl_warnings)
+        if pending:
+            return errors, warnings, f"{version} ↔ {release_tag}（{release_state}，待发布）"
+
+    result = git_output(root, "describe", "--abbrev=0")
+    if result.returncode != 0:
+        errors.append("[错误] 仓库中没有可用的 annotated tag，无法核对发布点。")
+        return errors, warnings, ""
+
+    tag = result.stdout.strip()
+    tag_type = git_output(root, "cat-file", "-t", f"refs/tags/{tag}")
     if tag_type.returncode != 0 or tag_type.stdout.strip() != "tag":
         errors.append(f"[错误] tag `{tag}` 不是 annotated tag，不能作为发布点")
     if tag != release_tag:
@@ -242,27 +305,17 @@ def check_release(root: Path) -> tuple[list[str], list[str], str]:
             f"[错误] manifest package_version `{version}` 与 tag `{tag}` 推得的版本 `{expected}` 不一致"
         )
 
-    head = subprocess.run(
-        ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True
-    )
-    tag_commit = subprocess.run(
-        ["git", "rev-parse", f"{tag}^{{commit}}"], cwd=root, capture_output=True, text=True
-    )
+    head = git_output(root, "rev-parse", "HEAD")
+    tag_commit = git_output(root, "rev-parse", f"{tag}^{{commit}}")
     if head.returncode != 0 or tag_commit.returncode != 0:
         errors.append(f"[错误] 无法解析 HEAD 或 tag `{tag}` 的提交，无法确认发布点")
     elif head.stdout.strip() != tag_commit.stdout.strip():
-        errors.extend(check_bypass_trailer(root, tag, release_state, False))
         ancestor = subprocess.run(
             ["git", "merge-base", "--is-ancestor", tag_commit.stdout.strip(), "HEAD"],
             cwd=root,
         )
         if release_state == "development" and ancestor.returncode == 0:
-            ahead = subprocess.run(
-                ["git", "rev-list", "--count", f"{tag}..HEAD"],
-                cwd=root,
-                capture_output=True,
-                text=True,
-            )
+            ahead = git_output(root, "rev-list", "--count", f"{tag}..HEAD")
             count = ahead.stdout.strip() if ahead.returncode == 0 else "未知数量"
             warnings.append(
                 f"[警告] 开发态（release_state=development）：HEAD 领先 `{tag}` {count} 个提交；"
@@ -278,13 +331,29 @@ def check_release(root: Path) -> tuple[list[str], list[str], str]:
                 f"[错误] annotated tag `{tag}` 未指向 HEAD（当前 {head.stdout.strip()[:12]}），"
                 "发布点与工作区不一致；开发中须显式声明 release_state=development"
             )
-    else:
-        errors.extend(check_bypass_trailer(root, tag, release_state, True))
     return errors, warnings, f"{version} ↔ {tag}（{release_state}）"
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="STATE.md 对账与发布一致性核对")
+    parser.add_argument(
+        "--declaration-file",
+        metavar="PATH",
+        help="提交阶段入口：只核对给定提交信息文件中的 Release-Target 声明",
+    )
+    args = parser.parse_args()
+
     root = repo_root()
+
+    if args.declaration_file:
+        decl_errors, _ = check_declaration_file(root, Path(args.declaration_file))
+        if decl_errors:
+            for item in decl_errors:
+                print(item)
+            print(f"[失败] {len(decl_errors)} 项错误。")
+            return 1
+        return 0
+
     state_path = root / STATE_FILE
     if not state_path.is_file():
         print(f"[错误] 未找到 {STATE_FILE}。")

@@ -20,7 +20,7 @@
 
 | 脚本 | 命令 | 原用途 | 运行时机 |
 |---|---|---|---|
-| `check_state.py` | `python3 scripts/check_state.py` | 以 `git ls-files` 核对 `STATE.md`（漏登/悬空/非法状态），核对 `manifest.json` ↔ 最新 annotated tag、发布留痕 trailer ↔ `TODO.md` 到期项。**自批次 0170 起不再复跑维护期或门禁检查器**（解耦，ADR-0029），仍是 D5 发布证据的 rc=0 来源 | 改动 `STATE.md`/`manifest.json`/发布点后；提交前手工 |
+| `check_state.py` | `python3 scripts/check_state.py` | 以 `git ls-files` 核对 `STATE.md`（漏登/悬空/非法状态），核对 `manifest.json` ↔ 最新 annotated tag、识别 `Release-Target` 待发布声明（批次 0186，T-129）。**自批次 0170 起不再复跑维护期或门禁检查器**（解耦，ADR-0029），仍是 D5 发布证据的 rc=0 来源 | 改动 `STATE.md`/`manifest.json`/发布点后；提交前手工 |
 | `check_anchors.py` | `python3 scripts/check_anchors.py` | 全仓锚点校验（禁行号 locator、可解析、`grounding_ref`/`source_id` 指向 active 来源、指纹未漂移）；规格 `spec/ANCHOR_SPEC.md` | 改动规则/来源锚点后（`--write-baseline` 重冻） |
 | `check_ledger_landings.py` | `python3 scripts/check_ledger_landings.py` | `SOURCE_LEDGER.md` active 来源编译落点存在性（`CONSTITUTION.md` 2.6） | 改动来源落点后 |
 | `check_three_table.py` | `python3 scripts/check_three_table.py` | 三表机械对照（正文 ↔ 判定列 ↔ schema），ADR-0013 交付物；**自批次 0170 起不再被 pre-commit 与 `check_state.py` 调用**，转维护期 | 改动规则/判定列/输入 schema 后 |
@@ -123,9 +123,9 @@ python3 scripts/check_dependency_pins.py
 
 `validate_ontology.py` 退出码：`0` 通过；`1` 出现非预期结果（本体不通过或某条形状未被 fixture 判出）；`2` 缺少 `rdflib`/`pyshacl` 或结构无法解析——此时必须报“无法评估”，不得视为通过。
 
-`check_state.py` 退出码：`0` 通过（开发态下“HEAD 领先于 tag”只输出警告）；`1` 存在错误（逐条列出）；`2` `STATE.md` 或 `manifest.json` 结构无法解析、缺少字段、`release_state` 非法，或不在 git 仓库中。`release_state` 缺失按 `released` 严格处理；`development` 不豁免 tag 名、版本号、annotated 与祖先关系判断。
+`check_state.py` 退出码：`0` 通过（开发态下“HEAD 领先于 tag”只输出警告）；`1` 存在错误（逐条列出）；`2` `STATE.md` 或 `manifest.json` 结构无法解析、缺少字段、`release_state` 非法，或不在 git 仓库中。`release_state` 缺失按 `released` 严格处理；`development` 不豁免 tag 名、版本号、annotated 与祖先关系判断。默认模式同时识别 HEAD 提交信息中的 `Release-Target: <tag>` 待发布声明：与 manifest 一致且目标 tag 尚未创建时只输出警告，目标 tag 已存在却不指向 `HEAD` 仍报错。`--declaration-file <path>` 为提交阶段入口（供 `.githooks/commit-msg` 调用），只核对给定提交信息文件中的声明——无声明即 `rc=0` 且不输出阻断信息；声明与 manifest 不一致、目标 tag 已存在、或带 `Hook-Bypass: release-bootstrap` / `Hook-Bypass-Verified:` 即 `rc=1`。
 
-发布引导提交与钉扎面例外提交的留痕：git 不记录 `--no-verify`，因此 `check_state.py` 改为核查 commit message 中的固定 trailer。发布引导提交须有 `Hook-Bypass: release-bootstrap`、`Hook-Bypass-Reason:`、`Hook-Bypass-Verified:` 三项；`v0.5.2` 及以后缺任一项即错误。钉扎面例外提交须有 `Hook-Bypass: pin-review-debt`、非空 `Hook-Bypass-Reason:` 与非空 `Hook-Bypass-Items:`，`Items` 中每个 `T-xxx` 必须在 `TODO.md` 存在且未关闭。两者之外携带 `Hook-Bypass` 即错误。规则见 `AGENTS.md` 3.5.1 / 3.5.3，撤除条件见 3.5.2 与 `TODO.md` T-129 / T-149。
+发布路径自批次 0186（T-129）起改为 `Release-Target` 待发布声明 + `.githooks/commit-msg`（提交阶段）+ `.githooks/pre-push`（推送阶段），发布提交不再使用 `--no-verify`；`check_state.py` 的 trailer 强制已随之移除。`pin-review-debt` 的留痕规则仍适用（`AGENTS.md` 3.5.1 / 3.5.3，撤除条件见 3.5.2 与 `TODO.md` T-149），历史提交里的 `release-bootstrap` trailer 保留、不追溯。
 
 `check_ledger_landings.py` 退出码：`0` 通过（可有待落点警告）；`1` 存在错误；`2` 登记表结构无法解析。
 
@@ -163,7 +163,7 @@ python3 scripts/check_dependency_pins.py
 
 **自测**：`python3 scripts/check_no_raw_material.py --self-test` 覆盖 83 项合成用例——合法 15 条 JSONL 与 BOM、退役启发式不再误杀长散文/硬换行/中文页/长定义、对象包裹的 `text`/`content`/`chunk` 被 schema 拦下、未知键/缺必填/超长字段/单文件配额、30 万字符单行、base64 PDF 头、单条长引用、PDF/gzip 魔数改名、禁止扩展名、未归类与未登记 fail-closed、本体定义分档与注释上限、页码序列与来源存在性、全本体扩展名头注释、归区最长前缀与全仓覆盖；复核补漏的 13 项覆盖 300 KB 散文塞 manifest、5 万字符契约字段与 statement、200 键 `relations`、100 条 `evidence`/`claim_mapping`、非法 `definitionStatus`、合法 2800 字符定义不被误杀、归区表与契约 schema 已退出规格指纹（ADR-0029 甲一，zone-pin 用例断言反转）；r3 补漏的 12 项覆盖仓库内 7 份 schema 的完整性 lint、`package-manifest` 削弱为 `additionalProperties: true` 的 lint 与 fail-closed、三类缺上限各报一条、拼错与未实现关键字、`$ref` 同级关键字、`oneOf` 排他、3 条假设 × 1400 与 12 条 `notes`（6200）不被误杀、`positions` 300×400 与 `recorded_fields` 200×120 被拦；`source_pages: n/a` 的 7 项覆盖“只写 n/a 无依据”“依据为空串”“占位符”“指向不存在的 ADR”均阻断，附自写理由与仓库内 ADR 引用放行，`n/a` 与正文页码值矛盾仍阻断；r4 补漏的 11 项覆盖 `items: true` 与元组 `items` 被 lint 拦下、`enum`/`const` 不跳过 `maxLength`、`x-prose-fields` 路径拼错即报错、子目录 schema 同样被 lint、schema 未过官方元 schema 即失败、依赖缺失 fail-closed 并给出安装命令、20 条假设（28,000）与 8 条 `positions`（3,200）不再被单文件配额与路径预算误杀；r5 补漏的 6 项覆盖缺失本地 `$ref` 报错而不抛 `_WrappedReferencingError`、1500 层嵌套转为可诊断失败、空实现校验器被运行时探测拦下（`sitecustomize` 类替换）、`additionalProperties` 指针恢复为 `$.x`/`$.a.x`、`propertyNames` 指针恢复为 `$.m.<键>`；r6 改写 1 项、新增 1 项：撤掉 `pattern` 嵌套量词启发式后，官方 semver、dotted-id、dotted-version、list-of-pairs 与 `^(a|aa)+$` 五种写法全部放行，仍只按 512 字符上限拒绝超长 `pattern`。全部用例不依赖外部资源。
 
-提交前接入：每个克隆需自行执行 `git config core.hooksPath .githooks`（只对当前克隆生效）。**批次 0170（ADR-0029 甲一）起**钩子固定运行门禁 5 条（顺序固定），任一失败即阻断提交：
+提交前接入：每个克隆需自行执行 `git config core.hooksPath .githooks`（只对当前克隆生效）；`.githooks/commit-msg` 与 `.githooks/pre-push` 随 `core.hooksPath` 一并生效，`pre-commit` 仍固定 5 条、未新增门禁。**批次 0170（ADR-0029 甲一）起**钩子固定运行门禁 5 条（顺序固定），任一失败即阻断提交：
 
 ```
 python3 scripts/test_pm_runtime.py
@@ -175,7 +175,7 @@ python3 scripts/check_ledger_invariant.py
 
 其余检查器、准入自测（`check_no_raw_material.py --self-test`）与原型快检退出门禁，转维护期按需运行（清单与运行时机见上文「维护期按需」表）。
 
-未启用钩子时，在 `git add` 前手工按上述顺序运行，效果等价。检查器命中时不得用 `--no-verify` 绕过；仅有两个例外：`AGENTS.md` 第 3.5 条规定的发布引导提交（tag 只能指向已存在提交），该提交后必须立即打 tag 并复跑全套检查器；以及 3.5.3 的钉扎面未复核例外，必须携带 `Hook-Bypass: pin-review-debt` + Reason + Items，并逐对象登记到期项。新增其他例外须走 ADR 并在脚本中登记路径豁免。
+未启用钩子时，在 `git add` 前手工按上述顺序运行，效果等价。检查器命中时不得用 `--no-verify` 绕过；唯一的例外是 `AGENTS.md` 3.5.3 的钉扎面未复核例外，必须携带 `Hook-Bypass: pin-review-debt` + Reason + Items，并逐对象登记到期项。发布路径自批次 0186（T-129）起不再使用 `--no-verify`（改用 `Release-Target` + `.githooks/commit-msg` + `.githooks/pre-push`）。新增其他例外须走 ADR 并在脚本中登记路径豁免。
 
 ### 脚本的定位
 

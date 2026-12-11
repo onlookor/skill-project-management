@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""`check_state.check_debt_items()` 的负例/正例测试（T-207，只测该单元）。
+"""`check_state.py` 发布一致性与待发布声明判定的正例/负例测试（批次 0186，T-129）。
 
-TS01 HEAD 的 TODO.md 中 T-900 为 open，提交后工作区改为 done → 返回 []（死锁解除）；
-TS02 HEAD 的 TODO.md 中 T-900 已为 done → 恰 1 条，含「已关闭」；
-TS03 HEAD 的 TODO.md 无 T-900 行 → 恰 1 条，含「不在」；
-TS04 trailer 写 T-90（两位）→ 恰 1 条，含「非法编号」；
-TS05 HEAD 提交不含 TODO.md → 恰 1 条，含「无法读取 HEAD 提交中的 TODO.md」，且不抛异常；
-TS06 HEAD 快照 T-900 为 open，工作区删掉该行 → 返回 []（只看 HEAD 快照）。
+TS01 development、tag 为祖先、HEAD 领先 → rc=0，输出含「开发态」警告；
+TS02 released、annotated tag 指向 HEAD、名称/版本一致 → rc=0；
+TS03 released、HEAD 领先、无 `Release-Target` → rc=1，含「未指向 HEAD」；
+TS04 released、HEAD 领先、声明与 manifest 一致、目标 tag 不存在 → rc=0，仅「待发布声明」警告；
+TS05 同 TS04 但 `release_tag` 与声明不一致 → rc=1；
+TS06 同 TS04 但目标 tag 已存在且不指向 HEAD → rc=1；
+TS07 `--declaration-file`：无声明 → rc=0；
+TS08 `--declaration-file`：声明正确但 manifest 为 development → rc=1；
+TS09 `--declaration-file`：带 `Hook-Bypass: release-bootstrap` → rc=1（通道已撤除）；
+TS10 `--declaration-file`：带 `Hook-Bypass: pin-review-debt` → rc=0（3.5.3 未撤除）。
 
-每例独立临时 git 仓；T-900 为测试专用编号，不与真实 TODO 冲突。
+每例独立临时 git 仓，剥离 `GIT_*` 环境变量，不污染真实仓库。
+调用方式：子进程（`python3 scripts/check_state.py [参数]`，cwd 指向临时仓）。
 
 用法：python3 scripts/test_state.py
 退出码：0 = 全部符合预期；1 = 至少一例不符。
@@ -16,6 +21,7 @@ TS06 HEAD 快照 T-900 为 open，工作区删掉该行 → 返回 []（只看 H
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -25,9 +31,21 @@ from pathlib import Path
 # 钩子环境下 Git 会导出 GIT_DIR/GIT_WORK_TREE 等变量，覆盖 cwd；
 # 测试必须剥掉这些变量，否则临时仓里的提交会落进真实仓库（T-214 做法）。
 GIT_ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+CHECK_STATE = Path(__file__).resolve().parent / "check_state.py"
+IDENT = ("-c", "user.email=t@example.com", "-c", "user.name=t")
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import check_state  # noqa: E402
+STATE_TEXT = """## 状态台账
+
+**状态取值**：
+
+- `active`：当前有效。
+
+## 目录默认值
+
+| 范围 | 默认状态 |
+|---|---|
+| `./` | `active` |
+"""
 
 
 def git(repo: Path, *args: str) -> subprocess.CompletedProcess:
@@ -36,45 +54,64 @@ def git(repo: Path, *args: str) -> subprocess.CompletedProcess:
     )
 
 
-def todo_text(row_status: str = "open", item: str = "T-900") -> str:
+def manifest_text(state: str, tag: str, version: str) -> str:
     return (
-        "# TODO\n\n"
-        "| 编号 | 里程碑 | 性质 | 工作项 | 治理路径 | 前置依赖 | 状态 |\n"
-        "|---|---|---|---|---|---|---|\n"
-        f"| {item} | M7 | 测试 | 测试专用项 | 结果登记 | 无 | `{row_status}` |\n"
+        json.dumps(
+            {
+                "package": "test",
+                "package_version": version,
+                "release_tag": tag,
+                "release_state": state,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n"
     )
 
 
-def make_repo(tmp: Path, todo: str | None, items: str = "T-900") -> Path:
-    """建临时仓并以携带 `Hook-Bypass-Items` 的信息提交；todo=None 时提交里没有 TODO.md。"""
-    repo = tmp / "repo"
+def make_repo(base: Path, *, state: str, tag: str, version: str) -> Path:
+    """建临时仓并落基线提交；临时仓不启用任何钩子。"""
+    repo = base / "repo"
     repo.mkdir(parents=True)
-    if todo is not None:
-        (repo / "TODO.md").write_text(todo, encoding="utf-8")
-    else:
-        (repo / "anchor.txt").write_text("无台账快照\n", encoding="utf-8")
-    git(repo, "init", "-q")
-    git(repo, "add", "-A")
-    git(
-        repo,
-        "-c",
-        "user.email=t@example.com",
-        "-c",
-        "user.name=t",
-        "commit",
-        "-qm",
-        f"test\n\nHook-Bypass: pin-review-debt\nHook-Bypass-Items: {items}\n",
+    (repo / "STATE.md").write_text(STATE_TEXT, encoding="utf-8")
+    (repo / "manifest.json").write_text(
+        manifest_text(state, tag, version), encoding="utf-8"
     )
+    (repo / "note.txt").write_text("基线\n", encoding="utf-8")
+    git(repo, "init", "-q")
+    git(repo, "config", "core.hooksPath", ".no-hooks")
+    git(repo, "add", "-A")
+    git(repo, *IDENT, "commit", "-qm", "基线提交")
     return repo
 
 
-def call_check(repo: Path, items: str) -> list[str]:
-    """调用被测函数；临时剥掉 GIT_* 变量，避免钩子环境把它重定向到真实仓库。"""
-    saved = {k: os.environ.pop(k) for k in list(os.environ) if k.startswith("GIT_")}
-    try:
-        return check_state.check_debt_items(repo, items)
-    finally:
-        os.environ.update(saved)
+def tag_annotated(repo: Path, name: str) -> None:
+    git(repo, *IDENT, "tag", "-a", name, "-m", f"发布 {name}")
+
+
+def add_commit(repo: Path, message: str) -> None:
+    (repo / "note.txt").write_text(
+        (repo / "note.txt").read_text(encoding="utf-8") + "追加\n", encoding="utf-8"
+    )
+    git(repo, "add", "-A")
+    git(repo, *IDENT, "commit", "-qm", message)
+
+
+def run_check(repo: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, str(CHECK_STATE), *args],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        env=GIT_ENV,
+    )
+
+
+def declaration_file(repo: Path, message: str) -> Path:
+    path = repo / "COMMIT_MSG"
+    path.write_text(message, encoding="utf-8")
+    return path
 
 
 def main() -> int:
@@ -89,39 +126,101 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="pm-state-") as tmp:
         outer = Path(tmp)
 
-        repo = make_repo(outer / "ts01", todo_text("open"))
-        (repo / "TODO.md").write_text(todo_text("done"), encoding="utf-8")
-        result = call_check(repo, "T-900")
-        record("TS01", "HEAD open、工作区改 done", result == [], f"返回 {result}")
+        repo = make_repo(outer / "ts01", state="development", tag="v0.5.1", version="0.5.1")
+        tag_annotated(repo, "v0.5.1")
+        add_commit(repo, "开发提交")
+        result = run_check(repo)
+        ok = result.returncode == 0 and "开发态" in result.stdout
+        record("TS01", "development、HEAD 领先 tag", ok, f"rc={result.returncode}")
 
-        repo = make_repo(outer / "ts02", todo_text("done"))
-        result = call_check(repo, "T-900")
-        ok = len(result) == 1 and "已关闭" in result[0]
-        record("TS02", "HEAD 中已 done", ok, f"{len(result)} 条：{result}")
+        repo = make_repo(outer / "ts02", state="released", tag="v0.5.1", version="0.5.1")
+        tag_annotated(repo, "v0.5.1")
+        result = run_check(repo)
+        ok = result.returncode == 0
+        record("TS02", "released、annotated tag 指向 HEAD", ok, f"rc={result.returncode}")
 
-        repo = make_repo(outer / "ts03", todo_text("open", item="T-901"))
-        result = call_check(repo, "T-900")
-        ok = len(result) == 1 and "不在" in result[0]
-        record("TS03", "HEAD 中无 T-900 行", ok, f"{len(result)} 条：{result}")
+        repo = make_repo(outer / "ts03", state="released", tag="v0.5.1", version="0.5.1")
+        tag_annotated(repo, "v0.5.1")
+        add_commit(repo, "发布后提交")
+        result = run_check(repo)
+        ok = result.returncode == 1 and "未指向 HEAD" in result.stdout
+        record("TS03", "released、HEAD 领先、无声明", ok, f"rc={result.returncode}")
 
-        repo = make_repo(outer / "ts04", todo_text("open"), items="T-90")
-        result = call_check(repo, "T-90")
-        ok = len(result) == 1 and "非法编号" in result[0]
-        record("TS04", "trailer 写两位编号 T-90", ok, f"{len(result)} 条：{result}")
+        repo = make_repo(outer / "ts04", state="released", tag="v0.9.0", version="0.9.0")
+        tag_annotated(repo, "v0.5.1")
+        add_commit(repo, "发布提交\n\nRelease-Target: v0.9.0\n")
+        result = run_check(repo)
+        ok = (
+            result.returncode == 0
+            and "待发布声明" in result.stdout
+            and "[错误]" not in result.stdout
+        )
+        record(
+            "TS04",
+            "released、声明一致、目标 tag 不存在",
+            ok,
+            f"rc={result.returncode}",
+        )
 
-        repo = make_repo(outer / "ts05", None)
-        try:
-            result = call_check(repo, "T-900")
-        except Exception as exc:  # 抛异常即不符预期
-            record("TS05", "HEAD 提交不含 TODO.md", False, f"抛出异常：{exc!r}")
-        else:
-            ok = len(result) == 1 and "无法读取 HEAD 提交中的 TODO.md" in result[0]
-            record("TS05", "HEAD 提交不含 TODO.md", ok, f"{len(result)} 条：{result}")
+        repo = make_repo(outer / "ts05", state="released", tag="v0.9.1", version="0.9.1")
+        tag_annotated(repo, "v0.5.1")
+        add_commit(repo, "发布提交\n\nRelease-Target: v0.9.0\n")
+        result = run_check(repo)
+        ok = result.returncode == 1 and "不一致" in result.stdout
+        record("TS05", "声明与 manifest 不一致", ok, f"rc={result.returncode}")
 
-        repo = make_repo(outer / "ts06", todo_text("open"))
-        (repo / "TODO.md").write_text("# TODO\n", encoding="utf-8")
-        result = call_check(repo, "T-900")
-        record("TS06", "HEAD open、工作区删行", result == [], f"返回 {result}")
+        repo = make_repo(outer / "ts06", state="released", tag="v0.9.0", version="0.9.0")
+        tag_annotated(repo, "v0.5.1")
+        tag_annotated(repo, "v0.9.0")
+        add_commit(repo, "发布提交\n\nRelease-Target: v0.9.0\n")
+        result = run_check(repo)
+        ok = result.returncode == 1 and "已存在" in result.stdout
+        record("TS06", "目标 tag 已存在且不指向 HEAD", ok, f"rc={result.returncode}")
+
+        repo = make_repo(outer / "ts07", state="released", tag="v0.5.1", version="0.5.1")
+        tag_annotated(repo, "v0.5.1")
+        result = run_check(repo, "--declaration-file", str(declaration_file(repo, "普通提交\n")))
+        ok = result.returncode == 0
+        record("TS07", "提交阶段：无声明", ok, f"rc={result.returncode}")
+
+        repo = make_repo(outer / "ts08", state="development", tag="v0.9.0", version="0.9.0")
+        result = run_check(
+            repo,
+            "--declaration-file",
+            str(declaration_file(repo, "发布提交\n\nRelease-Target: v0.9.0\n")),
+        )
+        ok = result.returncode == 1 and "release_state" in result.stdout
+        record("TS08", "提交阶段：声明但 manifest 为 development", ok, f"rc={result.returncode}")
+
+        repo = make_repo(outer / "ts09", state="released", tag="v0.9.0", version="0.9.0")
+        result = run_check(
+            repo,
+            "--declaration-file",
+            str(
+                declaration_file(
+                    repo,
+                    "发布提交\n\nRelease-Target: v0.9.0\n\n"
+                    "Hook-Bypass: release-bootstrap\nHook-Bypass-Verified: v0.9.0\n",
+                )
+            ),
+        )
+        ok = result.returncode == 1 and "已撤除" in result.stdout
+        record("TS09", "提交阶段：带 release-bootstrap trailer", ok, f"rc={result.returncode}")
+
+        repo = make_repo(outer / "ts10", state="released", tag="v0.9.0", version="0.9.0")
+        result = run_check(
+            repo,
+            "--declaration-file",
+            str(
+                declaration_file(
+                    repo,
+                    "钉扎面例外\n\nHook-Bypass: pin-review-debt\n"
+                    "Hook-Bypass-Reason: 测试\nHook-Bypass-Items: T-900\n",
+                )
+            ),
+        )
+        ok = result.returncode == 0
+        record("TS10", "提交阶段：带 pin-review-debt trailer", ok, f"rc={result.returncode}")
 
     print("| 编号 | 场景 | 结果 | 证据 |")
     print("|---|---|---|---|")

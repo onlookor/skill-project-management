@@ -586,7 +586,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 399,
+          "line": 402,
           "form": "code"
         },
         {
@@ -766,7 +766,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 399,
+          "line": 402,
           "form": "code"
         },
         {
@@ -1176,7 +1176,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 399,
+          "line": 402,
           "form": "code"
         },
         {
@@ -1571,7 +1571,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 399,
+          "line": 402,
           "form": "code"
         },
         {
@@ -1931,17 +1931,17 @@
         },
         {
           "file": "AGENTS.md",
-          "line": 357,
-          "form": "code"
-        },
-        {
-          "file": "AGENTS.md",
           "line": 360,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 403,
+          "line": 363,
+          "form": "code"
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 406,
           "form": "code"
         },
         {
@@ -2051,17 +2051,12 @@
         },
         {
           "file": "AGENTS.md",
-          "line": 358,
+          "line": 361,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 360,
-          "form": "code"
-        },
-        {
-          "file": "AGENTS.md",
-          "line": 400,
+          "line": 363,
           "form": "code"
         },
         {
@@ -2071,12 +2066,17 @@
         },
         {
           "file": "AGENTS.md",
-          "line": 418,
+          "line": 406,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 420,
+          "line": 421,
+          "form": "code"
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 423,
           "form": "code"
         },
         {
@@ -2751,17 +2751,17 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 357,
+          "line": 360,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 437,
+          "line": 440,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 442,
+          "line": 445,
           "form": "code"
         },
         {
@@ -4222,7 +4222,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 403,
+          "line": 406,
           "form": "code"
         },
         {
@@ -4730,7 +4730,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 382,
+          "line": 385,
           "form": "code"
         },
         {
@@ -4790,7 +4790,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 382,
+          "line": 385,
           "form": "code"
         },
         {

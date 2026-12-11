@@ -640,3 +640,13 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉脚本内容，`check_checker_pins` 应 rc=0）。
 - **关联**：G-023、T-233、T-234、第五十七轮。
 - **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
+
+### 批次 0186 — 2026-12-11 — 撤除发布引导 --no-verify 通道（T-129，M7 出口 6）
+
+- **性质**：执行层补丁 + 钩子；关闭 T-129。
+- **改动**：`scripts/check_state.py` 识别提交信息中的 `Release-Target: <tag>` 待发布声明（与 manifest 一致且目标 tag 尚未创建时只告警；目标 tag 已存在却不指向 `HEAD` 仍报错；`HEAD` 即 tag 提交时不因声明放宽），新增 `--declaration-file <path>` 提交阶段入口（目标 tag 只要已存在即报错，发布 tag 不可复用），并删除 trailer 强制（`check_bypass_trailer` / `parse_bypass_trailers` / `check_debt_items` 与 `BYPASS_*` / `TODO_FILE` / `BYPASS_POLICY_SINCE` 常量；`pin-review-debt` 的规则保留，改人工核对）；新增 `.githooks/commit-msg` 与 `.githooks/pre-push`（均 0755）；`AGENTS.md` 3.5 / 3.5.1 / 3.5.2 / 7bis 第 5 条 / §4 / §9.5 与 `scripts/README.md` 同步；`adr/0029-pin-shrink-and-release-path.md` 修订记录追加一条。
+- **不改**：`scripts/checker-pins.json`、`scripts/spec-pins.json`、`scripts/no-review-declarations.json`、`.githooks/pre-commit`、`manifest.json`、门禁 5 条；`AGENTS.md` 3.5.3 与 ADR-0029 决定正文未动。
+- **测试**：`scripts/test_state.py` 用例数 6 → 10（TS01–TS10，子进程调用、独立临时仓、剥离 `GIT_*`）；发布钩子在 `/tmp` 临时仓实测四组：annotated tag 指向 HEAD 且 manifest 同步 → `pre-push` rc=0；轻量 tag → rc=1；annotated tag 不指向 HEAD → rc=1；推送 tag 删除（sha 全 0）→ rc=1。`commit-msg`：带声明但 manifest 未同步 → rc=1；同步 → rc=0；带 `Hook-Bypass: release-bootstrap` → rc=1。
+- **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
+- **涉及文件**：`.githooks/commit-msg`（+6/−0）、`.githooks/pre-push`（+44/−0）、`AGENTS.md`（+21/−18）、`TODO.md`（+2/−1）、`adr/0029-pin-shrink-and-release-path.md`（+1/−0）、`knowledge/glossary-usage.json`（+19/−19，`--write` 重生成，术语基线因 AGENTS.md 行号位移更新）、`scripts/README.md`（+5/−5）、`scripts/check_state.py`（+185/−116）、`scripts/test_state.py`（+173/−74）、`CHANGELOG.md`（本条）；逐文件 numstat 以 `git show --numstat` 为准，见第五十八轮执行反馈。
+- **关联**：T-129、T-235、M7 出口 6、ADR-0029（D5）。

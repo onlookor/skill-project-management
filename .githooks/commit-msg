@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+# 提交阶段：识别 Release-Target 待发布声明（T-129，AGENTS.md 3.5.2）
+set -u
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+python3 scripts/check_state.py --declaration-file "$1" || exit 1

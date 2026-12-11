@@ -247,3 +247,4 @@ check_runtime_objects 的门禁处置（甲一）：`scripts/check_runtime_objec
 
 - 0168（2026-11-23）：补「宪法边界」小节，纠正 `check_no_raw_material.py` 的归类；候选集改为甲一（推荐）/甲二（备选）；新增「发布一致性承接（D5）」；状态仍为 proposed。
 - 0169（2026-11-23）：状态 proposed → accepted；决策者记为人类责任方（用户）；接受甲一（12/3/5）。
+- 0186（2026-12-11）：T-129 撤除 release-bootstrap 通道——D5 第 1 项的 `--no-verify` 与 `Hook-Bypass-Verified` 由 `Release-Target` + `.githooks/commit-msg` + `.githooks/pre-push` 取代；D5 第 2 项的 `check_state.py` rc=0 证据与 CHANGELOG「发布证据」粘贴位置不变。
