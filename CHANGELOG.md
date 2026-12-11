@@ -598,3 +598,19 @@ rc=0 proto --enum-sweep
 - **检查器实测**：`test_pm_runtime` 164 通过；`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_no_raw_material` rc=0；`check_state` rc=0。
 - **关联**：ADR-0030；批次 0181。
 - **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
+
+### 批次 0183 — 2026-12-10 — 第五十六轮复核落盘，关闭 G-027/G-028（G-023 并入币种前置后关闭）
+
+- **性质**：调度文档收口 + 缺口关闭登记，不改受钉对象与判定行为。
+- **关闭 G-027 / G-028**：第五十六轮非同源复核 3 份报告全 `认可`（0 阻断、0 需修、5 提示合计）；证据哈希取整文件，逐条抄第 2 节；`GAP_LEDGER.md` 按 ADR-0028 保持只读，不更新状态行。
+  - G-027：外部复核：/home/wgz/projects/skills/2026-12-10/review-r56/REPORT_addb1fc_g027.md；sha256：b68136e4a49e2d8c9824e07bb2d5c0bbf07f4d3b54cd9e393d2d2b8232638af1；基线：addb1fc；区段：runtime/artifacts/deviation-report.schema.json；结论：认可
+  - G-028：外部复核：/home/wgz/projects/skills/2026-12-10/review-r56/REPORT_addb1fc_g028.md；sha256：c8cdc795591f518401ab29cb24046ff252c06b2544ead753cc4a1e8cc1f21ce7；基线：addb1fc；区段：runtime/artifacts/risk-register.schema.json；结论：认可
+- **G-023 处置**：人类责任方 2026-12-10 采纳方案 A（并入修法，不新开缺口、不走 ADR），保持 `open`，门槛表新增第 5 条判据；第五十七轮执行单见 `round57-exec.md`。
+- **登记不复核的提示**（本批不修）：
+  - G-023 P1：跨币种前置缺失（并入 G-023 修法，第五十七轮修复）；P2：`currency` 为可选字段，缺失判 3 依赖 `x-checks` 层，纯 schema 消费方看不到。
+  - G-027 P1：退出码聚合 4>2>3>1>0，配置层 2 会遮蔽检查层 3，判定须读 `findings`。
+  - G-028 P1：`probability_labels` / `impact_labels` 不参与判定（与「标签仅展示」一致）；P2：`D6-PUB-24` 任务卡 `checks` 只列 5 项，未列 `risk.category_registered`（契约实际绑定 6 项）。
+- **涉及文件**：`ROADMAP.md`、`TODO.md`、`CHANGELOG.md`（术语基线位移时加 `knowledge/glossary-usage.json`）。
+- **检查器实测**：`test_pm_runtime` 164 通过 0 失败；`check_no_raw_material` rc=0；`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_glossary_usage` rc=0（仅零使用术语警告）。
+- **关联**：G-023、G-027、G-028；复核产物目录 `review-r56/`。
+- **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
