@@ -1,7 +1,22 @@
 {
   "version": 1,
   "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身不纳入内容钉扎（ADR-0026：派生物钉状态，不钉内容）：键集合不变量由 scripts/check_ledger_invariant.py 校验（登记键集合==两个 pins 中仍无复核声明的对象集合），改表仍须与对应 pins 改动同批提交。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
-  "checker": {},
+  "checker": {
+    "scripts/pm_caps.py": {
+      "reason": "G-023 P1 跨币种前置修复，受钉对象改动无现成复核",
+      "missing_review": "scripts/pm_caps.py 于批次 0184 的改动（_check_budget_total 币种前置与 CHECK_CONFIG_KEYS 新键）",
+      "due": "第五十七轮复核",
+      "owner": "T-185 P1 线（worktree p1-1）",
+      "todo": "T-233"
+    },
+    "scripts/test_pm_runtime.py": {
+      "reason": "同批新增 G-023 币种前置断言 N1–N4",
+      "missing_review": "scripts/test_pm_runtime.py 于批次 0184 的改动（N1–N4 四条断言）",
+      "due": "第五十七轮复核",
+      "owner": "T-185 P1 线（worktree p1-1）",
+      "todo": "T-234"
+    }
+  },
   "spec": {},
   "date_unverified": {}
 }

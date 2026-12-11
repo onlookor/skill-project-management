@@ -614,3 +614,16 @@ rc=0 proto --enum-sweep
 - **检查器实测**：`test_pm_runtime` 164 通过 0 失败；`check_no_raw_material` rc=0；`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_glossary_usage` rc=0（仅零使用术语警告）。
 - **关联**：G-023、G-027、G-028；复核产物目录 `review-r56/`。
 - **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
+
+### 批次 0184 — 2026-12-10 — G-023 跨币种前置（`budget.total_conserved` 对照 EVM `bac`）
+
+- **性质**：运行期判定修复（受钉对象改动，走 §3.5.3 绕过通道）。
+- **修复**：`_check_budget_total` 在 EVM `bac` 对照前增加币种前置（八步短路，见执行单 §2）；跨币种/缺币种/不在允许集合/与 `CFG-09` 不一致均不再给出数值结论；`CHECK_CONFIG_KEYS` 增 `budget.total_conserved → (CFG-09, CFG-16)`。
+- **不改**：`_check_currency` 三处语义、任何 schema、任何契约 `x-checks`、退出码聚合规则。
+- **依据**：人类责任方 2026-12-10 裁定方案 A（并入 G-023）；R1（`spec/PREDICATION_RULINGS.md` §2/§7）。
+- **测试**：`test_pm_runtime` 164 → 168（N1–N4）。
+- **钩子绕过**：`--no-verify`，`Hook-Bypass: pin-review-debt`，`Hook-Bypass-Items: T-233,T-234`；两对象以「无复核声明（不构成认可，不放行）」登记，**不构成认可**。
+- **涉及文件**：`scripts/pm_caps.py`、`scripts/test_pm_runtime.py`、`TODO.md`、`scripts/checker-pins.json`、`scripts/no-review-declarations.json`、`CHANGELOG.md`（术语基线未位移，未加 `knowledge/glossary-usage.json`）。
+- **检查器实测**：`test_pm_runtime` 168 通过 0 失败；`check_ledger_invariant` rc=0；`check_no_raw_material` rc=0；`check_runtime_objects` rc=0（4 条既有警告）；`check_spec_pins` rc=0；`check_checker_pins` rc=1（两个对象的无复核声明，预期为红）；`check_glossary_usage` rc=0。
+- **关联**：G-023、T-233、T-234。
+- **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-233,T-234）

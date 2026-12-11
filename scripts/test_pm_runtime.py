@@ -1132,6 +1132,46 @@ def main() -> int:
             1,
         )
 
+        # ── 第五十七轮：G-023 P1 跨工件对照的币种前置（批次 0184）──
+        print("[第五十七轮：G-023 币种前置]")
+
+        def budget_vs_evm(evm_data: dict) -> list[str]:
+            return [
+                item["status"]
+                for item in pm_caps.run_checks(
+                    ["budget.total_conserved"],
+                    budget_data,
+                    {"config": state.config, "artifacts": {"evm_record": evm_data}},
+                )
+            ]
+
+        evm_usd = copy.deepcopy(read(INPUTS / "evm.json")["data"])
+        evm_usd["currency"] = "USD"
+        check(
+            "N1 跨币种等额 → cannot_evaluate（等额也不得 pass）",
+            budget_vs_evm(evm_usd),
+            ["cannot_evaluate"],
+        )
+        evm_nocur = copy.deepcopy(read(INPUTS / "evm.json")["data"])
+        evm_nocur.pop("currency", None)
+        check(
+            "N2 挣值工件缺 currency → cannot_evaluate",
+            budget_vs_evm(evm_nocur),
+            ["cannot_evaluate"],
+        )
+        evm_zzz = copy.deepcopy(read(INPUTS / "evm.json")["data"])
+        evm_zzz["currency"] = "ZZZ"
+        check(
+            "N3 挣值工件币种不在 CFG-16.currencies → violation",
+            budget_vs_evm(evm_zzz),
+            ["violation"],
+        )
+        check(
+            "N4 同币种不等额仍 violation（数值比较未被前置跳过）",
+            budget_vs_evm(evm_bad["data"]),
+            ["violation"],
+        )
+
         # ── 第九批 D-5：配置不可用同错同码（缺失 3 / 不可解析 2 / 程序自身 4）──
         print("[第九批：D-5 配置不可用同错同码]")
         missing_cfg = temp / "no-such-config.json"

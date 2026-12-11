@@ -424,7 +424,65 @@ def _check_budget_total(data: dict, ctx: dict) -> list[dict]:
         )
     evm = ctx["artifacts"].get("evm_record")
     if isinstance(evm, dict) and "bac" in evm:
-        if abs(float(evm["bac"]) - rollup["total"]) > 1e-6:
+        # 与挣值基线做数值比较前先做币种前置（批次 0184，G-023 P1）：自上而下短路，
+        # 命中即记录并跳过数值比较；跨币种一律 cannot_evaluate，不引入汇率来源。
+        config = ctx["config"]
+        blocked = _require_config(
+            "budget.total_conserved",
+            config,
+            ("CFG-09", "CFG-16"),
+            "预算与挣值基线的币种对照",
+        )
+        if blocked is None:
+            settings = config["CFG-16"]
+            allowed = settings.get("currencies") if isinstance(settings, dict) else None
+            budget_currency = data.get("currency")
+            evm_currency = evm.get("currency")
+            project_currency = config["CFG-09"]
+            if not isinstance(allowed, list) or not allowed:
+                blocked = _unknown(
+                    "budget.total_conserved", "CFG-16.currencies 未给出有效币种集合"
+                )
+            elif not isinstance(budget_currency, str) or not budget_currency:
+                blocked = _unknown(
+                    "budget.total_conserved",
+                    "预算工件未给出 currency，无法与挣值基线对照",
+                    "data.currency",
+                )
+            elif not isinstance(evm_currency, str) or not evm_currency:
+                blocked = _unknown(
+                    "budget.total_conserved",
+                    "挣值工件未给出 currency，无法与预算合计对照",
+                    "artifacts.evm_record.currency",
+                )
+            elif budget_currency not in allowed:
+                blocked = _bad(
+                    "budget.total_conserved",
+                    f"工件货币 {budget_currency} 不在 CFG-16.currencies {allowed} 内",
+                    "data.currency",
+                )
+            elif evm_currency not in allowed:
+                blocked = _bad(
+                    "budget.total_conserved",
+                    f"工件货币 {evm_currency} 不在 CFG-16.currencies {allowed} 内",
+                    "artifacts.evm_record.currency",
+                )
+            elif budget_currency != evm_currency:
+                blocked = _unknown(
+                    "budget.total_conserved",
+                    f"预算货币 {budget_currency} 与挣值货币 {evm_currency} 不同："
+                    "跨币种不比较（不引入汇率来源）",
+                )
+            elif budget_currency != project_currency:
+                # 上一条已保证两工件币种相等，任一不等于 CFG-09 即同一情形。
+                blocked = _unknown(
+                    "budget.total_conserved",
+                    f"工件货币 {budget_currency} 与 CFG-09={project_currency} 不同："
+                    "跨币种不比较、不汇总（不引入汇率来源）",
+                )
+        if blocked is not None:
+            findings.append(blocked)
+        elif abs(float(evm["bac"]) - rollup["total"]) > 1e-6:
             findings.append(
                 _bad(
                     "budget.total_conserved",
@@ -1289,6 +1347,7 @@ COMPUTE_REGISTRY = {
 # 会得出不同结论且事后不可分辨（`spec/PREDICATION_RULINGS.md` §0）。
 CHECK_CONFIG_KEYS = {
     "budget.currency_match": ("CFG-09", "CFG-16"),
+    "budget.total_conserved": ("CFG-09", "CFG-16"),
     "evm.currency_match": ("CFG-09", "CFG-16"),
     "status.currency_match": ("CFG-09", "CFG-16"),
     "schedule.duration_limit": ("CFG-17",),

@@ -22,8 +22,8 @@
       "basis": "非同源复核：批次 0135 回归修复复核——值路缺失判 2（present 对象内必需子字段缺失即配置自身不合法，不先要求 config 整体可解释）、顶层判定性缺失仍聚合 3；四组边界在 HEAD 与基线 8bb60b2 实测 2/2/3/2，与运行时同码，摘除后四组全红；复核产物：/home/wgz/projects/skills/2026-11-22/review-b12/0135-07-config-codes-value-path.md；sha256：2ff6e125282d99bb69d52aa907ce96099c14651b2c4084a0f3106822850c1071；复核基线：0ba20148fb541e15dc2e90c2d8d8af3a8d07daa5；区段：scripts/config_codes.py；结论：认可"
     },
     "scripts/pm_caps.py": {
-      "sha256": "982bb86cce84ef732f363a3cd85b4540836cd16b7e7de46ef93cba89e3b07e3d",
-      "basis": "非同源复核：第五十五轮复核，复核方独立于批次 0181 执行方；复核产物：/home/wgz/projects/skills/2026-12-10/review-r55/REPORT_c491db4_pm_caps.md；sha256：22f8902fff7009f86e9db3082b9689b85a8374d1747672a042df5ed78989dd85；复核基线：c491db461140b3e011a5c6b7d46e6b21a30be73e；区段：scripts/pm_caps.py；结论：认可。"
+      "sha256": "c45d610bb89f2e92fdb62ea467723c4f450f079f204697099a6f5b62e939a2fe",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/pm_check.py": {
       "sha256": "9c188c89e3a13b3c5788820f8643d7567b02165d7f56e4e1175ffc2f81696001",
@@ -38,8 +38,8 @@
       "basis": "非同源复核：第三十一轮复核（批次 0158，复核单 round31-review.md），针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b29/pm-schema-container-shapes.md；sha256：6b1a9ba92c16d01cedeefc075b390f37e007ad0d4d21eb84c547549916bec933；复核基线：4cfbb51597ac545b93437eee0b5fd0ef55fad726；区段：scripts/pm_schema.py；结论：认可"
     },
     "scripts/test_pm_runtime.py": {
-      "sha256": "f94cd45e4ea66d18f0a5656ca4ec46aab7e08049ed8004bab8e51f24e6382a0f",
-      "basis": "非同源复核：第五十五轮复核，复核方独立于批次 0181 执行方；复核产物：/home/wgz/projects/skills/2026-12-10/review-r55/REPORT_c491db4_test_pm_runtime.md；sha256：aec17d4becabfab136a51c28ee6c0a4b52db8378cc07d81a94f2fd2e57f684b1；复核基线：c491db461140b3e011a5c6b7d46e6b21a30be73e；区段：scripts/test_pm_runtime.py；结论：认可。"
+      "sha256": "31d16dba82aa0ca81eb77e21cd51d86844939df40edf7dc17232377141860023",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/check_ledger_invariant.py": {
       "sha256": "106c028448573f2469c2645f2b1b98a5e832dcd33bbdbaa0bcc6b52f1e7bde7b",

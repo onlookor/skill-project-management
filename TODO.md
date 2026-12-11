@@ -224,3 +224,5 @@
 | T-230 | M7 | 钉扎欠账 | 同一批次改 `scripts/test_pm_runtime.py`，新增工件契约绑定拓扑断言（7 契约 / 38 绑定 / 注册表双向相等）；缺该对象的非同源复核 | 结果登记（非同源复核）；提交须带 `Hook-Bypass-Items:` 含 T-230 | 批次 0180 登记；批次 0181 提交落地 | `done`（2026-12-10，批次 0182，review-r55） |
 | T-231 | M7 | 钉扎欠账 | 同一批次改 `contracts/schema/runtime-config.schema.json` 中 CFG-17 描述的批次号（0122→0129/0130）；缺该区段的非同源复核 | 结果登记（非同源复核）；提交须带 `Hook-Bypass-Items:` 含 T-231 | 批次 0180 登记；批次 0181 提交落地 | `done`（2026-12-10，批次 0182，review-r55） |
 | T-232 | M7 | 钉扎欠账 | 本批改 `scripts/check_spec_pins.py` 的 docstring（工件契约不内容钉扎，ADR-0030）；缺该对象的非同源复核 | 结果登记（非同源复核）；提交须带 `Hook-Bypass-Items:` 含 T-232 | 批次 0181 提交落地 | `done`（2026-12-10，批次 0182，review-r55） |
+| T-233 | M7 | 钉扎欠账 | 第五十七轮（批次 0184）以 `--no-verify` 改 `scripts/pm_caps.py`（`budget.total_conserved` 增币种前置 + `CHECK_CONFIG_KEYS` 增键）；缺该对象的非同源复核 | 结果登记（非同源复核）；提交须带 `Hook-Bypass-Items:` 含 T-233 | 批次 0184 登记；批次 0184 提交落地 | `in-progress` |
+| T-234 | M7 | 钉扎欠账 | 同一批次改 `scripts/test_pm_runtime.py`，新增 N1–N4 四条断言（164→168）；缺该对象的非同源复核 | 结果登记（非同源复核）；提交须带 `Hook-Bypass-Items:` 含 T-234 | 批次 0184 登记；批次 0184 提交落地 | `in-progress` |
