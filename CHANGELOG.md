@@ -627,3 +627,16 @@ rc=0 proto --enum-sweep
 - **检查器实测**：`test_pm_runtime` 168 通过 0 失败；`check_ledger_invariant` rc=0；`check_no_raw_material` rc=0；`check_runtime_objects` rc=0（4 条既有警告）；`check_spec_pins` rc=0；`check_checker_pins` rc=1（两个对象的无复核声明，预期为红）；`check_glossary_usage` rc=0。
 - **关联**：G-023、T-233、T-234。
 - **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-233,T-234）
+
+### 批次 0185 — 2026-12-10 — 第五十七轮复核落盘，关闭 G-023/T-233/T-234（v0.9.0 门槛 5 条全 closed）
+
+- **性质**：调度收口 + 钉扎面 basis 落盘 + 缺口关闭；不改任何判定行为。
+- **basis 落盘**：两对象由「无复核声明」升级为第五十七轮合格记录（逐字转写，`valid_basis()` 实测通过）；`no-review-declarations.json` `checker` 组清空；`check_ledger_invariant.py` rc=0。
+- **关闭**：T-233、T-234 → `done`；G-023 → `closed`（5 条判据齐备，仓库外证据，基线 `3f37777`）。至此 v0.9.0 门槛 5 条全部 `closed`（G-024/G-029 早前关闭，G-027/G-028 批次 0183 关闭，G-023 本批关闭）。
+- **提示登记（不修）**：
+  - P1（本批口径修正）：第五十七轮复核单 §3「正文写整文件哈希」与「不写自哈希行」在自指上不可同时成立；本轮按后者执行，整文件哈希只落侧车，`basis` 的 `sha256` 取侧车值。后续单据一律写为「哈希只落侧车，basis 取侧车值」。
+  - P2（既有口径）：配置层 `invalid`(2) 会遮蔽检查层 `cannot_evaluate`(3)，判定须读 `findings`；非本批引入。
+- **涉及文件**：`ROADMAP.md`、`TODO.md`、`CHANGELOG.md`、`scripts/checker-pins.json`、`scripts/no-review-declarations.json`（术语基线未位移，未加 `knowledge/glossary-usage.json`）。
+- **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉脚本内容，`check_checker_pins` 应 rc=0）。
+- **关联**：G-023、T-233、T-234、第五十七轮。
+- **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
