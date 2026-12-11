@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """`check_state.py` 发布一致性、待发布声明与 `pin-review-debt` 留痕判定的正例/负例测试
-（批次 0186，T-129；TS11–TS16 为批次 0187 恢复核查后新增）。
+（批次 0186，T-129；TS11–TS16 为批次 0187 恢复核查后新增；
+TS18–TS20 为批次 0188 前置单次调用后新增，覆盖待发布声明路径）。
 
 TS01 development、tag 为祖先、HEAD 领先 → rc=0，输出含「开发态」警告；
 TS02 released、annotated tag 指向 HEAD、名称/版本一致 → rc=0；
@@ -18,7 +19,10 @@ TS13 同上但缺 `Hook-Bypass-Items:` → rc=1；
 TS14 HEAD 带 `release-bootstrap` + `Hook-Bypass-Verified:` → rc=1（通道已撤除）；
 TS15 HEAD 带 `pin-review-debt`、Items 引用 HEAD 快照中 `open` 的 T-235 → rc=0；
 TS16 T-207 回归：HEAD 快照中 T-235 为 `open`、工作区改成 `done` → rc=0（只认 HEAD 快照）；
-TS17 同 TS12 但编号合法（`T-998`）且不在 TODO.md → rc=1（不在台账分支）。
+TS17 同 TS12 但编号合法（`T-998`）且不在 TODO.md → rc=1（不在台账分支）；
+TS18 待发布声明（目标 tag 不存在）+ `release-bootstrap` + `Hook-Bypass-Verified:` → rc=1，含「已撤除」；
+TS19 待发布声明 + `pin-review-debt` + Items=`T-129`（HEAD 快照 `done`）→ rc=1；
+TS20 待发布声明 + `pin-review-debt` + Items=`T-235`（HEAD 快照 `open`）→ rc=0，含「待发布声明」警告。
 
 每例独立临时 git 仓，剥离 `GIT_*` 环境变量，不污染真实仓库。
 调用方式：子进程（`python3 scripts/check_state.py [参数]`，cwd 指向临时仓）。
@@ -336,6 +340,55 @@ def main() -> int:
         result = run_check(repo)
         ok = result.returncode == 1 and "不在 TODO.md 中" in result.stdout
         record("TS17", "pin-review-debt 引用编号合法但不存在的 T-998", ok, f"rc={result.returncode}")
+
+        def pending_repo(name: str) -> Path:
+            """待发布声明仓：manifest 为 released/v9.9.9，目标 tag 不创建（批次 0188）。"""
+            repo = make_repo(
+                outer / name, state="released", tag="v9.9.9", version="9.9.9", todo=True
+            )
+            tag_annotated(repo, "v0.5.1")
+            return repo
+
+        repo = pending_repo("ts18")
+        commit_trailer(
+            repo,
+            "发布提交\n\nRelease-Target: v9.9.9\n\n"
+            "Hook-Bypass: release-bootstrap\nHook-Bypass-Reason: 测试\n"
+            "Hook-Bypass-Verified: v9.9.9\n",
+        )
+        result = run_check(repo)
+        ok = (
+            result.returncode == 1
+            and "已撤除" in result.stdout
+            and "待发布声明" in result.stdout
+        )
+        record("TS18", "待发布声明 + release-bootstrap（前置核查）", ok, f"rc={result.returncode}")
+
+        repo = pending_repo("ts19")
+        commit_trailer(
+            repo,
+            "发布提交\n\nRelease-Target: v9.9.9\n\n"
+            "Hook-Bypass: pin-review-debt\nHook-Bypass-Reason: 测试\n"
+            "Hook-Bypass-Items: T-129\n",
+        )
+        result = run_check(repo)
+        ok = result.returncode == 1 and "已关闭" in result.stdout
+        record("TS19", "待发布声明 + pin-review-debt 引用已关闭 T-129", ok, f"rc={result.returncode}")
+
+        repo = pending_repo("ts20")
+        commit_trailer(
+            repo,
+            "发布提交\n\nRelease-Target: v9.9.9\n\n"
+            "Hook-Bypass: pin-review-debt\nHook-Bypass-Reason: 测试\n"
+            "Hook-Bypass-Items: T-235\n",
+        )
+        result = run_check(repo)
+        ok = (
+            result.returncode == 0
+            and "待发布声明" in result.stdout
+            and "[错误]" not in result.stdout
+        )
+        record("TS20", "待发布声明 + pin-review-debt 引用 open 的 T-235", ok, f"rc={result.returncode}")
 
     print("| 编号 | 场景 | 结果 | 证据 |")
     print("|---|---|---|---|")

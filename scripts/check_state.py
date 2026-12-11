@@ -349,11 +349,16 @@ def check_release(root: Path) -> tuple[list[str], list[str], str]:
     HEAD 提交信息含 `Release-Target: <tag>` 且与 manifest 一致、目标 tag 尚未创建时只输出警告
     （待发布）；目标 tag 已存在却不指向 HEAD 仍报错；HEAD 就是 tag 提交时不因声明放宽任何校验。
     HEAD 提交信息含 `Hook-Bypass` 相关 trailer 时按 AGENTS.md 3.5.3 核对（批次 0187）。
+    该核查自批次 0188 起前置为入口处的单次调用：结果并入 errors，因此每条 return（含待发布声明的
+    提前返回与「无可用 annotated tag」的返回）都携带 trailer 错误，不再有分支跳过核查。
     """
     version, release_tag, release_state = load_manifest(root)
 
     errors: list[str] = []
     warnings: list[str] = []
+
+    trailer_errors = check_bypass_trailer(root)
+    errors.extend(trailer_errors)
 
     declared, decl_errors = read_declaration(head_message(root))
     errors.extend(decl_errors)
@@ -390,7 +395,6 @@ def check_release(root: Path) -> tuple[list[str], list[str], str]:
     if head.returncode != 0 or tag_commit.returncode != 0:
         errors.append(f"[错误] 无法解析 HEAD 或 tag `{tag}` 的提交，无法确认发布点")
     elif head.stdout.strip() != tag_commit.stdout.strip():
-        errors.extend(check_bypass_trailer(root))
         ancestor = subprocess.run(
             ["git", "merge-base", "--is-ancestor", tag_commit.stdout.strip(), "HEAD"],
             cwd=root,
@@ -412,8 +416,6 @@ def check_release(root: Path) -> tuple[list[str], list[str], str]:
                 f"[错误] annotated tag `{tag}` 未指向 HEAD（当前 {head.stdout.strip()[:12]}），"
                 "发布点与工作区不一致；开发中须显式声明 release_state=development"
             )
-    else:
-        errors.extend(check_bypass_trailer(root))
     return errors, warnings, f"{version} ↔ {tag}（{release_state}）"
 
 

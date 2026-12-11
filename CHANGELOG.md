@@ -663,3 +663,15 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
 - **涉及文件**：`scripts/check_state.py`、`scripts/test_state.py`、`AGENTS.md`、`ROADMAP.md`、`scripts/README.md`、`CHANGELOG.md`（本条）；逐文件 numstat 以 `git show --numstat` 为准，见第五十九轮执行反馈。
 - **关联**：T-129（`done`，不回退）、T-149、T-207、T-235、第五十八轮执行反馈 §9 观察 1–4。
+
+### 批次 0188 — 2026-12-11 — 待发布声明提前返回前补齐 trailer 核查
+
+- **性质**：执行层补丁（纠正 0187 的顺序缺口）；引用批次 0187，不改写既有批次。
+- **缺陷**：`check_release()` 的 pending 分支先于 trailer 调用返回，`Release-Target` + `Hook-Bypass` 同时出现时 trailer 核查不执行；`--no-verify` 可同时跳过 `commit-msg`，故该缺口构成绕过面。
+- **修法**：`check_bypass_trailer(root)` 前置为单次调用，错误并入所有返回路径；删除分支内两处调用。
+- **测试**：`test_state.py` 17 → 20（实测），新增 TS18–TS20（待发布声明 + `release-bootstrap` → rc=1 且仍输出待发布声明警告；待发布声明 + `pin-review-debt` Items=`T-129`（HEAD 快照 `done`）→ rc=1；待发布声明 + `pin-review-debt` Items=`T-235`（`open`）→ rc=0）。另在 `/tmp` 临时仓做六场景修复前后对照：场景 3/4 修复前 rc=0、修复后 rc=1；场景 2/5 与 `HEAD == tag` 两个变体前后一致（无回退）。
+- **检查器**：`test_state.py` rc=0（20/20）；`check_state.py` rc=0（development 仅警告）；`test_pm_runtime.py` 通过 168 项、失败 0 项；`check_no_raw_material.py` / `check_checker_pins.py` / `check_spec_pins.py` / `check_ledger_invariant.py` / `check_glossary_usage.py` / `check_clause_basis.py` / `check_anchors.py` / `test_checker_pins.py`（25/25）/ `test_spec_pins.py`（29/29）rc=0。
+- **未改**：`AGENTS.md` / `ROADMAP.md` / `scripts/README.md` / `TODO.md` / pins / 钩子 / `manifest.json`；`check_bypass_trailer()` 自身的检查顺序与措辞（七步）未动。
+- **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
+- **涉及文件**：`scripts/check_state.py`、`scripts/test_state.py`、`CHANGELOG.md`（本条）；逐文件 numstat 以 `git show --numstat` 为准，见第六十轮执行反馈。
+- **关联**：第五十九轮反馈 O2、T-129、T-149、T-207、T-235。
