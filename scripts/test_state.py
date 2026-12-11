@@ -282,8 +282,17 @@ def main() -> int:
             "Hook-Bypass-Reason: 测试\nHook-Bypass-Items: T-9999\n",
         )
         result = run_check(repo)
-        ok = result.returncode == 1 and "T-9999" in result.stdout
-        record("TS12", "pin-review-debt 引用不存在的 T-9999", ok, f"rc={result.returncode}")
+        ok = (
+            result.returncode == 1
+            and "含非法编号" in result.stdout
+            and "T-9999" in result.stdout
+        )
+        record(
+            "TS12",
+            "pin-review-debt 引用不存在的 T-9999（非法编号分支）",
+            ok,
+            f"rc={result.returncode}",
+        )
 
         repo = debt_repo("ts13")
         commit_trailer(

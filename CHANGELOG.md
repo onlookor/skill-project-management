@@ -675,3 +675,18 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
 - **涉及文件**：`scripts/check_state.py`、`scripts/test_state.py`、`CHANGELOG.md`（本条）；逐文件 numstat 以 `git show --numstat` 为准，见第六十轮执行反馈。
 - **关联**：第五十九轮反馈 O2、T-129、T-149、T-207、T-235。
+
+### 批次 0189 — 2026-12-11 — T-129 复核登账与提示 P1/P2 落实
+
+- **性质**：收尾（复核登账 + 测试断言收紧 + 文档纠偏）；M7 出口 6 闭合证据。
+- **复核**：`review-r58/` 四对象均 `认可`（`check_state.py` / `test_state.py` / `.githooks/commit-msg` / `.githooks/pre-push`），四侧车 `sha256sum -c` 通过；**未落 `basis`**（四对象未钉扎，报告留待 T-235 复用）。
+- **P1**：TS12 断言加 `含非法编号`，并给出「分支退化 → TS12 变红」的自证；不改变被测行为。
+- **P2**：`ROADMAP.md` M7 出口 6 删除已失效的 `v0.5.2` 期限与「最多 1 次豁免」，改为「已撤除，豁免 0 次」，指针保留。
+- **P3**：接受不改（职责边界；提交阶段不校验 `pin-review-debt` 的 Reason/Items）。
+- **P4**：复核单 §1 允许清单漏列 `adr/0029`（0186 修订记录）与 `knowledge/glossary-usage.json`（随 `AGENTS.md` 改行重生成），属 PM 单据缺陷，不判越界；后续复核单增「随动文件」项。
+- **出口 6 证据**：T-129 `done`；`commit-msg` + `pre-push` 落地（0186），trailer 顺序缺口修复（0188），复核 `认可`（本批）；发布路径不再使用 `--no-verify`。
+- **测试**：`test_state.py` 保持 20 例（仅 TS12 断言收紧）。
+- **检查器**：`test_state.py` rc=0（20/20）；`check_state.py` rc=0（development 仅警告）；`test_pm_runtime.py` 通过 168 项、失败 0 项；`check_no_raw_material.py` / `check_checker_pins.py` / `check_spec_pins.py` / `check_ledger_invariant.py` / `check_glossary_usage.py` / `check_clause_basis.py` / `check_anchors.py` / `test_checker_pins.py`（25/25）/ `test_spec_pins.py`（29/29）rc=0。
+- **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
+- **涉及文件**：`CHANGELOG.md`、`TODO.md`、`ROADMAP.md`、`scripts/test_state.py`；逐文件 numstat 以 `git show --numstat` 为准，见第六十一轮执行反馈。
+- **关联**：T-129、T-235、第五十八至六十轮合并复核（`review-r58/`）、M7 出口 6。
