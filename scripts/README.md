@@ -125,7 +125,7 @@ python3 scripts/check_dependency_pins.py
 
 `check_state.py` 退出码：`0` 通过（开发态下“HEAD 领先于 tag”只输出警告）；`1` 存在错误（逐条列出）；`2` `STATE.md` 或 `manifest.json` 结构无法解析、缺少字段、`release_state` 非法，或不在 git 仓库中。`release_state` 缺失按 `released` 严格处理；`development` 不豁免 tag 名、版本号、annotated 与祖先关系判断。默认模式同时识别 HEAD 提交信息中的 `Release-Target: <tag>` 待发布声明：与 manifest 一致且目标 tag 尚未创建时只输出警告，目标 tag 已存在却不指向 `HEAD` 仍报错。`--declaration-file <path>` 为提交阶段入口（供 `.githooks/commit-msg` 调用），只核对给定提交信息文件中的声明——无声明即 `rc=0` 且不输出阻断信息；声明与 manifest 不一致、目标 tag 已存在、或带 `Hook-Bypass: release-bootstrap` / `Hook-Bypass-Verified:` 即 `rc=1`。
 
-发布路径自批次 0186（T-129）起改为 `Release-Target` 待发布声明 + `.githooks/commit-msg`（提交阶段）+ `.githooks/pre-push`（推送阶段），发布提交不再使用 `--no-verify`；`check_state.py` 的 trailer 强制已随之移除。`pin-review-debt` 的留痕规则仍适用（`AGENTS.md` 3.5.1 / 3.5.3，撤除条件见 3.5.2 与 `TODO.md` T-149），历史提交里的 `release-bootstrap` trailer 保留、不追溯。
+发布路径自批次 0186（T-129）起改为 `Release-Target` 待发布声明 + `.githooks/commit-msg`（提交阶段）+ `.githooks/pre-push`（推送阶段），发布提交不再使用 `--no-verify`；发布引导 trailer 已随通道撤除（批次 0186）；`pin-review-debt` trailer 仍由 `check_state.py` 按 HEAD 快照核对（批次 0187 起明确限定为该取值）。`pin-review-debt` 的留痕规则仍适用（`AGENTS.md` 3.5.1 / 3.5.3，撤除条件见 3.5.2 与 `TODO.md` T-149），历史提交里的 `release-bootstrap` trailer 保留、不追溯。
 
 `check_ledger_landings.py` 退出码：`0` 通过（可有待落点警告）；`1` 存在错误；`2` 登记表结构无法解析。
 

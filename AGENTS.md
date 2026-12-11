@@ -121,7 +121,7 @@ Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 必填
 
 - 钉扎面例外提交只能携带 `Hook-Bypass: pin-review-debt`，且必须同时给出非空 `Hook-Bypass-Reason:` 与 `Hook-Bypass-Items:`；`Items` 中每个 `T-xxx` 必须在 `TODO.md` 存在且未关闭，否则错误。其他值一律错误。
 - `Hook-Bypass: release-bootstrap` 与 `Hook-Bypass-Verified:` 已被 `.githooks/commit-msg` 拒绝（通道已撤除）；`Hook-Bypass: pin-review-debt` 仍被接受。
-- 自批次 0186 起 `check_state.py` 不再机械核查 trailer（trailer 强制随发布引导通道一并移除），本条由执行者与复核方人工核对；`Items` 的到期项仍须在 `TODO.md` 与 `scripts/no-review-declarations.json` 逐对象登记。
+- 自批次 0187 起 `check_state.py` 继续机械核查 `pin-review-debt` 的 `Hook-Bypass-Reason:` / `Hook-Bypass-Items:` 与 `TODO.md`（HEAD 提交快照）中的到期项；发布引导的 trailer 强制已随通道撤除（批次 0186），历史提交不追溯。
 - 历史提交里的 `release-bootstrap` trailer 保留，不追溯、不回填。
 - trailer 是权威留痕；`CHANGELOG.md` 对应批次以 `**钩子绕过**` 字段引用同一提交与 `Items` 编号，供人阅读，检查器不解析 CHANGELOG。
 
@@ -129,7 +129,7 @@ Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 必填
 
 发布引导的 `--no-verify` 通道已于批次 0186 撤除，本节只记录撤除事实与替代机制。
 
-- **撤除动作**（三项，缺一不算关闭 T-129）：① `scripts/check_state.py` 识别待发布声明——HEAD 提交信息含独立行 `Release-Target: <tag>`、manifest 为 `released` 且 `release_tag` / `package_version` 与声明一致、目标 tag 尚未创建时只告警不报错；目标 tag 已存在却不指向 `HEAD` 仍报错；`HEAD` 就是 tag 提交时不因声明放宽任何校验。新增 `--declaration-file <path>` 入口供 `commit-msg` 调用（目标 tag 只要已存在即报错，发布 tag 不可复用），并拒绝 `Hook-Bypass: release-bootstrap` 与 `Hook-Bypass-Verified:`。② 新增 `.githooks/commit-msg`，在提交阶段校验声明与 manifest 的一致性。③ 新增 `.githooks/pre-push`，在推送阶段严格校验 tag 存在、annotated、指向 `HEAD`，并禁止删除 tag。`check_state.py` 的 trailer 强制（`check_bypass_trailer` / `parse_bypass_trailers` / `check_debt_items` 及相关常量）同时删除；历史提交里的 trailer 保留，不追溯、不回填。
+- **撤除动作**（三项，缺一不算关闭 T-129）：① `scripts/check_state.py` 识别待发布声明——HEAD 提交信息含独立行 `Release-Target: <tag>`、manifest 为 `released` 且 `release_tag` / `package_version` 与声明一致、目标 tag 尚未创建时只告警不报错；目标 tag 已存在却不指向 `HEAD` 仍报错；`HEAD` 就是 tag 提交时不因声明放宽任何校验。新增 `--declaration-file <path>` 入口供 `commit-msg` 调用（目标 tag 只要已存在即报错，发布 tag 不可复用），并拒绝 `Hook-Bypass: release-bootstrap` 与 `Hook-Bypass-Verified:`。② 新增 `.githooks/commit-msg`，在提交阶段校验声明与 manifest 的一致性。③ 新增 `.githooks/pre-push`，在推送阶段严格校验 tag 存在、annotated、指向 `HEAD`，并禁止删除 tag。仅删除 `release-bootstrap` 的 trailer 强制与相关常量；`pin-review-debt` 的 trailer 核查保留（批次 0187 恢复）。
 - **替代机制**：`Release-Target` 待发布声明 + `.githooks/commit-msg`（提交阶段）+ `.githooks/pre-push`（推送阶段）。
 - **与原方向的差异**：原方向写“`check_state.py` 在 pre-commit 识别待发布声明”，但 `pre-commit` 钩子拿不到待提交的 commit message（只有 `commit-msg` 拿得到），因此提交阶段的识别落在 `commit-msg`；`pre-commit` 保持门禁 5 条不变，不新增门禁。
 - **发布证据位置不变**：发布提交仍须附 `python3 scripts/check_state.py` 的 rc=0 输出，粘贴位置固定为 `CHANGELOG.md` 对应发布批次的「发布证据」行（ADR-0029 D5 第 2 项）。
@@ -149,7 +149,7 @@ Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 必填
 1. 钉扎面上的改动**没有真复核时，两个 pins 检查器必须 rc≠0**，不得因任何自我声明放行。`--write --basis` 只接受两种输入：五要素齐全的非同源复核记录，或固定字面量 `无复核声明（不构成认可，不放行）`。后者只登记事实，**不放行**。
 2. 因此，钉扎面改动未复核时**只能以 `git commit --no-verify` 提交**，并携带 `Hook-Bypass: pin-review-debt`、`Hook-Bypass-Reason:` 与非空 `Hook-Bypass-Items:`（格式见 3.5.1）。
 3. 每次 `--no-verify` 必须在 `TODO.md` 新建一条到期项、并在 `scripts/no-review-declarations.json` 对应对象下登记，两处都须含：**改动对象**（`key`）、**缺哪份复核**（`missing_review`）、**到期里程碑**（`due`）、**责任人**（`owner`）。**不得批量豁免**：一个提交豁免多个对象时，每个对象各占一条登记，`Items` 列全部 T 编号；不得用“同批多个对象”折成一条。
-4. 登记表由**两个 pins 检查器**（`check_checker_pins.py` 与 `check_spec_pins.py`）各自在加载登记表时机械交叉校验：登记项必须是受保护对象、字段齐全、已存在合格复核却仍登记即报错。另由 `scripts/check_ledger_invariant.py` 校验不变量：台账两组键集合必须恰好等于两个 pins 中仍无复核声明的对象集合（多、少、组别错位都报差集，ADR-0026）。`check_state.py` **不**做这项校验（它只核对提交 trailer 与 `TODO.md` 到期项的存在性）。任一侧校验失败，对应检查器 rc≠0。
+4. 登记表由**两个 pins 检查器**（`check_checker_pins.py` 与 `check_spec_pins.py`）各自在加载登记表时机械交叉校验：登记项必须是受保护对象、字段齐全、已存在合格复核却仍登记即报错。另由 `scripts/check_ledger_invariant.py` 校验不变量：台账两组键集合必须恰好等于两个 pins 中仍无复核声明的对象集合（多、少、组别错位都报差集，ADR-0026）。`check_state.py` **不**做这项校验（它只核对 `pin-review-debt` trailer 与 `TODO.md` 到期项的存在性）。任一侧校验失败，对应检查器 rc≠0。
 5. `--no-verify` 只跳过钩子，不改变 `check_checker_pins.py` / `check_spec_pins.py` 在发布前与每次 pre-commit 复跑中的 rc≠0 事实。**“已提交”不等于“已认可”**：登记项在 `due` 之前未补复核，应冻结本通道——但到期判据本身尚未实现（见 3.5.2 与 T-159），现阶段由人工按 `TODO.md` 核对。
 
 **与既有机制的关系**：不新造豁免登记体系——沿用 3.5.1 的 trailer 留痕与 `TODO.md` 到期项，另加一份数据文件（`scripts/no-review-declarations.json`，不进内容钉扎、按 ADR-0026 校验键集合不变量）承载“哪个对象缺哪份复核”。三者分工：trailer 记录“哪个提交绕过了钩子”，TODO 记录“谁在什么时候补”，登记表记录“哪个对象当前无复核”。

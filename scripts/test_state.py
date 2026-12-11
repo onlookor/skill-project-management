@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""`check_state.py` 发布一致性与待发布声明判定的正例/负例测试（批次 0186，T-129）。
+"""`check_state.py` 发布一致性、待发布声明与 `pin-review-debt` 留痕判定的正例/负例测试
+（批次 0186，T-129；TS11–TS16 为批次 0187 恢复核查后新增）。
 
 TS01 development、tag 为祖先、HEAD 领先 → rc=0，输出含「开发态」警告；
 TS02 released、annotated tag 指向 HEAD、名称/版本一致 → rc=0；
@@ -10,7 +11,14 @@ TS06 同 TS04 但目标 tag 已存在且不指向 HEAD → rc=1；
 TS07 `--declaration-file`：无声明 → rc=0；
 TS08 `--declaration-file`：声明正确但 manifest 为 development → rc=1；
 TS09 `--declaration-file`：带 `Hook-Bypass: release-bootstrap` → rc=1（通道已撤除）；
-TS10 `--declaration-file`：带 `Hook-Bypass: pin-review-debt` → rc=0（3.5.3 未撤除）。
+TS10 `--declaration-file`：带 `Hook-Bypass: pin-review-debt` → rc=0（3.5.3 未撤除）；
+TS11 HEAD 带 `pin-review-debt`、Items 引用 HEAD 快照中已 `done` 的 T-129 → rc=1；
+TS12 同上但 Items 引用不存在的 T-9999 → rc=1（编号格式非法分支）；
+TS13 同上但缺 `Hook-Bypass-Items:` → rc=1；
+TS14 HEAD 带 `release-bootstrap` + `Hook-Bypass-Verified:` → rc=1（通道已撤除）；
+TS15 HEAD 带 `pin-review-debt`、Items 引用 HEAD 快照中 `open` 的 T-235 → rc=0；
+TS16 T-207 回归：HEAD 快照中 T-235 为 `open`、工作区改成 `done` → rc=0（只认 HEAD 快照）；
+TS17 同 TS12 但编号合法（`T-998`）且不在 TODO.md → rc=1（不在台账分支）。
 
 每例独立临时 git 仓，剥离 `GIT_*` 环境变量，不污染真实仓库。
 调用方式：子进程（`python3 scripts/check_state.py [参数]`，cwd 指向临时仓）。
@@ -47,6 +55,15 @@ STATE_TEXT = """## 状态台账
 | `./` | `active` |
 """
 
+# T-129 在 HEAD 快照中已关闭、T-235 仍未关闭；T-9999 不存在。
+TODO_TEXT = """## 单点工作项台账
+
+| 编号 | 里程碑 | 性质 | 治理路径 | 前置依赖 | 状态 |
+|---|---|---|---|---|---|
+| T-129 | M7 | 治理 | ADR | — | `done` |
+| T-235 | M7 | 治理 | ADR | — | `open` |
+"""
+
 
 def git(repo: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
@@ -70,7 +87,9 @@ def manifest_text(state: str, tag: str, version: str) -> str:
     )
 
 
-def make_repo(base: Path, *, state: str, tag: str, version: str) -> Path:
+def make_repo(
+    base: Path, *, state: str, tag: str, version: str, todo: bool = False
+) -> Path:
     """建临时仓并落基线提交；临时仓不启用任何钩子。"""
     repo = base / "repo"
     repo.mkdir(parents=True)
@@ -79,6 +98,8 @@ def make_repo(base: Path, *, state: str, tag: str, version: str) -> Path:
         manifest_text(state, tag, version), encoding="utf-8"
     )
     (repo / "note.txt").write_text("基线\n", encoding="utf-8")
+    if todo:
+        (repo / "TODO.md").write_text(TODO_TEXT, encoding="utf-8")
     git(repo, "init", "-q")
     git(repo, "config", "core.hooksPath", ".no-hooks")
     git(repo, "add", "-A")
@@ -96,6 +117,17 @@ def add_commit(repo: Path, message: str) -> None:
     )
     git(repo, "add", "-A")
     git(repo, *IDENT, "commit", "-qm", message)
+
+
+def commit_trailer(repo: Path, message: str) -> None:
+    """写入文件后提交；多行 trailer 用 `-F` 传入，消息文件落在仓外以免入树。"""
+    path = repo.parent / f"{repo.name}-commit-msg.txt"
+    path.write_text(message, encoding="utf-8")
+    (repo / "note.txt").write_text(
+        (repo / "note.txt").read_text(encoding="utf-8") + "追加\n", encoding="utf-8"
+    )
+    git(repo, "add", "-A")
+    git(repo, *IDENT, "commit", "-q", "-F", str(path))
 
 
 def run_check(repo: Path, *args: str) -> subprocess.CompletedProcess:
@@ -221,6 +253,89 @@ def main() -> int:
         )
         ok = result.returncode == 0
         record("TS10", "提交阶段：带 pin-review-debt trailer", ok, f"rc={result.returncode}")
+
+        def debt_repo(name: str) -> Path:
+            repo = make_repo(
+                outer / name, state="development", tag="v0.5.1", version="0.5.1", todo=True
+            )
+            tag_annotated(repo, "v0.5.1")
+            return repo
+
+        repo = debt_repo("ts11")
+        commit_trailer(
+            repo,
+            "钉扎面例外\n\nHook-Bypass: pin-review-debt\n"
+            "Hook-Bypass-Reason: 测试\nHook-Bypass-Items: T-129\n",
+        )
+        result = run_check(repo)
+        ok = result.returncode == 1 and "已关闭" in result.stdout
+        record("TS11", "pin-review-debt 引用 HEAD 快照中已关闭的 T-129", ok, f"rc={result.returncode}")
+
+        repo = debt_repo("ts12")
+        commit_trailer(
+            repo,
+            "钉扎面例外\n\nHook-Bypass: pin-review-debt\n"
+            "Hook-Bypass-Reason: 测试\nHook-Bypass-Items: T-9999\n",
+        )
+        result = run_check(repo)
+        ok = result.returncode == 1 and "T-9999" in result.stdout
+        record("TS12", "pin-review-debt 引用不存在的 T-9999", ok, f"rc={result.returncode}")
+
+        repo = debt_repo("ts13")
+        commit_trailer(
+            repo,
+            "钉扎面例外\n\nHook-Bypass: pin-review-debt\nHook-Bypass-Reason: 测试\n",
+        )
+        result = run_check(repo)
+        ok = result.returncode == 1 and "Hook-Bypass-Items" in result.stdout
+        record("TS13", "pin-review-debt 缺 Hook-Bypass-Items", ok, f"rc={result.returncode}")
+
+        repo = debt_repo("ts14")
+        commit_trailer(
+            repo,
+            "发布引导残留\n\nHook-Bypass: release-bootstrap\n"
+            "Hook-Bypass-Reason: 测试\nHook-Bypass-Verified: v0.5.1\n",
+        )
+        result = run_check(repo)
+        ok = result.returncode == 1 and "已撤除" in result.stdout
+        record("TS14", "HEAD 带 release-bootstrap + Verified", ok, f"rc={result.returncode}")
+
+        repo = debt_repo("ts15")
+        commit_trailer(
+            repo,
+            "钉扎面例外\n\nHook-Bypass: pin-review-debt\n"
+            "Hook-Bypass-Reason: 测试\nHook-Bypass-Items: T-235\n",
+        )
+        result = run_check(repo)
+        ok = result.returncode == 0 and "[错误]" not in result.stdout
+        record("TS15", "pin-review-debt 引用 HEAD 快照中 open 的 T-235", ok, f"rc={result.returncode}")
+
+        repo = debt_repo("ts16")
+        commit_trailer(
+            repo,
+            "钉扎面例外\n\nHook-Bypass: pin-review-debt\n"
+            "Hook-Bypass-Reason: 测试\nHook-Bypass-Items: T-235\n",
+        )
+        (repo / "TODO.md").write_text(
+            TODO_TEXT.replace(
+                "| T-235 | M7 | 治理 | ADR | — | `open` |",
+                "| T-235 | M7 | 治理 | ADR | — | `done` |",
+            ),
+            encoding="utf-8",
+        )
+        result = run_check(repo)
+        ok = result.returncode == 0 and "已关闭" not in result.stdout
+        record("TS16", "T-207：工作区已关闭、HEAD 快照仍 open", ok, f"rc={result.returncode}")
+
+        repo = debt_repo("ts17")
+        commit_trailer(
+            repo,
+            "钉扎面例外\n\nHook-Bypass: pin-review-debt\n"
+            "Hook-Bypass-Reason: 测试\nHook-Bypass-Items: T-998\n",
+        )
+        result = run_check(repo)
+        ok = result.returncode == 1 and "不在 TODO.md 中" in result.stdout
+        record("TS17", "pin-review-debt 引用编号合法但不存在的 T-998", ok, f"rc={result.returncode}")
 
     print("| 编号 | 场景 | 结果 | 证据 |")
     print("|---|---|---|---|")

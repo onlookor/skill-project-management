@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """以 git ls-files 为准核对 STATE.md，核对 manifest.json 与最新 annotated tag 的一致性，
-并识别提交信息中的 `Release-Target` 待发布声明（批次 0186，T-129）。
+识别提交信息中的 `Release-Target` 待发布声明（批次 0186，T-129），
+并核对 HEAD 提交信息中的 `pin-review-debt` 绕过留痕（批次 0187 恢复）。
 
 用法：python3 scripts/check_state.py
       python3 scripts/check_state.py --declaration-file <提交信息文件>
@@ -92,6 +93,14 @@ RELEASE_TARGET_PREFIX = "Release-Target:"
 # 发布引导通道已于批次 0186（T-129）撤除：这两个 trailer 一律拒绝。
 RETIRED_TRAILER_PREFIXES = ("Hook-Bypass: release-bootstrap", "Hook-Bypass-Verified:")
 
+# 钉扎面未复核例外的绕过留痕（AGENTS.md 3.5.3，批次 0187 恢复）。git 不记录 --no-verify 标志，
+# 因此要求该类提交携带固定 trailer，由本脚本按 HEAD 快照机械核查。
+BYPASS_TRAILER = "Hook-Bypass"
+BYPASS_REASON = "Hook-Bypass-Reason"
+BYPASS_ITEMS = "Hook-Bypass-Items"
+BYPASS_DEBT_VALUE = "pin-review-debt"
+TODO_FILE = "TODO.md"
+
 
 def parse_tag_version(tag: str):
     match = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", tag)
@@ -143,6 +152,76 @@ def retired_trailer_errors(message: str) -> list[str]:
                 f"`{line.split(':', 1)[0]}` 不再被接受"
             ]
     return []
+
+
+def parse_bypass_trailers(message: str) -> dict[str, str]:
+    trailers: dict[str, str] = {}
+    for line in message.splitlines():
+        for key in (BYPASS_TRAILER, BYPASS_REASON, BYPASS_ITEMS):
+            prefix = f"{key}:"
+            if line.startswith(prefix):
+                trailers[key] = line[len(prefix):].strip()
+    return trailers
+
+
+def check_debt_items(root: Path, items: str) -> list[str]:
+    """`Hook-Bypass-Items` 必须引用 **HEAD 提交中**仍未关闭的到期项。
+
+    只读 HEAD 提交里的 TODO.md 快照：trailer 与台账同属那个提交，同一时点才自洽。
+    工作区那份可能已经把这批到期项标为 done（正是清偿批要做的事），拿它比对必误报（T-207）。
+    """
+    snapshot = git_output(root, "show", f"HEAD:{TODO_FILE}")
+    if snapshot.returncode != 0:
+        return [f"[错误] 无法读取 HEAD 提交中的 {TODO_FILE}，无法核对 {BYPASS_ITEMS} 引用"]
+    text = snapshot.stdout
+    errors: list[str] = []
+    for item in [part.strip() for part in re.split(r"[,，]", items) if part.strip()]:
+        if re.fullmatch(r"T-\d{3}", item) is None:
+            errors.append(f"[错误] {BYPASS_ITEMS} 含非法编号：{item}")
+            continue
+        row = re.search(rf"^\|\s*{re.escape(item)}\s*\|.*$", text, re.M)
+        if row is None:
+            errors.append(f"[错误] {BYPASS_ITEMS} 引用的 {item} 不在 {TODO_FILE} 中")
+            continue
+        status = row.group(0).rstrip().rstrip("|").rsplit("|", 1)[-1].strip()
+        if status.startswith("`done`") or status.startswith("`dropped`"):
+            errors.append(
+                f"[错误] {BYPASS_ITEMS} 引用的 {item} 已关闭，不能作为待复核到期项"
+            )
+    return errors
+
+
+def check_bypass_trailer(root: Path) -> list[str]:
+    """核对 HEAD 提交信息中的钉扎面未复核例外留痕（AGENTS.md 3.5.3）。
+
+    只认 HEAD，不追溯历史提交。发布引导通道已撤除（批次 0186）：`release-bootstrap` 与
+    `Hook-Bypass-Verified:` 一律报错。提交信息无 `Hook-Bypass` 相关 trailer 时无错误、无警告。
+    """
+    result = git_output(root, "log", "-1", "--format=%B")
+    if result.returncode != 0:
+        return ["[错误] 无法读取 HEAD 提交信息，无法核对绕过留痕"]
+    message = result.stdout
+    if not any(line.startswith(BYPASS_TRAILER) for line in message.splitlines()):
+        return []
+
+    errors = retired_trailer_errors(message)
+    trailers = parse_bypass_trailers(message)
+    if trailers.get(BYPASS_TRAILER) != BYPASS_DEBT_VALUE:
+        errors.append(
+            f"[错误] `{BYPASS_TRAILER}:` 只允许取值 `{BYPASS_DEBT_VALUE}`"
+            "（钉扎面未复核例外，AGENTS.md 3.5.3）；发布引导通道已撤除（批次 0186）"
+        )
+    if not trailers.get(BYPASS_REASON):
+        errors.append(f"[错误] 钉扎面例外提交缺少非空 `{BYPASS_REASON}:` trailer")
+    items = trailers.get(BYPASS_ITEMS, "")
+    if not items:
+        errors.append(
+            f"[错误] 钉扎面例外提交缺少 `{BYPASS_ITEMS}: <T-xxx,T-yyy>`；"
+            "每次绕过都必须在 TODO.md 生成到期项，不得批量豁免"
+        )
+    else:
+        errors.extend(check_debt_items(root, items))
+    return errors
 
 
 def load_manifest(root: Path) -> tuple[str, str, str]:
@@ -269,6 +348,7 @@ def check_release(root: Path) -> tuple[list[str], list[str], str]:
     development 只把“HEAD 领先于 tag”降为警告，tag 名/版本号/annotated/祖先关系仍严格校验。
     HEAD 提交信息含 `Release-Target: <tag>` 且与 manifest 一致、目标 tag 尚未创建时只输出警告
     （待发布）；目标 tag 已存在却不指向 HEAD 仍报错；HEAD 就是 tag 提交时不因声明放宽任何校验。
+    HEAD 提交信息含 `Hook-Bypass` 相关 trailer 时按 AGENTS.md 3.5.3 核对（批次 0187）。
     """
     version, release_tag, release_state = load_manifest(root)
 
@@ -310,6 +390,7 @@ def check_release(root: Path) -> tuple[list[str], list[str], str]:
     if head.returncode != 0 or tag_commit.returncode != 0:
         errors.append(f"[错误] 无法解析 HEAD 或 tag `{tag}` 的提交，无法确认发布点")
     elif head.stdout.strip() != tag_commit.stdout.strip():
+        errors.extend(check_bypass_trailer(root))
         ancestor = subprocess.run(
             ["git", "merge-base", "--is-ancestor", tag_commit.stdout.strip(), "HEAD"],
             cwd=root,
@@ -331,6 +412,8 @@ def check_release(root: Path) -> tuple[list[str], list[str], str]:
                 f"[错误] annotated tag `{tag}` 未指向 HEAD（当前 {head.stdout.strip()[:12]}），"
                 "发布点与工作区不一致；开发中须显式声明 release_state=development"
             )
+    else:
+        errors.extend(check_bypass_trailer(root))
     return errors, warnings, f"{version} ↔ {tag}（{release_state}）"
 
 

@@ -650,3 +650,16 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
 - **涉及文件**：`.githooks/commit-msg`（+6/−0）、`.githooks/pre-push`（+44/−0）、`AGENTS.md`（+21/−18）、`TODO.md`（+2/−1）、`adr/0029-pin-shrink-and-release-path.md`（+1/−0）、`knowledge/glossary-usage.json`（+19/−19，`--write` 重生成，术语基线因 AGENTS.md 行号位移更新）、`scripts/README.md`（+5/−5）、`scripts/check_state.py`（+185/−116）、`scripts/test_state.py`（+173/−74）、`CHANGELOG.md`（本条）；逐文件 numstat 以 `git show --numstat` 为准，见第五十八轮执行反馈。
 - **关联**：T-129、T-235、M7 出口 6、ADR-0029（D5）。
+
+### 批次 0187 — 2026-12-11 — 纠正 0186 删除范围：恢复 pin-review-debt 机械核查 + 文档纠偏
+
+- **性质**：执行层补丁（纠正）+ 文档纠偏；T-129 状态不回退。
+- **纠正**：0186 按执行单 §2.3 删除了全部 trailer 核查，超出 T-129 范围（3.5.3 / T-149 未撤除）。本批从 `b56340b` 恢复 `parse_bypass_trailers` / `check_debt_items` / `check_bypass_trailer`，限定只接受 `pin-review-debt`，TODO 对照仍取 HEAD 快照（T-207）。**引用批次 0186，不改写其正文。**
+- **恢复后的检查顺序**：提交信息无 `Hook-Bypass` 相关 trailer → 无错误、无警告；出现 `Hook-Bypass: release-bootstrap` 或 `Hook-Bypass-Verified:` → 错误（通道已撤除）；`Hook-Bypass` 值不是 `pin-review-debt` → 错误；`Hook-Bypass-Reason:` 为空/缺失 → 错误；`Hook-Bypass-Items:` 为空/缺失 → 错误；每个 `T-xxx` 在 HEAD 的 `TODO.md` 中不存在 → 错误、状态为 `done` / `dropped` → 错误；全部通过 → 无输出。未恢复 `BYPASS_VALUE` / `BYPASS_VERIFIED` / `BYPASS_POLICY_SINCE` 的发布引导语义，只看 HEAD、不追溯历史提交。
+- **文档**：`AGENTS.md` 3.5.1 / 3.5.2 / 3.5.3；`ROADMAP.md` M7 出口 6 措辞改为 `commit-msg`（出口文本变更按 §3.4 记本批）；`scripts/README.md` L128。
+- **接受 0186 的两处 fail-closed 收紧**：`Release-Target` 值格式不符判错、多条不一致判错；`pre-push` 删除判定以「`local sha` 全 0 且 local/remote ref 为 `refs/tags/*`」实现（git 删除时 `local ref` 为 `(delete)`，原条件命中不到）。
+- **测试**：`test_state.py` 10 → 17（实测），新增 TS11–TS16 覆盖恢复后的核查与 T-207 回归；另加 TS17——TS12 的 `T-9999` 实测落在「非法编号」分支（`T-\d{3}` 不匹配四位），TS17 以 `T-998` 补「编号合法但不在台账」分支。
+- **检查器**：`test_state.py` rc=0（17/17）；`check_state.py` rc=0（development 仅警告）；`test_pm_runtime.py` 通过 168 项、失败 0 项；`check_no_raw_material.py` rc=0；`check_checker_pins.py` / `check_spec_pins.py` / `check_ledger_invariant.py` rc=0；`check_glossary_usage.py` rc=0；`check_clause_basis.py` / `check_anchors.py` / `test_checker_pins.py`（25/25）/ `test_spec_pins.py`（29/29）rc=0。
+- **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
+- **涉及文件**：`scripts/check_state.py`、`scripts/test_state.py`、`AGENTS.md`、`ROADMAP.md`、`scripts/README.md`、`CHANGELOG.md`（本条）；逐文件 numstat 以 `git show --numstat` 为准，见第五十九轮执行反馈。
+- **关联**：T-129（`done`，不回退）、T-149、T-207、T-235、第五十八轮执行反馈 §9 观察 1–4。
