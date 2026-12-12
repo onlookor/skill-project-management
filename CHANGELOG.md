@@ -733,3 +733,14 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
 - **涉及文件**：`adr/0031-evm-source-verification-and-landing.md`、`adr/0032-landing-pending-criterion-alignment.md`、`CHANGELOG.md`（本条）、`spec/M3_M4_PLAN.md`、`spec/M3_M4_DECISIONS.md`；若触发术语基线 `--write`，另含 `GLOSSARY.md`（仅第 4 节生成块）与 `knowledge/glossary-usage.json`。
 - **关联**：ADR-0031（accepted）、ADR-0032（accepted）、ADR-0021、ADR-0006、`CONSTITUTION.md` 2.6 条、批次 0190、批次 0191。
+
+### 批次 0193 — 2026-12-12 — 三份 ADR 落稿（proposed）+ ADR 合格性评审清单 + 发布口径检查器对齐
+
+- **性质**：文档新增 + 文字对齐；不改判据语义、不改检查器、不改钩子、不碰钉扎面。本批**不标** `pending-adr`。
+- **三份新 ADR（均 `proposed`）**：`adr/0033-source-revision-status-not-added.md`（`T-051`：不新增来源状态，来源换版以「新条目 + 旧条目标 `superseded` 并指向新条目」表达）、`adr/0034-history-rewrite-decision.md`（`T-120`：不重写已发布历史，违规处置固定为移出跟踪 + `ERRATA.md` 登记 + 通知协作者三步，已发布 tag 不重打不删除）、`adr/0035-ontology-dormant.md`（`T-152`：本体休眠不删，保留 `scripts/validate_ontology.py` 与 `ontology/fixtures/` 作为复活开关，休眠期间不计为运行期收益、不得作为 `grounding_ref`、M3 出口不进入 `v0.9.0` 门槛）。三份均待人类责任方核定正文后另批迁移状态；本批不写 `accepted`、不写裁定行。
+- **ADR 合格性评审清单**：`adr/README.md` 追加「### ADR 合格性评审清单」节（12 条可勾条目），节首明文「不引入新门禁、不接检查器」；本节为 `T-102` 的关闭依据。存量缺口 9 份 ADR 缺「考虑过的替代方案」（0008/0009/0010/0013/0014/0015/0016/0017/0030），本批只报数不修。
+- **发布口径对齐**：`ROADMAP.md:22`（D4 行）与 `:295`（第 7 节「每次发布必须同时满足」段）由「七个检查器」改为「提交前门禁 5 条」，与 `AGENTS.md` 3.5 一致；裁定出处为第六十五轮执行单 §0 第 3 项。`T-209` ② 自本批关闭，③（`pm_contract_version` 口径）仍 `open`。
+- **检查器**：门禁 5 条 rc=0（`test_pm_runtime.py`、`check_no_raw_material.py`、`check_checker_pins.py`、`check_spec_pins.py`、`check_ledger_invariant.py`）；`check_glossary_usage.py` 默认模式 rc=1 后按 `AGENTS.md` 5bis.1 执行 `--write`（只改 `GLOSSARY.md` 第 4 节生成块与 `knowledge/glossary-usage.json`），复跑默认模式 rc=0。
+- **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
+- **涉及文件**：`adr/0033-source-revision-status-not-added.md`（新增）、`adr/0034-history-rewrite-decision.md`（新增）、`adr/0035-ontology-dormant.md`（新增）、`adr/README.md`、`ROADMAP.md`、`TODO.md`、`CHANGELOG.md`（本条）；触发 `--write`，另含 `GLOSSARY.md`（仅第 4 节生成块）与 `knowledge/glossary-usage.json`。
+- **关联**：T-051、T-102、T-120、T-152、T-209、M7 出口 1/3/4/7。

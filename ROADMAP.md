@@ -19,7 +19,7 @@
 | D1 | 检查可执行 | 至少 5 个 `check_id` 有可运行实现，输出 `pass` / `fail` / `cannot_evaluate`，附输入快照标识与 `rule_status`；同一输入重复运行结论一致 |
 | D2 | 反例可判 | 每个 `active` 或 `block` 的 `check_id` 至少有 1 个应通过用例与 1 个应失败用例；用例矩阵按预期 100% 命中 |
 | D3 | 来源可追溯 | `SOURCE_LEDGER.md` 每个 active 条目的 `compilation_landing` 均为 `CONSTITUTION.md` 2.6 条第 2 项定义的真实落点（`rule:` / `knowledge:` / `method:` / `check:`），或为 2.6 条第 3 项允许的 `pending:<TODO 编号>`；后者须同时满足四条：① `TODO.md` 存在未关闭的对应项；② 写明解锁条件；③ 该条未被任何 `grounding_ref` 引用；④ 每个发布点复审一次并更新复审结论。不满足上述依据的 `pending` 记为悬空，判 `fail`。 |
-| D4 | 调度一致 | `ROADMAP.md`、`TODO.md`、`STATE.md`、`CHANGELOG.md` 的权威划分写入 `AGENTS.md`；七个检查器通过；`manifest.json` 与最新 annotated tag 一致 |
+| D4 | 调度一致 | `ROADMAP.md`、`TODO.md`、`STATE.md`、`CHANGELOG.md` 的权威划分写入 `AGENTS.md`；提交前门禁 5 条通过（`test_pm_runtime.py`、`check_no_raw_material.py`、`check_checker_pins.py`、`check_spec_pins.py`、`check_ledger_invariant.py`；清单以 `.githooks/pre-commit` 为准）；`manifest.json` 与最新 annotated tag 一致 |
 | D5 | 可发布 | 打出至少一个发布点，其提交同时满足：全部检查器通过、`CHANGELOG.md` 有对应批次、`manifest.json` 与 tag 一致 |
 | D6 | 技能自足运行 | 技能使 **26%** 的能力完全脱离模型（机械可算，模型不参与也不影响结论）、使 **43%** 的能力降为“受约束填槽”（骨架与校验由技能给，模型只填值）、使 **31%** 的判断显式外置并留痕（含 4 项 M+J+H、6 项 M+H、3 项 J+H）。**出口待定**：验收要件已裁定（基准模型、任务集、阈值、可配置性见下），但基准尚未跑出结果，D6 记为“未验收” |
 
@@ -292,7 +292,7 @@ M0 ─→ M1 ─→ M2 ──────────────→ M7 ─→ v
 | `v0.9.0` | M7 出口 | 全部检查可执行、来源落点无悬空（判据同 D3）、治理口径一致；发布口径写明 D6 为“未验收” |
 | `v1.0.0` | D6 验收通过后 | `v0.9.0` 门槛 + D6 验收：分档口径、基准模型三要素、任务集 ≥30 题、阈值达标、错题清单齐备 |
 
-每次发布必须同时满足：七个检查器为 0、`CHANGELOG.md` 有对应批次、`manifest.json` 的 `package_version` 与 `release_tag` 和 tag 一致（由 `scripts/check_state.py` 核对）。七个检查器中的三表对照（`check_three_table.py`）与术语使用位置（`check_glossary_usage.py`）同样由 `check_state.py` 调用，发布前必然暴露；缺口台账核查（`scripts/check_gap_ledger.py`）的到期未裁定项也由 `check_state.py` 转为错误。
+每次发布必须同时满足：提交前门禁 5 条 rc=0（清单以 `.githooks/pre-commit` 为准）、`CHANGELOG.md` 有对应批次、`manifest.json` 的 `package_version` 与 `release_tag` 和 tag 一致（由 `scripts/check_state.py` 核对）。`scripts/check_state.py` 不调用其他检查器；三表对照（`check_three_table.py`）、术语使用位置（`check_glossary_usage.py`）与其余维护期检查器按 `scripts/README.md`「维护期核查清单」的触发条件运行，不计入门禁；缺口台账（`scripts/check_gap_ledger.py`）已按 ADR-0028 冻结，仅作历史核查。
 
 ## 8. 本文件的维护
 

@@ -2840,6 +2840,11 @@
           "form": "code"
         },
         {
+          "file": "CHANGELOG.md",
+          "line": 740,
+          "form": "code"
+        },
+        {
           "file": "CONSTITUTION.md",
           "line": 29,
           "form": "code"
@@ -3252,6 +3257,26 @@
         {
           "file": "adr/0032-landing-pending-criterion-alignment.md",
           "line": 23,
+          "form": "code"
+        },
+        {
+          "file": "adr/0035-ontology-dormant.md",
+          "line": 6,
+          "form": "code"
+        },
+        {
+          "file": "adr/0035-ontology-dormant.md",
+          "line": 14,
+          "form": "code"
+        },
+        {
+          "file": "adr/0035-ontology-dormant.md",
+          "line": 18,
+          "form": "code"
+        },
+        {
+          "file": "adr/0035-ontology-dormant.md",
+          "line": 31,
           "form": "code"
         },
         {
@@ -4814,8 +4839,18 @@
           "form": "code"
         },
         {
+          "file": "adr/0033-source-revision-status-not-added.md",
+          "line": 12,
+          "form": "code"
+        },
+        {
           "file": "adr/README.md",
           "line": 25,
+          "form": "code"
+        },
+        {
+          "file": "adr/README.md",
+          "line": 42,
           "form": "code"
         },
         {
@@ -4834,6 +4869,11 @@
           "form": "code"
         },
         {
+          "file": "CHANGELOG.md",
+          "line": 740,
+          "form": "code"
+        },
+        {
           "file": "CONSTITUTION.md",
           "line": 43,
           "form": "code"
@@ -4849,6 +4889,36 @@
           "form": "code"
         },
         {
+          "file": "adr/0033-source-revision-status-not-added.md",
+          "line": 6,
+          "form": "code"
+        },
+        {
+          "file": "adr/0033-source-revision-status-not-added.md",
+          "line": 12,
+          "form": "code"
+        },
+        {
+          "file": "adr/0033-source-revision-status-not-added.md",
+          "line": 14,
+          "form": "code"
+        },
+        {
+          "file": "adr/0033-source-revision-status-not-added.md",
+          "line": 18,
+          "form": "code"
+        },
+        {
+          "file": "adr/0033-source-revision-status-not-added.md",
+          "line": 22,
+          "form": "code"
+        },
+        {
+          "file": "adr/0033-source-revision-status-not-added.md",
+          "line": 33,
+          "form": "code"
+        },
+        {
           "file": "adr/README.md",
           "line": 25,
           "form": "code"
@@ -4856,6 +4926,11 @@
         {
           "file": "adr/README.md",
           "line": 36,
+          "form": "code"
+        },
+        {
+          "file": "adr/README.md",
+          "line": 42,
           "form": "code"
         }
       ]
