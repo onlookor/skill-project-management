@@ -151,15 +151,15 @@
 | `id` | `GAO-20-195G` |
 | `citation` | U.S. Government Accountability Office. *GAO Cost Estimating and Assessment Guide: Best Practices for Developing and Managing Program Costs* (GAO-20-195G). 2020-03. |
 | `version` | GAO-20-195G（2020-03） |
-| `local_path` | 无（在线 PDF，未下载到本地 `resources/`） |
+| `local_path` | `pm/COST ESTIMATING AND ASSESSMENT GUIDE - Best Practices for Developing and Managing Program Costs (GAO-20-195G).pdf`（本地 `resources/pm/`，逐字文件名，未改名） |
 | `status` | `active`（**仅章节级可用**） |
 | `authority_tier` | `national_standard` |
-| `verified_date` | 2026-11-15 |
-| `verification_method` | `authority_page`（GAO 官网目录页与章节页可访问，题名、编号、日期可核）；**EVM 公式与对 EIA-748 的转述未逐条核对** |
+| `verified_date` | 2026-12-12 |
+| `verification_method` | `local_copy_check`（本地全文 517 页，文本层可抽取；题名页与所引章节按 PDF 页码逐页核对） |
 | `allowed_uses` | **以章节为对象**：EVM 定义与指标、成本估算可靠性、WBS—成本映射。**明确排除**政府采购条款、合同条款、机构内部流程（属特定领域实践，不过 `CONSTITUTION.md` 第 2.6 条领域测试） |
-| `claim_mapping` | 无规则直接映射（EVM 规则与术语尚未落地，见 T-155） |
-| `compilation_landing` | `pending:T-151`（EVM 规则与 `compute` 算子落地前无落点；**落点补齐前不得被任何 `grounding_ref` 引用**） |
-| **核验状态** | **元数据与章节页已核，正文公式未核**。可作为“上游来源名”出现在 `provenance_note`，不得作为公式唯一依据 |
+| `claim_mapping` | **能力① 指标定义与公式**（主源）：第 19 章，PDF p282 表 22（BCWS/BCWP/ACWP 与 CV、SV、BAC、EAC、VAC 定义）、p288（CV/SV 的判定含义）、p293 表 23（CPI、SPI、TCPI 三式）、p476–p477 术语表（ACWP=AC、BCWP=EV、BCWS=PV 别名）；**能力② 偏差与绩效指数的判定用途**（主源）：第 19 章，PDF p288–p295、p305、p307 表 25；**能力③ EAC/ETC 三法**（主源，单源不混用）：第 19 章，PDF p301（通用式与效率指数可选集）、p302 表 24、p303（方法对比）、p304（自下而上综合 EAC），另第 2 章 p37（两类 EAC 之别）；**能力⑤ WBS—成本映射**（主源）：第 7 章「WBS and EVM」PDF p90–p91（WBS Concepts 自 p78 起）、第 18 章步骤 1–2 PDF p259–p261（控制账户位于 OBS 与 WBS 交点）、附录 VI p402。落点均为 `method:M-EV-01`（①→`steps` 的公式；②→`when_to_use` 与 `steps` 的判定用途；③→`outputs` 的 EAC/ETC 预测；⑤→`inputs` 的工作包计划价值与实际成本归集口径） |
+| `compilation_landing` | `method:M-EV-01`（能力① ② ③ ⑤ 的主源；**仅限本条 `claim_mapping` 所列章节**可被 `grounding_ref` 引用，其余章节未核，不得引用） |
+| **核验状态** | **本地全文已核（所引章节）**。题名页（U.S. Government Accountability Office，March 2020，GAO-20-195G）、总页数 517、文本层可抽取均已核对；所引章节（第 2、7、18、19 章与术语表、附录 VI）按 PDF 页码核对。第 17、20 章等其余章节未逐条核对；EIA-748 原文未核验（付费），仅核验其公开转述 |
 
 #### NASA-NTRS-20200000301
 
@@ -168,15 +168,15 @@
 | `id` | `NASA-NTRS-20200000301` |
 | `citation` | National Aeronautics and Space Administration. *EVM Reference Guide for Project-Control Account Managers*. NASA Technical Reports Server，文档 ID 20200000301. |
 | `version` | NTRS 20200000301 |
-| `local_path` | 无（公开 PDF，未下载到本地 `resources/`） |
+| `local_path` | `pm/Earned Value Management - Reference Guide for Project-Control Account Managers (NASA-NTRS-20200000301).pdf`（本地 `resources/pm/`，逐字文件名，未改名） |
 | `status` | `active`（**仅章节级可用**） |
 | `authority_tier` | `official_doc` |
-| `verified_date` | 2026-11-15 |
-| `verification_method` | `authority_page`（NTRS 记录页可访问：题名、机构、文档 ID）；**正文与 EIA-748 32 条准则映射未核对** |
+| `verified_date` | 2026-12-12 |
+| `verification_method` | `local_copy_check`（本地全文 39 页，文本层可抽取；题名页与所引章节按 PDF 页码核对） |
 | `allowed_uses` | **以章节为对象**：EIA-748 准则映射、WBS 与挣值关系、EVM 术语。排除 NASA 采购与合同条款、中心内部流程 |
-| `claim_mapping` | 无规则直接映射（见 T-155） |
-| `compilation_landing` | `pending:T-151`（同上；落点前不得被 `grounding_ref` 引用） |
-| **核验状态** | **元数据已核，正文未核** |
+| `claim_mapping` | **非主源（对照定位，已核章节）**：能力① §15（PDF p30–p31）、§16.1（p33）、§11（p22–p23）；能力② §15.1/§15.2（p30–p32）；能力⑤ §3（p9）、§4（p11）、§6（p14）、§7（p15）、§10（p19）；能力⑥ §7（p15）、§11（p21–p22）、§13（p27）、§14（p28）、§15.2（p30）。能力③ 仅见 EAC=ACWP+ETC（p31）与 IEAC 概念（p33），无命名三法；能力④ 仅见「32 条准则→5 大类→NASA 10 流程」的说明（p9），无逐条编号。按「一项能力只固定一个主源」，本条不作任何能力的主源，故无落点 |
+| `compilation_landing` | `pending:T-151`（非主源，无落点；**落点前不得被任何 `grounding_ref` 引用**） |
+| **核验状态** | **本地全文已核（所引章节）**。题名页（NASA/SP-2019-3708，National Aeronautics and Space Administration，2019-11-01）、总页数 39、文本层可抽取均已核对；所引章节按 PDF 页码核对。EIA-748 原文未核验（付费），仅核验其公开转述 |
 
 #### NASA-NTRS-20180001499
 
@@ -185,15 +185,15 @@
 | `id` | `NASA-NTRS-20180001499` |
 | `citation` | National Aeronautics and Space Administration. *EVM Implementation Handbook*. NASA Technical Reports Server，文档 ID 20180001499. |
 | `version` | NTRS 20180001499 |
-| `local_path` | 无（公开 PDF，未下载到本地 `resources/`） |
+| `local_path` | `pm/EVM implementation handbook (NASA-NTRS-20180001499).pdf`（本地 `resources/pm/`，逐字文件名，未改名） |
 | `status` | `active`（**仅章节级可用**） |
 | `authority_tier` | `official_doc` |
-| `verified_date` | 2026-11-15 |
-| `verification_method` | `authority_page`（NTRS 记录页可访问）；**正文未核对** |
+| `verified_date` | 2026-12-12 |
+| `verification_method` | `local_copy_check`（本地全文 70 页，文本层可抽取；题名页与所引章节按 PDF 页码核对） |
 | `allowed_uses` | **以章节为对象**：EVM 实施要求、与 EIA-748 的合规路径、审计留痕要求。排除采购与合同条款 |
-| `claim_mapping` | 无规则直接映射（见 T-155） |
-| `compilation_landing` | `pending:T-151`（同上；落点前不得被 `grounding_ref` 引用） |
-| **核验状态** | **元数据已核，正文未核** |
+| `claim_mapping` | **非主源（对照定位，已核章节）**：能力① 附录 H（PDF p63、p64、p67、p68）、§4.2（p30）、§5.3（p36）；能力② §3.3.6（p25–p26）、§4.5（p31–p32）；能力③ 附录 H（p64）、§4.2（p30）、§4.5（p32）、§2.5（p16）；能力④ 附录 E（p51–p55，准则 1–32 编号清单）、附录 D（p48）；能力⑤ §3.3.3（p24）、§4.2（p27、p29、p30）；能力⑥ §2.5（p16）、§2.7（p17）、§3.3.6（p25）、§4.2（p30）、§4.6–§4.7（p32）、附录 C（p41–p45）、附录 D（p46–p50）。能力③ 无 CPI×SPI 型算式、无命名三法。按「一项能力只固定一个主源」，本条不作任何能力的主源，故无落点 |
+| `compilation_landing` | `pending:T-151`（非主源，无落点；**落点前不得被任何 `grounding_ref` 引用**） |
+| **核验状态** | **本地全文已核（所引章节）**。题名页（NASA/SP-2018-599，National Aeronautics and Space Administration，January 2018）、总页数 70、文本层可抽取均已核对；所引章节按 PDF 页码核对。EIA-748 原文未核验（付费），仅核验其公开转述 |
 
 #### DOE-G-413.3-10A
 
@@ -202,15 +202,15 @@
 | `id` | `DOE-G-413.3-10A` |
 | `citation` | U.S. Department of Energy. *Earned Value Management System* (DOE G 413.3-10A). Office of Project Management. |
 | `version` | DOE G 413.3-10A |
-| `local_path` | 无（公开 PDF，未下载到本地 `resources/`） |
+| `local_path` | `pm/DOE EVMS Guide (DOE-G-413.3-10A).pdf`（本地 `resources/pm/`，逐字文件名，未改名） |
 | `status` | `active`（**仅章节级可用**） |
 | `authority_tier` | `national_standard` |
-| `verified_date` | 2026-11-15 |
-| `verification_method` | `authority_page`（DOE 指令页面可访问，编号与版本可核）；**正文未核对** |
+| `verified_date` | 2026-12-12 |
+| `verification_method` | `local_copy_check`（本地全文 76 页，文本层可抽取；题名页与所引章节按 PDF 页码核对） |
 | `allowed_uses` | **以章节为对象**：以 ANSI/EIA-748-B 为认证基准的 EVMS 实施与审查要求、EVM 数据有效性检查。排除 DOE 合同条款与特定项目门槛 |
-| `claim_mapping` | 无规则直接映射（见 T-155） |
-| `compilation_landing` | `pending:T-151`（同上；落点前不得被 `grounding_ref` 引用） |
-| **核验状态** | **元数据已核，正文未核** |
+| `claim_mapping` | **能力⑥ EVM 数据有效性检查**（主源）：SECTION IV SURVEILLANCE（PDF p34–p43）、SECTION III CERTIFICATION（p25–p33）、附录 D CPR 核对清单（p61–p62）、附录 H EVMS 风险评估要素（p69–p70）；落点 `method:M-EV-01` 的 `steps` 第 8 步「记录数据来源与计算时点」的数据有效性前提。附录 B Gold Card（p47）的 CV/SV/SPI/EAC 算式**仅作对照**，不与 GAO 的 EAC 三法混用；能力④ 仅见「32 条准则／5 职能领域」层级说明（p65）与合规映射表要求（p63），无逐条编号 |
+| `compilation_landing` | `method:M-EV-01`（能力⑥ 的主源；**仅限本条 `claim_mapping` 所列章节**可被 `grounding_ref` 引用，其余章节未核，不得引用） |
+| **核验状态** | **本地全文已核（所引章节）**。题名页（DOE G 413.3-10A，Approved 3-13-12，Chg 1 (Admin Chg) 10-22-2015）、总页数 76、文本层可抽取均已核对；所引章节（SECTION III、IV 与附录 B、D、H）按 PDF 页码核对。EIA-748 原文未核验（付费），仅核验其公开转述 |
 
 #### AACE-RP-82R-13
 
@@ -219,15 +219,15 @@
 | `id` | `AACE-RP-82R-13` |
 | `citation` | AACE International. *Earned Value Management Overview and Recommended Practices Consistent with EIA-748-C* (Recommended Practice 82R-13). |
 | `version` | RP 82R-13 |
-| `local_path` | 无（公开 PDF，未下载到本地 `resources/`） |
+| `local_path` | `pm/Earned value management overview and recommended practices consistent with EIA-748C (AACE-RP-82R-13).pdf`（本地 `resources/pm/`，逐字文件名，未改名） |
 | `status` | `active`（**仅章节级可用**） |
 | `authority_tier` | `peer_reviewed`（行业协会推荐实践，经共识评审；非同行评议期刊。枚举中最接近项，特此注明） |
-| `verified_date` | 2026-11-15 |
-| `verification_method` | `authority_page`（AACE 目录页可访问，编号与题名可核）；**正文未核对，使用许可待核**（公开 PDF 不等于可再分发） |
+| `verified_date` | 2026-12-12 |
+| `verification_method` | `local_copy_check`（本地全文 22 页，文本层可抽取；题名页与所引章节按 PDF 页码核对）；**使用许可仍待核**（公开 PDF 不等于可再分发） |
 | `allowed_uses` | **以章节为对象**：与 EIA-748-C 对齐的实践、EVM 输出物清单、术语。排除商业培训材料与认证考试内容 |
-| `claim_mapping` | 无规则直接映射（见 T-155） |
-| `compilation_landing` | `pending:T-151`（同上；落点前不得被 `grounding_ref` 引用） |
-| **核验状态** | **元数据已核，正文与许可未核** |
+| `claim_mapping` | **能力④ EIA-748 准则编号映射**（主源）：§2（PDF p5–p13，准则 1–32 逐条编号表）、§4–§8（p14、p16、p19、p20 各类别准则清单）；落点 `method:M-EV-01` 的 `provenance_note`（准则编号映射）。**能力① ③ 不采用本条**：实测全文 SPI、CPI 零命中，无 SV/CV/SPI/CPI 算式；EAC 仅见准则 27 的编制要求（p12、p19）与 ETC 提及（p20），无算式与方法命名。能力② 仅见偏差判定（p20、p12、p18），无绩效指数判定用途；能力⑤ 见 §4–§6（p14、p15、p17、p18、p19、p10）；能力⑥ 仅见基线完整性与变更可审计性（p20–p21），无检查程序章节 |
+| `compilation_landing` | `method:M-EV-01`（能力④ 的主源；**仅限本条 `claim_mapping` 所列章节**可被 `grounding_ref` 引用，其余章节未核，不得引用） |
+| **核验状态** | **本地全文已核（所引章节）**。题名页（AACE International Recommended Practice No. 82R-13，TCM Framework 7.1–7.2）、总页数 22、文本层可抽取均已核对；所引章节（§2、§4–§8）按 PDF 页码核对。**使用许可仍未核**；EIA-748 原文未核验（付费），仅核验其公开转述 |
 
 #### EVM 来源的使用条件（批次 0081，用户已批）
 
@@ -239,7 +239,7 @@
 
 **已知口径差异**：政府文件惯用 `BCWP` / `BCWS` / `ACWP`，PMI 体系用 `EV` / `PV` / `AC`。技能只固定一套主名并给出别名映射（T-155），同一工件不得出现两套指标名。
 
-**落地警告**：五条目前全部为 `pending:T-151`，**不得被任何 `grounding_ref` 引用**；正文（至少是所引章节）核对并回填 `verification_method` 后，方可把 `compilation_landing` 从 `pending:` 改为真实落点。
+**落地警告（批次 0190 更新）**：`GAO-20-195G`、`AACE-RP-82R-13`、`DOE-G-413.3-10A` 三条已按所引章节核验并落 `method:M-EV-01`，**仅限各自 `claim_mapping` 所列章节**可被引用；`NASA-NTRS-20200000301` 与 `NASA-NTRS-20180001499` 仍为 `pending:T-151`，**不得被任何 `grounding_ref` 引用**。其余未核章节一律不得引用。
 
 ---
 

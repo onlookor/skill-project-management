@@ -690,3 +690,19 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
 - **涉及文件**：`CHANGELOG.md`、`TODO.md`、`ROADMAP.md`、`scripts/test_state.py`；逐文件 numstat 以 `git show --numstat` 为准，见第六十一轮执行反馈。
 - **关联**：T-129、T-235、第五十八至六十轮合并复核（`review-r58/`）、M7 出口 6。
+
+### 批次 0190 — 2026-12-12 — EVM 五条来源正文核验与落点回填（`pending-adr`）
+
+- **状态**：`pending-adr`——对应 `adr/0031-evm-source-verification-and-landing.md`（`proposed`）；ADR 接受前不得声称落点已生效。
+- **性质**：来源核验 + 落点回填；不新增规则、不新增术语、不改 `M-EV-01` 的 `steps` 公式。
+- **核验事实**：五份本地全文（`resources/pm/`，逐字文件名，未改名、未入库）sha256 与页数逐字复核——`GAO-20-195G` 517 页、`DOE-G-413.3-10A` 76 页、`AACE-RP-82R-13` 22 页、`NASA-NTRS-20200000301` 39 页、`NASA-NTRS-20180001499` 70 页；文本层均可抽取；题名页（机构、编号、日期）已核。抽取产物只落 `/tmp/pm-extract-<source-id>-20261212/`。
+- **台账回填**：五条 `local_path` = `pm/<逐字文件名>`、`verification_method` = `local_copy_check`、`verified_date` = `2026-12-12`、核验状态 = 「本地全文已核（所引章节）」；`AACE-RP-82R-13` 另注「使用许可仍未核」。台账「EVM 来源的使用条件」下的落地警告同步更新。
+- **主源与落点**（一项能力一个主源，EAC 三法单源）：① 指标定义与公式、② 偏差与绩效指数的判定用途、③ EAC/ETC 三法、⑤ WBS—成本映射 → `GAO-20-195G`；④ EIA-748 准则编号映射 → `AACE-RP-82R-13`；⑥ EVM 数据有效性检查 → `DOE-G-413.3-10A`；六项均落 `method:M-EV-01`。`NASA-NTRS-20200000301` 与 `NASA-NTRS-20180001499` 已核章节写入 `claim_mapping` 作对照定位，落点保持 `pending:T-151`。
+- **推翻单内主源建议**：能力① 原建议 `AACE-RP-82R-13`，实测全文 `SPI`、`CPI` 零命中、无 SV/CV/SPI/CPI 算式，改由 `GAO-20-195G` 承担。
+- **方法条目**：`M-EV-01` 的 `grounding_ref` 增加三条主源；`provenance_note` 写入逐能力章节页码、EIA-748 声明（「EIA-748 原文未核验（付费），仅核验其公开转述」）与别名映射（主名 PV/EV/AC，BCWS/BCWP/ACWP 为别名）。
+- **公式一致性**：GAO p293 的 CPI、SPI 与 DOE p47 的 CV、SV、SPI 代入别名后与 `M-EV-01` 的 `steps` 一致，未触发口径冲突。
+- **TODO**：`T-155` 由 `open` 转 `in-progress`（剩余：NASA 两条落点、别名映射是否入术语表、`T-151` `compute` 算子落地后的运行期落点）；`T-151`、`T-112`、`T-115` 未动。
+- **检查器**：`check_ledger_landings.py` rc=0（13 条目、12 active、0 错误、3 警告）；门禁 5 条 rc=0；`check_anchors.py` / `check_clause_basis.py` rc=0。**`check_glossary_usage.py` rc=1**（维护期，非门禁）：本批在 CHANGELOG 与 `M-EV-01` 新增了 `grounding_ref` 使用位置，且新增 `adr/0031` 纳入跟踪后还会带来新位置；按 `AGENTS.md` 5bis.1 须 `--write` 重生成基线，但该动作会改写 `knowledge/glossary-usage.json` 与 `GLOSSARY.md` 生成块，**不在本单允许修改清单内（`GLOSSARY.md` 明文禁止）**，故本批不执行，留待授权批处理。
+- **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
+- **涉及文件**：`SOURCE_LEDGER.md`、`knowledge/methods/registry-skeleton.md`、`adr/0031-evm-source-verification-and-landing.md`（新增）、`TODO.md`、`CHANGELOG.md`（本条）；逐文件 numstat 以 `git show --numstat` 为准，见第六十二轮执行反馈。
+- **关联**：T-155、T-151、T-112、T-115、ADR-0021、ADR-0031（proposed）。
