@@ -812,3 +812,14 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无绕过 trailer（本批不改受钉对象）。
 - **涉及文件**：`AGENTS.md`、`CHANGELOG.md`（本条）。
 - **关联**：批次 0197、T-117、M7 出口 2。
+
+### 批次 0199 — 2026-12-12 — 两份 ADR 提案落稿（0036 / 0037，均 proposed）
+
+- **性质**：文档新增（只写提案）；不改判据语义、不改检查器、不改钩子、不碰钉扎面。本批**不标** `pending-adr`。
+- **两份新 ADR（均 `proposed`）**：`adr/0036-m6-content-out-of-v090-scope.md`、`adr/0037-pending-source-review-record.md`；两份均未写裁定行、未迁移状态、未自造 `TODO.md` 编号。
+- **本轮不产生任何生效变更，`ROADMAP.md` 未改**（`git status` 与 `git diff --numstat` 均无该文件）；`SOURCE_LEDGER.md`、`TODO.md`、`AGENTS.md`、`spec/`、`contracts/`、`ontology/`、`validation/`、`manifest.json`、`.githooks/` 与任何 `scripts/*.py` 一律未改。
+- **自检表结论**：按 `adr/README.md` 的 12 条评审清单逐条自检——`adr/0036` 满足 12 条、未满足 0 条；`adr/0037` 满足 11 条、未满足 1 条（第 11 条：新引入的 `review`、`verdict` 三值闭集与 `signer_role` 尚未在 `GLOSSARY.md` 登记；本轮单据未授权修改 `GLOSSARY.md`，登记义务已写入该 ADR 的跟进项并列入本轮反馈未完成项）。
+- **检查器**：门禁 5 条 rc=0（`test_pm_runtime.py` 通过 168 项、失败 0 项；`check_no_raw_material.py` 348 个跟踪文件 0 错误；`check_checker_pins.py` 登记 12 个对象、快照一致、问题 0；`check_spec_pins.py` 区段 3、已登记 3、问题 0；`check_ledger_invariant.py` 台账键集合与两个 pins 的无复核声明对象集合恰好相等）；`check_glossary_usage.py` 默认模式 rc=0（无需 `--write`）；`check_state.py` rc=0（348 个跟踪文件、16 条目录默认值、5 条例外）。
+- **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
+- **涉及文件**：`adr/0036-m6-content-out-of-v090-scope.md`（新增）、`adr/0037-pending-source-review-record.md`（新增）、`CHANGELOG.md`（本条）。
+- **关联**：T-060、T-061、T-062、T-063、T-112、T-151、ADR-0036（proposed）、ADR-0037（proposed）。
