@@ -167,6 +167,8 @@ REQUIRED_KEYS = parse_required_keys(_SCHEMA_TEXT)
 REFERENCE_RULES = parse_reference_rules(_SCHEMA_TEXT)
 
 _METHOD_TEXT = (ROOT / METHOD).read_text(encoding="utf-8")
+# 版本向量取方法声明文件的实时 sha256（按字节，与 `sha256sum` 一致）；不硬编码。
+_METHOD_SHA256 = hashlib.sha256((ROOT / METHOD).read_bytes()).hexdigest()
 
 
 def parse_clauses(text: str) -> tuple[dict, dict, dict, dict, dict, dict]:
@@ -312,6 +314,21 @@ def finding_fields(clause: str | None, reason: str | None) -> dict:
     }
 
 
+def input_snapshot(data: dict) -> dict:
+    """输入快照标识：该次判定实际传入的输入映射摘要 + 方法声明版本向量。
+
+    `predicates` 是输入映射的确定性 JSON 序列化（键按字典序、紧凑分隔符、
+    不转义非 ASCII）按 UTF-8 编码后的 sha256；同一输入重复运行逐字节一致，
+    任一谓词值变化即得到不同摘要。`version_vector` 取方法声明文件实时 sha256
+    的前 12 位，文件变了哈希跟着变。不含时间戳、随机数或进程信息。
+    """
+    payload = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return {
+        "predicates": f"sha256:{hashlib.sha256(payload.encode('utf-8')).hexdigest()}",
+        "version_vector": f"{METHOD.as_posix()}@{_METHOD_SHA256[:12]}",
+    }
+
+
 def evaluate_trace(check_id: str, data: dict) -> dict:
     """生产路径取证：返回 `evaluate()` 的结论及其子句归属与 finding 署名。
 
@@ -321,6 +338,8 @@ def evaluate_trace(check_id: str, data: dict) -> dict:
     `coverage.json` 的 `global_normalization` 分区。
     """
     severity = SPEC[check_id][1]
+    rule_status = SPEC[check_id][2]
+    snapshot = input_snapshot(data)
     applicability = data.get("applicability") or {}
     state = applicability.get("state") if isinstance(applicability, dict) else None
     if state == "inapplicable":
@@ -330,7 +349,9 @@ def evaluate_trace(check_id: str, data: dict) -> dict:
             "reason": None,
             "clause": None,
             "severity": severity,
+            "rule_status": rule_status,
             "stage": "applicability",
+            "input_snapshot": snapshot,
             **finding_fields(None, None),
         }
     if state == "pending":
@@ -340,7 +361,9 @@ def evaluate_trace(check_id: str, data: dict) -> dict:
             "reason": "applicability_pending",
             "clause": None,
             "severity": severity,
+            "rule_status": rule_status,
             "stage": "applicability",
+            "input_snapshot": snapshot,
             **finding_fields(None, "applicability_pending"),
         }
     if any(key not in data for key in REQUIRED_KEYS.get(check_id, ())):
@@ -350,7 +373,9 @@ def evaluate_trace(check_id: str, data: dict) -> dict:
             "reason": "missing_input",
             "clause": None,
             "severity": severity,
+            "rule_status": rule_status,
             "stage": "entry",
+            "input_snapshot": snapshot,
             **finding_fields(None, "missing_input"),
         }
     if find_null(data) is not None or nested_missing(data) is not None:
@@ -360,7 +385,9 @@ def evaluate_trace(check_id: str, data: dict) -> dict:
             "reason": "missing_input",
             "clause": None,
             "severity": severity,
+            "rule_status": rule_status,
             "stage": "entry",
+            "input_snapshot": snapshot,
             **finding_fields(None, "missing_input"),
         }
     verdict, reason, clause, severity = _rank_results(
@@ -379,7 +406,9 @@ def evaluate_trace(check_id: str, data: dict) -> dict:
         "reason": reason,
         "clause": clause,
         "severity": severity,
+        "rule_status": rule_status,
         "stage": stage,
+        "input_snapshot": snapshot,
         **finding_fields(clause, reason),
     }
 
@@ -1333,6 +1362,7 @@ def run_case(case: dict) -> dict:
         "rule_status": rule_status,
         "verdict": verdict,
         "reason": reason,
+        "input_snapshot": input_snapshot(data),
     }
     mismatches = []
     for key in ("check_id", "source_rule", "verdict", "reason"):

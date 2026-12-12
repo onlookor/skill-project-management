@@ -841,3 +841,17 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
 - **涉及文件**：`adr/0036-m6-content-out-of-v090-scope.md`、`adr/0037-pending-source-review-record.md`、`ROADMAP.md`、`TODO.md`、`ERRATA.md`、`CHANGELOG.md`（本条）；触发 `--write`，另含 `knowledge/glossary-usage.json`。
 - **关联**：ADR-0036（accepted）、ADR-0037（accepted）、T-112、T-151、E-021、round72-amend-01。
+
+### 批次 0201 — 2026-12-12 — D1③ 输入快照标识落地（两路径 `input_snapshot` + `evaluate_trace()` 补 `rule_status`）
+
+- **性质**：执行层补丁（原型与快照同步）；不改判据文字、不改 `ROADMAP.md`、不改检查器、不改钩子、不碰钉扎面、不打 tag。本批无 ADR 待决标记。
+- **裁定记录**：人类责任方 2026-12-12 裁定 D1③ 采**严格**读法，原文「严格：必须可机械核验」——输入快照标识必须是可机械核验的输入摘要/指纹，样例编号不算。
+- **实现摘要**：`validation/checker-prototype/checker.py` 新增 `input_snapshot(data)`，`run_case()` 的 `actual` 与 `evaluate_trace()` 的输出对象各增一键 `input_snapshot`，结构为 `{"predicates": "sha256:<64 位十六进制>", "version_vector": "spec/methods/deterministic-checker.md@<该文件 sha256 前 12 位>"}`。`predicates` 取该次判定实际传入的输入映射的确定性 JSON 序列化（`sort_keys=True`、`separators=(",", ":")`、`ensure_ascii=False`）按 UTF-8 编码后的 sha256；`version_vector` 运行时按文件字节实算方法声明 sha256 取前 12 位，不硬编码。两条路径对同一输入给出同一 `predicates`（`check_id` 不纳入哈希，它已是输出自带字段）。不含时间戳、随机数、进程信息，`finding_id` 未动。
+- **`evaluate_trace()` 补 `rule_status`**：与 `run_case()` 同源取 `SPEC[check_id][2]`（A 表判定列的 `rule_status`）；17 个 `check_id` 实测全部非 `null`（`active` / `assumption` 两值）。`source_rule` 按本轮范围不加。
+- **欠账登记**：方法文件 §5.1 证据七要素中的 `checker_version` 与 `executor` 未实现（D1 判据未要求；版本载体从 tag 还是文件头来需人类责任方裁定），登记为 `TODO.md` T-240（`open`，里程碑 M7，前置依赖 T-150）。
+- **`validation/pinned/checker.py`**：同步为与原型逐字节一致的副本，`diff -q` rc=0（漂移检测，非权限分离）。`scripts/checker-pins.json` 未改——原型与快照自批次 0170 起已退出 12 个钉扎对象，本批不触发 pins 哈希变化。
+- **验收实测**：69/69 样例通过、17/17 `check_id` 全通过（rc=0）；`--json` 双跑 `diff` 为空；`--aggregation-order`、`--missing-key-sweep`、`--null-sweep --quick`、`--nested-missing-sweep`、`--enum-sweep` 全部 rc=0 且偏离 0；两路径 `input_snapshot` 结构与形态逐条合规；同输入双跑 `input_snapshot` 逐字节相同；改动任一谓词值后 `predicates` 不同。
+- **检查器**：门禁 5 条 rc=0（`test_pm_runtime.py` 通过 168 项、失败 0 项；`check_no_raw_material.py` 348 个跟踪文件 0 错误；`check_checker_pins.py` 登记 12 个对象、快照一致、问题 0；`check_spec_pins.py` 区段 3、已登记 3、问题 0；`check_ledger_invariant.py` 台账键集合与两个 pins 的无复核声明对象集合恰好相等）；`test_check_table_mutations.py` rc=0；`check_coverage_gate.py` rc=0（子句 41、正例 43、负例 48、全局归一化 2、样例 69、问题 0）；`test_coverage_gate.py` rc=0（负例 4 条全部阻断）；`check_glossary_usage.py` 默认模式 rc=1（本条 CHANGELOG 新增行导致使用位置变化）后按 `AGENTS.md` 5bis.1 执行 `--write`（产物限于 `knowledge/glossary-usage.json` 与 `GLOSSARY.md` 第 4 节生成块），复跑 rc=0；`check_state.py` rc=0。
+- **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
+- **涉及文件**：`validation/checker-prototype/checker.py`、`validation/pinned/checker.py`、`TODO.md`、`CHANGELOG.md`（本条）；触发 `--write`，另含 `knowledge/glossary-usage.json` 与 `GLOSSARY.md`（第 4 节生成块）。
+- **关联**：第七十四轮执行单、D1③、T-240、T-150。

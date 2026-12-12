@@ -231,3 +231,4 @@
 | T-233 | M7 | 钉扎欠账 | 第五十七轮（批次 0184）以 `--no-verify` 改 `scripts/pm_caps.py`（`budget.total_conserved` 增币种前置 + `CHECK_CONFIG_KEYS` 增键）；缺该对象的非同源复核 | 结果登记（非同源复核）；提交须带 `Hook-Bypass-Items:` 含 T-233 | 批次 0184 登记；批次 0184 提交落地 | `done`；第五十七轮非同源复核认可（批次 0185），basis 已落 scripts/checker-pins.json，复核产物 review-r57/REPORT_3f37777_pmcaps.md（sha256 2a11fa11…） |
 | T-234 | M7 | 钉扎欠账 | 同一批次改 `scripts/test_pm_runtime.py`，新增 N1–N4 四条断言（164→168）；缺该对象的非同源复核 | 结果登记（非同源复核）；提交须带 `Hook-Bypass-Items:` 含 T-234 | 批次 0184 登记；批次 0184 提交落地 | `done`；第五十七轮非同源复核认可（批次 0185），basis 已落 scripts/checker-pins.json，复核产物 review-r57/REPORT_3f37777_testpmruntime.md（sha256 b7929dd8…） |
 | T-235 | M7 | 钉扎欠账 | `.githooks/commit-msg` 与 `.githooks/pre-push` 为新增发布路径信任面，尚未纳入 `checker-pins.json`（本批明确不改 pins） | 结果登记（非同源复核）；纳入钉扎须另开执行批 + 复核 | 批次 0186 提交落地 | `open` |
+| T-240 | M7 | 执行层补丁 | §5.1 证据七要素中 checker_version 与 executor 未实现（D1 未要求；版本载体需人类责任方裁定） | 执行层 | T-150 | `open` |
