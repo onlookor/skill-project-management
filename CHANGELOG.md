@@ -823,3 +823,21 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
 - **涉及文件**：`adr/0036-m6-content-out-of-v090-scope.md`（新增）、`adr/0037-pending-source-review-record.md`（新增）、`CHANGELOG.md`（本条）。
 - **关联**：T-060、T-061、T-062、T-063、T-112、T-151、ADR-0036（proposed）、ADR-0037（proposed）。
+
+### 批次 0200 — 2026-12-12 — 0036 / 0037 转 accepted、ROADMAP 口径改写与 D3② 解锁条件
+
+- **性质**：ADR 状态迁移 + 判据口径落地（依人类责任方 2026-12-12 裁定）；不改检查器、不改钩子、不碰钉扎面、不打 tag。本批不标 ADR 待决标记（两份 ADR 已 accepted）。
+- **两份 ADR 转 `accepted`**：`adr/0036-m6-content-out-of-v090-scope.md`、`adr/0037-pending-source-review-record.md` 的状态字段由 `proposed` 改为 `accepted`，各追加一行裁定「`- **裁定**：2026-12-12，人类责任方；裁定原文「批准0036、0037」。`」；两份 ADR 正文其余内容一字未改（相对批次 0199：删除 2 行、新增 4 行）。
+- **`ROADMAP.md` 四处改写（逐条列依据）**：
+  1. M6 段在出口条件列表之前插入「`v0.9.0` 范围说明」（出口 1 的 8 类方法条目与出口 4 的四个方法声明文件属内容条数要求，自本批起不作为 `v0.9.0` 门槛；M6 不得因此标 `closed`，出口条件原文不变）——依 `adr/0036`（accepted）。
+  2. M7 依赖行「另需 M4、M6 的出口」改为「另需 M4 的出口；M6 仅需其机械交付物（方法注册表结构、`method_id` 命名与登记规则、声明文件模板），内容条数不作前置」——依 `adr/0036`（accepted）。
+  3. 第 1 节 D3 行四条之后追加复审记录载体与签署角色指针（`SOURCE_LEDGER.md` 每条来源的 `review` 字段，`signer_role` 仅限人类责任方）——依 `adr/0037`（accepted）。
+  4. M7 出口条件 5 句末追加执行步骤（打 tag 前须完成当场全部 `pending` 来源的复审签署，缺失即 `cannot_evaluate`，不得回落为满足）——依 `adr/0037`（accepted）。
+  - 未改动：发布口径（裁定 7.9）段、运行期缺口 5 条门槛表、M0–M5 出口、第 3 节关键路径图。
+- **`TODO.md` 两行补解锁条件（D3② 的载体）**：T-112 行内既有「（解锁条件：取得全文）」替换为完整表述（取得全文并核对 OWL 本体与一致性检查结果；或由人类责任方裁定以元数据为终态，依据 adr/0005、adr/0006），状态列改前改后均为 `blocked-external`；T-151 仅在「说明」内追加解锁条件（本条目完成并给出两条非主源来源的 `method:` 落点），状态列改前改后均为 `in-progress`。两行「解锁条件」各出现 1 次；其余 TODO 行未动。
+- **D3④ 口径声明**：自本批起 **D3④ 可判**；`v0.9.0` 打标前须由人类责任方完成当时全部 `pending` 来源的复审签署，未签即 `cannot_evaluate`，不回落为满足。
+- **PM 缺陷更正**：`ERRATA.md` 新增 E-021（第七十二轮执行单把 T-151 状态预期写为 `open`、漏查 T-112 行内已有解锁条件文字），由 `round72-amend-01.md`（修订单 01）更正。
+- **检查器**：门禁 5 条 rc=0（`test_pm_runtime.py` 通过 168 项、失败 0 项；`check_no_raw_material.py` 348 个跟踪文件 0 错误；`check_checker_pins.py` 登记 12 个对象、快照一致、问题 0；`check_spec_pins.py` 区段 3、已登记 3、问题 0；`check_ledger_invariant.py` 台账键集合与两个 pins 的无复核声明对象集合恰好相等）；`check_glossary_usage.py` 默认模式 rc=1（31 项陈旧位置，`ERRATA.md` 与 `ROADMAP.md` 行号位移）后按 `AGENTS.md` 5bis.1 执行 `--write`（产物限于 `knowledge/glossary-usage.json` 与 `GLOSSARY.md` 第 4 节生成块），复跑默认模式 rc=0；`check_state.py` rc=0（348 个跟踪文件、16 条目录默认值、5 条例外）。
+- **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
+- **涉及文件**：`adr/0036-m6-content-out-of-v090-scope.md`、`adr/0037-pending-source-review-record.md`、`ROADMAP.md`、`TODO.md`、`ERRATA.md`、`CHANGELOG.md`（本条）；触发 `--write`，另含 `knowledge/glossary-usage.json`。
+- **关联**：ADR-0036（accepted）、ADR-0037（accepted）、T-112、T-151、E-021、round72-amend-01。
