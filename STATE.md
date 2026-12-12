@@ -48,3 +48,4 @@
 | `adr/0013-unified-adjudication-of-check-semantics.md` | `skeleton` | 文件内状态为 `proposed`（修订中），尚未重新接受 |
 | `spec/RAW_MATERIAL_ADMISSION.md` | `active` | 已批准的改造方案记录，非现行规范；规范性以 `CONSTITUTION.md` 第 13 条与准入区表为准 |
 | `knowledge/methods/registry-skeleton.md` | `skeleton` | 方法注册表骨架，条目待填充 |
+| `REFERENCE_LEDGER.md` | `active` | 出口 2 引用登记表，批次 0197 建立 |

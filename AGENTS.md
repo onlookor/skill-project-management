@@ -180,6 +180,7 @@ project-management-grounding/
 ├── TODO.md                         # 单点工作项台账（第 3.2 条）
 ├── ERRATA.md                       # 幻觉更正台账
 ├── GAP_LEDGER.md                   # 缺口台账（临时机制，机制正文见 spec/GAP_LEDGER_MECHANISM.md）
+├── REFERENCE_LEDGER.md             # 出口 2 引用登记表（批次 0197 建立）
 ├── STATE.md                        # 逐文件当前状态台账
 ├── manifest.json                   # 包版本与契约 schema 版本（供外部技能引用）
 ├── .gitignore                      # Git 忽略规则
@@ -280,21 +281,27 @@ project-management-grounding/
 │   ├── check_anchors.py            # 锚点解析与校验（可运行）
 │   ├── anchor_baseline.json        # 规则/来源文本块的指纹基线
 │   ├── check_no_raw_material.py    # 原始资料/OCR/成段原文的阻断式检查（可运行）
+│   ├── check_changelog_archive.py  # CHANGELOG 滚动归档字节守恒五项核对（可运行）
 │   ├── check_gap_ledger.py         # 缺口台账结构、覆盖、到期与暂存同步检查（可运行）
-│   ├── check_three_table.py        # 正文 ↔ 判定列 ↔ 输入 schema 三表机械对照（可运行）
+│   ├── check_three_table.py
+│   ├── check_clause_basis.py       # 条款依据逐字提取比对（可运行）        # 正文 ↔ 判定列 ↔ 输入 schema 三表机械对照（可运行）
 │   ├── check_coverage_gate.py      # A.2 每子句 1 正 1 负的覆盖矩阵闸门（子句级取证，可运行）
 │   ├── check_checker_pins.py       # 检查器哈希登记（全仓 .py + 自身 + pre-commit）与验收快照漂移检测（可运行）
 │   ├── check_ledger_invariant.py   # 台账键集合不变量校验（ADR-0026；含 --self-test，可运行）
-│   ├── check_spec_pins.py          # GRAMMAR/A.2/A.1/schema 整文件/coverage 指纹与复核记录绑定（可运行）
+│   ├── check_spec_pins.py
+│   ├── check_dependency_pins.py    # 外部校验依赖三重指纹（ADR-0019，可运行）          # GRAMMAR/A.2/A.1/schema 整文件/coverage 指纹与复核记录绑定（可运行）
 │   ├── config_codes.py             # 配置层错误分类、配置摘要与配置 schema 自检（可运行）
 │   ├── checker-pins.json           # 检查器脚本 sha256 与 basis 登记
-│   ├── spec-pins.json              # 规格区段指纹登记（区段数量以该文件为准）
+│   ├── spec-pins.json
+│   ├── dependency-pins.json        # 外部校验依赖版本、wheel sha256 与安装树登记              # 规格区段指纹登记（区段数量以该文件为准）
 │   ├── estimation-calibration.json # 估算校准数据：批次锚、D6 锚、阶段计划/实际/偏差（见 spec/ESTIMATION_METHOD.md）
 │   ├── no-review-declarations.json # 钉扎面无复核例外登记（键集合不变量校验，ADR-0026；见 3.5.3）
 │   ├── test_check_table_mutations.py   # A.2 固定变异集 + 签收正负例（可运行）
 │   ├── test_coverage_gate.py       # 覆盖闸门四条负例（可运行）
-│   ├── test_checker_pins.py        # 检查器绑定 CP01–CP25 正负例（可运行）
-│   ├── test_spec_pins.py           # 规格区段绑定正负例（条数以该文件为准，可运行）
+│   ├── test_checker_pins.py
+│   ├── test_dependency_pins.py    # 依赖指纹检查器正负例（可运行）        # 检查器绑定 CP01–CP25 正负例（可运行）
+│   ├── test_spec_pins.py
+│   ├── test_state.py               # STATE 对账脚本正负例（可运行）           # 规格区段绑定正负例（条数以该文件为准，可运行）
 │   ├── check_glossary_usage.py     # 术语使用位置生成与陈旧引用校验（可运行）
 │   ├── validate_ontology.py        # 本体与 SHACL 形状校验，含逐形状负例矩阵（可选依赖）
 │   └── check_state.py              # STATE 与 git 跟踪文件的对账脚本（可运行）
@@ -349,6 +356,7 @@ project-management-grounding/
 | `validation/` | 交付方 | 规则变化时由 `spec/COMPILATION_META.md` + 启用的方法声明重建 | 随规则演进 |
 | `validation/test-cases/` | 交付方 | 用例新增/修正 | 随用例更新 |
 | `scripts/` | 交付方 | 脚本规格变化；新增/修改检查器须同步接入 `.githooks/pre-commit`、`scripts/README.md` 与 `check_state.py` | 随规格更新 |
+| `scripts/README.md` | 交付方 | 脚本清单、门禁与维护期核查清单变化 | 随规格更新 |
 | `.githooks/` | 交付方 | 钩子接线与发布路径判定变化 | 发布路径判定变化时随 CHANGELOG；改变判定语义时需 ADR |
 
 **为什么目录结构的权威放在本文件而非 README**：目录结构不是“给新读者的介绍”，而是“对执行者的约束”——它规定了哪些文件可以被修改、由谁修改、更新频率如何。这些属于执行约定，与第 1 条的资料获取纪律、第 2 条的检查机械化同层。`README.md` 的职责是**让读者尽快找到入口**，它保留一份导航表即可；两份文档的职责边界因此清晰：**README 回答“我该读什么”，AGENTS 回答“这个仓库怎么运转”**。

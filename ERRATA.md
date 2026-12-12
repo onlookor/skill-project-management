@@ -173,6 +173,15 @@
 - **波及文件**：`adr/0035-ontology-dormant.md`、`ERRATA.md`（本条目）、`CHANGELOG.md`（批次 0195）。
 - **状态**：`closed`（2026-12-12，批次 0195 更正动作已落盘；status: closed）
 
+#### E-020 — 第七十轮执行单与修订单 01 的两处单据缺陷（载体位置与指针形态）
+
+- **原表述**：① 第七十轮执行单 §2 假定「68 个既有样例」位于 `spec/M3_M4_DECISIONS.md`；② 修订单 01 §2.1 要求在该行末尾追加「文件名加行号」形态的指针，并把该表定位写成「第 8 节重基线阶段表」。
+- **问题**：① 实测该串不在 `spec/M3_M4_DECISIONS.md`，真源是 `spec/D6_REBASELINE_PROPOSAL.md` 第 5 节「里程碑与出口」表中 R2 校验入口行的 ③ 子句；② 行号 locator 形态会被 `check_anchors.py` 判为 `E-LINE-LOCATOR`，而本轮禁止改检查器；且 R2 表实际位于第 5 节而非第 8 节。
+- **发现方式**：执行方命中停点 S8 后实测取证；修订单 02 由 PM 自查发现指针形态问题，修订单 03 由 PM 自查更正节号。
+- **修正**：修订单 01 更正载体并扩权；修订单 02 把指针改为章节定位「`spec/PREDICATION_DESIGN.md` 第 11 节差异登记」，并规定本轮新增文字不得使用「文件名加行号」形态；修订单 03 把定位节号更正为第 5 节。批次 0197 同步落盘。
+- **波及文件**：`spec/D6_REBASELINE_PROPOSAL.md`、`spec/PREDICATION_DESIGN.md`、`ERRATA.md`（本条目）、`CHANGELOG.md`（批次 0197）。
+- **状态**：`closed`（2026-12-12，批次 0197 更正动作已落盘；status: closed）
+
 ### 3. 待核验的存疑表述
 
 以下表述已进入技能包，但尚未经外部来源核验。**它们不构成阻断，但在核验完成前不得作为“已接地”的依据**（`spec/GROUNDING_CRITERIA.md` G1 的 `assumption` 接受机制已覆盖）：

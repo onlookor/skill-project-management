@@ -785,3 +785,20 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无绕过 trailer（本批不改受钉对象）。
 - **涉及文件**：`adr/0035-ontology-dormant.md`、`ROADMAP.md`、`TODO.md`、`CHANGELOG.md`（本条）；触发 `--write`，另含 `GLOSSARY.md`（仅第 4 节生成块）与 `knowledge/glossary-usage.json`。
 - **关联**：ADR-0035（accepted）、T-152（关闭）、T-150、T-151、T-236、T-237、T-238、T-239、ADR-0010、E-019。
+
+### 批次 0197 — 2026-12-12 — 引用登记表落地 + R2 出口 ③ 数字同步 + 目录权威补齐 + T-117 关闭
+
+- **性质**：新建登记表 + 数字同步 + 目录清单补齐 + 台账关闭；不改判据语义、不改检查器、不改钩子、不碰钉扎面。本批无 ADR 待决标记。
+- **单据变更**：第七十轮执行单 §2（指向 `spec/M3_M4_DECISIONS.md`）作废，由修订单 01 更正载体并扩权；修订单 02 把指针形态改为章节定位，并规定本轮新增文字不得使用「文件名加行号」形态；修订单 03 更正 R2 表所在节号。三份修订单同批生效。
+- **`REFERENCE_LEDGER.md` 新建**（仓库根目录）：出口 2 的唯一凭证表，七列表头逐字为「编号｜引用对象｜引用处｜类型｜落点｜负责人｜状态」，数据 106 行——I-PLANNED 96 条、I-EXTERNAL 10 条、`待判` 0 条；负责人分布为人类责任方 76、执行方 8、复核方 22；按「引用处」升序排列，编号 R-001 起连续、不删不重排。文件头含六点说明；本表不接检查器、不新增门禁，仅供人工评审。
+- **R2 出口 ③ 数字同步**：`spec/D6_REBASELINE_PROPOSAL.md` 第 5 节「里程碑与出口」表中 R2 校验入口行的 ③ 子句由「68 个既有样例」改为「69 个既有样例」，其余文字逐字未动，同句末尾追加指针「（数值口径见 `spec/PREDICATION_DESIGN.md` 第 11 节差异登记）」。前置核对：`validation/checker-prototype/checker.py` 默认模式实跑「样例通过：69/69（100.0%）」。
+- **差异登记指针**：`spec/PREDICATION_DESIGN.md` 第 11 节差异登记表中 T-151 R2 出口行的结论「已关闭」不改，仅在结论后追加「（原文已同步，批次 0197）」。
+- **PM 缺陷两条**（登记于 `ERRATA.md` E-020，两条均 `closed`）：① 载体位置误指 `spec/M3_M4_DECISIONS.md`；② 指针形态写入「文件名加行号」且节号误写为「第 8 节」。两条同批更正。
+- **`AGENTS.md` 第 4 条目录清单补齐**：根目录清单新增 `REFERENCE_LEDGER.md` 一行；`scripts/` 清单新增 6 个已跟踪文件（`check_changelog_archive.py`、`check_clause_basis.py`、`check_dependency_pins.py`、`test_dependency_pins.py`、`test_state.py`、`dependency-pins.json`）；维护责任表新增 `scripts/README.md` 一行。既有条目文字与顺序一字未改。
+- **T-117 关闭**：状态由 `open` 改为 `done`，证据为 `REFERENCE_LEDGER.md`（批次 0197）与实跑条数 I-PLANNED 96、I-EXTERNAL 10、合计 106、`待判` 0。其余条目状态一律未改。
+- **`STATE.md`**：例外表新增 `REFERENCE_LEDGER.md` 一行，状态 `active`，说明「出口 2 引用登记表，批次 0197 建立」。
+- **本轮不触达**：D1 输入内容哈希、D3② 解锁条件、D3④ pending 复审结论、M6 出口口径四项均未触达，分别排入轮 71–73；`SOURCE_LEDGER.md`、`ROADMAP.md`、`adr/`、`manifest.json` 与任何 `scripts/*.py` 未改。
+- **检查器**：门禁 5 条 rc=0（`test_pm_runtime.py` 通过 168 项、失败 0 项；`check_no_raw_material.py` 346 个跟踪文件 0 错误；`check_checker_pins.py` 登记 12 个对象、快照一致、问题 0；`check_spec_pins.py` 区段 3、已登记 3、问题 0；`check_ledger_invariant.py` 台账键集合与两个 pins 的无复核声明对象集合恰好相等）；`check_glossary_usage.py` 默认模式 rc=1（`AGENTS.md` 等文件行号位移导致陈旧位置）后按 `AGENTS.md` 5bis.1 执行 `--write`（仅 `knowledge/glossary-usage.json`，`GLOSSARY.md` 第 4 节生成块无变化），复跑默认模式 rc=0；`check_state.py` rc=0；`check_anchors.py` rc=1 与改前一致（`E-LINE-LOCATOR` 仍为 2 条，I-PLANNED 96、I-EXTERNAL 10，提示 306 条，Markdown 文件由 132 增至 133）。
+- **钩子**：常规提交，无绕过 trailer（本批不改受钉对象）。
+- **涉及文件**：`REFERENCE_LEDGER.md`（新增）、`AGENTS.md`、`ERRATA.md`、`STATE.md`、`TODO.md`、`spec/D6_REBASELINE_PROPOSAL.md`、`spec/PREDICATION_DESIGN.md`、`CHANGELOG.md`（本条）；触发 `--write`，另含 `knowledge/glossary-usage.json`。
+- **关联**：T-117（关闭）、M7 出口 2、E-020、ADR-0029、ADR-0030。
