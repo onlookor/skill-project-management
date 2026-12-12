@@ -756,3 +756,20 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
 - **涉及文件**：`adr/0033-source-revision-status-not-added.md`、`adr/0034-history-rewrite-decision.md`、`adr/0035-ontology-dormant.md`、`TODO.md`、`CHANGELOG.md`（本条）；触发 `--write`，另含 `knowledge/glossary-usage.json`（`GLOSSARY.md` 第 4 节生成块本批无变化）。
 - **关联**：T-051（关闭）、T-120（关闭）、T-152（保持 `open`）、T-148（保持 `open`）、T-236、T-237。
+
+### 批次 0195 — 2026-12-12 — 本体前缀声明与冻结 + ADR-0035 消费面事实更正
+
+- **性质**：事实更正 + 前缀声明（冻结现有取值）+ 台账登记；不改判据语义、不改检查器、不改钩子、不碰钉扎面。本批无 ADR 待决标记。
+- **PM 认领的两项单据缺陷**（第六十七轮执行单 §0，登记于 `ERRATA.md` E-019）：① 第六十六轮执行单 §0 事实 C 与 §2.1 强制文本把 `scripts/check_no_raw_material.py` 写成「不在门禁 5 条」「门禁 5 条均不读取 `ontology/`」，与实测不符；② 第六十六轮执行单 V2 判据 `grep -c "运行期零消费"` = 0 与 §2.1 强制文本（本身含「本节措辞更正自「运行期零消费」」）结构性互斥，判据本应写 `grep -c "在运行期零消费"` = 0。两项均属单据缺陷，不是执行方偏差。
+- **`adr/0035` 更正前后对照**（状态仍 `proposed`，未写裁定行）：
+  - 更正前（背景首句冒号后）：「门禁 5 条与 `validation/CHECKLIST.md` 均不读取 `ontology/`；该资产当前的消费面只在维护层（`validate_ontology.py`、`check_no_raw_material.py` 的 `RM-ONTO-*`、`check_dependency_pins.py`）与 M3/M4 试点的 ID 空间（`spec/pilot/` 内 87 处 `pm:` 引用、33 个唯一 IRI）。」
+  - 更正后（背景首句冒号后）：「门禁 5 条中只有 `check_no_raw_material.py` 读取 `ontology/`，且只做形态禁令（O 区文件范围与 `RM-ONTO-HEADER`/`LITERAL`/`COMMENT`/`PAGESEQ`/`PROVENANCE`），不消费本体语义；`validation/CHECKLIST.md` 对 `ontology` 的引用计数为 0。语义消费面只有两处：维护期脚本 `validate_ontology.py` 与 `check_dependency_pins.py`（均不在门禁），以及 M3/M4 试点的 ID 空间（`spec/pilot/` 内 87 处 `pm:` 引用、33 个唯一 IRI）。」首句冒号前的规模与「运行期尚无消费者」定性未改。
+  - 更正段第 ② 项末尾追加：「前缀取值已于批次 0195 冻结并写入 ontology/README.md，见 T-236；对外可解析能力挂起于 T-239。」第 ①③ 项与段末结论一字未改。
+- **`ontology/README.md` 新增 `## 命名空间与前缀` 节**（插入于 `## 内容边界` 之前，六点摘要）：① 唯一命名空间 `@prefix pm: <https://example.org/pm#> .`，`ontology/` 下 5 个 `.ttl` 声明一致，不得自行引入第二种前缀；② `example.org` 是 IANA 保留的示例域名、不归属任何一方、不可解析，只用于保证不与外部 IRI 撞名，不是对外标识；③ `spec/pilot/*.json` 等处的 `pm:<local>` 短形式按本节展开规则解释；④ 取值于 2026-12-12 冻结，冻结含义是值不再变，将来若要对外可解析须另走 ADR 并整体迁移（87 处引用与 33 个唯一 IRI 同步重写）；⑤ 现状限制：引用目前不可机械解析（无解析校验），见 T-236 与 T-238，对外可解析能力挂起于 T-239；⑥ 本体是派生工件、不作 `grounding_ref`（`adr/0010` 第 6 条），本命名空间不承担来源标识职责。
+- **试点报告追记**：`spec/pilot/M3_M4_PILOT_REPORT.md` 末尾追加一段（不删改任何既有内容），指向 `ontology/README.md`「命名空间与前缀」节的 `pm:` 短形式展开规则与前缀取值的冻结状态。
+- **TODO**：T-236 追记「前缀已声明并冻结（`ontology/README.md`「命名空间与前缀」，批次 0195）；剩余未闭合部分＝无机械校验，转 T-238」，状态仍 `open`；新增 T-238（本体引用可解析性的机械校验；性质 `执行层补丁`；治理路径：需评估落点，涉及 `checker-pins.json` 或 `.githooks/pre-commit` 时须另批并走钉扎面流程；前置 T-236；`open`）与 T-239（命名空间归属与对外可解析能力；性质 `治理`；治理路径 `ADR`；前置：人类责任方裁定是否对外发布 IRI；`blocked-external`，解锁条件：人类责任方给出对外发布意图）；T-237 未动。
+- **§6 实测命令与输出**：`grep -h "^@prefix pm:" ontology/*.ttl | sort -u` → `@prefix pm: <https://example.org/pm#> .`（5 个文件声明一致，去重后单行）；`grep -rno "pm:[A-Za-z_][A-Za-z0-9_]*" spec/pilot/ | wc -l` → 87；`grep -rho "pm:[A-Za-z_][A-Za-z0-9_]*" spec/pilot/ | sort -u | wc -l` → 33；`grep -c "在运行期零消费" adr/0035-ontology-dormant.md` → 0；`grep -c "check_no_raw_material.py" adr/0035-ontology-dormant.md` → 1；`sed -n '/## 命名空间与前缀/,/## 内容边界/p' ontology/README.md` → 输出新节六点与 `## 内容边界` 标题。
+- **检查器**：门禁 5 条 rc=0（`test_pm_runtime.py` 通过 168 项、失败 0 项；`check_no_raw_material.py` 345 个跟踪文件 0 错误；`check_checker_pins.py` 登记 12 个对象、快照一致、问题 0；`check_spec_pins.py` 区段 3、已登记 3、问题 0；`check_ledger_invariant.py` 台账键集合与两个 pins 的无复核声明对象集合恰好相等）；`check_glossary_usage.py` 默认模式 rc=1（TODO.md 行号位移导致陈旧位置，且生成块与重新生成内容不一致）后按 `AGENTS.md` 5bis.1 执行 `--write`，复跑默认模式 rc=0；`check_state.py` rc=0。
+- **钩子**：常规提交，无绕过 trailer（本批不改受钉对象）。
+- **涉及文件**：`adr/0035-ontology-dormant.md`、`ontology/README.md`、`spec/pilot/M3_M4_PILOT_REPORT.md`、`TODO.md`、`ERRATA.md`、`CHANGELOG.md`（本条）；触发 `--write`，另含 `GLOSSARY.md`（仅第 4 节生成块）与 `knowledge/glossary-usage.json`。
+- **关联**：T-236、T-238、T-239、T-237（保持 `open`）、ADR-0035（保持 `proposed`）、ADR-0010、E-019。

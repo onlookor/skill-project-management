@@ -71,3 +71,5 @@
 - **六条止损中五条明确未触发，一条（外部抽样）因无非执行方而无法判定；用户指定的“双无条目”止损未命中。**
 - **不得据此放量。** 放量前至少需要：D4 拍板；外部抽样 5 条（判据 7）。`T-123` 与 `T-139` 已在批次 0048 解决。
 - 本批未开始 M3 放量。批次 0047 未改动 `GLOSSARY.md`、`knowledge/anchored-entries.jsonl`、TTL 标签、`GRAMMAR.md` 的 `grounding_ref` 与 `SOURCE_LEDGER.claim_mapping`；批次 0048 的迁移与规格更新见 `CHANGELOG.md`。
+
+追记（2026-12-12，批次 0195）：本报告与 `pilot-entries.json`、`pilot-id-map.json` 中 `pm:` 短形式的展开规则见 `ontology/README.md`「命名空间与前缀」节；该节同时声明了前缀取值的冻结状态。

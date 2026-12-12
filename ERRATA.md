@@ -164,6 +164,15 @@
 - **波及文件**：`CONSTITUTION.md`、`ERRATA.md`（本条目）、`adr/0027-fix-constitution-cross-reference.md`。
 - **状态**：`closed`（2026-11-22，ADR-0027 已由人类责任方签署）
 
+#### E-019 — 第六十六轮执行单的两处单据缺陷（§0 事实 C 与 V2 判据）
+
+- **原表述**：① 第六十六轮执行单 §0 事实 C 写「`ontology/` 的消费者在维护层与试点 ID 空间，不在门禁 5 条：`scripts/validate_ontology.py`、`scripts/check_no_raw_material.py`（`RM-ONTO-*`）、`scripts/check_dependency_pins.py`」，其 §2.1 的强制文本据此写成「门禁 5 条与 `validation/CHECKLIST.md` 均不读取 `ontology/`」。② 第六十六轮执行单 §8 V2 判据写 `grep -c "运行期零消费" adr/0035-ontology-dormant.md` = 0，而 §2.1 的强制文本本身含「本节措辞更正自「运行期零消费」」。
+- **问题**：① `scripts/check_no_raw_material.py` **属于门禁 5 条**（`.githooks/pre-commit` 第 2 条），且以 O 区文件范围（`{"path": "ontology/", "zone": "O"}`）与 `RM-ONTO-HEADER`/`LITERAL`/`COMMENT`/`PAGESEQ`/`PROVENANCE` 读取 `ontology/`；「不在门禁 5 条」「门禁 5 条均不读取 `ontology/`」两句与实测不符，批次 0194 据此把这两句写进了 `adr/0035` 背景首句。② V2 判据与 §2.1 强制文本结构性互斥：按强制文本逐字执行，该串计数必 ≥1，判据永不可满足。
+- **发现方式**：第六十六轮执行反馈自陈两处不符（`round66-exec-report.md`）；第六十七轮执行单 §0 由 PM 认领为单据缺陷，非执行方偏差。
+- **修正**：批次 0195 把 `adr/0035` 背景首句的消费面表述更正为实测口径（门禁 5 条中只有 `check_no_raw_material.py` 读取 `ontology/` 且只做形态禁令；`validation/CHECKLIST.md` 对 `ontology` 引用计数为 0；语义消费面只有 `validate_ontology.py`、`check_dependency_pins.py` 与 `spec/pilot/` 的 ID 空间）；判据本应写 `grep -c "在运行期零消费"` = 0，第六十七轮执行单 §6 与 V1 已按此更正。`adr/0035` 状态仍为 `proposed`，未写裁定行。
+- **波及文件**：`adr/0035-ontology-dormant.md`、`ERRATA.md`（本条目）、`CHANGELOG.md`（批次 0195）。
+- **状态**：`closed`（2026-12-12，批次 0195 更正动作已落盘；status: closed）
+
 ### 3. 待核验的存疑表述
 
 以下表述已进入技能包，但尚未经外部来源核验。**它们不构成阻断，但在核验完成前不得作为“已接地”的依据**（`spec/GROUNDING_CRITERIA.md` G1 的 `assumption` 接受机制已覆盖）：

@@ -9,9 +9,9 @@
 
 ## 背景
 
-309 条定义 / 92 类 / 24 条 SHACL 在**运行期尚无消费者**：门禁 5 条与 `validation/CHECKLIST.md` 均不读取 `ontology/`；该资产当前的消费面只在维护层（`validate_ontology.py`、`check_no_raw_material.py` 的 `RM-ONTO-*`、`check_dependency_pins.py`）与 M3/M4 试点的 ID 空间（`spec/pilot/` 内 87 处 `pm:` 引用、33 个唯一 IRI）。`STATE.md:31`、`:41` 已标 `dormant`，`ROADMAP.md` M3 节已标「已裁定休眠」，但缺决策 ADR。
+309 条定义 / 92 类 / 24 条 SHACL 在**运行期尚无消费者**：门禁 5 条中只有 `check_no_raw_material.py` 读取 `ontology/`，且只做形态禁令（O 区文件范围与 `RM-ONTO-HEADER`/`LITERAL`/`COMMENT`/`PAGESEQ`/`PROVENANCE`），不消费本体语义；`validation/CHECKLIST.md` 对 `ontology` 的引用计数为 0。语义消费面只有两处：维护期脚本 `validate_ontology.py` 与 `check_dependency_pins.py`（均不在门禁），以及 M3/M4 试点的 ID 空间（`spec/pilot/` 内 87 处 `pm:` 引用、33 个唯一 IRI）。`STATE.md:31`、`:41` 已标 `dormant`，`ROADMAP.md` M3 节已标「已裁定休眠」，但缺决策 ADR。
 
-本节措辞更正自「运行期零消费」，依据三点实测：① `spec/D6_REBASELINE_PROPOSAL.md` 的静态引用计数使用了不存在的 `pmbok8:` 前缀，而本体前缀为 `pm:`（`https://example.org/pm#`），该计数为假阴性；② `spec/pilot/` 的 `pm:` 引用在 `ontology/` 之外无前缀声明、无可解析校验，属悬空引用（`TODO.md` T-236）；③ 设计过的反向绑定 `pm:implementsRule` 与 `pm:anchoredEntry` 零实现（`TODO.md` T-237）。因此本 ADR 的休眠依据是「运行期尚无消费者 + 绑定未建立」，不是「资产无消费价值」。
+本节措辞更正自「运行期零消费」，依据三点实测：① `spec/D6_REBASELINE_PROPOSAL.md` 的静态引用计数使用了不存在的 `pmbok8:` 前缀，而本体前缀为 `pm:`（`https://example.org/pm#`），该计数为假阴性；② `spec/pilot/` 的 `pm:` 引用在 `ontology/` 之外无前缀声明、无可解析校验，属悬空引用（`TODO.md` T-236）；前缀取值已于批次 0195 冻结并写入 ontology/README.md，见 T-236；对外可解析能力挂起于 T-239。③ 设计过的反向绑定 `pm:implementsRule` 与 `pm:anchoredEntry` 零实现（`TODO.md` T-237）。因此本 ADR 的休眠依据是「运行期尚无消费者 + 绑定未建立」，不是「资产无消费价值」。
 
 因为没有决策记录，休眠期间本体能否计入运行期收益、能否作为 `grounding_ref`、M3 出口是否进入 `v0.9.0` 门槛都无从判定；`dormant` 也缺少「休眠不等于废弃」的状态语义边界。
 

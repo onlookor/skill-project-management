@@ -700,7 +700,7 @@
 | T-D-002 | CONSTITUTION | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
 | T-D-003 | GRAMMAR | [`TODO.md`](TODO.md) |
 | T-D-004 | SOURCE_LEDGER | [`CONSTITUTION.md`](CONSTITUTION.md)、[`GAP_LEDGER.md`](GAP_LEDGER.md)、[`TODO.md`](TODO.md)、[`spec/M3_M4_PLAN.md`](spec/M3_M4_PLAN.md)、[`spec/ONTOLOGY_FEASIBILITY.md`](spec/ONTOLOGY_FEASIBILITY.md) |
-| T-D-005 | ADR | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
+| T-D-005 | ADR | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHANGELOG.md`](CHANGELOG.md)、[`TODO.md`](TODO.md) |
 | T-D-006 | CHANGELOG | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`GAP_LEDGER.md`](GAP_LEDGER.md)、[`TODO.md`](TODO.md) |
 | T-D-007 | TODO | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
 | T-D-008 | 四层结构 | （无） |
