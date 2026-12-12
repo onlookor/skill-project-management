@@ -719,3 +719,17 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
 - **涉及文件**：`ROADMAP.md`、`adr/0032-landing-pending-criterion-alignment.md`（新增）、`CHANGELOG.md`（本条）、`GLOSSARY.md`（仅第 4 节生成块）、`knowledge/glossary-usage.json`。
 - **关联**：ADR-0032（proposed）、ADR-0021、ADR-0006、`CONSTITUTION.md` 2.6 条、T-112、T-151、批次 0190 的术语基线欠账。
+
+### 批次 0192 — 2026-12-12 — ADR-0031/0032 裁定生效 + 三处旧措辞对齐
+
+- **性质**：状态迁移 + 文字对齐；不改落点事实、不改判据内容、不改检查器。本批**不标** `pending-adr`。
+- **ADR 状态迁移**：`adr/0031-evm-source-verification-and-landing.md` 与 `adr/0032-landing-pending-criterion-alignment.md` 由 `proposed` → `accepted`，并在状态行下各追加一行 `- **裁定**：2026-12-12，人类责任方（裁定原文：「0031 与 0032 均 accept」）`；两份正文其余内容一字未改。
+- **旧批次解除**：批次 0190 与批次 0191 的 `pending-adr` 标记**自本批起解除**（按 `AGENTS.md` 3.1 不改写已登记批次，只在本批记录解除事实）。
+- **三处旧措辞对齐**（历史记录保留原文并追加追记，活文档直接改写）：
+  - `spec/M3_M4_PLAN.md:46`（M4 出口验收表第 2 行，活文档）：三列改为「无悬空 `pending:T-xxx`（悬空判据同 `ROADMAP.md` D3 四条依据）」｜「可机器验收：四条依据逐条可查」｜「原「按 T-106 标记」的指针已废止；`T-106` 仅约束 ISO 21502:2020 一类外部来源」。
+  - `spec/M3_M4_PLAN.md:196`（D14 行「卡点」列）：原句保留，句末追加「（追记 2026-12-12，批次 0192：该判据已由 `ROADMAP.md` D3 四条依据与 `adr/0032` 取代，卡点解除）」。
+  - `spec/M3_M4_DECISIONS.md:59`（D14 条目「卡点」）：原句保留，句末追加「（追记 2026-12-12，批次 0192：卡点解除——`ROADMAP.md` D3 已把「悬空」定义为缺四条依据的 `pending`，见 `adr/0032`）」。
+- **检查器**：`check_glossary_usage.py` 默认模式 rc=0（本批新增术语使用位置已在提交前重生成基线）；门禁 5 条 rc=0。
+- **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
+- **涉及文件**：`adr/0031-evm-source-verification-and-landing.md`、`adr/0032-landing-pending-criterion-alignment.md`、`CHANGELOG.md`（本条）、`spec/M3_M4_PLAN.md`、`spec/M3_M4_DECISIONS.md`；若触发术语基线 `--write`，另含 `GLOSSARY.md`（仅第 4 节生成块）与 `knowledge/glossary-usage.json`。
+- **关联**：ADR-0031（accepted）、ADR-0032（accepted）、ADR-0021、ADR-0006、`CONSTITUTION.md` 2.6 条、批次 0190、批次 0191。
