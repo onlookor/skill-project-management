@@ -773,3 +773,15 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无绕过 trailer（本批不改受钉对象）。
 - **涉及文件**：`adr/0035-ontology-dormant.md`、`ontology/README.md`、`spec/pilot/M3_M4_PILOT_REPORT.md`、`TODO.md`、`ERRATA.md`、`CHANGELOG.md`（本条）；触发 `--write`，另含 `GLOSSARY.md`（仅第 4 节生成块）与 `knowledge/glossary-usage.json`。
 - **关联**：T-236、T-238、T-239、T-237（保持 `open`）、ADR-0035（保持 `proposed`）、ADR-0010、E-019。
+
+### 批次 0196 — 2026-12-12 — ADR-0035 裁定生效 + M3 决策记录指针 + T-152 关闭
+
+- **性质**：状态迁移 + 指针 + 台账关闭；不改判据语义、不改检查器、不改钩子、不碰钉扎面。本批无 ADR 待决标记。
+- **ADR-0035 转 `accepted`**：状态行由 `proposed` 改为 `accepted`，状态行下紧邻追加 `- **裁定**：2026-12-12，人类责任方（裁定原文：「批准 0035」）`；正文其余一字未改——背景首句（`:13`）的消费面表述、后果段、决定段与复活条件均按批次 0195 现状保留。
+- **`ROADMAP.md` M3 指针**：M3 节状态行「已裁定休眠（见 D6 说明 7.6）」之后追加 `（决策记录：`adr/0035`，accepted，批次 0196）`；只加这一处，M3 的目标、工作项与出口条件未改，M7 出口 7 的文字与状态未改。
+- **T-152 关闭**：状态由 `open` 改为 `done`（2026-12-12），证据：`adr/0035` accepted（批次 0196）+ `ontology/README.md`「命名空间与前缀」+ T-236/T-238/T-239 承接后续。T-150、T-151、T-236、T-237、T-238、T-239 状态一律未改。
+- **口径声明**：T-152 关闭不等于 M7 出口 7 已闭——出口 7 仍依赖 T-150（D6 双档双臂未跑）与 T-151（R1 7/10、R2 7/8）。
+- **检查器**：门禁 5 条 rc=0（`test_pm_runtime.py` 通过 168 项、失败 0 项；`check_no_raw_material.py` 345 个跟踪文件 0 错误；`check_checker_pins.py` 登记 12 个对象、快照一致、问题 0；`check_spec_pins.py` 区段 3、已登记 3、问题 0；`check_ledger_invariant.py` 台账键集合与两个 pins 的无复核声明对象集合恰好相等）；`check_glossary_usage.py` 默认模式 rc=1（`adr/0035` 新增裁定行导致行号位移、陈旧位置 13 项）后按 `AGENTS.md` 5bis.1 执行 `--write`，复跑默认模式 rc=0；`check_state.py` rc=0。
+- **钩子**：常规提交，无绕过 trailer（本批不改受钉对象）。
+- **涉及文件**：`adr/0035-ontology-dormant.md`、`ROADMAP.md`、`TODO.md`、`CHANGELOG.md`（本条）；触发 `--write`，另含 `GLOSSARY.md`（仅第 4 节生成块）与 `knowledge/glossary-usage.json`。
+- **关联**：ADR-0035（accepted）、T-152（关闭）、T-150、T-151、T-236、T-237、T-238、T-239、ADR-0010、E-019。
