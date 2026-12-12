@@ -283,25 +283,25 @@ project-management-grounding/
 │   ├── check_no_raw_material.py    # 原始资料/OCR/成段原文的阻断式检查（可运行）
 │   ├── check_changelog_archive.py  # CHANGELOG 滚动归档字节守恒五项核对（可运行）
 │   ├── check_gap_ledger.py         # 缺口台账结构、覆盖、到期与暂存同步检查（可运行）
-│   ├── check_three_table.py
-│   ├── check_clause_basis.py       # 条款依据逐字提取比对（可运行）        # 正文 ↔ 判定列 ↔ 输入 schema 三表机械对照（可运行）
+│   ├── check_three_table.py        # 正文 ↔ 判定列 ↔ 输入 schema 三表机械对照（可运行）
+│   ├── check_clause_basis.py       # 条款依据逐字提取比对（可运行）
 │   ├── check_coverage_gate.py      # A.2 每子句 1 正 1 负的覆盖矩阵闸门（子句级取证，可运行）
 │   ├── check_checker_pins.py       # 检查器哈希登记（全仓 .py + 自身 + pre-commit）与验收快照漂移检测（可运行）
 │   ├── check_ledger_invariant.py   # 台账键集合不变量校验（ADR-0026；含 --self-test，可运行）
-│   ├── check_spec_pins.py
-│   ├── check_dependency_pins.py    # 外部校验依赖三重指纹（ADR-0019，可运行）          # GRAMMAR/A.2/A.1/schema 整文件/coverage 指纹与复核记录绑定（可运行）
+│   ├── check_spec_pins.py          # GRAMMAR/A.2/A.1/schema 整文件/coverage 指纹与复核记录绑定（可运行）
+│   ├── check_dependency_pins.py    # 外部校验依赖三重指纹（ADR-0019，可运行）
 │   ├── config_codes.py             # 配置层错误分类、配置摘要与配置 schema 自检（可运行）
 │   ├── checker-pins.json           # 检查器脚本 sha256 与 basis 登记
-│   ├── spec-pins.json
-│   ├── dependency-pins.json        # 外部校验依赖版本、wheel sha256 与安装树登记              # 规格区段指纹登记（区段数量以该文件为准）
+│   ├── spec-pins.json              # 规格区段指纹登记（区段数量以该文件为准）
+│   ├── dependency-pins.json        # 外部校验依赖版本、wheel sha256 与安装树登记
 │   ├── estimation-calibration.json # 估算校准数据：批次锚、D6 锚、阶段计划/实际/偏差（见 spec/ESTIMATION_METHOD.md）
 │   ├── no-review-declarations.json # 钉扎面无复核例外登记（键集合不变量校验，ADR-0026；见 3.5.3）
 │   ├── test_check_table_mutations.py   # A.2 固定变异集 + 签收正负例（可运行）
 │   ├── test_coverage_gate.py       # 覆盖闸门四条负例（可运行）
-│   ├── test_checker_pins.py
-│   ├── test_dependency_pins.py    # 依赖指纹检查器正负例（可运行）        # 检查器绑定 CP01–CP25 正负例（可运行）
-│   ├── test_spec_pins.py
-│   ├── test_state.py               # STATE 对账脚本正负例（可运行）           # 规格区段绑定正负例（条数以该文件为准，可运行）
+│   ├── test_checker_pins.py        # 检查器绑定 CP01–CP25 正负例（可运行）
+│   ├── test_dependency_pins.py    # 依赖指纹检查器正负例（可运行）
+│   ├── test_spec_pins.py           # 规格区段绑定正负例（条数以该文件为准，可运行）
+│   ├── test_state.py               # STATE 对账脚本正负例（可运行）
 │   ├── check_glossary_usage.py     # 术语使用位置生成与陈旧引用校验（可运行）
 │   ├── validate_ontology.py        # 本体与 SHACL 形状校验，含逐形状负例矩阵（可选依赖）
 │   └── check_state.py              # STATE 与 git 跟踪文件的对账脚本（可运行）

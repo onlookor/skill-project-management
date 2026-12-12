@@ -802,3 +802,13 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无绕过 trailer（本批不改受钉对象）。
 - **涉及文件**：`REFERENCE_LEDGER.md`（新增）、`AGENTS.md`、`ERRATA.md`、`STATE.md`、`TODO.md`、`spec/D6_REBASELINE_PROPOSAL.md`、`spec/PREDICATION_DESIGN.md`、`CHANGELOG.md`（本条）；触发 `--write`，另含 `knowledge/glossary-usage.json`。
 - **关联**：T-117（关闭）、M7 出口 2、E-020、ADR-0029、ADR-0030。
+
+### 批次 0198 — 2026-12-12 — 批次 0197 收尾：AGENTS 第 4 条目录清单排版更正
+
+- **性质**：排版更正（执行方编辑失误，非单据缺陷）；不改判据语义、不改检查器、不改钩子、不碰钉扎面。本批无 ADR 待决标记。
+- **缺陷**：批次 0197 在 `AGENTS.md` 第 4 条 `scripts/` 清单插入 5 个新条目时，编辑操作把 5 个既有条目的行尾注释串接到了新条目行尾（受影响既有条目：`check_three_table.py`、`check_spec_pins.py`、`spec-pins.json`、`test_checker_pins.py`、`test_spec_pins.py`），违反「不得改动第 4 条任何既有条目文字与顺序」。
+- **更正**：5 处既有条目恢复原文字与原注释位置，新条目只保留自身注释；相对批次 0196 基线，`AGENTS.md` 现为纯新增 8 行、删除 0 行。
+- **检查器**：门禁 5 条 rc=0；`check_glossary_usage.py` 默认模式 rc=0（`AGENTS.md` 行数未变，基线与工作区一致，无需 `--write`）；`check_state.py` rc=0；`check_anchors.py` rc=1 与改前一致（`E-LINE-LOCATOR` 2 条，I-PLANNED 96、I-EXTERNAL 10，提示 306 条）。
+- **钩子**：常规提交，无绕过 trailer（本批不改受钉对象）。
+- **涉及文件**：`AGENTS.md`、`CHANGELOG.md`（本条）。
+- **关联**：批次 0197、T-117、M7 出口 2。
