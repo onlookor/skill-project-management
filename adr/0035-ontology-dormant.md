@@ -9,7 +9,9 @@
 
 ## 背景
 
-309 条定义 / 92 类 / 24 条 SHACL 在运行期零消费（依据 `TODO.md` T-148 与 `ROADMAP.md` D6 说明 7.6）。`STATE.md:31`、`:41` 已标 `dormant`，`ROADMAP.md` M3 节已标「已裁定休眠」，但缺决策 ADR。
+309 条定义 / 92 类 / 24 条 SHACL 在**运行期尚无消费者**：门禁 5 条与 `validation/CHECKLIST.md` 均不读取 `ontology/`；该资产当前的消费面只在维护层（`validate_ontology.py`、`check_no_raw_material.py` 的 `RM-ONTO-*`、`check_dependency_pins.py`）与 M3/M4 试点的 ID 空间（`spec/pilot/` 内 87 处 `pm:` 引用、33 个唯一 IRI）。`STATE.md:31`、`:41` 已标 `dormant`，`ROADMAP.md` M3 节已标「已裁定休眠」，但缺决策 ADR。
+
+本节措辞更正自「运行期零消费」，依据三点实测：① `spec/D6_REBASELINE_PROPOSAL.md` 的静态引用计数使用了不存在的 `pmbok8:` 前缀，而本体前缀为 `pm:`（`https://example.org/pm#`），该计数为假阴性；② `spec/pilot/` 的 `pm:` 引用在 `ontology/` 之外无前缀声明、无可解析校验，属悬空引用（`TODO.md` T-236）；③ 设计过的反向绑定 `pm:implementsRule` 与 `pm:anchoredEntry` 零实现（`TODO.md` T-237）。因此本 ADR 的休眠依据是「运行期尚无消费者 + 绑定未建立」，不是「资产无消费价值」。
 
 因为没有决策记录，休眠期间本体能否计入运行期收益、能否作为 `grounding_ref`、M3 出口是否进入 `v0.9.0` 门槛都无从判定；`dormant` 也缺少「休眠不等于废弃」的状态语义边界。
 
@@ -22,7 +24,7 @@
 ## 考虑过的替代方案
 
 - **删除本体**：拒绝理由——已投入资产，且 `validate_ontology.py` + fixtures 提供低成本复活开关，删除后重建成本远高于保留。
-- **维持 `active` 并计入 `v0.9.0` 门槛**：拒绝理由——运行期零消费，计入会使发布判据虚高。
+- **维持 `active` 并计入 `v0.9.0` 门槛**：拒绝理由——运行期尚无消费者，计入会使发布判据虚高——判据会指向一个没有消费者的资产，而不是指向可验收的能力。
 
 ## 结果
 

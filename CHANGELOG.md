@@ -744,3 +744,15 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
 - **涉及文件**：`adr/0033-source-revision-status-not-added.md`（新增）、`adr/0034-history-rewrite-decision.md`（新增）、`adr/0035-ontology-dormant.md`（新增）、`adr/README.md`、`ROADMAP.md`、`TODO.md`、`CHANGELOG.md`（本条）；触发 `--write`，另含 `GLOSSARY.md`（仅第 4 节生成块）与 `knowledge/glossary-usage.json`。
 - **关联**：T-051、T-102、T-120、T-152、T-209、M7 出口 1/3/4/7。
+
+### 批次 0194 — 2026-12-12 — ADR-0033/0034 裁定生效 + ADR-0035 依据段更正 + T-236/T-237 登记
+
+- **性质**：裁定生效 + 依据更正 + 台账登记；不改判据语义、不改检查器、不改钩子、不碰钉扎面。本批**不标** `pending-adr`。
+- **ADR-0033 / ADR-0034 转 `accepted`**：两份各加一行 `- **裁定**：2026-12-12，人类责任方（裁定原文：「批准 33、34」）`，状态行由 `proposed` 改为 `accepted`；正文其余一字未改。`adr/0035` 状态保持 `proposed`，未写裁定行。
+- **`adr/0035` 依据段更正（不改变状态）**：背景首句由「运行期零消费」改为「运行期尚无消费者」，并新增一段列三点实测——① `spec/D6_REBASELINE_PROPOSAL.md` 的静态引用计数用了不存在的 `pmbok8:` 前缀（本体前缀为 `pm:`，即 `https://example.org/pm#`），该计数为假阴性；② `spec/pilot/` 的 `pm:` 引用在 `ontology/` 之外无前缀声明、无可解析校验，属悬空引用（`T-236`）；③ 设计过的反向绑定 `pm:implementsRule` 与 `pm:anchoredEntry` 零实现（`T-237`）。休眠依据因此改为「运行期尚无消费者 + 绑定未建立」，不是「资产无消费价值」。替代方案「维持 `active` 并计入 `v0.9.0` 门槛」的拒绝理由同步改写。决定、复活条件、`affected_files` 一字未改。
+- **T-236 / T-237 新登记**（`TODO.md` M3 段追加，编号续用，未重排、未删除既有行）：T-236「本体引用悬空」（治理路径：执行层补丁，若需在 `spec/pilot/` 落前缀声明则同属样例更新；前置：T-148 复测与命名空间取值裁定）；T-237「反向绑定未实现」（治理路径：执行层补丁；前置：T-236）。两条说明均写入事实 A–D 的实测数字与复跑命令。
+- **§4 复跑命令与输出**：`grep -c "pm:" ontology/pmbok8-vocab.ttl` → 437（正控 > 0）；`grep -h "^@prefix pm:" ontology/*.ttl` → `@prefix pm: <https://example.org/pm#> .` ×5；`grep -rno "pm:[A-Za-z_][A-Za-z0-9_]*" spec/pilot/ | wc -l` → 87；`grep -rho "pm:[A-Za-z_][A-Za-z0-9_]*" spec/pilot/ | sort -u | wc -l` → 33；`grep -rn "@prefix pm:" --include=*.json --include=*.jsonl --include=*.yaml --include=*.md . | grep -v "^./ontology/" | wc -l` → 0；`grep -c "implementsRule\|anchoredEntry" ontology/pmbok8-shapes.ttl ontology/pmbok8-vocab.ttl` → 0 / 0；`grep -rln "ontology" --include=*.py scripts/` → `scripts/check_dependency_pins.py`、`scripts/check_no_raw_material.py`、`scripts/validate_ontology.py`。
+- **检查器**：门禁 5 条 rc=0（`test_pm_runtime.py`、`check_no_raw_material.py`、`check_checker_pins.py`、`check_spec_pins.py`、`check_ledger_invariant.py`）；`check_glossary_usage.py` 默认模式 rc=1 后按 `AGENTS.md` 5bis.1 执行 `--write`（`GLOSSARY.md` 生成块无变化，仅 `knowledge/glossary-usage.json` 行号位移），复跑默认模式 rc=0。
+- **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
+- **涉及文件**：`adr/0033-source-revision-status-not-added.md`、`adr/0034-history-rewrite-decision.md`、`adr/0035-ontology-dormant.md`、`TODO.md`、`CHANGELOG.md`（本条）；触发 `--write`，另含 `knowledge/glossary-usage.json`（`GLOSSARY.md` 第 4 节生成块本批无变化）。
+- **关联**：T-051（关闭）、T-120（关闭）、T-152（保持 `open`）、T-148（保持 `open`）、T-236、T-237。
