@@ -2830,6 +2830,16 @@
           "form": "code"
         },
         {
+          "file": "CHANGELOG.md",
+          "line": 702,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 705,
+          "form": "code"
+        },
+        {
           "file": "CONSTITUTION.md",
           "line": 29,
           "form": "code"
@@ -2987,6 +2997,11 @@
         {
           "file": "README.md",
           "line": 11,
+          "form": "code"
+        },
+        {
+          "file": "ROADMAP.md",
+          "line": 21,
           "form": "code"
         },
         {
@@ -3220,6 +3235,26 @@
           "form": "code"
         },
         {
+          "file": "adr/0031-evm-source-verification-and-landing.md",
+          "line": 8,
+          "form": "code"
+        },
+        {
+          "file": "adr/0031-evm-source-verification-and-landing.md",
+          "line": 12,
+          "form": "code"
+        },
+        {
+          "file": "adr/0031-evm-source-verification-and-landing.md",
+          "line": 29,
+          "form": "code"
+        },
+        {
+          "file": "adr/0032-landing-pending-criterion-alignment.md",
+          "line": 22,
+          "form": "code"
+        },
+        {
           "file": "knowledge/methods/registry-skeleton.md",
           "line": 36,
           "form": "code"
@@ -3242,6 +3277,11 @@
         {
           "file": "knowledge/methods/registry-skeleton.md",
           "line": 81,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 82,
           "form": "code"
         },
         {

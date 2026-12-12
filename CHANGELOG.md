@@ -706,3 +706,16 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
 - **涉及文件**：`SOURCE_LEDGER.md`、`knowledge/methods/registry-skeleton.md`、`adr/0031-evm-source-verification-and-landing.md`（新增）、`TODO.md`、`CHANGELOG.md`（本条）；逐文件 numstat 以 `git show --numstat` 为准，见第六十二轮执行反馈。
 - **关联**：T-155、T-151、T-112、T-115、ADR-0021、ADR-0031（proposed）。
+
+### 批次 0191 — 2026-12-12 — ROADMAP 来源落点判据文字对齐（`pending-adr`）
+
+- **状态**：`pending-adr`——对应 `adr/0032-landing-pending-criterion-alignment.md`（`proposed`）；ADR 接受前不得声称判据已生效。
+- **性质**：只改判据文字 + 补 ADR + 修术语基线；不改任何落点事实、不改 `SOURCE_LEDGER.md`、不改检查器。
+- **依据**：人类责任方 2026-12-12 裁定「改 `ROADMAP.md` 文字」，消除 D3/M4 出口 2 与 `CONSTITUTION.md` 2.6 条第 3 项、`adr/0021`、`adr/0006` 的文字冲突。
+- **四处文字**（逐字落，未改写）：D3 行第三列改为「真实落点或 2.6 条第 3 项允许的 `pending:<TODO 编号>`，后者须同时满足四条依据，缺一即悬空判 `fail`」；发布口径 7.9 改为「无悬空来源落点（判据同 D3）」；M4 出口 2 改为「无悬空 `pending:T-xxx`（悬空判据同 D3）；确实不可得的条目按 `CONSTITUTION.md` 2.6 条第 3 项标记并写明解锁条件；`T-106` 仅约束 ISO 21502:2020 一类外部来源的长期不可得处置」；发布点表 `v0.9.0` 行改为「来源落点无悬空（判据同 D3）」。
+- **ADR-0032**：新增，`proposed`；把「悬空」定义为缺少四条依据的 `pending`，合法待落点不算悬空，判据不放松。
+- **术语基线**：运行 `check_glossary_usage.py --write`，只改写 `GLOSSARY.md` 第 4 节生成块与 `knowledge/glossary-usage.json`（补批次 0190 的欠账）；复跑默认模式 rc=0。
+- **检查器**：`check_glossary_usage.py` rc=0（无 `[差异]` 行）；门禁 5 条 rc=0；`check_anchors.py` / `check_clause_basis.py` rc=0。
+- **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
+- **涉及文件**：`ROADMAP.md`、`adr/0032-landing-pending-criterion-alignment.md`（新增）、`CHANGELOG.md`（本条）、`GLOSSARY.md`（仅第 4 节生成块）、`knowledge/glossary-usage.json`。
+- **关联**：ADR-0032（proposed）、ADR-0021、ADR-0006、`CONSTITUTION.md` 2.6 条、T-112、T-151、批次 0190 的术语基线欠账。
