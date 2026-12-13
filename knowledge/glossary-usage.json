@@ -16,7 +16,7 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 202,
+          "line": 209,
           "form": "code"
         },
         {
@@ -181,7 +181,7 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 202,
+          "line": 209,
           "form": "code"
         },
         {
@@ -241,7 +241,7 @@
         },
         {
           "file": "adr/0008-reanchor-dimension-rules.md",
-          "line": 32,
+          "line": 39,
           "form": "code"
         },
         {
@@ -351,7 +351,7 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 202,
+          "line": 209,
           "form": "code"
         },
         {
@@ -456,7 +456,7 @@
         },
         {
           "file": "adr/0008-reanchor-dimension-rules.md",
-          "line": 32,
+          "line": 39,
           "form": "code"
         },
         {
@@ -611,7 +611,7 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 202,
+          "line": 209,
           "form": "code"
         },
         {
@@ -811,7 +811,7 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 202,
+          "line": 209,
           "form": "code"
         },
         {
@@ -911,7 +911,7 @@
         },
         {
           "file": "adr/0008-reanchor-dimension-rules.md",
-          "line": 32,
+          "line": 39,
           "form": "code"
         },
         {
@@ -1031,7 +1031,7 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 202,
+          "line": 209,
           "form": "code"
         },
         {
@@ -2166,7 +2166,7 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 196,
+          "line": 203,
           "form": "code"
         },
         {
@@ -3201,17 +3201,17 @@
         },
         {
           "file": "adr/0017-grounding-ref-vs-evidence.md",
-          "line": 36,
-          "form": "code"
-        },
-        {
-          "file": "adr/0017-grounding-ref-vs-evidence.md",
-          "line": 44,
+          "line": 42,
           "form": "code"
         },
         {
           "file": "adr/0017-grounding-ref-vs-evidence.md",
           "line": 50,
+          "form": "code"
+        },
+        {
+          "file": "adr/0017-grounding-ref-vs-evidence.md",
+          "line": 56,
           "form": "code"
         },
         {

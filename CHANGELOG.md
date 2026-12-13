@@ -874,3 +874,22 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无 Hook-Bypass trailer（本批不改受钉对象）。
 - **涉及文件**：`runtime/task-catalog.json`、`runtime/demo/out/schedule-baseline.md`、`runtime/demo/out/cost-baseline.md`、`runtime/demo/out/risk-review.md`、`runtime/demo/out/r2-run-record.md`（新增）、`runtime/demo/r2/` 夹具 8 份（新增）、`spec/D6_REBASELINE_PROPOSAL.md`（仅 §5 R2 行）、`CHANGELOG.md`（本条）。`TODO.md` 本批未改（S5 触发，不满足追记条件）。
 - **关联**：第七十六轮执行单、T-151（R1 缺口 S3、R2/R3① 达标）、T-156（S5）、T-150（裁定 1 登记，状态列未动）。
+
+### 批次 0203 — 2026-12-13 — 治理文档批：R1 判据修订 + 8 份 ADR 补节 + 出口注记 + TODO 处置（T-125 关闭）
+
+- **性质**：全部文档级变更（第七十七轮执行单）；不改运行期工件、schema、脚本逻辑（`runtime/runtime-objects.json` 为 E08 派生清单按官方用法再生，非事实源改动）；不改立法层、`SOURCE_LEDGER.md`、`GLOSSARY.md` 正文、`manifest.json`、`adr/0013`；不打 tag、不使用 `--no-verify`。本批无 ADR 待决标记。
+- **裁定记录**（人类责任方 2026-12-13，第七十七轮执行单抬头原文）：
+  1. 「T-151 R1 判据对齐实有 6 域（与 R2 8→7 同性质：判据对齐运行期实有能力）。」
+  2. 「T-156 复核 7/24 不一致归入 D6 验收（v1.0.0 前置）。」
+  3. 前轮已裁事项承接（无独立裁定原文，依第七十七轮执行单 §0 第 3 项承接，仿批次 0202 诚实登记先例不发明原文）：M7 出口 7 对 T-150 采弱读法（裁定原文见批次 0202 裁定记录第 1 条）；8 份 ADR 补齐「考虑过的替代方案」节；M4 出口 4 随 M3 休眠修订。
+- **R1 判据修订**：`spec/D6_REBASELINE_PROPOSAL.md` §5 R1 行（L442）「任务类 ≥10，覆盖第 3 节 A–J 十个域各 ≥1」改为「任务数 ≥8，覆盖提案 §3.2 十域中运行期已有工件契约支撑的域各 ≥1（现行 6 域：C/D/E/H/I/J）（A/B/F/G 四域无运行期工件契约，经人类责任方 2026-12-13 裁定判据对齐实有能力；四域契约补齐后恢复十域口径）」；只改这一处，前后「① 」「；②」保留。修订后 R1 达标：任务 8 ≥ 8，C/D/E/H/I/J 六域各 ≥1（域覆盖表见第七十六轮执行报告 §2）。
+- **E08 派生清单再生**：按 `scripts/check_runtime_objects.py` 官方用法（`--write` 规范化生成并写盘，`--check` 核对）先 `--write` 再生 `runtime/runtime-objects.json`（rc=0），复跑 `--check` rc=0，消除批次 0202 呈报的派生面冲突。该文件为派生物非内容钉扎（ADR-0026），不在 12 钉扎对象内。清单计数：tasks 8 / procedures 5 / artifacts 7 / checks 38（引用 34、未引用 4）/ methods 7 / gates 5 / config 19。W01 警告实测 4 条（evm.currency_match、risk.category_registered、schedule.duration_limit、status.currency_match 已实现但未被引用；批次 0202 记 3 条系当时未含 evm.currency_match），警告不影响 rc，如实登记。
+- **8 份 ADR 补「考虑过的替代方案」节**（节名统一 `## 考虑过的替代方案`）：`adr/0008`（插「## 结果」前，4 条）、`adr/0009`（插「## 结果」前，3 条）、`adr/0010`（插「## 结果」前，4 条）、`adr/0014`（插「## 6. 后果与 M2 出口」前，3 条）、`adr/0015`（插「## 3. 考虑过的选项」前，4 条）、`adr/0016`（插「## 3. 后果」前，3 条）、`adr/0017`（插「## 3. 考虑过的选项」前，3 条）、`adr/0030`（插「## 后果」前，2 条）。取证方式：只从各 ADR 既有文本（背景/决定/结果/被否方案/考虑过的选项）整理「替代方案 → 未采纳理由」，无虚构备选，无「无独立备选登记」项；`adr/0010` 既有「## 被否方案」、`adr/0015`/`adr/0017` 既有「## 3. 考虑过的选项」节保留不动；状态行、裁定行与既有段落未动；`adr/0013` 无改动。
+- **ROADMAP 两处句末追加**：M4 出口 4（L164）追加「；P1c 本体对照随 M3 休眠终止（`adr/0035`，accepted），T-123 结论（`adr/0016`）保留，T-125 据此关闭」；M7 出口 7（L204）追加「；对 T-150 的『有落盘记录』采弱读法（人类责任方 2026-12-13）：进展与状态记录落盘、发布说明明示『D6 未验收』即满足，双臂实测留 `v1.0.0`」。numstat 2/2，其余出口与 D1–D6 行一字未动。
+- **TODO 四行处置**：T-125（L128）说明追加「P1c 对照随 M3 休眠终止（adr/0035），依 M4 出口 4 修订关闭」，状态 `open` → `done`（2026-12-13；证据：adr/0035 accepted + 批次 0203）；T-150（L184）追记批次 0203 注记（出口 7 分量按弱读法满足：进展记录已落盘（批次 0195 起），发布说明须明示 D6 未验收），状态列 `open` 未动；T-151（L185）追记（R1/R2/R3① 达标（批次 0202 + 0203 判据修订）；余 NASA×2 method: 落点回填（下一批）），状态列 `in-progress` 未动；T-156（L190）追记（2026-12-13 复核 7/24 与期望一致；根因为验收配置缺 CFG-16/17 与 strict 档语义变化，归入 D6 验收（v1.0.0 前置）；24/24 输入文件就绪已核（批次 0202 §5）），状态列 `open` 未动。numstat 4/4，仅此四行。
+- **ERRATA 新条目 E-022**：T-156 复核 7/24 不一致的根因（验收配置缺 CFG-16/17 与 strict 档语义变化）与处置（归入 D6 验收（v1.0.0 前置），非 v0.9.0 前置，人类责任方 2026-12-13 裁定）；状态 `closed`（处置已裁定）。
+- **检查器实测**：门禁 5 条 rc=0（`test_pm_runtime.py` 通过 168 项、失败 0 项；`check_no_raw_material.py` 357 个跟踪文件 0 错误；`check_checker_pins.py` 登记 12 个对象、快照一致、问题 0；`check_spec_pins.py` 区段 3、已登记 3、问题 0；`check_ledger_invariant.py` 键集合恰好相等）。维护期：`check_coverage_gate.py` rc=0（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py` rc=0（负例 4 条全部阻断）；`check_glossary_usage.py` 首跑 rc=1（33 项错误全为 ADR/ROADMAP/TODO 插行引起的行号位移类陈旧位置，无新增术语需求，S4 未触发）→ 按执行单 §8 条件授权 `--write` rc=0 → 复跑默认模式 rc=0（103 条术语、1034 个使用位置、0 错误、39 个警告均为既有零使用警告）；`--write` 产物仅 `knowledge/glossary-usage.json`，`GLOSSARY.md` 本身未变；`check_state.py` rc=0（357 个跟踪文件；开发态警告：HEAD 领先 v0.5.1）；`check_ledger_landings.py` rc=0（13 条目、0 错误、3 警告均为既有落点待定）。
+- **钩子**：常规提交，无 Hook-Bypass trailer（本批不改受钉对象）。
+- **涉及文件**：`spec/D6_REBASELINE_PROPOSAL.md`（仅 §5 R1 行）、`runtime/runtime-objects.json`（E08 再生）、`adr/0008/0009/0010/0014/0015/0016/0017/0030`（仅新增补节）、`ROADMAP.md`（仅两处句末追加）、`TODO.md`（仅四行）、`ERRATA.md`（E-022）、`knowledge/glossary-usage.json`（条件授权 `--write` 产物）、`CHANGELOG.md`（本条）。
+- **遗留观察**：`spec/D6_REBASELINE_PROPOSAL.md` L451「R1 只要求 10 个域各 ≥1」与 `TODO.md` T-151 说明内旧 R1 口径未动（执行单只授权改 L442 一处与四行追加），呈报待后续批次处置。
+- **关联**：第七十七轮执行单、T-125（done）、T-150/T-151/T-156（追记，状态列未动）、`adr/0035`（accepted）、`adr/0016`、E-022。

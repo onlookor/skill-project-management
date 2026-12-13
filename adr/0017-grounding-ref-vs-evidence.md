@@ -29,6 +29,12 @@ D3 决定 `grounding_ref` 指向知识条目（`knowledge:<term>`），但 `know
 4. `spec/CHECKER_INPUT_SCHEMA.md` 的检查输入不携带 `grounding_ref`；`scripts/check_anchors.py` 分别校验规则 `grounding_ref` 与知识条目 `evidence[].source_id` 均可解析到 active 来源。
 5. 试点草稿删除自指的 `grounding_ref`，保留 `evidence`；映射关系继续由 `spec/pilot/pilot-id-map.json` 承载。
 
+## 考虑过的替代方案
+
+- 修订 D3，让 grounding_ref 只指向来源 → 未采纳（§3 表）：会破坏 D3 已批准的「规则到知识条目绑定」用法，且规则锚定仍需来源。
+- 新增独立 source_ref 字段 → 未采纳（§3 表）：与 D2 已定的五字段扩展冲突，增加一个仅知识条目使用的平行字段。
+- 维持现状、靠文档约定区分 → 未采纳（§3 表）：检查器无法机械区分两种意图，扩量后必然误报或漏报。
+
 ## 3. 考虑过的选项
 
 | 选项 | 为什么不选 |

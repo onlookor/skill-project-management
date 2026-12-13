@@ -153,6 +153,28 @@
           "audit.required_fields",
           "audit.sequence_strict"
         ]
+      },
+      {
+        "id": "T08",
+        "domain": "communication",
+        "procedure": "status_review",
+        "outputs": [
+          "status-snapshot"
+        ],
+        "gates": [
+          "GATE-STATUS"
+        ],
+        "checks": [
+          "evm.budget_consistent",
+          "evm.eac_method",
+          "evm.ev_measurement",
+          "evm.formulas",
+          "evm.term_aliases",
+          "status.account_registered",
+          "status.dictionary_fields",
+          "status.no_implicit_zero",
+          "status.sample_grid"
+        ]
       }
     ],
     "procedures": [
@@ -632,7 +654,8 @@
           "catalog": [
             "T04",
             "T05",
-            "T06"
+            "T06",
+            "T08"
           ],
           "procedures": [
             "status_review"
@@ -654,7 +677,8 @@
           "catalog": [
             "T04",
             "T05",
-            "T06"
+            "T06",
+            "T08"
           ],
           "procedures": [
             "status_review"
@@ -668,7 +692,8 @@
           "catalog": [
             "T04",
             "T05",
-            "T06"
+            "T06",
+            "T08"
           ],
           "procedures": [
             "status_review"
@@ -682,7 +707,8 @@
           "catalog": [
             "T04",
             "T05",
-            "T06"
+            "T06",
+            "T08"
           ],
           "procedures": [
             "status_review"
@@ -696,7 +722,8 @@
           "catalog": [
             "T04",
             "T05",
-            "T06"
+            "T06",
+            "T08"
           ],
           "procedures": [
             "status_review"
@@ -798,7 +825,8 @@
           "catalog": [
             "T04",
             "T05",
-            "T06"
+            "T06",
+            "T08"
           ],
           "procedures": [
             "status_review"
@@ -820,7 +848,8 @@
           "catalog": [
             "T04",
             "T05",
-            "T06"
+            "T06",
+            "T08"
           ],
           "procedures": [
             "status_review"
@@ -834,7 +863,8 @@
           "catalog": [
             "T04",
             "T05",
-            "T06"
+            "T06",
+            "T08"
           ],
           "procedures": [
             "status_review"
@@ -848,7 +878,8 @@
           "catalog": [
             "T04",
             "T05",
-            "T06"
+            "T06",
+            "T08"
           ],
           "procedures": [
             "status_review"
@@ -937,7 +968,8 @@
         "referenced_by": [
           "T04",
           "T05",
-          "T06"
+          "T06",
+          "T08"
         ]
       }
     ],
@@ -1002,7 +1034,7 @@
     ]
   },
   "counts": {
-    "tasks": 7,
+    "tasks": 8,
     "procedures": 5,
     "artifacts": 7,
     "checks_implemented": 38,
