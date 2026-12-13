@@ -41,7 +41,7 @@
 | `method_id` | `CM-SKILL-CARD` |
 | `name` | 技能卡片方法 |
 | `status` | `candidate` |
-| `spec` | `spec/methods/skill-card.md`（待编写） |
+| `spec` | `spec/methods/skill-card.md`（编写中，批次 0212 起；文件待编写） |
 | `scope` | 待定（预期覆盖规则组 A、C、D、E 的“活动规程”形态） |
 | `runtime_target` | 技能卡片宿主（AI 执行活动规程） |
 | `unmappable` | 待定（预期：需要跨卡片语义比对的规则可能不可映射） |
@@ -57,7 +57,7 @@
 | `method_id` | `CM-HUMAN-CHECK` |
 | `name` | 人类检查单方法 |
 | `status` | `candidate` |
-| `spec` | `spec/methods/human-checklist.md`（待编写） |
+| `spec` | `spec/methods/human-checklist.md`（编写中，批次 0212 起；文件待编写） |
 | `scope` | 待定（预期覆盖规则组 F、G 的“需要判断而非计算”的检查项） |
 | `runtime_target` | 人类评审流程（评审点、检查单、评审记录） |
 | `unmappable` | 待定（预期：需要机器执行的检查项不可映射） |
@@ -73,7 +73,7 @@
 | `method_id` | `CM-PACT` |
 | `name` | PACT 规则方法（部分编译） |
 | `status` | `candidate` |
-| `spec` | `spec/methods/pact-rules.md`（待编写） |
+| `spec` | `spec/methods/pact-rules.md`——暂缓（依 `adr/0038`，proposed）：无运行时，候选资格保留；声明文件尚未创建 |
 | `scope` | 可映射项：`PROJECT_MINIMAL_EXISTENCE`、`CONSTRAINT_ANCHOR_REQUIRED`、`DELIVERABLE_ASSERTION_LINK`、`CHANGE_CONSTRAINT_LINK`、`ROLE_MINIMAL_COMPLETENESS`；**不可映射**：OR 分支、时钟相关规则、字段级问责写入、跨 Token 语义比对 |
 | `runtime_target` | PACT 运行时（Token + Precondition + Gate） |
 | `unmappable` | 见上；不可映射项由 CM-DET-CHECKER 承担 |
@@ -89,7 +89,7 @@
 | `method_id` | `CM-NEURO-SYMB` |
 | `name` | 神经符号编译方法 |
 | `status` | `candidate` |
-| `spec` | `spec/methods/neuro-symbolic.md`（待编写） |
+| `spec` | `spec/methods/neuro-symbolic.md`——暂缓（依 `adr/0038`，proposed）：不评估启用，候选资格保留；声明文件尚未创建 |
 | `scope` | 待定 |
 | `runtime_target` | 待定 |
 | `unmappable` | 待定 |

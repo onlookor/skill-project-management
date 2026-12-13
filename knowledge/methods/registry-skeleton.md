@@ -8,7 +8,7 @@
 method = {
   method_id:        // 唯一标识，格式 M-{类别}-{序号}
   method_name:      // 方法名
-  category:         // estimation | decomposition | risk | earned_value | procurement | ...
+  category:         // estimation | decomposition | risk | earned_value | procurement | charter | quality | status
   when_to_use:      // 适用场景（条件式）
   steps:            // 步骤列表（每步一句话）
   inputs:           // 所需输入
@@ -19,7 +19,7 @@ method = {
 }
 ```
 
-### 首批方法条目
+### 方法条目（8 条，批次 0211 补齐 M6 出口 1 口径）
 
 #### M-EST-01 三点估算（PERT）
 
@@ -95,6 +95,51 @@ method = {
 | `scale_applicability` | `small` / `medium` / `large` |
 | `grounding_ref` | `ISO21502-2020`（采购主题组的领域无关表述） |
 | `provenance_note` | ISO 21502:2020 将采购作为项目管理主题之一；本条目登记其步骤，具体步骤的细化程度为技能自身贡献。**待核验 ISO 21502:2020 采购主题组的具体过程要素**（登记于 `TODO.md`）。 |
+
+#### M-CHAR-01 项目章程制定
+
+| 字段 | 内容 |
+|---|---|
+| `method_id` | `M-CHAR-01` |
+| `method_name` | 项目章程制定（Project Charter Development） |
+| `category` | `charter` |
+| `when_to_use` | 项目进入启动阶段，需要正式授权并对目标、边界与权责建立共识时 |
+| `steps` | 1. 收集立项理由与业务目标（Outcome 陈述）；2. 识别高层级范围与关键约束（Constraint）；3. 指定项目问责人（Accountable）与启动授权断言；4. 形成章程文件并与项目关联；5. 提交授权方评审批准并留痕 |
+| `inputs` | 立项理由、业务目标、高层级需求、约束清单、授权方意向 |
+| `outputs` | 项目章程（关联 Outcome、Constraint、Accountable 与启动授权断言） |
+| `scale_applicability` | `small` / `medium` / `large` |
+| `grounding_ref` | `PMBOK8-2025`（仅原则层交叉验证） |
+| `provenance_note` | 通用方法学条目，`grounding_ref` 指向 PMBOK8-2025 仅作原则层一致性检查，不宣称 PMBOK 原文包含本条目的步骤表述。支撑关系：章程要素对应 `PROJECT_CHARTER_EXISTENCE`（G-F1）的检查子句（执行阶段 Project 有 ProjectCharter；章程关联 Outcome、Constraint、Accountable、启动授权）。**待补充更精确的来源锚定**（登记于 `TODO.md`）。 |
+
+#### M-QUAL-01 验收与缺陷处置
+
+| 字段 | 内容 |
+|---|---|
+| `method_id` | `M-QUAL-01` |
+| `method_name` | 验收与缺陷处置（Acceptance and Defect Handling） |
+| `category` | `quality` |
+| `when_to_use` | 交付物完成需要验收判定，或验收发现缺陷需要处置时 |
+| `steps` | 1. 对照验收判据逐项核对交付物；2. 形成验收/移交断言并关联 Deliverable；3. 判据为「已验收」时由具名 Accountable 引用签收（布尔 true 不构成签收）；4. 登记缺陷并指定处置路径（返工/让步接收/拒收）；5. 返工后复验并留痕 |
+| `inputs` | 交付物、验收判据、缺陷记录 |
+| `outputs` | 验收/移交断言、具名签收记录、缺陷处置记录 |
+| `scale_applicability` | `small` / `medium` / `large` |
+| `grounding_ref` | `PMBOK8-2025`（仅原则层交叉验证） |
+| `provenance_note` | 通用方法学条目，`grounding_ref` 指向 PMBOK8-2025 仅作原则层一致性检查，不宣称 PMBOK 原文包含本条目的步骤表述。支撑关系：对应 `CLOSURE_ACCEPTANCE_LINK`（G-F2）的检查子句（每个 Deliverable 有验收/移交断言；「已验收」断言由具名 Accountable 引用签收）。**待补充更精确的来源锚定**（登记于 `TODO.md`）。 |
+
+#### M-STATUS-01 状态报告与偏差升级
+
+| 字段 | 内容 |
+|---|---|
+| `method_id` | `M-STATUS-01` |
+| `method_name` | 状态报告与偏差升级（Status Reporting and Deviation Escalation） |
+| `category` | `status` |
+| `when_to_use` | 需要按约定周期向干系人报告项目状态，或偏差超出约定阈值需要升级时 |
+| `steps` | 1. 按运行配置的采样频率与口径采集实际进度与成本；2. 对照基线计算偏差（阈值与分档来自运行配置，不内置默认值）；3. 为时间承诺关联依据断言，形成可追溯的状态证据；4. 生成状态快照与偏差报告；5. 偏差超阈值时按配置升级至决策角色并留痕 |
+| `inputs` | 基线计划、实际进度/成本数据、运行配置（采样频率、偏差阈值与分档） |
+| `outputs` | 状态快照、偏差分档报告、升级记录 |
+| `scale_applicability` | `small` / `medium` / `large` |
+| `grounding_ref` | `PMBOK8-2025`（仅原则层交叉验证） |
+| `provenance_note` | 通用方法学条目，`grounding_ref` 指向 PMBOK8-2025 仅作原则层一致性检查，不宣称 PMBOK 原文包含本条目的步骤表述。支撑关系：状态证据对应 `SCHEDULE_EVIDENCE_LINK`（G-F4，时间承诺关联依据断言）；偏差报告与状态快照对应运行期工件契约 `runtime/artifacts/deviation-report.schema.json` 与 `runtime/artifacts/status-snapshot.schema.json`。**待补充更精确的来源锚定**（登记于 `TODO.md`）。 |
 
 ### 待填充类别
 

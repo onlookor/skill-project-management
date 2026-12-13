@@ -156,10 +156,10 @@
 | T-029 | M6 | 本体条目 | 补充 `Contract`、`ProjectCharter`、`TailoringRecord` 的条目（G-F/G-G 组引用） | 来源治理 | T-002、T-003 | `open` |
 | T-040 | M6 | 验证套件 | 为首批方法条目设计检索测试集，验证 `CHARTER.md` 承诺 C1 的召回率阈值 | 结果登记 | T-020–T-027 | `open` |
 | T-050 | M6 | 治理实践 | 为 `CHARTER.md` 承诺 C1 的召回率阈值确定具体数值（当前为“待首批条目入库后确定”） | ADR | T-040 | `open` |
-| T-060 | M6 | 方法声明 | 编写 `spec/methods/skill-card.md`（CM-SKILL-CARD 的声明文件，按 META 第 4 条格式；文件待编写） | 方法声明变更需 CHANGELOG；启用需 ADR | 无 | `open` |
-| T-061 | M6 | 方法声明 | 编写 `spec/methods/human-checklist.md`（CM-HUMAN-CHECK 的声明文件；文件待编写） | 同上 | 无 | `open` |
-| T-062 | M6 | 方法声明 | 编写 `spec/methods/pact-rules.md`（CM-PACT 的声明文件；文件待编写） | 同上 | 无 | `open` |
-| T-063 | M6 | 方法声明 | 编写 `spec/methods/neuro-symbolic.md`（CM-NEURO-SYMB 的声明文件；v0.1 不评估启用；文件待编写） | 同上 | 无 | `open` |
+| T-060 | M6 | 方法声明 | 编写 `spec/methods/skill-card.md`（CM-SKILL-CARD 的声明文件，按 META 第 4 条格式；文件待编写）；CM-SKILL-CARD 落盘路径确认（批次 0211），声明文件编写另轮 | 方法声明变更需 CHANGELOG；启用需 ADR | 无 | `open` |
+| T-061 | M6 | 方法声明 | 编写 `spec/methods/human-checklist.md`（CM-HUMAN-CHECK 的声明文件；文件待编写）；CM-HUMAN-CHECK 落盘路径确认（批次 0211），声明文件编写另轮 | 同上 | 无 | `open` |
+| T-062 | M6 | 方法声明 | 编写 `spec/methods/pact-rules.md`（CM-PACT 的声明文件；文件待编写） | 同上 | 无 | `dropped`（2026-12-13，批次 0211：暂缓登记依 `adr/0038`（proposed），无运行时，候选资格保留；PACT 运行时出现后另启声明编写，新登记工作项） |
+| T-063 | M6 | 方法声明 | 编写 `spec/methods/neuro-symbolic.md`（CM-NEURO-SYMB 的声明文件；v0.1 不评估启用；文件待编写） | 同上 | 无 | `dropped`（2026-12-13，批次 0211：暂缓登记依 `adr/0038`（proposed），不评估启用，候选资格保留；启用评估重启后另启声明编写，新登记工作项） |
 | T-071 | M6 | 一致性检查 | 建立 `spec/COMPILATION_METHODS.md` 的方法登记与 `spec/methods/{method-id}.md` 声明文件的一致性检查项（名称、适用范围、状态） | 执行层补丁 | T-060–T-063 | `open` |
 | T-072 | M6 | 一致性检查 | 建立 `spec/COMPILATION_META.md` 第 2 条（P1–P6）与各方法声明文件第 3–7 节的覆盖检查项（每个方法必须逐条论证 P1–P6） | 执行层补丁 | T-060–T-063 | `open` |
 | T-090 | M6 | 一致性检查 | 建立 `GLOSSARY.md` 的 A 类条目与 `knowledge/anchored-entries.jsonl` 的同步检查项（定义一致、`anchored_entry` 指针有效） | 执行层补丁 | 无 | `in-progress`（`scripts/check_glossary_sync.md` 已给出检查规格，检查执行记录待补） |
@@ -231,6 +231,6 @@
 | T-233 | M7 | 钉扎欠账 | 第五十七轮（批次 0184）以 `--no-verify` 改 `scripts/pm_caps.py`（`budget.total_conserved` 增币种前置 + `CHECK_CONFIG_KEYS` 增键）；缺该对象的非同源复核 | 结果登记（非同源复核）；提交须带 `Hook-Bypass-Items:` 含 T-233 | 批次 0184 登记；批次 0184 提交落地 | `done`；第五十七轮非同源复核认可（批次 0185），basis 已落 scripts/checker-pins.json，复核产物 review-r57/REPORT_3f37777_pmcaps.md（sha256 2a11fa11…） |
 | T-234 | M7 | 钉扎欠账 | 同一批次改 `scripts/test_pm_runtime.py`，新增 N1–N4 四条断言（164→168）；缺该对象的非同源复核 | 结果登记（非同源复核）；提交须带 `Hook-Bypass-Items:` 含 T-234 | 批次 0184 登记；批次 0184 提交落地 | `done`；第五十七轮非同源复核认可（批次 0185），basis 已落 scripts/checker-pins.json，复核产物 review-r57/REPORT_3f37777_testpmruntime.md（sha256 b7929dd8…） |
 | T-235 | M7 | 钉扎欠账 | `.githooks/commit-msg` 与 `.githooks/pre-push` 为新增发布路径信任面，尚未纳入 `checker-pins.json`（本批明确不改 pins） | 结果登记（非同源复核）；纳入钉扎须另开执行批 + 复核 | 批次 0186 提交落地 | `open` |
-| T-240 | M7 | 执行层补丁 | §5.1 证据七要素中 checker_version 与 executor 未实现（D1 未要求；版本载体需人类责任方裁定） | 执行层 | T-150 | `open` |
+| T-240 | M7 | 执行层补丁 | §5.1 证据七要素中 checker_version 与 executor 未实现（D1 未要求；版本载体需人类责任方裁定）；裁定 C（2026-12-13）：checker_version = `validation/checker-prototype/checker.py@<sha256 前 12 位>`（运行时实算）、executor = `checker-prototype`、executed_at 不实现（保 D1④ 逐字节一致，注记见 CHANGELOG 批次 0211 与 checker.py 头注） | 执行层 | T-150 | `done`；批次 0211；实测：`--quiet` + 5 扫描 rc=0，`--json` 双跑 diff 空，/tmp 改一字节防伪对 version 随之变化，pinned 副本 diff -q 一致 |
 | T-241 | M7 | 执行层补丁 | check_ledger_landings.py 无 review 字段消费入口（adr/0037 决定项 4 实现缺口；批次 0205 P3 发现；签署记录已落盘，机械校验待补） | 执行层 | T-240 | `done`；批次 0210；实测：现行库 rc=0（0 错误、1 警告=既有落点警告）；/tmp 假根六负例 R1–R5 各 1 错误 rc=1、R7 警告 rc=0，正例 rc=0 |
 | T-242 | M7 | 执行层补丁 | check_anchors.py 扫描未排除 gitignore 目录：dist/ 存在时其文件副本被误扫（批次 0208 实测 rc=1、移开即 rc=0）；修复为排除未跟踪/gitignore 路径 | 执行层 | — | `done`；批次 0210；实测：扫描基准改 git ls-files，三态（无 dist／dist 358 文件／dist 内违规副本）均 rc=0 且与改前基线逐字一致（136 文件、0 错误、6 警告、312 提示） |

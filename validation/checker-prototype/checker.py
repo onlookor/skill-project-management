@@ -8,6 +8,11 @@ verdict / reason，并与样例的“期望输出”逐项比对。
 判定依据是附录 A 的“判定”列与 A.2 子句表。ADR-0013 已把原 5 处“未覆盖
 规则正文”全部纳入判定列，故 COVERAGE_GAPS 为空；G-004 通过 A.2 的子句
 severity（G-E1#3 为 warn）承接，不再把合法产物按 block 判死。
+
+版本载体（裁定 C，批次 0211，T-240 销账）：输出含 checker_version
+（本文件字节 sha256 前 12 位，运行时实算，对齐 version_vector 形态）与
+executor="checker-prototype"。executed_at 不实现：时间戳会破坏 D1④ 的
+逐字节一致复跑判据；销账注记见 CHANGELOG 批次 0211，方法文件 §5.1 不动。
 """
 
 from __future__ import annotations
@@ -169,6 +174,11 @@ REFERENCE_RULES = parse_reference_rules(_SCHEMA_TEXT)
 _METHOD_TEXT = (ROOT / METHOD).read_text(encoding="utf-8")
 # 版本向量取方法声明文件的实时 sha256（按字节，与 `sha256sum` 一致）；不硬编码。
 _METHOD_SHA256 = hashlib.sha256((ROOT / METHOD).read_bytes()).hexdigest()
+# checker_version 取本文件实时 sha256 前 12 位（裁定 C，批次 0211）；路径用固定
+# 字面量，pinned 副本与原型输出同值。executor 标识执行器身份；不加时间戳。
+_CHECKER_SHA256 = hashlib.sha256(Path(__file__).resolve().read_bytes()).hexdigest()
+CHECKER_VERSION = f"validation/checker-prototype/checker.py@{_CHECKER_SHA256[:12]}"
+EXECUTOR = "checker-prototype"
 
 
 def parse_clauses(text: str) -> tuple[dict, dict, dict, dict, dict, dict]:
@@ -352,6 +362,8 @@ def evaluate_trace(check_id: str, data: dict) -> dict:
             "rule_status": rule_status,
             "stage": "applicability",
             "input_snapshot": snapshot,
+            "checker_version": CHECKER_VERSION,
+            "executor": EXECUTOR,
             **finding_fields(None, None),
         }
     if state == "pending":
@@ -364,6 +376,8 @@ def evaluate_trace(check_id: str, data: dict) -> dict:
             "rule_status": rule_status,
             "stage": "applicability",
             "input_snapshot": snapshot,
+            "checker_version": CHECKER_VERSION,
+            "executor": EXECUTOR,
             **finding_fields(None, "applicability_pending"),
         }
     if any(key not in data for key in REQUIRED_KEYS.get(check_id, ())):
@@ -376,6 +390,8 @@ def evaluate_trace(check_id: str, data: dict) -> dict:
             "rule_status": rule_status,
             "stage": "entry",
             "input_snapshot": snapshot,
+            "checker_version": CHECKER_VERSION,
+            "executor": EXECUTOR,
             **finding_fields(None, "missing_input"),
         }
     if find_null(data) is not None or nested_missing(data) is not None:
@@ -388,6 +404,8 @@ def evaluate_trace(check_id: str, data: dict) -> dict:
             "rule_status": rule_status,
             "stage": "entry",
             "input_snapshot": snapshot,
+            "checker_version": CHECKER_VERSION,
+            "executor": EXECUTOR,
             **finding_fields(None, "missing_input"),
         }
     verdict, reason, clause, severity = _rank_results(
@@ -409,6 +427,8 @@ def evaluate_trace(check_id: str, data: dict) -> dict:
         "rule_status": rule_status,
         "stage": stage,
         "input_snapshot": snapshot,
+        "checker_version": CHECKER_VERSION,
+        "executor": EXECUTOR,
         **finding_fields(clause, reason),
     }
 
@@ -1363,6 +1383,8 @@ def run_case(case: dict) -> dict:
         "verdict": verdict,
         "reason": reason,
         "input_snapshot": input_snapshot(data),
+        "checker_version": CHECKER_VERSION,
+        "executor": EXECUTOR,
     }
     mismatches = []
     for key in ("check_id", "source_rule", "verdict", "reason"):
