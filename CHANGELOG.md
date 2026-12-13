@@ -917,3 +917,22 @@ rc=0 proto --enum-sweep
 - **A5 发布前只读预检 P1–P8（rc 全表）**：P1 门禁 5 条固定顺序全 rc=0（`test_pm_runtime.py` / `check_no_raw_material.py` / `check_checker_pins.py` / `check_spec_pins.py` / `check_ledger_invariant.py`）；P2 维护期 5 检查器：`check_coverage_gate.py` rc=0、`test_coverage_gate.py` rc=0、`check_glossary_usage.py` 默认 rc=1（31 项错误均为行号位移与授权编辑引起的既有术语位置增删，无新增术语需求，S5 未触发；条件授权 `--write` 后复跑 rc=0，106 条术语、1068 个使用位置、0 错误、38 警告均为既有零使用项）、`check_state.py` rc=0、`check_ledger_landings.py` rc=0（13 条目、12 active、0 错误、**1 警告 = SPRINGER**，符合期望）；P3 `check_ledger_landings.py` 全文无 `review` 字样——**无 review 校验入口**，报脚本现状，未改脚本（review 记录的机械校验当前仅由 adr/0037 声明区语义与本批人工转录核对承载）；P4 见 A4；P5 `grep -c '^#### '` = 13（12 个来源条目 + 1 个「EVM 来源的使用条件」节，与检查器口径一致），12 active + 1 pending（SPRINGER），pending 集合与 A3 一致；P6 manifest = 0.5.1 / v0.5.1 / development，tags = v0.4.0、v0.5.0、v0.5.1，v0.5.1 为 annotated，`git rev-list v0.5.1..HEAD --count` = 192（本批提交后 193）；P7 `git rev-list main..p1-1 --count` = 13（本批提交后 14）；P8 发布批动作清单已列（只列不执行，全文见第七十九轮执行报告）：manifest 三字段改值（0.9.0 / v0.9.0 / released）、CHANGELOG 发布批次含 D6「未验收」口径与「发布证据」行、提交信息独立行 `Release-Target: v0.9.0`（`.githooks/commit-msg` 校验）、提交后立即 `git tag -a v0.9.0`、复跑全部检查器（门禁 5 条 + 维护期清单 + 原型快检 6 扫描）、`check_state.py` rc=0 输出贴发布批次「发布证据」行（adr/0029 D5 第 2 项）、main 快进（`--ff-only`）与推送（`.githooks/pre-push` 严格校验）。本批**不**改 manifest、**不**打 tag
 - **门禁 5 条（pre-commit，全 rc=0）**：同 P1
 - **关联**：第七十九轮执行单、T-112（追记，状态列未动）、`adr/0037`、`adr/0029` D5、`AGENTS.md` 3.5
+
+## 批次 0206 — 2026-12-13（v0.9.0 发布批：manifest 0.9.0/released + 发布说明欠账三项 + 发布证据，第八十轮）
+
+- **涉及文件**：`manifest.json`（仅三字段）、`TODO.md`（仅 T-241 新条目）、`knowledge/glossary-usage.json` 与 `GLOSSARY.md` 第 4 节生成块（`check_glossary_usage.py --write` 产物，条件授权）、`CHANGELOG.md`（本条）
+- **关联**：第八十轮执行单、`adr/0029` D5 第 2 项、`adr/0036`（accepted）、`adr/0037`（accepted）、T-241、T-150；M7 出口 5 判据 D1–D5 全满足（批次 0205 P4）；pending 集合 = {SPRINGER}，已签 `still_pending`（批次 0205）
+- **manifest 三字段**：`package_version` `0.5.1`→`0.9.0`、`release_tag` `v0.5.1`→`v0.9.0`、`release_state` `development`→`released`；其余字段与结构零改动
+- **发布说明（欠账明示，三项逐条）**：
+  1. **D6 状态：未验收**（M7 出口 5 弱读法裁定，批次 0203；双臂实测留 `v1.0.0`，T-150）。
+  2. **方法条目数与声明文件数未达 M6 出口原口径**（`adr/0036`，accepted；条目补齐排 `v0.9.0` 之后）。
+  3. **`review` 字段机械校验入口未实现**（T-241；签署记录已按 `adr/0037` 落盘，批次 0205）。
+- **T-241 新条目**：编号实测最大号 T-240 +1 = T-241，追加于 `TODO.md` 末行；工作项＝check_ledger_landings.py 无 review 字段消费入口（adr/0037 决定项 4 实现缺口；批次 0205 P3 发现；签署记录已落盘，机械校验待补），治理路径＝执行层，前置依赖＝T-240，状态 `open`。**单据微差呈报**：单据 §1.1 示例行列序（编号|里程碑|性质|治理路径|前置依赖|状态|工作项）与 `TODO.md` 实际表头（编号|里程碑|性质|工作项|治理路径|前置依赖|状态）不符，按实际表头落行，字段内容与单据一致。
+- **发布路径（单据 §3/§5）**：发布提交信息独立行 `Release-Target: v0.9.0`（`.githooks/commit-msg` 校验）→ 提交后立即 annotated tag `v0.9.0` → 复跑全部检查器（门禁 5 条 + 维护期 10 条 + 原型快检 6 扫描）→ 发布证据回填走 **amend+重打 tag 路径**（单据 §5 S5 授权：`check_state.py` released 模式要求 tag 指向 HEAD，追记提交必然 rc≠0，故不产生追记提交；删除未推送的 `v0.9.0` → 回填发布证据与 rc 全表 → `--write` 重建术语基线 → amend 发布提交（原信息）→ 重打 annotated tag → 复跑全量并核对输出与前次逐字一致）。全程未用 `--no-verify`，无 Hook-Bypass trailer。
+- **发布证据**（`python3 scripts/check_state.py`，打 tag 后复跑 rc=0 实跑输出；`adr/0029` D5 第 2 项，位置固定）：
+
+（待回填：check_state rc=0 实跑输出）
+
+- **检查器 rc 全表（打 tag 后复跑）**：
+
+（待回填：门禁 5 条 + 维护期 10 条 + 原型快检 6 扫描 rc 全表）
