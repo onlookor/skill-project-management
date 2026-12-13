@@ -304,6 +304,7 @@ project-management-grounding/
 │   ├── test_state.py               # STATE 对账脚本正负例（可运行）
 │   ├── check_glossary_usage.py     # 术语使用位置生成与陈旧引用校验（可运行）
 │   ├── validate_ontology.py        # 本体与 SHACL 形状校验，含逐形状负例矩阵（可选依赖）
+│   ├── build_dist.py               # 技能分发包构建工具（非检查器，不入门禁；产物 dist/ 已 gitignore）
 │   └── check_state.py              # STATE 与 git 跟踪文件的对账脚本（可运行）
 │
 └── validation/
@@ -320,6 +321,8 @@ project-management-grounding/
         ├── TC-C1-03.md
         └── TC-E1-04.md
 ```
+
+树外注：`dist/` 为 gitignore 的构建产物目录（由 `scripts/build_dist.py` 从 git 跟踪文件生成，不入库、不列入本树）。
 
 **维护责任与更新频率**：
 

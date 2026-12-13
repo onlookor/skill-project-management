@@ -67,6 +67,8 @@ spec/clause-registry.json
 
 数据文件（非检查器）：`anchor_baseline.json`（`check_anchors.py` 指纹基线，`rule:*` 与 `source:*`，内容变更后重冻，规格 `spec/ANCHOR_SPEC.md` 第 5 节）；`no-review-declarations.json`（钉扎面无复核例外登记表，`checker`/`spec` 两分区，每项 `reason`/`missing_review`/`due`/`owner`/`todo`；**本身不纳入内容钉扎**，ADR-0026，键集合不变量由 `check_ledger_invariant.py` 校验，改表须与对应 pins 改动同批提交；通道规则见 `AGENTS.md` 3.5.3 / 3.5.2）。
 
+构建工具（非检查器）：`build_dist.py`（技能分发包构建，批次 0208）。从 `git ls-files` 白名单复制文件到 `dist/`，在 dist/ 内生成场景索引 LOADSET.md、配置模板 runtime-config.template.json（旁附同名 .md 说明）与构建指纹 dist-manifest.json（含逐文件 sha256 与 source_commit）；`python3 scripts/build_dist.py` 构建（幂等），`python3 scripts/build_dist.py --check` 校验既有 `dist/` 与重新构建逐字节一致（漂移 rc=1）。产物 `dist/` 已 gitignore，不入库；**不入门禁、不入钉扎面**，模板生成时以 `contracts/schema/runtime-config.schema.json` 与 `scripts/config_codes.py` 的 `CFG_IDS` 交叉断言。
+
 ### 测试脚本与执行入口
 
 `scripts/test_*.py` 是检查器的负例/正例测试。**批次 0170（ADR-0029 甲一）起**，门禁只固定 5 条命令，其中 `test_pm_runtime.py`（运行期解释器与七能力正反例自测）为门禁第 1 条；其余测试退出钩子，转维护期按需运行（改动对应检查器后手工跑）。本仓库无 CI 配置。

@@ -954,3 +954,17 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 发布一致性：manifest 0.9.0 ↔ v0.9.0（released）
 [通过] 全部跟踪文件均有合法状态，例外表无悬空条目；发布点一致。
 ```
+
+## 批次 0208 — 2026-12-13（技能分发包 dist：构建工具 + 挂载就绪产物，第八十二轮）
+
+- **涉及文件**：`scripts/build_dist.py`（新增，纯标准库，非检查器）、`.gitignore`（+dist/ 一段）、`scripts/README.md`（+「构建工具（非检查器）」一段）、`AGENTS.md`（§4 目录树 scripts/ 段 +1 行 build_dist.py、树代码块后 +1 行树外注，其余行零改动）、`GLOSSARY.md` 第 4 节生成块与 `knowledge/glossary-usage.json`（`check_glossary_usage.py --write` 产物，条件授权）、`CHANGELOG.md`（本条）。`dist/` 为 gitignore 构建产物，不入库。
+- **三项设计裁定**（人类责任方 2026-12-13，第八十二轮执行单抬头原文）：构建脚本+产物目录（gitignore，不入库）；全量收录+场景索引；带运行期配置模板。
+- **收录与排除**（只收 `git ls-files` 跟踪文件，显式白名单）：根 17 文件 + 目录 `spec/`、`contracts/`、`knowledge/`、`validation/`、`adr/`、`ontology/`、`scripts/`；排除 `.gitignore`、`.githooks/`（3 钩子）、`resources/`（不在 git 内）与任何未跟踪文件。**S5 处置**：分类时发现白名单未覆盖的跟踪文件 `LICENSE`、`README.en.md`、`runtime/`（44 文件），经裁定（2026-12-13）扩入收录表，最终告警清单为空。基线实测 `git ls-files` = **357**（前轮摘要的 354 为陈旧估算，以实测为准）：include 353 + exclude 4 + warn 0；include 分布 root 19 / adr 37 / contracts 12 / knowledge 3 / ontology 32 / runtime 44 / scripts 36 / spec 30 / validation 140。提交前 dist = 357 文件（353 收录 + 4 生成），`file_count` = 356；本批提交 `build_dist.py` 后应为 tracked 358、include 354、dist 358、`file_count` 357。
+- **生成物 4 件**（均在 dist/ 内，此处以普通文字记名）：LOADSET.md（首句声明唯一权威 = 包内 `spec/CONTEXT_ASSEMBLY.md` §3，四场景速查表只引用文号与预算，不复制正文定义；挂载入口 entrypoint=README.md 取自源 manifest）、runtime-config.template.json（CFG-01～19 占位骨架，值为 null/空数组/骨架元素，**不设任何默认值**，CFG-10/11 不取 schema default；构建时以 `contracts/schema/runtime-config.schema.json` 全文与 `scripts/config_codes.py` 的 `CFG_IDS` 交叉断言，键集合不符即 rc=2/S2）、runtime-config.template.md（旁附说明：schema 各层 additionalProperties=false，S7 不触发，占位须挂载方与项目约定后填写并按 runtime-config-lock.schema.json 生成摘要留痕）、dist-manifest.json（dist_format=1、source_commit=构建时 HEAD 完整 sha、source_release_tag/package_version 取自源 manifest 非硬编码、file_count、逐文件 sha256）。
+- **幂等与 --check**：无时间戳/构建次数/随机序；连续两次构建 `diff -r` 为空（V2）；`--check` 三态实测：未改动 rc=0 → 人为追加 dist/README.md 一行 rc=1 且列名「漂移（内容异）：README.md」→ 重建还原 rc=0（V3）。V4 全量 356 个 sha256 实算核对不一致 0，file_count 集合断言通过。
+- **措辞修正（执行中发现即改）**：`scripts/README.md` 新增段初稿以行内代码引用 LOADSET.md 等 3 个 dist 内生成文件名，`check_anchors.py` 按仓内文件引用解析报 3 条 E-FILE-MISSING；改为普通文字表述后消除（属 §7 允许修改范围内的措辞修正，非检查器改动）。
+- **门禁 5 条（提交前实测，全 rc=0）**：`test_pm_runtime.py`（通过 168 项、失败 0 项）/ `check_no_raw_material.py`（357 个跟踪文件 0 错误；dist/ 未跟踪不入扫；提交钩子时为 358）/ `check_checker_pins.py`（登记 12 个对象、快照一致、问题 0；build_dist.py 属维护期脚本不入钉扎面，S3 未触发）/ `check_spec_pins.py`（区段 3、已登记 3、问题 0）/ `check_ledger_invariant.py`（键集合恰好相等）。
+- **维护期检查器**：`check_glossary_usage.py` 默认 rc=0（106 条术语、1076 个使用位置、0 错误；警告均为既有零使用项；AGENTS/README 加行触发行号位移，条件授权 `--write` 重建基线，无新增术语需求，S6 未触发）；`check_state.py` rc=0（357 个跟踪文件；manifest 0.9.0 ↔ v0.9.0 released 一致）；`check_coverage_gate.py` rc=0（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py` rc=0（负例 4 条全部阻断）；`check_ledger_landings.py` rc=0（13 条目、12 active、0 错误、1 警告=SPRINGER 既有）；`check_anchors.py` **无 dist 时 rc=0**（136 个 Markdown、0 错误、6 警告、312 提示，与批次 0207 一致）。
+- **遗留观察（呈报下一轮）**：`check_anchors.py` 按文件系统扫描、不识别 gitignore——dist/ 存在时 rc=1（1958 条 E-AMBIGUOUS：1573 条位于 dist/ 副本内，385 条为仓内文件名引用因副本产生二义）；移开 dist/ 复跑即 rc=0，因果已实测隔离。该检查器属维护期、不在门禁与本批 V8 清单，本批不改检查器（§7 禁止）；建议后续批次裁定其扫描面是否应排除 gitignore 目录。
+- **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；提交后 HEAD 领先 v0.9.0，`check_state.py` released 严格模式 rc≠0 属预期（发布点仍为 v0.9.0 = `9a6d0fa`），执行报告说明。提交后以新 HEAD 重建 dist/（source_commit 更新，358 文件 / file_count 357）并复跑 `--check` rc=0。
+- **关联**：第八十二轮执行单、`spec/CONTEXT_ASSEMBLY.md` §3（一字未动）、`manifest.json`（零改动）、AGENTS 1bis（模板无默认值）。
