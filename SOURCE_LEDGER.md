@@ -151,6 +151,7 @@
 | `allowed_uses` | PMBOK 的 OWL 本体化表示与基于 reasoner 的一致性检查（**在正文取得并核对前，不得作为任何规则的锚定依据**） |
 | `claim_mapping` | 无。当前仅登记“该工作存在且主题为 PMBOK 的形式化表示”，不映射任何规则 |
 | `compilation_landing` | `pending:T-112`（正文未获取，暂无落点；落点补齐前不得被任何 `grounding_ref` 引用） |
+| `review` | {date: 2026-12-13, verdict: still_pending, signer_role: 人类责任方, note: 解锁条件不变：取得 Springer 章节全文并核对 OWL 本体与一致性检查结果；或由人类责任方裁定以元数据为终态（依据 adr/0005、adr/0006）。} |
 | **核验状态** | **元数据核验，正文未获取**。摘要确认其构建了表示项目管理标准/指南的 OWL 本体；具体类、属性、公理与验证结果均未核对。 |
 
 #### GAO-20-195G
@@ -248,7 +249,7 @@
 
 **已知口径差异**：政府文件惯用 `BCWP` / `BCWS` / `ACWP`，PMI 体系用 `EV` / `PV` / `AC`。技能只固定一套主名并给出别名映射（T-155），同一工件不得出现两套指标名。
 
-**落地警告（批次 0190 更新）**：`GAO-20-195G`、`AACE-RP-82R-13`、`DOE-G-413.3-10A` 三条已按所引章节核验并落 `method:M-EV-01`，**仅限各自 `claim_mapping` 所列章节**可被引用；`NASA-NTRS-20200000301` 与 `NASA-NTRS-20180001499` 仍为 `pending:T-151`，**不得被任何 `grounding_ref` 引用**。其余未核章节一律不得引用。
+**落地警告（批次 0205 更新）**：`GAO-20-195G`、`AACE-RP-82R-13`、`DOE-G-413.3-10A` 三条已按所引章节核验并落 `method:M-EV-01`，**仅限各自 `claim_mapping` 所列章节**可被引用；NASA-NTRS-20200000301 与 NASA-NTRS-20180001499 已于批次 0204 回填为 `method:M-EV-01`（非主源对照）；现行 pending 仅 SPRINGER-PMBOK-2024（`pending:T-112`，2026-12-13 复审 `still_pending`）。其余未核章节一律不得引用。
 
 ---
 
