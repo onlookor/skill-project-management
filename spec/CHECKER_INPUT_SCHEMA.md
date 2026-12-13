@@ -183,7 +183,7 @@
 |---|---|---|---|
 | `PROJECT_MINIMAL_EXISTENCE` | `project`, `actors`, `outcomes`, `commitments`, `constraints` | `commitments[].by/to`、`constraints[].constrains`、`actors[].type`（必填） | `missing_actor` / `missing_input` / `missing_outcome` / `missing_commitment` / `missing_constraint` / `broken_commitment_endpoint` / `constraint_not_applied` / `undefined_enum_value` |
 | `CONSTRAINT_ANCHOR_REQUIRED` | `commitments`, `deliverables`, `constraints` | 每项的 `constrained_by`；可选 `node_type`（提供时须 ∈ `management_node_type`，否则 G-A2#2 不可达） | `unanchored_management_item` / `undefined_enum_value` |
-| `DUAL_DIMENSION_ANNOTATION` | `management_items` | `process_group`, `subject_group` | `missing_dimension` |
+| `DUAL_DIMENSION_ANNOTATION` | `management_items` | `process_group`, `subject_group` | `missing_dimension` / `undefined_enum_value` |
 | `DIMENSION_VALUE_CLOSED` | `management_items`（可选 `subject_group_extension`） | `process_group`、`subject_group`、`subject_group_extension[].value/relation/base` | `dimension_value_out_of_enum` / `invalid_subject_group_extension` / `undefined_enum_value` |
 | `DELIVERABLE_ASSERTION_LINK` | `deliverables`, `assertions` | `asserted_by` / `about`、`statement`, `statement_kind` | `deliverable_without_assertion` / `assertion_without_content` / `assertion_about_mismatch` |
 | `ASSERTION_MUTUAL_EXCLUSION` | `assertions`, `deliverables` | `subject`, `property`, `value`, `state` | `mutually_exclusive_active_assertions` |

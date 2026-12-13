@@ -1081,3 +1081,26 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；main 快进 / dist / push 留到签收后的收尾单。发布点仍为 `v0.9.0` = `9a6d0fa`。
 - **涉及文件**：`spec/methods/deterministic-checker.md`（仅上述三处四行）、`CHANGELOG.md`（本条）、`TODO.md`（仅 T-244 说明追加，状态列 open 不动）。
 - **关联**：第八十八轮修订单 round88-amend-01.md（复核级别 L1）、r87 复核产物 §7 发现 1/2、批次 0213b（T-244 登记）、T-244（open，待复核签收）。
+
+## 批次 0215 — 2026-12-13（A.2 签收更新 + 三表恢复 + 残留 1 补齐 + T-244 关闭，第八十八轮收尾单）
+
+- **性质**：L1 执行腿第二提交（收尾）。复核级别 L3：转录 + 机械重建 + 一处登记补码，判定语义零改动。依据：合格签收级复核产物 r88-a2-signoff.md（结论：实质收敛；六要素 PM 已核，执行方转录前复核实测一致）。A.2 判定列相关改动已在批次 0214 完成并获非同源签收；本批不改 checker.py、不改 A.2 子句正文。
+- **六要素逐字转录**（产物 `/home/wgz/projects/skills/2026-12-10/review-artifacts/r88-a2-signoff.md`）：
+  - 非同源复核：独立复核会话（未参与批次 0214 的实现、未编写本轮执行单与复核单），与本轮执行腿非同源，只读取证、不写仓库、不落 basis。
+  - 复核产物：/home/wgz/projects/skills/2026-12-10/review-artifacts/r88-a2-signoff.md
+  - sha256：见同名侧车 r88-a2-signoff.md.sha256（正文不内嵌自身哈希，由发单方以 sha256sum 核对）；侧车值 = `dd50ae7779312e08f707e649b128e10a1e6a49cb5bab2b24a8e04a26685527ff`，`sha256sum -c` 实测「成功」；侧车文件自身 sha256 = `4d0211ff1c6548ad4f5a7c099bac36c746fb45e5335a5e165aca72a41118eac7`。
+  - 复核基线：c7b1de1
+  - 区段：spec/methods/deterministic-checker.md A.2 区段@c7b1de1（产物全文恰好 1 次，grep 实测计数 = 1）
+  - 结论：实质收敛（行尾结论词，后无括号或补充说明）
+- **复核摘要（B1–B5 全过）**：B1 69/69 样例（17/17 check_id）与 r87 零变化；B2 三处修正逐字落实（A 表 :294、G-B1#1/#2 :325-326、可达性段 :376），本文件 `undefined_object_type` 归零；B3 G-B1 行原因码集合与子句派生集合逐项相等（{missing_dimension, undefined_enum_value}），A.2 指纹实测 `c4297dd2671d`；B4 非法 `node_type` 返回 `cannot_evaluate / undefined_enum_value` 且归属 DUAL_DIMENSION_ANNOTATION，合法/省略值不误触发；B5 A.2 仅 3 hunk，其余区段零改动。残留 1（schema :186 原因码列登记遗漏）按复核方建议纳入本批补齐。
+- **签收行改前改后逐字**（`spec/methods/deterministic-checker.md:378`）：改前 ``> 复核签收：外部复核基线 `c3632d7`；2026-11-21；A.2 指纹 `599889ae8c0e` `` → 改后 ``> 复核签收：外部复核基线 `c7b1de1`；2026-12-13；A.2 指纹 `c4297dd2671d` ``。
+- **--write 改动清单**：`check_three_table.py --write` 仅改写 A 表 DUAL_DIMENSION_ANNOTATION 行（md:294）子句指纹列：`b621e731337d` → `f23ac7a6e3b8`；判定列/原因码列/正文零改动（停点 S2 未触发）。
+- **残留 1 改前改后**（`spec/CHECKER_INPUT_SCHEMA.md:186` DUAL_DIMENSION_ANNOTATION 行失败原因码列）：改前 `missing_dimension` → 改后 `missing_dimension / undefined_enum_value`（与同文件 CONSTRAINT_ANCHOR_REQUIRED 行风格一致）；该文件其余零改动。
+- **三表恢复**：`check_three_table.py` 复跑 rc=0（正文 17 条规则、判定列 17 个 check_id / 41 个子句、schema 17 个输入域；A.2 指纹 `c4297dd2671d`；签收与指纹同步、基线处区段文本一致）。**批次 0214 的「三表 rc≠0 预期漂移」自本批起显式解除。**
+- **T-244 关闭**：状态 open → done；关闭证据 = r88-a2-signoff.md（实质收敛，六要素齐备）+ 批次 0214（修正）/ 0215（签收 + 残留补齐）；签收基线 c7b1de1。
+- **样例与扫描零变化**：`checker.py --quiet` 69/69、17/17，rc=0；5 扫描全 rc=0 偏离 0（--aggregation-order 两 check_id 各 6 排列 → 1 结论；--missing-key-sweep 43/43；--null-sweep --quick 80/80；--nested-missing-sweep 53/53；--enum-sweep 5/5）。
+- **门禁 5 条（追加本条后实测，全 rc=0）**：`test_pm_runtime.py`（通过 168 项、失败 0 项）/ `check_no_raw_material.py`（359 个跟踪文件、0 错误）/ `check_checker_pins.py`（登记 12 个对象、快照一致、问题 0）/ `check_spec_pins.py`（区段 3、已登记 3、问题 0）/ `check_ledger_invariant.py`（键集合恰好相等）。
+- **维护期检查器（追加本条后实测，全 rc=0）**：`check_state.py`（开发态 HEAD 领先 v0.9.0 8 个提交属预期警告，发布点仍 v0.9.0）；`check_coverage_gate.py`（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py`（负例 4 条全部阻断）；`check_ledger_landings.py`（0 错误、1 警告=SPRINGER 既有）；`check_anchors.py`（137 个 Markdown、17 条规则、12 个来源、24 个基线锚点；0 错误、6 警告、327 提示——较批次 0214 多 2，为本条签收行/残留 1 两处 `文件:行号` 冻结证据引用的 I-AS-OF 提示，按 as-of 保留，非缺失）；`check_glossary_usage.py` 默认模式 rc=0（106 条术语、1083 个使用位置，0 错误、38 个零使用警告均为既有，无需 `--write`）。
+- **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`。提交后 main 快进、dist 重建并 `--check` rc=0、push。复核产物与侧车一字未动（V8 转录前后逐字节核对一致）。
+- **涉及文件**：`spec/methods/deterministic-checker.md`（仅 md:294 指纹列 + :378 签收行）、`spec/CHECKER_INPUT_SCHEMA.md`（仅 :186 一行）、`CHANGELOG.md`（本条）、`TODO.md`（仅 T-244 一行）。`dist/` 为 gitignore 重建产物，不入库。
+- **关联**：第八十八轮收尾单 round88-final-signoff.md（复核级别 L3）、复核产物 r88-a2-signoff.md（实质收敛）、批次 0214（修正提交）、T-244（done）。

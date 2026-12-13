@@ -291,7 +291,7 @@
 |---|---|---|---|---|---|---|
 | `PROJECT_MINIMAL_EXISTENCE` | G-A1 | `G-A1#1`–`G-A1#6` | `80371323b5f8` | `project`, `actors`, `outcomes`, `commitments`, `constraints` | missing_actor / missing_input / undefined_enum_value / missing_outcome / missing_commitment / missing_constraint / broken_commitment_endpoint / constraint_not_applied | active |
 | `CONSTRAINT_ANCHOR_REQUIRED` | G-A2 | `G-A2#1`–`G-A2#2` | `0241c4ab6ff5` | `commitments`, `deliverables`, `constraints` | unanchored_management_item / undefined_enum_value | active |
-| `DUAL_DIMENSION_ANNOTATION` | G-B1 | `G-B1#1`–`G-B1#2` | `b621e731337d` | `management_items` | missing_dimension / undefined_enum_value | active |
+| `DUAL_DIMENSION_ANNOTATION` | G-B1 | `G-B1#1`–`G-B1#2` | `f23ac7a6e3b8` | `management_items` | missing_dimension / undefined_enum_value | active |
 | `DIMENSION_VALUE_CLOSED` | G-B2 | `G-B2#1`–`G-B2#2` | `235a4a8cc0d0` | `management_items` | dimension_value_out_of_enum / invalid_subject_group_extension / undefined_enum_value | active |
 | `DELIVERABLE_ASSERTION_LINK` | G-C1 | `G-C1#1`–`G-C1#3` | `e4c5623e8ce7` | `deliverables`, `assertions` | deliverable_without_assertion / dangling_reference / assertion_without_content / assertion_about_mismatch | active |
 | `ASSERTION_MUTUAL_EXCLUSION` | G-C2 | `G-C2#1`–`G-C2#2` | `57c2d6dcfc28` | `assertions`, `deliverables` | mutually_exclusive_active_assertions / missing_input / undefined_enum_value | active |
@@ -375,7 +375,7 @@
 
 **G-A2#2 可达性**：schema 第 2、3 节已为 `commitments[]` / `deliverables[]` 声明可选 `node_type`。提供且不在 `management_node_type` 内 → `cannot_evaluate` / `undefined_enum_value`；未提供视为“未断言节点类型”，不触发本子句，也不影响 `G-A2#1`。这样该子句在声明输入域内可达，且不需要把 `node_type` 变成所有样例的必填键。
 
-> 复核签收：外部复核基线 `c3632d7`；2026-11-21；A.2 指纹 `599889ae8c0e`
+> 复核签收：外部复核基线 `c7b1de1`；2026-12-13；A.2 指纹 `c4297dd2671d`
 
 ### A.1 参考样例（T-011）
 
