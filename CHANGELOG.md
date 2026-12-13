@@ -1027,3 +1027,18 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`。提交后以新 HEAD 重建 dist/ 并复跑 `--check` rc=0。
 - **涉及文件**：`adr/0038-m6-declaration-scope.md`、`ROADMAP.md`（仅出口 4 一行）、`TODO.md`（仅 T-062/063 两行说明列）、`CHANGELOG.md`（本条）。术语基线 `--write` 已执行、零变化，`knowledge/glossary-usage.json` 与 `GLOSSARY.md` 本批未改。`dist/` 为 gitignore 重建产物，不入库。
 - **关联**：第八十六轮执行单、`adr/0038`（accepted）、批次 0211（标记解除）、T-060/T-061（保持 open）、T-062/T-063（dropped 生效）。
+
+## 批次 0213 — 2026-12-13（复核触发标准成文：AGENTS 9.6 三级 L1/L2/L3 + checker.py 追溯复核准备，第八十七轮）
+
+- **性质**：执行约定成文（AGENTS 9.6，不属立法层，不需 ADR）+ 追溯复核的执行方准备（只读取证 + 登记）。本条为两提交批次的第一提交（提交信息 `批次 0213a`）；复核结论到达后追记 `批次 0213b`，本条不含复核结论。
+- **依据**：人类责任方 2026-12-13 裁定原文「按此方案落地」（对 PM 提出的三级复核标准与追溯评估方案，第八十七轮执行单抬头逐字转录）。
+- **标准成文（AGENTS 9.6）**：新增「复核触发标准」小节——判定原则（复核必要性 = 改动影响判定结果的程度 × 产出正确性能否机械验证）；三级触发表：L1 必复核（钉扎面改动／判定语义改动：checker.py 判定逻辑、原因码、verdict 分支、deterministic-checker.md 判定列、A.1 样例期望值／立法层实质变更 → 两条腿全流程 + 六要素 + basis 逐字转写）、L2 抽查复核（检查器非语义改动／运行期工件 schema 的 x-checks 与正负例／判据口径改写 → 对账式抽查 + 独立复跑，结论记 CHANGELOG 不落 basis）、L3 免复核（状态迁移与裁定行转录／纯登记／构建工具与指针类／只读取证单 → 以单据验收判据为准，报告留痕）；边界四条：混合多级按最高级定、PM 出单必须在抬头显式标注「复核级别：L1/L2/L3」（未标注即停点，执行方不自行判级）、免复核不等于免验收、不改变 9.1–9.5 任何语义。第 9 条「适用范围」句仅追加指针「触发判定见 9.6。」，原句其余文字不动；钉扎面通道（3.5.3）仍是 L1 子集，两者不互斥。
+- **追溯评估触发理由**：批次 0201（A.2 判定登记相关 checker 改动）与批次 0211（checker_version/executor 版本载体）两次 `validation/checker-prototype/checker.py` 改动，按本节新标准属 L1（判定语义面文件的改动）而当时未做两条腿复核——属标准缺失，非有意跳过；据裁定补做追溯复核（T-243）。checker.py 本体本批零改动。
+- **复核包取证（执行方准备，§3.2）**：`git archive af4ff79 | tar -x -C /tmp/r87-review-pkg`；包内 checker.py sha256 = `49b7605b1d610df75bdd6476247629c69928ad9f5424940d681d950d1d89db3c`（与 HEAD 工作区副本 diff -q 一致）；包内实测 69/69 样例通过、17/17 check_id 全通过（清单与哈希见第八十七轮执行报告）；包含 `spec/methods/deterministic-checker.md`（A.1 附录）与 `validation/checker-prototype/coverage.json`。复核腿由 PM 另出复核单交非同源第三方执行，执行方不参与；**待复核结论**，到达后追记 0213b。
+- **TODO**：新增 T-243（治理，open，待复核结论）；T-241/T-242 已关不动；其余行零改动。
+- **遗留观察（超出本轮允许修改面，交 PM 另轮处置）**：9.6 引入机制名「复核触发标准」与级别标记 L1/L2/L3，按 5bis.1 应登记 GLOSSARY（B 类，走 ADR）；GLOSSARY.md 属立法层（支撑），在本轮禁改清单内，故本批不登记，留待 PM 另轮。
+- **门禁 5 条（追加本条后实测，全 rc=0）**：`test_pm_runtime.py`（通过 168 项、失败 0 项）/ `check_no_raw_material.py`（359 个跟踪文件、0 错误）/ `check_checker_pins.py`（登记 12 个对象、维护期脚本 20 个未钉扎、快照一致、问题 0）/ `check_spec_pins.py`（区段 3、已登记 3、问题 0）/ `check_ledger_invariant.py`（键集合恰好相等）。
+- **维护期检查器（追加本条后实测，全 rc=0）**：`check_state.py`（开发态 HEAD 领先 v0.9.0 5 个提交属预期警告，发布点仍 v0.9.0）；`check_coverage_gate.py`（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py`（负例 4 条全部阻断）；`check_ledger_landings.py`（0 错误、1 警告=SPRINGER 既有）；`check_anchors.py`（137 个 Markdown、17 条规则、12 个来源、24 个基线锚点；0 错误、6 警告、324 提示，与批次 0212 基线一致）；`check_glossary_usage.py` 默认模式 rc=0（术语使用位置与基线一致，无需 `--write`）。
+- **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`。提交后以新 HEAD 重建 dist/ 并复跑 `--check` rc=0。
+- **涉及文件**：`AGENTS.md`（仅 9.6 追加 + 适用范围句指针）、`TODO.md`（仅 T-243 一行）、`CHANGELOG.md`（本条）。`dist/` 为 gitignore 重建产物，不入库。
+- **关联**：第八十七轮执行单（复核级别 L3）、AGENTS 9.6、批次 0201/0211（追溯对象）、T-243（open）、0213b（待追记）。
