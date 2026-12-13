@@ -186,7 +186,7 @@
   1. 8 类方法条目入库，每条含检索键、定义与 `grounding_ref`，且来源落点存在。
   2. 检索测试集跑出召回率，阈值写入 `CHARTER.md` 承诺 C1 的“当前状态”（按 ADR）；低于阈值的条目标 `unusable_at_small_scale`。
   3. `GLOSSARY.md` A 类与 `knowledge/anchored-entries.jsonl` 的同步检查 0 错误；T-028、T-029、T-092 的重复登记合并为一次执行。
-  4. 四个方法声明文件落盘，每个逐条论证 P1–P6；`spec/COMPILATION_METHODS.md` 的登记与声明一致。
+  4. 两个方法声明文件落盘（CM-SKILL-CARD、CM-HUMAN-CHECK），各逐条论证 P1–P6；CM-PACT、CM-NEURO-SYMB 暂缓登记，候选资格保留（依 `adr/0038`，accepted）；`spec/COMPILATION_METHODS.md` 的登记与声明一致。
   5. T-071、T-072 的一致性检查项可运行，或给出可复核的检查规格并登记未实现原因。
 - **依赖**：M4（来源）、M1（输出格式）。**并行**：T-060–T-063 可提前；T-020–T-027 可分批。
 

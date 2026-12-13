@@ -1009,3 +1009,21 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **维护期检查器（追加本条后实测）**：`check_anchors.py` rc=0（136 个 Markdown、17 条规则、12 个来源、24 个基线锚点；0 错误、6 警告、316 提示——基线 312 与本批一致，另 4 条为本条正文计划标记命中的 I-PLANNED 提示，非缺失）；`check_state.py` rc=0（开发态 HEAD 领先警告属预期，发布点仍 v0.9.0）；`check_coverage_gate.py` rc=0（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py` rc=0（负例 4 条全部阻断）；`check_ledger_landings.py` rc=0（0 错误、1 警告=SPRINGER 既有）；`check_glossary_usage.py` 条件授权 `--write` 重建基线后 rc=0（无新增术语需求，S6 未触发）。
 - **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`。提交后以新 HEAD 重建 dist/ 并复跑 `--check` rc=0。
 - **关联**：第八十五轮执行单与修订单 01、`adr/0038`（proposed，pending-adr）、`adr/0035`（同逻辑先例）、T-240 销账。
+
+## 批次 0212 — 2026-12-13（ADR-0038 生效 + ROADMAP M6 出口 4 改写，第八十六轮）
+
+- **性质**：ADR 状态迁移 + 判据口径落地（依已 accepted 的 `adr/0038`）；不新增规则、不新增术语、不改检查器、不碰钉扎面。本批**不标** `pending-adr`。
+- **依据**：人类责任方 2026-12-13 裁定原文「批准0038」（第八十六轮执行单抬头逐字转录）。
+- **ADR-0038 转 `accepted`**：`adr/0038-m6-declaration-scope.md` 状态行由 `proposed` → `accepted`，状态行下追加一行 `- **裁定**：2026-12-13，人类责任方；裁定原文「批准0038」。`；正文其余一字未改（diff：删除 1 行 = 状态行，新增 2 行 = 状态行 + 裁定行）。
+- **ROADMAP M6 出口 4 改写**（依 `adr/0038` 生效条件，accepted 后另批执行）：
+  - 改前原文：「4. 四个方法声明文件落盘，每个逐条论证 P1–P6；`spec/COMPILATION_METHODS.md` 的登记与声明一致。」
+  - 改后：「4. 两个方法声明文件落盘（CM-SKILL-CARD、CM-HUMAN-CHECK），各逐条论证 P1–P6；CM-PACT、CM-NEURO-SYMB 暂缓登记，候选资格保留（依 `adr/0038`，accepted）；`spec/COMPILATION_METHODS.md` 的登记与声明一致。」
+  - 仅此一 hunk；M6 其余出口（1–3、5）、`v0.9.0` 范围说明行、其他里程碑零改动（`git diff -U0` 逐 hunk 核对，见第八十六轮执行报告）。
+- **批次 0211 `pending-adr` 解除**：ADR-0038 已 `accepted`，批次 0211 的 `pending-adr` 标记**自本批起解除**，M6 出口 4 口径修订自此有效。按 `AGENTS.md` 3.1 不改写已登记批次，只在本批记录解除事实（先例：批次 0192 解除批次 0190/0191）。
+- **TODO 生效注记**：T-062、T-063 说明列各追加「`adr/0038` 已 accepted（批次 0212），本条目 dropped 生效。」；状态列 `dropped`（含批次 0211 理由文字）逐字不动；其余 TODO 行零改动。
+- **声明文件正文本批不写**：`spec/methods/skill-card.md`、`spec/methods/human-checklist.md` 的编写（T-060/T-061，保持 `open`）另轮执行。
+- **门禁 5 条（追加本条后实测，全 rc=0）**：`test_pm_runtime.py`（通过 168 项、失败 0 项）/ `check_no_raw_material.py`（359 个跟踪文件、0 错误）/ `check_checker_pins.py`（登记 12 个对象、快照一致、问题 0）/ `check_spec_pins.py`（区段 3、已登记 3、问题 0）/ `check_ledger_invariant.py`（键集合恰好相等）。
+- **维护期检查器（追加本条后实测，全 rc=0）**：`check_state.py`（开发态 HEAD 领先警告属预期，发布点仍 v0.9.0）；`check_coverage_gate.py`（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py`（负例 4 条全部阻断）；`check_ledger_landings.py`（0 错误、1 警告=SPRINGER 既有）；`check_anchors.py`（137 个 Markdown、17 条规则、12 个来源、24 个基线锚点；0 错误、6 警告、324 提示——137 较批次 0211 所报 136 多 1，因 adr/0038 于该批维护期运行后才入跟踪集，属计数时点差）；`check_glossary_usage.py` 默认模式 rc=0，条件授权 `--write` 已执行、零变化（本批无新增术语使用位置）。
+- **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`。提交后以新 HEAD 重建 dist/ 并复跑 `--check` rc=0。
+- **涉及文件**：`adr/0038-m6-declaration-scope.md`、`ROADMAP.md`（仅出口 4 一行）、`TODO.md`（仅 T-062/063 两行说明列）、`CHANGELOG.md`（本条）。术语基线 `--write` 已执行、零变化，`knowledge/glossary-usage.json` 与 `GLOSSARY.md` 本批未改。`dist/` 为 gitignore 重建产物，不入库。
+- **关联**：第八十六轮执行单、`adr/0038`（accepted）、批次 0211（标记解除）、T-060/T-061（保持 open）、T-062/T-063（dropped 生效）。
