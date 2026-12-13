@@ -735,7 +735,7 @@
 | T-D-019 | 归区表 | [`spec/ACCESS_ZONES.md`](spec/ACCESS_ZONES.md) |
 | T-D-020 | 豁免 | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHANGELOG.md`](CHANGELOG.md)、[`spec/ACCESS_ZONES.md`](spec/ACCESS_ZONES.md) |
 | T-D-021 | 补偿控制 | [`CHANGELOG.md`](CHANGELOG.md) |
-| T-D-022 | review | [`CHANGELOG.md`](CHANGELOG.md)、[`ROADMAP.md`](ROADMAP.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`adr/0037-pending-source-review-record.md`](adr/0037-pending-source-review-record.md)、[`spec/VALIDATION_CHAIN.md`](spec/VALIDATION_CHAIN.md) |
+| T-D-022 | review | [`CHANGELOG.md`](CHANGELOG.md)、[`ROADMAP.md`](ROADMAP.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`adr/0037-pending-source-review-record.md`](adr/0037-pending-source-review-record.md)、[`scripts/README.md`](scripts/README.md)、[`spec/VALIDATION_CHAIN.md`](spec/VALIDATION_CHAIN.md) |
 | T-D-023 | verdict | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHANGELOG.md`](CHANGELOG.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`adr/0037-pending-source-review-record.md`](adr/0037-pending-source-review-record.md)、[`spec/VALIDATION_CHAIN.md`](spec/VALIDATION_CHAIN.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/pilot/pilot-artifact.md`](spec/pilot/pilot-artifact.md) |
 | T-D-024 | signer_role | [`CHANGELOG.md`](CHANGELOG.md)、[`ROADMAP.md`](ROADMAP.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`adr/0037-pending-source-review-record.md`](adr/0037-pending-source-review-record.md)、[`spec/VALIDATION_CHAIN.md`](spec/VALIDATION_CHAIN.md) |
 | T-E-001 | PMBOK | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |

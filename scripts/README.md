@@ -21,8 +21,8 @@
 | 脚本 | 命令 | 原用途 | 运行时机 |
 |---|---|---|---|
 | `check_state.py` | `python3 scripts/check_state.py` | 以 `git ls-files` 核对 `STATE.md`（漏登/悬空/非法状态），核对 `manifest.json` ↔ 最新 annotated tag、识别 `Release-Target` 待发布声明（批次 0186，T-129）。**自批次 0170 起不再复跑维护期或门禁检查器**（解耦，ADR-0029），仍是 D5 发布证据的 rc=0 来源 | 改动 `STATE.md`/`manifest.json`/发布点后；提交前手工 |
-| `check_anchors.py` | `python3 scripts/check_anchors.py` | 全仓锚点校验（禁行号 locator、可解析、`grounding_ref`/`source_id` 指向 active 来源、指纹未漂移）；规格 `spec/ANCHOR_SPEC.md` | 改动规则/来源锚点后（`--write-baseline` 重冻） |
-| `check_ledger_landings.py` | `python3 scripts/check_ledger_landings.py` | `SOURCE_LEDGER.md` active 来源编译落点存在性（`CONSTITUTION.md` 2.6） | 改动来源落点后 |
+| `check_anchors.py` | `python3 scripts/check_anchors.py` | 全仓锚点校验（禁行号 locator、可解析、`grounding_ref`/`source_id` 指向 active 来源、指纹未漂移）；扫描基准为 git 跟踪文件，dist/ 等未跟踪/gitignore 路径不参与（批次 0210）；规格 `spec/ANCHOR_SPEC.md` | 改动规则/来源锚点后（`--write-baseline` 重冻） |
+| `check_ledger_landings.py` | `python3 scripts/check_ledger_landings.py` | `SOURCE_LEDGER.md` active 来源编译落点存在性（`CONSTITUTION.md` 2.6）+ `review` 复审记录校验 R1–R8（`adr/0037`，批次 0210） | 改动来源落点或 review 记录后 |
 | `check_three_table.py` | `python3 scripts/check_three_table.py` | 三表机械对照（正文 ↔ 判定列 ↔ schema），ADR-0013 交付物；**自批次 0170 起不再被 pre-commit 与 `check_state.py` 调用**，转维护期 | 改动规则/判定列/输入 schema 后 |
 | `check_coverage_gate.py` | `python3 scripts/check_coverage_gate.py` | 覆盖闸门（`coverage.json` 正负例归属与原因码，ADR-0014） | 改动 `coverage.json`/子句后 |
 | `check_glossary_usage.py` | `python3 scripts/check_glossary_usage.py` | 术语使用位置基线 `knowledge/glossary-usage.json` 与 `GLOSSARY.md` 第 4 节位置表（`AGENTS.md` 5bis.1） | 新增/删除/移动文件后 `--write` 同批提交 |
@@ -129,9 +129,9 @@ python3 scripts/check_dependency_pins.py
 
 发布路径自批次 0186（T-129）起改为 `Release-Target` 待发布声明 + `.githooks/commit-msg`（提交阶段）+ `.githooks/pre-push`（推送阶段），发布提交不再使用 `--no-verify`；发布引导 trailer 已随通道撤除（批次 0186）；`pin-review-debt` trailer 仍由 `check_state.py` 按 HEAD 快照核对（批次 0187 起明确限定为该取值）。`pin-review-debt` 的留痕规则仍适用（`AGENTS.md` 3.5.1 / 3.5.3，撤除条件见 3.5.2 与 `TODO.md` T-149），历史提交里的 `release-bootstrap` trailer 保留、不追溯。
 
-`check_ledger_landings.py` 退出码：`0` 通过（可有待落点警告）；`1` 存在错误；`2` 登记表结构无法解析。
+`check_ledger_landings.py` 退出码：`0` 通过（可有待落点警告与 R6/R7 复审警告）；`1` 存在错误（含 R1–R5 复审记录错误）；`2` 登记表结构无法解析。R1–R8 规则清单见脚本头注（依据 `adr/0037`）：R7 只报警告不升级——pending 未签署在日常开发中是合法状态，发布点判定属 D3④/`check_state.py` 路径。
 
-`check_anchors.py` 退出码：`0` 通过（可有警告/提示）；`1` 存在错误；`2` 结构或基线无法解析。规则/来源被有意修改后，用 `--write-baseline` 重冻基线，并把基线变更与内容变更同批提交。`--root` 可指向副本，用于插行负例演练。
+`check_anchors.py` 退出码：`0` 通过（可有警告/提示）；`1` 存在错误；`2` 结构或基线无法解析。规则/来源被有意修改后，用 `--write-baseline` 重冻基线，并把基线变更与内容变更同批提交。`--root` 可指向副本，用于插行负例演练。扫描与文件名回退解析以 `git ls-files` 跟踪集为基准（对齐 `check_no_raw_material.py`）；非 git 目录的 `--root` 副本回退为全量 rglob。
 
 `check_no_raw_material.py` 退出码：`0` 通过；`1` 发现违规（逐条列出规则码与位置，提交应被阻断）；`2` 无法评估——不在 git 仓库中，或 `spec/ACCESS_ZONES.md` 的归区表/准入登记表缺失、不可解析，或 `jsonschema` 无法导入。导入成功但运行时行为探测失败不属于退出 2：它按逐文件 `RM-SCHEMA`/`RM-SCHEMA-LINT` 报错并整体退出 1（实测 24 条），两者都不视为通过。`--self-test` 只返回 `0/1`：全部用例为合成数据，不依赖本地 PDF 资源，不存在“无法评估”分支，也不存在把“无法评估”当成通过的路径。判定按目录分区执行（`CONSTITUTION.md` 13.3，归区表 `spec/ACCESS_ZONES.md`）：
 

@@ -8,9 +8,20 @@
   check:<check_id>    -> validation/CHECKLIST.md 或 spec/methods/deterministic-checker.md
   pending:<TODO 编号> -> 记为待落点（警告，不构成错误）
 
+另按 adr/0037（accepted）校验 `review` 复审记录（R1–R8）：
+  R1 verdict 闭集 {satisfied, still_pending, withdrawn}（错误）
+  R2 signer_role 只允许 人类责任方（错误）
+  R3 date 为可解析的 ISO 8601 YYYY-MM-DD（错误）
+  R4 still_pending 的 note 非空且含「解锁条件」（错误）
+  R5 satisfied 与 pending 落点矛盾（错误）
+  R6 withdrawn 与条目 status 不一致（警告）
+  R7 pending 落点且无 review：下一发布点前须复审签署（警告）
+  R8 非 pending 条目缺 review：静默
+
 退出码：0 通过（可有警告）；1 存在错误；2 无法解析登记表。
 """
 
+import datetime
 import json
 import re
 import sys
@@ -61,6 +72,57 @@ def parse_entries(text):
     return entries
 
 
+REVIEW_VERDICTS = {"satisfied", "still_pending", "withdrawn"}
+
+
+def parse_review(raw):
+    """解析伪字典形态的 review 单元格：{date: …, verdict: …, signer_role: …, note: …}。"""
+    values = {}
+    for key in ("date", "verdict", "signer_role"):
+        match = re.search(rf"\b{key}:\s*([^,}}]*)", raw)
+        values[key] = match.group(1).strip().strip("`") if match else ""
+    match = re.search(r"\bnote:\s*(.*)$", raw, re.S)
+    note = match.group(1).strip() if match else ""
+    if note.endswith("}"):
+        note = note[:-1].strip()
+    values["note"] = note.strip("`")
+    return values
+
+
+def review_findings(entry):
+    """R1–R8：返回 (errors, warnings)，消息带规则编号。R8 静默。"""
+    errors, warnings = [], []
+    ident = entry["id"]
+    fields = entry["fields"]
+    landing = fields.get("compilation_landing", "")
+    has_pending = any(kind == "pending" for kind, _ in LANDING_RE.findall(landing))
+    raw_review = fields.get("review", "")
+    if not raw_review:
+        if has_pending:
+            warnings.append(f"{ident}：R7 落点含 pending 但无 review 记录，该 pending 在下一发布点前须复审签署")
+        return errors, warnings
+    review = parse_review(raw_review)
+    verdict = review["verdict"]
+    if verdict not in REVIEW_VERDICTS:
+        errors.append(f"{ident}：R1 review.verdict「{verdict}」不在闭集 satisfied/still_pending/withdrawn")
+    if review["signer_role"] != "人类责任方":
+        errors.append(f"{ident}：R2 review.signer_role「{review['signer_role']}」不是唯一合法值 人类责任方")
+    date = review["date"]
+    try:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+            raise ValueError(date)
+        datetime.date.fromisoformat(date)
+    except ValueError:
+        errors.append(f"{ident}：R3 review.date「{date}」不是可解析的 ISO 8601 YYYY-MM-DD")
+    if verdict == "still_pending" and ("解锁条件" not in review["note"] or not review["note"]):
+        errors.append(f"{ident}：R4 still_pending 的 note 为空或不含「解锁条件」")
+    if verdict == "satisfied" and has_pending:
+        errors.append(f"{ident}：R5 verdict 为 satisfied 但 compilation_landing 仍含 pending 落点")
+    if verdict == "withdrawn" and "withdrawn" not in fields.get("status", ""):
+        warnings.append(f"{ident}：R6 verdict 为 withdrawn 但条目 status 不是 withdrawn")
+    return errors, warnings
+
+
 def load_terms():
     terms = set()
     for line in read(JSONL).splitlines():
@@ -106,6 +168,9 @@ def main():
     for entry in entries:
         ident = entry["id"]
         fields = entry["fields"]
+        review_errors, review_warnings = review_findings(entry)
+        errors.extend(review_errors)
+        warnings.extend(review_warnings)
         status = fields.get("status", "")
         if not status.startswith("`active`") and "active" not in status:
             continue

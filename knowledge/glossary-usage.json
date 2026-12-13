@@ -5169,6 +5169,11 @@
           "form": "code"
         },
         {
+          "file": "scripts/README.md",
+          "line": 25,
+          "form": "code"
+        },
+        {
           "file": "spec/VALIDATION_CHAIN.md",
           "line": 35,
           "form": "code"

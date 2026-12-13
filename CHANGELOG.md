@@ -979,3 +979,16 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **同轮收尾（执行单 §5，PM 预授权）**：main 快进合并 p1-1（非快进即停）；以新 HEAD 重建 dist/（source_commit 更新）并 `--check` rc=0、幂等复核；push origin main p1-1（无 tag 动作）。结果与证据见第八十三轮执行报告。
 - **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`，不产生第二个发布点。
 - **关联**：第八十三轮执行单、AGENTS 3.5、批次 0208「遗留观察」（本批将其转为 T-242 正式欠账）。
+
+## 批次 0210 — 2026-12-13（T-241 review 消费入口 R1–R8 + T-242 anchors 排除未跟踪路径，第八十四轮）
+
+- **涉及文件**：`scripts/check_ledger_landings.py`（+review 校验）、`scripts/check_anchors.py`（扫描基准改 git 跟踪集）、`TODO.md`（仅 T-241/T-242 两行关闭）、`scripts/README.md`（两脚本描述行与退出码说明更新）、`GLOSSARY.md` 第 4 节生成块与 `knowledge/glossary-usage.json`（`check_glossary_usage.py --write` 产物，条件授权）、`CHANGELOG.md`（本条）。`dist/` 为 gitignore 重建产物，不入库。两脚本均为维护期检查器，不在钉扎面 12 对象内（改前取证确认），pins 检查器 rc=0，S2 未触发。
+- **T-241（`check_ledger_landings.py`）**：新增 `parse_review()`（伪字典单元格按 key 正则解析）与 `review_findings()`（R1–R8），嵌入主循环、在 active 过滤前对全部条目执行，沿用既有错误/警告计数。规则逐条锚定 `adr/0037`（accepted）：R1 verdict 闭集 satisfied/still_pending/withdrawn，第四值错误；R2 signer_role 只允许「人类责任方」，其他值错误；R3 date 须为可解析的 ISO 8601 YYYY-MM-DD，不符错误；R4 still_pending 的 note 非空且含「解锁条件」，否则错误；R5 satisfied 与 pending 落点矛盾即错误；R6 withdrawn 与条目 status 不一致报警告；R7 pending 落点且无 review 报警告（不升级——日常开发未签署合法，发布点判定属 D3④/`check_state.py` 路径）；R8 非 pending 条目缺 review 静默。R5/R6 与 ADR 原文语义相容，S3 未触发。单据抬头「决定项 4」系笔误：ADR「决定」节实为 3 项，review 载体为决定项 1，按原文实现。
+- **T-241 实测（/tmp 假根：脚本副本 + 改造 SOURCE_LEDGER 副本 + 符号链接 GRAMMAR/knowledge/CHECKLIST/方法声明）**：正例（现行库原样）rc=0，13 条目、12 active、0 错误、1 警告（SPRINGER 既有落点警告，非 R7）；六负例：verdict=blocked → R1 错误 rc=1；signer_role=执行方 → R2 错误 rc=1；date=2026/12/13 → R3 错误 rc=1；still_pending note 空 → R4 错误 rc=1；satisfied 且落点 pending:T-112 → R5 错误 rc=1；删 review 行 → R7 警告 rc=0（2 警告）。全部命中预期，输出含规则编号。
+- **T-242（`check_anchors.py`）**：扫描基准改为 `git ls-files -z` 跟踪集（对齐 `check_no_raw_material.py` 的 `tracked_files()` 做法）；`markdown_files()` 只收跟踪集内 .md；`resolve_doc()` 确切路径解析沿用既有语义（含 pathlib 绝对路径拼接行为，保持 CHANGELOG-archive 既有 I-AS-OF 提示不变），文件名回退解析只在跟踪集内匹配，消除 dist/ 副本二义；非 git 目录的 `--root` 副本回退全量 rglob（保留插行负例演练能力）。
+- **T-242 三态实测**：改前基线（dist 移开）rc=0，136 个 Markdown、17 条规则、12 个来源、24 个基线锚点、0 错误、6 警告、312 提示；状态 A（改后无 dist）输出与基线逐字一致（diff 为空）；状态 B（`build_dist.py` 重建 dist=358 文件后）rc=0 且与基线逐字一致；状态 C（dist/ 内放含行号 locator 写法的临时 .md）rc=0、该文件不被报、输出与基线逐字一致；移除临时文件后重建还原。S4 未触发（实现过程中曾把确切路径解析也限制进跟踪集，致 1 条既有 I-AS-OF 提示漂移为 313，已回调为沿用既有确切路径语义，最终三态逐字一致）。
+- **门禁 5 条（提交前实测，全 rc=0）**：`test_pm_runtime.py`（通过 168 项、失败 0 项）/ `check_no_raw_material.py`（0 错误）/ `check_checker_pins.py`（登记 12 个对象、维护期脚本 20 个未钉扎、快照一致、问题 0）/ `check_spec_pins.py`（区段 3、已登记 3、问题 0）/ `check_ledger_invariant.py`（键集合恰好相等）。
+- **维护期检查器**：`check_state.py` rc=0（开发态 HEAD 领先警告属预期，发布点仍 v0.9.0）；`check_coverage_gate.py` rc=0（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py` rc=0（负例 4 条全部阻断）；`check_ledger_landings.py` rc=0（0 错误、1 警告=既有）；`check_anchors.py` rc=0（三态见上）；`check_glossary_usage.py` 首跑 rc=1（3 项位置陈旧，scripts/README 描述行更新所致），条件授权 `--write` 重建后 rc=0（106 条术语、1077 个使用位置、0 错误，警告均为既有零使用项；无新增术语需求，S6 未触发）。
+- **关闭**：T-241、T-242 标 `done`，证据行内登记（改前状态列均为 `open`，原值见第八十四轮执行报告）。
+- **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`。
+- **关联**：第八十四轮执行单、`adr/0037`（accepted）、批次 0208「遗留观察」、批次 0209 T-242 登记。

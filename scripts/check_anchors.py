@@ -10,6 +10,10 @@
   5. GRAMMAR 规则的 check 与 grounding_ref、CHECKLIST 的规则列、JSONL 条目的 evidence.source_id 必须解析。
   6. rule 与 source 文本块的指纹必须与 scripts/anchor_baseline.json 一致（只报漂移，不自动修改）。
 
+扫描基准为 git 跟踪文件（`git ls-files`，对齐 check_no_raw_material.py）：
+未跟踪/gitignore 路径（如 dist/ 构建副本）不参与扫描与文件名解析；
+非 git 目录（--root 副本演练）回退为全量 rglob。
+
 退出码：0 通过（可有警告/提示）；1 存在错误；2 结构或基线无法解析。
 """
 
@@ -17,6 +21,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -77,18 +82,33 @@ def fingerprint(text):
     return hashlib.sha256(normalize_block(text).encode("utf-8")).hexdigest()
 
 
-def markdown_files(root):
-    return sorted(
-        p for p in root.rglob("*.md") if ".git" not in p.parts and "__pycache__" not in p.parts
-    )
+def tracked_set(root):
+    """git 跟踪文件相对路径集合；非 git 目录返回 None（回退全量扫描）。"""
+    proc = subprocess.run(["git", "ls-files", "-z"], cwd=root, capture_output=True)
+    if proc.returncode != 0:
+        return None
+    return {p for p in proc.stdout.decode("utf-8").split("\0") if p}
 
 
-def resolve_doc(root, name):
-    """返回 (path, error)。先按确切路径，再按唯一文件名。"""
+def markdown_files(root, tracked=None):
+    if tracked is None:
+        return sorted(
+            p for p in root.rglob("*.md") if ".git" not in p.parts and "__pycache__" not in p.parts
+        )
+    return sorted(root / p for p in tracked if p.endswith(".md") and (root / p).is_file())
+
+
+def resolve_doc(root, name, tracked=None):
+    """返回 (path, error)。先按确切路径（沿用既有语义），再按唯一文件名；
+    文件名回退解析只认跟踪集内路径，排除 dist/ 等未跟踪副本。"""
     candidate = root / name
     if candidate.is_file():
         return candidate, None
-    matches = [p for p in root.rglob(Path(name).name) if ".git" not in p.parts]
+    basename = Path(name).name
+    if tracked is None:
+        matches = [p for p in root.rglob(basename) if ".git" not in p.parts]
+    else:
+        matches = [root / p for p in tracked if Path(p).name == basename and (root / p).is_file()]
     if len(matches) == 1:
         return matches[0], None
     if not matches:
@@ -157,7 +177,8 @@ def main():
         print("[无法解析] 根目录下缺少 GRAMMAR.md 或 SOURCE_LEDGER.md")
         return 2
 
-    files = markdown_files(root)
+    tracked = tracked_set(root)
+    files = markdown_files(root, tracked)
     texts = {p: read(p) for p in files}
     rel = lambda p: str(p.relative_to(root))
 
@@ -232,7 +253,7 @@ def main():
             if any(mark in line for mark in PLANNED_MARKERS):
                 infos.append(f"[I-PLANNED] {r}:{line_no}：{target}（计划项，尚未创建）")
                 continue
-            _, err = resolve_doc(root, target)
+            _, err = resolve_doc(root, target, tracked)
             if err and is_historical(r):
                 infos.append(f"[I-AS-OF] {r}:{line_no}：{target}（冻结文件按当时版本保留）")
             elif err and r == "TODO.md":
@@ -265,7 +286,7 @@ def main():
         r = rel(path)
         for m in SECTION_REF_RE.finditer(text):
             name, number, kind = m.groups()
-            target_path, err = resolve_doc(root, name)
+            target_path, err = resolve_doc(root, name, tracked)
             line_no = text.count("\n", 0, m.start()) + 1
             if err:
                 if is_historical(r) or r == "TODO.md":
@@ -286,7 +307,7 @@ def main():
             name, sub = m.groups()
             if any(ch in name for ch in "<>{}*") or "..." in sub:
                 continue
-            target_path, err = resolve_doc(root, name)
+            target_path, err = resolve_doc(root, name, tracked)
             line_no = text.count("\n", 0, m.start()) + 1
             if err:
                 add(errors, err, f"{r}:{line_no}", f"doc:{name}#{sub}")
