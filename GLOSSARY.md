@@ -444,6 +444,24 @@
 - `first_used_in`：`CONSTITUTION.md` 第 13.5 条
 - `status`：`active`
 
+**T-D-022 review**
+- 定义：`SOURCE_LEDGER.md` 的条目级复审记录字段（pending 来源复审记录），形如 `{date, verdict, signer_role, note}`；每个发布点（打 annotated tag 前）对当时全部 `pending` 来源复审一次；未复审即字段缺失，不得填默认值，字段缺失不构成对既有来源结论的否定。
+- `relations`：`verdict`（T-D-023）与 `signer_role`（T-D-024）是其子字段
+- `first_used_in`：`adr/0037-pending-source-review-record.md` 决定第 1 项
+- `status`：`active`
+
+**T-D-023 verdict**
+- 定义：`review` 字段的结论子字段（复审结论），取值闭集 `satisfied` / `still_pending` / `withdrawn`；`still_pending` 必须在 `note` 写明解锁条件。D3④ 判定为「每条 `pending` 来源在最近发布点存在 `review.verdict`」，缺失即 `cannot_evaluate`，不得回落为满足。
+- `relations`：`review`（T-D-022）的子字段
+- `first_used_in`：`adr/0037-pending-source-review-record.md` 决定第 1 项
+- `status`：`active`
+
+**T-D-024 signer_role**
+- 定义：`review` 字段的签署角色子字段（复审签署角色），只允许 `人类责任方`；执行方与复核方不得填写该字段，缺签署的复审记录视为不存在。
+- `relations`：`review`（T-D-022）的子字段
+- `first_used_in`：`adr/0037-pending-source-review-record.md` 决定第 2 项
+- `status`：`active`
+
 #### E. 行业缩写与标准术语
 
 > 本类条目是描述性的，不是规范性锚点（规范性锚点在 `SOURCE_LEDGER.md`）。首次出现必须内联展开。
@@ -715,8 +733,11 @@
 | T-D-017 | 代码与配置区 | [`spec/ACCESS_ZONES.md`](spec/ACCESS_ZONES.md) |
 | T-D-018 | 分区准入 | [`spec/ACCESS_ZONES.md`](spec/ACCESS_ZONES.md) |
 | T-D-019 | 归区表 | [`spec/ACCESS_ZONES.md`](spec/ACCESS_ZONES.md) |
-| T-D-020 | 豁免 | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`spec/ACCESS_ZONES.md`](spec/ACCESS_ZONES.md) |
-| T-D-021 | 补偿控制 | （无） |
+| T-D-020 | 豁免 | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHANGELOG.md`](CHANGELOG.md)、[`spec/ACCESS_ZONES.md`](spec/ACCESS_ZONES.md) |
+| T-D-021 | 补偿控制 | [`CHANGELOG.md`](CHANGELOG.md) |
+| T-D-022 | review | [`CHANGELOG.md`](CHANGELOG.md)、[`ROADMAP.md`](ROADMAP.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`adr/0037-pending-source-review-record.md`](adr/0037-pending-source-review-record.md)、[`spec/VALIDATION_CHAIN.md`](spec/VALIDATION_CHAIN.md) |
+| T-D-023 | verdict | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHANGELOG.md`](CHANGELOG.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`adr/0037-pending-source-review-record.md`](adr/0037-pending-source-review-record.md)、[`spec/VALIDATION_CHAIN.md`](spec/VALIDATION_CHAIN.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/pilot/pilot-artifact.md`](spec/pilot/pilot-artifact.md) |
+| T-D-024 | signer_role | [`CHANGELOG.md`](CHANGELOG.md)、[`ROADMAP.md`](ROADMAP.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`adr/0037-pending-source-review-record.md`](adr/0037-pending-source-review-record.md)、[`spec/VALIDATION_CHAIN.md`](spec/VALIDATION_CHAIN.md) |
 | T-E-001 | PMBOK | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
 | T-E-002 | PRINCE2 | （无） |
 | T-E-003 | ISO 21502:2020 | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |

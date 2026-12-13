@@ -19,6 +19,15 @@
 | `allowed_uses` | 允许的用途范围 |
 | `claim_mapping` | 论断级映射：本条目支持 `GRAMMAR.md` 或 `knowledge/` 中的哪些具体规则/条目 |
 | `compilation_landing` | 编译落点：`rule:<规则号>` / `knowledge:<术语>` / `method:<方法号>` / `check:<check_id>`；正文未取得时写 `pending:<TODO 编号>` |
+| `review` | `pending` 来源的复审记录（可选子字段）：`{date, verdict, signer_role, note}`；声明见下 |
+
+**`review` 字段声明（批次 0204，依据 `adr/0037-pending-source-review-record.md`，accepted）**：
+
+- **载体**：`pending` 来源的复审记录随条目登记，形如 `{date, verdict, signer_role, note}`；`date` 为 ISO 8601 `YYYY-MM-DD`。
+- **`verdict` 取值闭集**：`satisfied` / `still_pending` / `withdrawn`；`still_pending` 必须在 `note` 写明解锁条件，否则记录不完整。
+- **签署角色**：`signer_role` 只允许 `人类责任方`；执行方与复核方**不得**填写该字段。缺签署的复审记录视为不存在。
+- **缺失语义**：未复审即字段缺失，**不得填默认值**；字段缺失不构成对既有来源结论的否定，D3④ 对其为 `cannot_evaluate`，不得回落为满足。
+- **时点**：每个发布点（打 annotated tag 前）对当时全部 `pending` 来源复审一次。
 
 ---
 
@@ -175,7 +184,7 @@
 | `verification_method` | `local_copy_check`（本地全文 39 页，文本层可抽取；题名页与所引章节按 PDF 页码核对） |
 | `allowed_uses` | **以章节为对象**：EIA-748 准则映射、WBS 与挣值关系、EVM 术语。排除 NASA 采购与合同条款、中心内部流程 |
 | `claim_mapping` | **非主源（对照定位，已核章节）**：能力① §15（PDF p30–p31）、§16.1（p33）、§11（p22–p23）；能力② §15.1/§15.2（p30–p32）；能力⑤ §3（p9）、§4（p11）、§6（p14）、§7（p15）、§10（p19）；能力⑥ §7（p15）、§11（p21–p22）、§13（p27）、§14（p28）、§15.2（p30）。能力③ 仅见 EAC=ACWP+ETC（p31）与 IEAC 概念（p33），无命名三法；能力④ 仅见「32 条准则→5 大类→NASA 10 流程」的说明（p9），无逐条编号。按「一项能力只固定一个主源」，本条不作任何能力的主源，故无落点 |
-| `compilation_landing` | `pending:T-151`（非主源，无落点；**落点前不得被任何 `grounding_ref` 引用**） |
+| `compilation_landing` | `method:M-EV-01`（非主源，仅作对照验证，不作任何能力的主源；**仅限本条 `claim_mapping` 所列章节**。能力①②⑤⑥ 经 T-151 对应运行期工件契约 `evm-record`/`deviation-report` 与 `runtime/task-catalog.json` T05/T06 的 `evm.*`/`deviation.*` 检查；能力口径见 `spec/D6_REBASELINE_PROPOSAL.md` §3/§5。批次 0204 回填） |
 | **核验状态** | **本地全文已核（所引章节）**。题名页（NASA/SP-2019-3708，National Aeronautics and Space Administration，2019-11-01）、总页数 39、文本层可抽取均已核对；所引章节按 PDF 页码核对。EIA-748 原文未核验（付费），仅核验其公开转述 |
 
 #### NASA-NTRS-20180001499
@@ -192,7 +201,7 @@
 | `verification_method` | `local_copy_check`（本地全文 70 页，文本层可抽取；题名页与所引章节按 PDF 页码核对） |
 | `allowed_uses` | **以章节为对象**：EVM 实施要求、与 EIA-748 的合规路径、审计留痕要求。排除采购与合同条款 |
 | `claim_mapping` | **非主源（对照定位，已核章节）**：能力① 附录 H（PDF p63、p64、p67、p68）、§4.2（p30）、§5.3（p36）；能力② §3.3.6（p25–p26）、§4.5（p31–p32）；能力③ 附录 H（p64）、§4.2（p30）、§4.5（p32）、§2.5（p16）；能力④ 附录 E（p51–p55，准则 1–32 编号清单）、附录 D（p48）；能力⑤ §3.3.3（p24）、§4.2（p27、p29、p30）；能力⑥ §2.5（p16）、§2.7（p17）、§3.3.6（p25）、§4.2（p30）、§4.6–§4.7（p32）、附录 C（p41–p45）、附录 D（p46–p50）。能力③ 无 CPI×SPI 型算式、无命名三法。按「一项能力只固定一个主源」，本条不作任何能力的主源，故无落点 |
-| `compilation_landing` | `pending:T-151`（非主源，无落点；**落点前不得被任何 `grounding_ref` 引用**） |
+| `compilation_landing` | `method:M-EV-01`（非主源，仅作对照验证，不作任何能力的主源；**仅限本条 `claim_mapping` 所列章节**。能力①②③④⑤⑥ 经 T-151 对应运行期工件契约 `evm-record`/`deviation-report` 与 `runtime/task-catalog.json` T05/T06 的 `evm.*`/`deviation.*` 检查；能力口径见 `spec/D6_REBASELINE_PROPOSAL.md` §3/§5。批次 0204 回填） |
 | **核验状态** | **本地全文已核（所引章节）**。题名页（NASA/SP-2018-599，National Aeronautics and Space Administration，January 2018）、总页数 70、文本层可抽取均已核对；所引章节按 PDF 页码核对。EIA-748 原文未核验（付费），仅核验其公开转述 |
 
 #### DOE-G-413.3-10A
