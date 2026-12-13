@@ -172,6 +172,32 @@
         "audit.exit_code_valid",
         "audit.evidence_present"
       ]
+    },
+    {
+      "id": "T08",
+      "title": "生成状态报告（对外沟通）",
+      "domain": "communication",
+      "capabilities": [
+        "status_collection"
+      ],
+      "procedure": "status_review.json",
+      "outputs": [
+        "status-snapshot"
+      ],
+      "gates": [
+        "GATE-STATUS"
+      ],
+      "checks": [
+        "status.dictionary_fields",
+        "status.no_implicit_zero",
+        "status.sample_grid",
+        "status.account_registered",
+        "evm.formulas",
+        "evm.ev_measurement",
+        "evm.eac_method",
+        "evm.budget_consistent",
+        "evm.term_aliases"
+      ]
     }
   ]
 }

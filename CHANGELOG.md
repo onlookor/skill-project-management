@@ -855,3 +855,22 @@ rc=0 proto --enum-sweep
 - **钩子**：常规提交，无 `Hook-Bypass` trailer（本批不改受钉对象）。
 - **涉及文件**：`validation/checker-prototype/checker.py`、`validation/pinned/checker.py`、`TODO.md`、`CHANGELOG.md`（本条）；触发 `--write`，另含 `knowledge/glossary-usage.json` 与 `GLOSSARY.md`（第 4 节生成块）。
 - **关联**：第七十四轮执行单、D1③、T-240、T-150。
+
+---
+
+### 批次 0202 — 2026-12-13 — T-151 部分达标（R2/R3①）+ R2 判据修订 + T-156 复核实测（S3/S5 停点呈报）
+
+- **性质**：执行层填充与判据修订（提案 §5 R2 行，凭人类责任方裁定）；不改 `TODO.md` T-150/T-151 状态列、不改 `ROADMAP.md`、立法层、`GLOSSARY.md`、`manifest.json`；`scripts/test_pm_runtime.py` 未改（钉扎面，168 项不变，避免 S4）；不打 tag、不使用 `--no-verify`。本批无 ADR 待决标记。
+- **裁定记录**（人类责任方 2026-12-13，第七十六轮执行单抬头原文。执行单 §6 写「四项裁定记录」，但抬头正文只给出两条裁定原文；本批只登记有原文的两条，不发明其余两条）：
+  1. 「M7 出口 7 采弱读法：T-150 有进展落盘记录 + 发布说明明示『D6 未验收』即算（本轮只登记裁定，不改出口文本——文本处置在第 77 轮）。」
+  2. 「T-151 R2 判据由『8 类』修订为『提案实枚举的 7 类』（第 8 类身份无文本答案，不得发明）。」
+- **判据修订位置**：`spec/D6_REBASELINE_PROPOSAL.md` §5 R2 行（L443）「8 类」改「7 类」，句末追加裁定注记「（第 8 类未在提案枚举，经人类责任方 2026-12-13 裁定按实枚举 7 类执行）」；只改这一处，退出码判据（正例 0/3、负例 1/2）保留。该文件 grep -c "8 类" 基线与当前均为 1，不上升（V2）。
+- **R1 实测（未达标，停点 S3）**：新增 T08（communication 域，复用既有工序 `runtime/procedures/status_review.json` 与 status-snapshot schema，checks 覆盖其输出工件），任务数 7→8，域覆盖 C/D/E/I/J/H 六域。A（立项与治理）/B（范围）/F（质量）/G（采购）四域在提案正文与既有运行期文件中无 schema/检查/能力支撑，缺口清单：A 缺章程、问责、承诺、假设工件契约；B 缺 WBS schema 与检查；F 缺验收/缺陷工件契约；G 缺采购工件契约。按执行单 §2.1 不得凭常识编造工序，报缺口即停；任务总数 ≥10 与十域各 ≥1 本轮未达成，留待提案补充细节后补齐。
+- **R2 达标**：7 类工件各 ≥1 正例（全部 rc=0，落在 0/3 允许集）与 ≥1 负例（dependency-graph 类 rc=2，其余 6 类 rc=1，落在 1/2 允许集）。夹具 8 份位于 `runtime/demo/r2/`，逐类路径、单点变异与 rc 见 `runtime/demo/out/r2-run-record.md`（配置摘要 sha256:9d17098fcacc9725807f9c2b6a3f89993971efd61e9db952b65cb4382b1755e7，与全部输入同代）。记录文件按 `spec/ACCESS_ZONES.md` 落 P 区 `runtime/demo/out/`（`runtime/demo/r2/` 属 C 区，只允许代码与配置扩展名）。
+- **R3① 达标**：T01/T02/T03 无模型端到端（工序 → 工件 → 校验）全部 rc=0；完成记录（任务 ID、input_snapshot 形态标识：确定性 JSON sha256 + 版本向量 spec/methods/deterministic-checker.md@3336224f5054、各工件校验 rc）追加至既有记录 `runtime/demo/out/schedule-baseline.md`、`runtime/demo/out/cost-baseline.md`、`runtime/demo/out/risk-review.md`，未新建平行台账。三份记录的配置摘要行随本次渲染更新为 demo 配置同代指纹。
+- **T-156 复核（停点 S5，未追记 TODO）**：`validation/cases/MANIFEST.md` 24 公开题逐题实跑，7/24 与期望一致（PUB-10/16/20/21/22/23/24），17 题 rc≠期望。根因：acceptance-config（CFG-01–15，摘要 sha256:228bcbd6c6bd4f95869de18650e5dc0acd3de204ffc49ad2846ddb3af10abe8c）缺 CFG-16 货币与 CFG-17 期限上限，schedule.duration_limit、status.currency_match 等检查 cannot_evaluate → rc=3；PUB-08 因 strict 档现要求显式 lag，artifact.strict_required invalid → rc=2（期望 3）。配置与期望值位于 `validation/d6/`，不在本轮允许修改清单，未改配置、未改期望值；按执行单 §5.2 不在 `TODO.md` T-156 行追加「复核通过」。逐题清单见第七十六轮执行报告。另实测 PUB-07/08/09 的 task-set 标 input_status=planned 但输入文件存在（陈旧标记，如实呈报）。
+- **派生面冲突呈报（不越权）**：T08 新增后 `scripts/check_runtime_objects.py --check` rc=1，E08：`runtime/runtime-objects.json` 与再生成结果字节不一致。该派生文件不在执行单 §7 允许清单，本批不再生成、不修改，呈报实测值；另有 W01 警告 3 条（risk.category_registered、schedule.duration_limit、status.currency_match 已实现但未被任何任务或工序引用）。该检查器不在门禁 5 条与 V6 维护期清单内，不影响本批提交。
+- **检查器实测**：门禁 5 条 rc=0（`test_pm_runtime.py` 通过 168 项、失败 0 项；`check_no_raw_material.py` 357 个跟踪文件 0 错误；`check_checker_pins.py` 登记 12 个对象、快照一致、问题 0；`check_spec_pins.py` 区段 3、已登记 3、问题 0；`check_ledger_invariant.py` 键集合恰好相等）。维护期：`check_coverage_gate.py` rc=0（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py` rc=0（负例 4 条全部阻断）；`check_glossary_usage.py` rc=0；`check_state.py` rc=0（357 个跟踪文件；开发态警告：HEAD 领先 v0.5.1）；`check_ledger_landings.py` rc=0（13 条目、0 错误、3 警告均为既有落点待定）。
+- **钩子**：常规提交，无 Hook-Bypass trailer（本批不改受钉对象）。
+- **涉及文件**：`runtime/task-catalog.json`、`runtime/demo/out/schedule-baseline.md`、`runtime/demo/out/cost-baseline.md`、`runtime/demo/out/risk-review.md`、`runtime/demo/out/r2-run-record.md`（新增）、`runtime/demo/r2/` 夹具 8 份（新增）、`spec/D6_REBASELINE_PROPOSAL.md`（仅 §5 R2 行）、`CHANGELOG.md`（本条）。`TODO.md` 本批未改（S5 触发，不满足追记条件）。
+- **关联**：第七十六轮执行单、T-151（R1 缺口 S3、R2/R3① 达标）、T-156（S5）、T-150（裁定 1 登记，状态列未动）。

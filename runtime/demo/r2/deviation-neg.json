@@ -1,0 +1,58 @@
+{
+  "artifact_type": "deviation-report",
+  "artifact_version": "1.0.0",
+  "project_id": "SYN-DEV-POS",
+  "config_ref": {
+    "schema_version": "config.schema/1",
+    "config_digest": "sha256:9d17098fcacc9725807f9c2b6a3f89993971efd61e9db952b65cb4382b1755e7",
+    "item_digests": {
+      "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+      "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+      "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+      "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+      "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+      "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+      "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+      "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+      "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+      "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+      "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+      "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+      "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+      "CFG-15": "4c0b5dbdc3c8b66a6b84e61381d85110a3c18c16647c702694efa48419952089",
+      "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+      "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66",
+      "CFG-18": "11485d4388b516e0b5b02121941cb7b9d7f9c144de90bfb1fa8a039e86d9ca07",
+      "CFG-19": "eff4de313d407ce043152fe4e47b90c07a40fd69e060faef88306b653c2df7ca"
+    },
+    "defaulted": []
+  },
+  "provenance": {
+    "deviation.work_packages": "fixture:SYN-DEV-POS#/work-packages",
+    "deviation.measurements": "fixture:SYN-DEV-POS#/measurements"
+  },
+  "data": {
+    "metric": "SPI",
+    "points": [
+      {
+        "period": "2026-01",
+        "pv": 2850.0,
+        "ev": 2508.0,
+        "ac": 2400.0,
+        "band": "green"
+      }
+    ],
+    "work_packages": [
+      {
+        "id": "PKG-DESIGN",
+        "wbs_ref": "WBS-DESIGN",
+        "account_code": "1100"
+      },
+      {
+        "id": "PKG-SYSTEM",
+        "wbs_ref": "WBS-BUILD",
+        "account_code": "2100"
+      }
+    ]
+  }
+}
