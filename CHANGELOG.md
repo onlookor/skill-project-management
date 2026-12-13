@@ -968,3 +968,14 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **遗留观察（呈报下一轮）**：`check_anchors.py` 按文件系统扫描、不识别 gitignore——dist/ 存在时 rc=1（1958 条 E-AMBIGUOUS：1573 条位于 dist/ 副本内，385 条为仓内文件名引用因副本产生二义）；移开 dist/ 复跑即 rc=0，因果已实测隔离。该检查器属维护期、不在门禁与本批 V8 清单，本批不改检查器（§7 禁止）；建议后续批次裁定其扫描面是否应排除 gitignore 目录。
 - **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；提交后 HEAD 领先 v0.9.0，`check_state.py` released 严格模式 rc≠0 属预期（发布点仍为 v0.9.0 = `9a6d0fa`），执行报告说明。提交后以新 HEAD 重建 dist/（source_commit 更新，358 文件 / file_count 357）并复跑 `--check` rc=0。
 - **关联**：第八十二轮执行单、`spec/CONTEXT_ASSEMBLY.md` §3（一字未动）、`manifest.json`（零改动）、AGENTS 1bis（模板无默认值）。
+
+## 批次 0209 — 2026-12-13（发布后开发态恢复 + check_anchors 欠账登记，第八十三轮）
+
+- **涉及文件**：`manifest.json`（仅 `release_state` 一字段，diff 仅一行）、`TODO.md`（+T-242 一行）、`CHANGELOG.md`（本条）。`dist/` 为 gitignore 重建产物，不入库。
+- **发布态切换**：`release_state` `released` → `development`。裁定原文「切回 development（推荐）」（人类责任方 2026-12-13），依据 AGENTS 3.5：状态切换为显式声明、随本提交生效，非推断。`package_version` `0.9.0` 与 `release_tag` `v0.9.0` 逐字未变；`v0.9.0`（`9a6d0fa`）仍是最新 annotated tag 与唯一发布点。`development` 语义 = HEAD 领先于最近发布点，领先降为警告，`check_state.py` 恢复 rc=0；下次发布时再按 AGENTS 3.5 切回 `released`。
+- **T-242 登记**（M7 / 执行层补丁 / `open`；编号 = 改前实测最大号 T-241 + 1）：`check_anchors.py` 扫描未排除 gitignore 目录。批次 0208 实测因果：dist/ 存在时 rc=1（1958 条 E-AMBIGUOUS，其中 1573 条位于 dist/ 副本内、385 条为仓内文件名引用因副本产生二义）；移开 dist/ 复跑即 rc=0。修复方向为排除未跟踪/gitignore 路径；本批不改检查器本体（执行单 §6 禁止），修复另批执行。
+- **门禁 5 条（提交前实测，全 rc=0）**：`test_pm_runtime.py`（通过 168 项、失败 0 项）/ `check_no_raw_material.py`（358 个跟踪文件、0 错误）/ `check_checker_pins.py`（登记 12 个对象、维护期脚本 20 个未钉扎、快照一致、问题 0）/ `check_spec_pins.py`（区段 3、已登记 3、问题 0）/ `check_ledger_invariant.py`（键集合恰好相等）。
+- **维护期检查器**：`check_state.py` 提交前（工作区已为 development）rc=0，输出含「manifest 0.9.0 ↔ v0.9.0（development）」一致确认与开发态 HEAD 领先警告；提交后复跑应 rc=0（全输出贴第八十三轮执行报告）。`check_coverage_gate.py` rc=0（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py` rc=0（负例 4 条全部阻断）；`check_ledger_landings.py` rc=0（13 条目、12 active、0 错误、1 警告=SPRINGER 既有）；`check_glossary_usage.py` rc=0（106 条术语、1076 个使用位置、0 错误，警告均为既有零使用项；TODO 追加行位于文件尾、CHANGELOG 追加批次不移动既有使用位置，基线无需重建）。
+- **同轮收尾（执行单 §5，PM 预授权）**：main 快进合并 p1-1（非快进即停）；以新 HEAD 重建 dist/（source_commit 更新）并 `--check` rc=0、幂等复核；push origin main p1-1（无 tag 动作）。结果与证据见第八十三轮执行报告。
+- **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`，不产生第二个发布点。
+- **关联**：第八十三轮执行单、AGENTS 3.5、批次 0208「遗留观察」（本批将其转为 T-242 正式欠账）。

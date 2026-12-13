@@ -233,3 +233,4 @@
 | T-235 | M7 | 钉扎欠账 | `.githooks/commit-msg` 与 `.githooks/pre-push` 为新增发布路径信任面，尚未纳入 `checker-pins.json`（本批明确不改 pins） | 结果登记（非同源复核）；纳入钉扎须另开执行批 + 复核 | 批次 0186 提交落地 | `open` |
 | T-240 | M7 | 执行层补丁 | §5.1 证据七要素中 checker_version 与 executor 未实现（D1 未要求；版本载体需人类责任方裁定） | 执行层 | T-150 | `open` |
 | T-241 | M7 | 执行层补丁 | check_ledger_landings.py 无 review 字段消费入口（adr/0037 决定项 4 实现缺口；批次 0205 P3 发现；签署记录已落盘，机械校验待补） | 执行层 | T-240 | `open` |
+| T-242 | M7 | 执行层补丁 | check_anchors.py 扫描未排除 gitignore 目录：dist/ 存在时其文件副本被误扫（批次 0208 实测 rc=1、移开即 rc=0）；修复为排除未跟踪/gitignore 路径 | 执行层 | — | `open` |
