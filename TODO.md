@@ -235,4 +235,4 @@
 | T-241 | M7 | 执行层补丁 | check_ledger_landings.py 无 review 字段消费入口（adr/0037 决定项 4 实现缺口；批次 0205 P3 发现；签署记录已落盘，机械校验待补） | 执行层 | T-240 | `done`；批次 0210；实测：现行库 rc=0（0 错误、1 警告=既有落点警告）；/tmp 假根六负例 R1–R5 各 1 错误 rc=1、R7 警告 rc=0，正例 rc=0 |
 | T-242 | M7 | 执行层补丁 | check_anchors.py 扫描未排除 gitignore 目录：dist/ 存在时其文件副本被误扫（批次 0208 实测 rc=1、移开即 rc=0）；修复为排除未跟踪/gitignore 路径 | 执行层 | — | `done`；批次 0210；实测：扫描基准改 git ls-files，三态（无 dist／dist 358 文件／dist 内违规副本）均 rc=0 且与改前基线逐字一致（136 文件、0 错误、6 警告、312 提示） |
 | T-243 | M7 | 治理 | checker.py 判定语义追溯复核（0201/0211 两次改动按 AGENTS 9.6 L1 标准补复核；结论记 CHANGELOG 0213b）；复核包已就绪（批次 0213a，/tmp/r87-review-pkg，基线 af4ff79）；关闭证据：复核产物 r87-checker-review.md（实质收敛，六要素齐备）+ CHANGELOG 批次 0213b；基线 af4ff79 | 治理 | — | `done` |
-| T-244 | M7 | 执行层补丁 | 方法文件两处文档口径修正（r87 复核发现 1：A 表 DUAL_DIMENSION_ANNOTATION 原因码列补 undefined_enum_value；发现 2：md:376 undefined_object_type→undefined_enum_value）；判定列相关改动按 AGENTS 9.6 L1 两条腿 | 治理 | T-243 | open |
+| T-244 | M7 | 执行层补丁 | 方法文件两处文档口径修正（r87 复核发现 1：A 表 DUAL_DIMENSION_ANNOTATION 原因码列补 undefined_enum_value；发现 2：md:376 undefined_object_type→undefined_enum_value）；判定列相关改动按 AGENTS 9.6 L1 两条腿；执行腿提交 0214，待复核签收 | 治理 | T-243 | open |

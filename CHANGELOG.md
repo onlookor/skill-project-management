@@ -1065,3 +1065,19 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`。复核产物与侧车一字未动（转录前后 sha256 逐字节核对一致）。
 - **涉及文件**：`CHANGELOG.md`（本条）、`TODO.md`（仅 T-243 状态与说明 + T-244 一行）。`dist/` 为 gitignore 重建产物，不入库。
 - **关联**：第八十七轮执行单 b（复核级别 L3）、复核产物 r87-checker-review.md（实质收敛）、批次 0213a（预告追记）、T-243（done）、T-244（open，另批 L1 两条腿）。
+
+## 批次 0214 — 2026-12-13（A.2 三处修正：T-244 L1 执行腿第一提交，待复核签收，第八十八轮修订单）
+
+- **性质**：执行层补丁（方法文件文档口径修正，实现零改动）。复核级别 L1 两条腿：本批为执行腿第一提交；复核腿由 PM 另出复核单做签收级复核（非同源、六要素、产物落持久位置），合格后执行腿第二轮提交更新签收行 + 三表 rc=0 + 关闭 T-244。原单 round88-t244-docfix.md 作废（其 §1.1/§1.2 与 `check_three_table.py` 规则 4/8 结构性冲突，PM 缺陷，执行方 S8 取证有效），按修订单 round88-amend-01.md 执行。
+- **依据**：r87 复核产物 §7 发现 1/2（`/home/wgz/projects/skills/2026-12-10/review-artifacts/r87-checker-review.md`，批次 0213b 已逐字转录）；语义 = `management_items[].node_type` 非法值经 schema §1.11 全局归一化返回 `cannot_evaluate` / `undefined_enum_value`。
+- **三处改前改后逐字**（均在 `spec/methods/deterministic-checker.md`，共四行）：
+  1. G-B1#1/#2 子句行（:325/:326）原因码列：改前 `` `missing_dimension` `` → 改后 `` `missing_dimension / undefined_enum_value` ``。登记措辞与 G-B2#2 子句（:328）原因码列 `` `invalid_subject_group_extension / undefined_enum_value` `` 的风格一致（原因码列直接追加，子句正文及其余各列不动）。
+  2. md:376 G-A2#2 可达性段：改前「提供且不在 `management_node_type` 内 → `cannot_evaluate` / `undefined_object_type`；」→ 改后「提供且不在 `management_node_type` 内 → `cannot_evaluate` / `undefined_enum_value`；」，该句其余文字不动。
+  3. A 表 DUAL_DIMENSION_ANNOTATION 行（:294）原因码列：改前 `missing_dimension` → 改后 `missing_dimension / undefined_enum_value`。**未加括注**（集合由子句生成，括注会破坏逐格一致；原单括注设计作废）。
+- **预期漂移声明**：**A.2 签收漂移为预期，check_three_table rc≠0 待复核腿签收后恢复；T-244 保持 open**。`check_three_table.py` 实测 rc=1，3 项错误逐字：①「DUAL_DIMENSION_ANNOTATION 的子句指纹与 A.2 生成结果不一致：文件 b621e731337d，生成 f23ac7a6e3b8」——G-B1 子句文本改动后生成指纹必然漂移，`--write` 用 A.2 重建 A 表时同步该列，与签收漂移同根因；②「A.2 已改动但复核签收未同步：签收行 c3632d7 / 2026-11-21 / `599889ae8c0e`，当前 A.2 指纹 `c4297dd2671d`；改 A.2 后必须由非同源复核更新签收行，不得只跑 --write」；③「A.2 签收行基线 `c3632d7` 处的 A.2 区段文本与当前不一致；改 A.2 后须以含当前内容的提交为新基线重新签收，不得只更新签收行指纹」。无其他类型错误（规则 4 逐格一致、schema 对照均通过）。此状态持续到复核腿签收后（第二轮提交），期间三表不用于验收。签收行本体（:378）本批未改（复核腿动作）；A 表子句指纹列本批未改（不在修订单三处内，留待第二轮 `--write`）。
+- **样例零变化**：`validation/checker-prototype/checker.py --quiet` 实测「样例通过：69/69（100.0%）」「按 check_id：17/17 全通过」rc=0，与基线 `102e60f` 一致；`undefined_object_type` 全文件 grep 计数 = 0。
+- **门禁 5 条（固定顺序，全 rc=0；追加本条后复跑仍全 rc=0）**：`test_pm_runtime.py` / `check_no_raw_material.py` / `check_checker_pins.py` / `check_spec_pins.py` / `check_ledger_invariant.py`。
+- **glossary**：`check_glossary_usage.py` 默认模式 rc=0（术语使用位置与基线一致，生成块未被手改，无需 `--write`；两条零使用警告为既有）。
+- **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；main 快进 / dist / push 留到签收后的收尾单。发布点仍为 `v0.9.0` = `9a6d0fa`。
+- **涉及文件**：`spec/methods/deterministic-checker.md`（仅上述三处四行）、`CHANGELOG.md`（本条）、`TODO.md`（仅 T-244 说明追加，状态列 open 不动）。
+- **关联**：第八十八轮修订单 round88-amend-01.md（复核级别 L1）、r87 复核产物 §7 发现 1/2、批次 0213b（T-244 登记）、T-244（open，待复核签收）。

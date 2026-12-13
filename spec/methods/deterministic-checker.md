@@ -291,7 +291,7 @@
 |---|---|---|---|---|---|---|
 | `PROJECT_MINIMAL_EXISTENCE` | G-A1 | `G-A1#1`–`G-A1#6` | `80371323b5f8` | `project`, `actors`, `outcomes`, `commitments`, `constraints` | missing_actor / missing_input / undefined_enum_value / missing_outcome / missing_commitment / missing_constraint / broken_commitment_endpoint / constraint_not_applied | active |
 | `CONSTRAINT_ANCHOR_REQUIRED` | G-A2 | `G-A2#1`–`G-A2#2` | `0241c4ab6ff5` | `commitments`, `deliverables`, `constraints` | unanchored_management_item / undefined_enum_value | active |
-| `DUAL_DIMENSION_ANNOTATION` | G-B1 | `G-B1#1`–`G-B1#2` | `b621e731337d` | `management_items` | missing_dimension | active |
+| `DUAL_DIMENSION_ANNOTATION` | G-B1 | `G-B1#1`–`G-B1#2` | `b621e731337d` | `management_items` | missing_dimension / undefined_enum_value | active |
 | `DIMENSION_VALUE_CLOSED` | G-B2 | `G-B2#1`–`G-B2#2` | `235a4a8cc0d0` | `management_items` | dimension_value_out_of_enum / invalid_subject_group_extension / undefined_enum_value | active |
 | `DELIVERABLE_ASSERTION_LINK` | G-C1 | `G-C1#1`–`G-C1#3` | `e4c5623e8ce7` | `deliverables`, `assertions` | deliverable_without_assertion / dangling_reference / assertion_without_content / assertion_about_mismatch | active |
 | `ASSERTION_MUTUAL_EXCLUSION` | G-C2 | `G-C2#1`–`G-C2#2` | `57c2d6dcfc28` | `assertions`, `deliverables` | mutually_exclusive_active_assertions / missing_input / undefined_enum_value | active |
@@ -322,8 +322,8 @@
 | `G-A1#6` | G-A1 | `Constraint` 作用于该 `Outcome` 或 `Commitment` | `constraint_not_applied` | `PROJECT_MINIMAL_EXISTENCE` | `block` | checked | active | mechanical | — |
 | `G-A2#1` | G-A2 | 每个管理活动/产物至少一条 `constrained_by` 指向已登记 `Constraint` | `unanchored_management_item` | `CONSTRAINT_ANCHOR_REQUIRED` | `block` | checked | active | mechanical | — |
 | `G-A2#2` | G-A2 | “管理活动/产物”为已定义节点类型 | `undefined_enum_value` | `CONSTRAINT_ANCHOR_REQUIRED` | `block` | checked（`node_type` 可选；提供时须 ∈ `management_node_type`） | active | mechanical | — |
-| `G-B1#1` | G-B1 | 每个管理项有 `process_group` 标签 | `missing_dimension` | `DUAL_DIMENSION_ANNOTATION` | `advisory` | checked | active | mechanical | — |
-| `G-B1#2` | G-B1 | 每个管理项有 `subject_group` 标签 | `missing_dimension` | `DUAL_DIMENSION_ANNOTATION` | `advisory` | checked | active | mechanical | — |
+| `G-B1#1` | G-B1 | 每个管理项有 `process_group` 标签 | `missing_dimension / undefined_enum_value` | `DUAL_DIMENSION_ANNOTATION` | `advisory` | checked | active | mechanical | — |
+| `G-B1#2` | G-B1 | 每个管理项有 `subject_group` 标签 | `missing_dimension / undefined_enum_value` | `DUAL_DIMENSION_ANNOTATION` | `advisory` | checked | active | mechanical | — |
 | `G-B2#1` | G-B2 | 标签值在锚定枚举或契约扩展内 | `dimension_value_out_of_enum` | `DIMENSION_VALUE_CLOSED` | `advisory` | checked | active | mechanical | — |
 | `G-B2#2` | G-B2 | 扩展项声明 `relation ∈ subject_group_extension_relation`；`specializes`/`cross_cuts` 的 `base` ∈ 17 项基础枚举，`orthogonal_to` 可不声明 `base`；`value` 不与基础枚举重名 | `invalid_subject_group_extension / undefined_enum_value` | `DIMENSION_VALUE_CLOSED` | `advisory` | checked | active | mechanical | — |
 | `G-C1#1` | G-C1 | 每个 `Deliverable` 至少一条见证断言（`asserted_by` 正向或 `about` 反向） | `deliverable_without_assertion / dangling_reference` | `DELIVERABLE_ASSERTION_LINK` | `block` | checked | active | mechanical | — |
@@ -373,7 +373,7 @@
 | `AI_AUTONOMY_DELEGATION_AUDITABLE` | `G-E2#3` | `assertions` → `assertions` | `dangling_reference` |
 | 其他 `check_id` | 无子句承接 | 2bis.1 中剩余引用 | `dangling_reference`（全局兜底） |
 
-**G-A2#2 可达性**：schema 第 2、3 节已为 `commitments[]` / `deliverables[]` 声明可选 `node_type`。提供且不在 `management_node_type` 内 → `cannot_evaluate` / `undefined_object_type`；未提供视为“未断言节点类型”，不触发本子句，也不影响 `G-A2#1`。这样该子句在声明输入域内可达，且不需要把 `node_type` 变成所有样例的必填键。
+**G-A2#2 可达性**：schema 第 2、3 节已为 `commitments[]` / `deliverables[]` 声明可选 `node_type`。提供且不在 `management_node_type` 内 → `cannot_evaluate` / `undefined_enum_value`；未提供视为“未断言节点类型”，不触发本子句，也不影响 `G-A2#1`。这样该子句在声明输入域内可达，且不需要把 `node_type` 变成所有样例的必填键。
 
 > 复核签收：外部复核基线 `c3632d7`；2026-11-21；A.2 指纹 `599889ae8c0e`
 
