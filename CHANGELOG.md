@@ -1042,3 +1042,26 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`。提交后以新 HEAD 重建 dist/ 并复跑 `--check` rc=0。
 - **涉及文件**：`AGENTS.md`（仅 9.6 追加 + 适用范围句指针）、`TODO.md`（仅 T-243 一行）、`CHANGELOG.md`（本条）。`dist/` 为 gitignore 重建产物，不入库。
 - **关联**：第八十七轮执行单（复核级别 L3）、AGENTS 9.6、批次 0201/0211（追溯对象）、T-243（open）、0213b（待追记）。
+
+## 批次 0213b — 2026-12-13（追溯复核结论转录：实质收敛 + T-243 关闭 + T-244 登记，第八十七轮 b）
+
+- **性质**：L1 追溯复核结论的六要素转录 + 登记（本批复核级别 L3：判定语义零改动，验收判据即逐字一致）。批次 0213a 不改写；本条为其预告的 0213b 追记。checker.py 不在钉扎面 12 对象内，本条不落 `basis`（复核产物 §9 亦声明只用于 L1 复核记录，不用于缺口台账关闭）。
+- **六要素逐字转录**（产物 `2026-12-10/review-artifacts/r87-checker-review.md`，PM 已验、执行方转录前复核实测一致）：
+  - 非同源复核：独立复核会话（未参与批次 0201/0211 的实现、未编写本轮执行单与复核单），与本轮执行腿非同源，只读取证、不写仓库、不落 basis。
+  - 复核产物：/home/wgz/projects/skills/2026-12-10/review-artifacts/r87-checker-review.md
+  - sha256：见同名侧车 r87-checker-review.md.sha256（正文不内嵌自身哈希，由发单方以 sha256sum 核对）；侧车值 = `65536eeafef2f1735d04429fdedb917ae45268174453b4fd90973eaf3a0121ca`，`sha256sum -c` 实测「成功」。
+  - 复核基线：af4ff79
+  - 区段：validation/checker-prototype/checker.py@af4ff79（产物全文恰好 1 次，grep 实测计数 = 1）
+  - 结论：实质收敛（行尾结论词，后无括号或补充说明）
+- **复核摘要（A1–A6 全过）**：A1 69/69 样例独立复跑通过（17/17 check_id）；A2 五扫描偏离 0（missing-key 43/43、null 266/266、nested-missing 53/53、enum 5/5、aggregation-order 两 check_id 各 6 排列 → 1 结论）；A3 抽查 6 个 check_id 判定分支与判定列逐条对照一致（含 2 个 assumption 态、1 个 human 子句）；A4 cannot_evaluate 触发条件抽查 3 例（删必需键 / null / 非法枚举）均符合预期；A5 `--json` 双跑 diff 空（确定性）+ 谓词变更实验符合判定列；A6 checker_version / version_vector / executor 与文件哈希一致，附加字段不参与判定。
+- **两条待修项**（复核方发现，摘要逐字转录自产物 §7，全文以产物为准）：
+  - 发现 1：A 表 `DUAL_DIMENSION_ANNOTATION` 原因码列缺 `undefined_enum_value`（schema §1.11 有依据、A.2 说明要求登记——文档口径缺口）。
+  - 发现 2：`md:376` `undefined_object_type` 与 A.2/A.1/实现三处不一致（应为 `undefined_enum_value`——措辞未同步）。
+  - 两者均不改变判定分支语义与样例结论；修正属方法文件判定列相关行 → 按 AGENTS 9.6 L1 走两条腿，另批执行（T-244 登记）。
+- **结论**：实质收敛；批次 0201/0211 两次 checker.py 改动的追溯复核闭环，T-243 关闭（证据 = 复核产物 + 本条）。
+- **TODO**：T-243 → `done`（说明追加关闭证据，「待复核结论」标记随关闭移除）；新增 T-244（执行层补丁，open，前置 T-243；改前最大号实测 T-243，+1 = T-244）；其余行零改动。
+- **门禁 5 条（追加本条后实测，全 rc=0）**：`test_pm_runtime.py`（通过 168 项、失败 0 项）/ `check_no_raw_material.py`（359 个跟踪文件、0 错误）/ `check_checker_pins.py`（登记 12 个对象、快照一致、问题 0）/ `check_spec_pins.py`（区段 3、已登记 3、问题 0）/ `check_ledger_invariant.py`（键集合恰好相等）。
+- **维护期检查器（追加本条后实测，全 rc=0）**：`check_state.py`（开发态 HEAD 领先警告属预期，发布点仍 v0.9.0）；`check_coverage_gate.py`（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py`（负例 4 条全部阻断）；`check_ledger_landings.py`（0 错误、1 警告=SPRINGER 既有）；`check_anchors.py`（137 个 Markdown、17 条规则、12 个来源、24 个基线锚点；0 错误、6 警告、325 提示——较批次 0213a 多 1，为本条六要素引言中仓库外复核产物相对路径命中的 I-AS-OF 提示，冻结文件按当时版本保留，非缺失）；`check_glossary_usage.py` 默认模式 rc=0（无需 `--write`）。
+- **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`。复核产物与侧车一字未动（转录前后 sha256 逐字节核对一致）。
+- **涉及文件**：`CHANGELOG.md`（本条）、`TODO.md`（仅 T-243 状态与说明 + T-244 一行）。`dist/` 为 gitignore 重建产物，不入库。
+- **关联**：第八十七轮执行单 b（复核级别 L3）、复核产物 r87-checker-review.md（实质收敛）、批次 0213a（预告追记）、T-243（done）、T-244（open，另批 L1 两条腿）。
