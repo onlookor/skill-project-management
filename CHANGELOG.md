@@ -936,3 +936,21 @@ rc=0 proto --enum-sweep
 - **检查器 rc 全表（打 tag 后复跑）**：
 
 （待回填：门禁 5 条 + 维护期 10 条 + 原型快检 6 扫描 rc 全表）
+
+## 批次 0207 — 2026-12-13（锚点定位写法修复 + v0.9.0 重打与发布证据，第八十一轮）
+
+- **涉及文件**：`TODO.md`（仅 T-209、T-237 两行行内写法替换，行内其余文字零改动）、`CHANGELOG.md`（本条）
+- **关联**：第八十一轮执行单（S4 放行）、`AGENTS.md` 9.5（引用形态缺陷单独登记与修复）、`adr/0029` D5 第 2 项；承批次 0206 的发布提交 `baf4d85` 与发布说明（欠账三项见该批，不重复）
+- **S4 触发经过（第八十轮）**：批次 0206 打 tag 后复跑 21 条检查器，20 条 rc=0，`check_anchors.py` rc=1，报 2 处 `E-LINE-LOCATOR` 错误——`TODO.md` T-209 行内指向 `ROADMAP.md` 的「文件:行」定位、T-237 行内指向 `spec/ONTOLOGY_FEASIBILITY.md` 的「文件:行」定位。只读证实为**既有欠账**：基线 `6647629` 的临时克隆（`/tmp/r80-baseline-check`，未触碰工作现场）实跑同检查器同样 rc=1，两条错误逐字相同；批次 0206 的 diff 仅追加 T-241 一行，未触及报错行。PM 裁定：修复批插在 tag 之前，不 amend 批次 0206（避免改写已登记批次）。
+- **两处写法修复（不跨行改写）**：
+  1. T-209 行内指向 `ROADMAP.md` 的「文件:行」定位 → 「`ROADMAP.md` 第 1 节判据表 D4 行」；同行 `:295` 写法按单据零改动保留（非本次 `E-LINE-LOCATOR` 报错项）。
+  2. T-237 行内指向 `spec/ONTOLOGY_FEASIBILITY.md` 的「文件:行」定位 → 「`spec/ONTOLOGY_FEASIBILITY.md` 反向绑定设计段（`pm:implementsRule` / `pm:anchoredEntry`）」。
+  修复后 `check_anchors.py` 复跑 rc=0（0 错误、6 警告、312 提示；警告为 SPRINGER 指纹漂移与 5 来源缺基线，均既有）。
+- **tag 删除与重打**：取证确认 `v0.9.0` 从未推送（`git ls-remote` 远程无该 tag，无远程分支含 `baf4d85`）；`git tag -d v0.9.0` 删除本地 tag（原 tag 对象 `142af50`，指向 `baf4d85`）；本批提交后 `git tag -a v0.9.0 -m "v0.9.0"` 重打，新 tag 指向本批 HEAD，`baf4d85` 为其父。全程未用 `--no-verify`，无 Hook-Bypass trailer。
+- **发布证据**（`python3 scripts/check_state.py`，本批 HEAD 重打 tag 后复跑 rc=0 实跑输出；`adr/0029` D5 第 2 项，位置固定）：**发布点 v0.9.0 = 本提交，承批次 0206 的发布提交与发布说明（欠账三项见该批）**。批次 0206 的两处「待回填」占位行逐字保留（禁止改写已登记批次），发布证据以本批为准。
+
+```
+STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状态取值 6 个
+发布一致性：manifest 0.9.0 ↔ v0.9.0（released）
+[通过] 全部跟踪文件均有合法状态，例外表无悬空条目；发布点一致。
+```
