@@ -1303,3 +1303,31 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`；`main` 仍 `d82247c`、未 push；`dist/` 为 gitignore 重建产物，不入库。复核产物与侧车一字未动（转录前后 sha256 核对一致）。
 - **涉及文件**：`CHANGELOG.md`（本条）、`knowledge/glossary-usage.json`（`--write` 产物，仅新增 T-C-005 位置条目）。
 - **关联**：第九十六轮执行单 round96-r93-review-transcript.md（复核级别 L3）、第九十三轮复核单 round93-review-assignment.md、补正单 round93-review-reissue-01.md、复核产物 r93-method-consistency-review.md（通过，重出件）、批次 0221（被复核对象）、T-071/T-072/T-247（done）、T-050（open，阈值裁定属人类责任方）、执行报告 round96-exec-report.md。
+
+## 批次 0225 — 2026-12-14（第九十七轮 L1 复核结论转录：T-246 方案 A 实质收敛 + T-246 指针更正，第九十八轮）
+
+- **性质**：第九十七轮 L1 复核结论六要素转录 + 登记（本批复核级别 L3：判定语义零改动，仅 CHANGELOG 与 TODO 一行指针更正）。不落 `basis`（L1-D 实测两 pins 不覆盖本批对象，无 basis 落点）。
+- **依据**：第九十八轮执行单 round98-r97-review-transcript.md；复核产物 r97-t246-l1-review.md，PM 已核验六要素齐全，执行方转录前复核实测一致（sha256sum -c「成功」、`区段：` 全文计数 = 1、`结论：实质收敛` 行尾、`非同源复核：` 行首）。复核基线 `efcca75`（批次 0223）；开工实测 HEAD `4e63b0c`（批次 0224）、`git status --porcelain` 空，S1/S2 未触发。
+- **六要素逐字转录**：
+  - 非同源复核：独立复核会话（未参与批次 0223 的实现与本单编写），只读取证、不写仓库、不落 basis。
+  - 复核产物：/home/wgz/projects/skills/2026-12-10/review-artifacts/r97-t246-l1-review.md
+  - sha256：侧车 r97-t246-l1-review.md.sha256 = 2699f5b7923476ef5d873c4ece2543e2a391bc8d701b410a4d96364e728f6fc3，sha256sum -c 实测「成功」（正文不内嵌自身哈希）。
+  - 复核基线：efcca75
+  - 区段：spec/methods/deterministic-checker.md, spec/methods/human-checklist.md, GLOSSARY.md@efcca75
+  - 结论：实质收敛
+- **复核摘要（L1-A–L1-G 全过）**：
+  - L1-A 判定面独立复跑：`checker.py --quiet` 69/69、17/17；五扫描无回归（aggregation-order 偏离 0、missing-key 43/43、null-sweep 80/80、nested-missing 53/53、enum 5/5）；`check_method_registry.py` 17/17 PASS、`check_method_p6.py` 27/27 PASS、`test_method_consistency.py` 5/5 阻断、`test_method_p6.py` 4/4 阻断；`checker.py`/期望值/测试集零改动。
+  - L1-B diff 审计：6 文件 +45/−8（deterministic-checker 3/3 仅第 88/97/104 行；human-checklist 1/1 仅 L113；GLOSSARY 2/2；TODO 2/1；CHANGELOG 15/0；glossary-usage 22/1 仅 T-C-010 使用位置 4 条）；A.2 区段零改动、`check_three_table.py` rc=0、指纹 `c4297dd2671d` 无漂移；与执行报告 §2 逐项一致。
+  - L1-C 语义一致性：方案 A 四值与映射（符合↔pass、不符合↔fail、不适用↔not_applicable、无法判断↔cannot_evaluate）在 deterministic-checker §4.1/§4.2、human-checklist §4、GLOSSARY T-C-010 三处一致；`spec/methods/` 内 `未触发` 0 命中；全仓其余 40 处命中/6 文件均为历史记录或普通词义（CHANGELOG 28、CHANGELOG-archive 2、TODO 1、pilot 7、d6 2），非活跃规范面残留。
+  - L1-D 钉扎面：两 pins 文件零命中；`check_checker_pins.py`（12 对象 + 维护期 25 未钉扎，问题 0）、`check_spec_pins.py`（区段 3、已登记 3、问题 0）、`check_ledger_invariant.py` rc=0；判定不触钉扎面、不落 basis。
+  - L1-E 台账与口径：T-246 `open`→`done`（描述原文逐字保留、说明列末尾追加）；新增 T-248 连续取号正确；T-040/T-050/T-245/T-247 未动；批次 0223 标「待 L1 非同源复核」、未自写 basis、未宣称 M6 closed、未宣称 C1 达标。
+  - L1-F 门禁与维护期：全 rc=0（`test_pm_runtime.py` 168 项、`check_no_raw_material.py` 367 文件 0 错、`check_state.py` 开发态领先 17 提交预期警告、`check_anchors.py` 139 md/17 规则/12 来源/24 基线锚 0 错 6 警 337 提示、`check_glossary_usage.py` 106 术语/1213 位置/27 零使用警告、`check_three_table.py`、`check_coverage_gate.py` 41/43/48/69、`test_coverage_gate.py` 4/4、`check_ledger_landings.py` 13/12/0 错 1 警、checker 与 5 扫描、4 方法脚本、`build_dist.py` + `--check` 367 文件 `file_count=366` `source_commit=efcca75…`）；锚点提示 316→337（+21：3 I-AS-OF + 16 I-EXAMPLE + 2 I-EXAMPLE）溯源一致。以上为复核方在基线 `efcca75` 的实测值（glossary 位置数在批次 0224 后为 1216，见下方维护期实测条）。
+  - L1-G 提交卫生：`git show --numstat efcca75` 6 文件 +45/−8；无 Hook-Bypass trailer；无 tag；`main`/`origin/main`/`origin/p1-1` 仍 `d82247c`；工作区干净；`--no-verify` 与 `--write` 次数属命令行行为不可从 git 对象直证，证据边界如实注明。
+- **D1 偏差如实登记（实质收敛依据）**：复核产物 §8 记录 round95-exec-report.md 两处加总笔误——§3 第 95 行与 §5 第 144 行 knowledge/glossary-usage.json 记 +23/−1，实际 +22/−1；§5 第 144 行 TODO.md 记 +3/−1，实际 +2/−1。总量 +45/−8 与六文件内容、语义均无误；历史执行报告不改写，在 0225 中如实登记。
+- **PM 单据笔误更正登记**：TODO.md T-246 说明列末句「见 r95 复核产物」为第九十五轮执行单文本笔误（该轮无复核产物；本次 L1 复核产物为 r97-t246-l1-review.md）。本批仅将「见 r95 复核产物」替换为「见 r97 复核产物（L1 复核实质收敛：r97-t246-l1-review.md）」，T-246 行状态/列结构/其余文字不动；T-246 保持 `done`，不新开/关闭其他 TODO。
+- **口径声明**：本批不落 basis（未触钉扎面）；不宣称 M6 closed、不宣称 C1 达标（阈值归 T-050）；T-246 已 `done` 保持；不修改批次 0223 历史条目。
+- **门禁 5 条（追加本条与 TODO 更正后实测，全 rc=0）**：`test_pm_runtime.py`（通过 168 项、失败 0 项）/ `check_no_raw_material.py`（367 个跟踪文件，D 26/O 30/P 140/C 171，0 错误）/ `check_checker_pins.py`（登记 12 个对象 + 维护期 25 个未钉扎、快照一致、问题 0）/ `check_spec_pins.py`（区段 3、已登记 3、问题 0）/ `check_ledger_invariant.py`（键集合恰好相等）。
+- **维护期检查器（追加本条与 TODO 更正后实测，全 rc=0）**：`check_state.py`（发布点一致，开发态 HEAD 领先警告属预期）；`check_coverage_gate.py`（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py`（负例 4/4 阻断）；`check_ledger_landings.py`（13 条目、12 active、0 错、1 警=SPRINGER 既有）；`check_three_table.py`（A.2 指纹 `c4297dd2671d` 无漂移）；`check_anchors.py`（139 md、17 规则、12 来源、24 基线锚；0 错、6 警、341 提示：基线 337 + 本条新增 4 条 I-AS-OF，D1 条引述历史报告行号 3 处、L1-A 条 checker.py 冻结文件引用 1 处）；`check_glossary_usage.py`（106 术语、1220 使用位置、27 零使用警告均为既有，默认 rc=0；批次 0224 后基线 1216 位置，本条新文本引入 T-C-010 四处新位置（CHANGELOG.md:1320/1321/1330/1332），检出 rc=1 按允许面 `--write` 同批回写 knowledge/glossary-usage.json，末次复检 rc=0，GLOSSARY.md 第 4 节生成块无变化）；`validation/checker-prototype/checker.py --quiet`（69/69 样例、17/17 check_id）与 5 扫描（aggregation-order 偏离 0 / missing-key-sweep 43/43 / null-sweep --quick 80/80 / nested-missing-sweep 53/53 / enum-sweep 5/5）全 rc=0；`check_method_registry.py`（5 方法 17/17 PASS）/ `check_method_p6.py`（3 份声明文件 27/27 PASS）与两负例测试（5/5、4/4 阻断）全 rc=0。
+- **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`；`main` 仍 `d82247c`、未 push；`dist/` 为 gitignore 重建产物，不入库。复核产物与侧车一字未动（r93 与 r97 两产物及各自侧车转录前后 sha256 核对一致）。
+- **涉及文件**：`CHANGELOG.md`（本条）、`TODO.md`（T-246 说明列指针替换一行）、`knowledge/glossary-usage.json`（`--write` 产物，仅新增 T-C-010 位置条目）。
+- **关联**：第九十八轮执行单 round98-r97-review-transcript.md（复核级别 L3）、复核产物 r97-t246-l1-review.md（实质收敛）、批次 0223（被复核对象）、T-246（done）、T-050（open，阈值裁定属人类责任方）、执行报告 round98-exec-report.md。
