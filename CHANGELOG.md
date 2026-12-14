@@ -1104,3 +1104,30 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`。提交后 main 快进、dist 重建并 `--check` rc=0、push。复核产物与侧车一字未动（V8 转录前后逐字节核对一致）。
 - **涉及文件**：`spec/methods/deterministic-checker.md`（仅 md:294 指纹列 + :378 签收行）、`spec/CHECKER_INPUT_SCHEMA.md`（仅 :186 一行）、`CHANGELOG.md`（本条）、`TODO.md`（仅 T-244 一行）。`dist/` 为 gitignore 重建产物，不入库。
 - **关联**：第八十八轮收尾单 round88-final-signoff.md（复核级别 L3）、复核产物 r88-a2-signoff.md（实质收敛）、批次 0214（修正提交）、T-244（done）。
+
+## 批次 0216 — 2026-12-14（两份方法声明文件落盘：skill-card.md + human-checklist.md，第八十九轮 L2 执行单）
+
+- **性质**：内容编写（两份方法声明文件新建 + 三处登记）。复核级别 L2：对账式复核由 PM 另发抽查单（核对事实一致性与术语纪律，结论记 CHANGELOG，不落 basis），执行方不参与复核腿。依据：第八十九轮执行单 round89-declaration-files.md；`adr/0038`（accepted，批次 0212）的出口 4 口径「两个落盘 + 两个暂缓」。
+- **落盘对象**：`spec/methods/skill-card.md`（CM-SKILL-CARD 声明文件）、`spec/methods/human-checklist.md`（CM-HUMAN-CHECK 声明文件）。两文件均为新建，正文自写，不含来源文件整段复制。
+- **skill-card.md 节清单（7 节）**：技能定位 / 输入 / 输出 / 加载集 / 方法入口 / 边界与限制 / 版本与完整性。
+- **human-checklist.md 节清单（5 节）**：核对对象清单 / 批准边界 / 配置未约定时 / 复核义务 / 检查器沉默≠通过。
+- **写作依据逐节来源**：
+  - skill-card.md：技能定位 ← `CHARTER.md` 第 3 条（承诺 C1–C6）；输入 ← `spec/INTERFACE_CONTRACT_SPEC.md` 第 2 节（契约文件格式见第 4 节）+ `contracts/schema/runtime-config.schema.json`；输出 ← `runtime/artifacts/deviation-report.schema.json`（输出槽位见 `spec/INTERFACE_CONTRACT_SPEC.md` 第 2 节）；加载集 ← `spec/CONTEXT_ASSEMBLY.md` 第 1、3、4、5 节；方法入口 ← `spec/methods/deterministic-checker.md` 第 2、4.4、5.1、5.2 节与附录 A、A.2 + `spec/CHECKER_INPUT_SCHEMA.md` 第 4 节 + `validation/checker-prototype/checker.py`（模块头注与命令行参数）；边界与限制 ← `spec/methods/deterministic-checker.md` 第 1.2、4.2、4.4、4.5、8.2、10 节与附录 A、A.2 + `CONSTITUTION.md` 第 1 条；版本与完整性 ← `manifest.json` + `scripts/build_dist.py`（模块头注用法段）+ `spec/methods/deterministic-checker.md` 第 9 节。
+  - human-checklist.md：核对对象清单 ← `GRAMMAR.md` 使用说明的 severity 语义 + `validation/CHECKLIST.md` + `spec/methods/deterministic-checker.md` 第 4.5 节与附录 A.2；批准边界 ← `spec/ASSUMPTION_PROTOCOL.md` 第 2、6、7、8、9 节 + `CONSTITUTION.md` 第 1、4、6、12.3 条；配置未约定时 ← `AGENTS.md` 1bis + `CONSTITUTION.md` 第 10 条（机械落点 `contracts/schema/runtime-config.schema.json`）；复核义务 ← `AGENTS.md` 第 9.6 节（指针，边界语义见第 9.1–9.5 节）；检查器沉默≠通过 ← `AGENTS.md` 第 8 条 + `spec/ASSUMPTION_PROTOCOL.md` 第 5 节 + `spec/methods/deterministic-checker.md` 第 4.2、8.2 节。
+- **写作纪律实测**（脚本逐项核对）：术语引用 24 个 term_id 全部存在于 `GLOSSARY.md`；机械标识 125 项（槽位名、CFG 号、schema 字段名、原因码、`check_id`、场景名、CLI 开关等）与来源逐字一致；两文件行号 locator 0 处、版本号与日期 0 处；反引号文件路径 25 个全部存在。自创术语 0；来源文件已定义但 `GLOSSARY.md` 无独立 term_id 的名称（技能卡片方法、人类检查单方法、装配清单、加载集、检查执行记录、原因码、偏差分档报告、人类责任方、签批角色、宿主运行时、生成模型、确定性校验器）均为来源既有名称，非本批新造。
+- **术语基线重建**：`check_glossary_usage.py` 默认模式在 `--write` 前 rc=1（22 项差异：两新文件新增使用位置 + `GLOSSARY.md` 生成块与重新生成内容不一致）→ **触发 `--write`**；重建后默认模式 rc=0（106 条术语、1151 个使用位置，0 错误，28 个零使用警告）。`GLOSSARY.md` 仅第 4 节生成块变动，术语定义零改动；`knowledge/glossary-usage.json` 与本批同批提交。
+- **登记**：`spec/COMPILATION_METHODS.md` 中 CM-SKILL-CARD 与 CM-HUMAN-CHECK 两行 `spec` 字段改前改后逐字如下。
+  - 改前：编写中，批次 0212 起；文件待编写
+  - 改后：已落盘，批次 0216
+  - `TODO.md` 的 T-071/T-072 说明列追加「对象已落盘（批次 0216）」，状态列 `open` 不动。
+- **门禁 5 条（追加本条后实测，全 rc=0）**：`test_pm_runtime.py`（通过 168 项、失败 0 项）/ `check_no_raw_material.py`（361 个跟踪文件、0 错误）/ `check_checker_pins.py`（登记 12 个对象、快照一致、问题 0）/ `check_spec_pins.py`（区段 3、已登记 3、问题 0）/ `check_ledger_invariant.py`（键集合恰好相等）。
+- **维护期检查器（追加本条后实测，全 rc=0）**：`check_state.py`（开发态 HEAD 领先警告属预期）；`check_coverage_gate.py`（子句 41、矩阵条目 41、正例 43、负例 48、全局归一化 2、样例 69、问题 0）；`check_ledger_landings.py`（13 个条目、12 个 active、0 错误、1 警告=SPRINGER 既有）；`check_anchors.py`（139 个 Markdown、17 条规则、12 个来源、24 个基线锚点；0 错误、6 警告、317 提示——较批次 0215 的 327 少 10：8 条为 CHANGELOG 与 `adr/0002`、`adr/0038` 中指向两份声明文件的 I-AS-OF，文件落盘后引用转为可解析；2 条为 `spec/COMPILATION_METHODS.md` 两行 `spec` 字段的 I-PLANNED，改口径后消失；本批未新增提示）；`check_three_table.py`（正文 17 条规则、判定列 17 个 check_id / 41 个子句、schema 17 个输入域；A.2 指纹 `c4297dd2671d`，无漂移）；`validation/checker-prototype/checker.py --quiet`（17/17）与 5 扫描（`--aggregation-order` / `--missing-key-sweep` / `--null-sweep --quick` / `--nested-missing-sweep` / `--enum-sweep`）全 rc=0、偏离 0。
+- **dist**：`python3 scripts/build_dist.py` 重建 rc=0（361 个文件，含 dist-manifest.json，file_count=360；`dist/spec/methods/skill-card.md` 与 `dist/spec/methods/human-checklist.md` 均入包并登记于 dist-manifest.json）；`python3 scripts/build_dist.py --check` rc=0（逐字节一致）。
+- **M6 口径**：**M6 出口 4 达标判定留待出口 2/5 评估单，本批不自行宣称 M6 closed。**
+- **本批未做（留 PM 裁定）**：
+  - ① 两文件按本单 §1.1/§1.2 的节结构编写；`spec/COMPILATION_META.md` 第 4 条的声明格式（0–10 节，其中第 3–7 节为 P1–P6 逐条论证）不在本单结构内，本批未扩写——T-072 所指「各方法声明文件第 3–7 节」的覆盖检查项仍无对象。
+  - ② `REFERENCE_LEDGER.md` 的 R-065/R-066 登记的是 `spec/COMPILATION_METHODS.md` 两行原 `spec` 字段的 I-PLANNED 引用；本批改后该前提不再成立，该表第 3 条要求同批更新，但本单 §4 允许修改清单未含该文件，未动。
+  - ③ T-060/T-061 的说明仍为原口径（声明文件未落盘），不在本单允许范围（T-071/T-072 之外），未动；相关文件为 `TODO.md`。
+- **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0`。main 快进 / push 不在本单范围。
+- **涉及文件**：`spec/methods/skill-card.md`（新建）、`spec/methods/human-checklist.md`（新建）、`spec/COMPILATION_METHODS.md`（仅两行 `spec` 字段）、`TODO.md`（仅 T-071/T-072 说明列）、`GLOSSARY.md`（仅第 4 节生成块）、`knowledge/glossary-usage.json`（`--write` 重建）、`CHANGELOG.md`（本条）。`dist/` 为 gitignore 重建产物，不入库。
+- **关联**：第八十九轮执行单 round89-declaration-files.md（复核级别 L2）、第八十九轮取证报告 round89-recall-report.md（L3，出口 2 取证，结论「不可判」）、`adr/0038`（accepted）、T-071/T-072（open，说明已追记）。

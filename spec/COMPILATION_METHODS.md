@@ -41,7 +41,7 @@
 | `method_id` | `CM-SKILL-CARD` |
 | `name` | 技能卡片方法 |
 | `status` | `candidate` |
-| `spec` | `spec/methods/skill-card.md`（编写中，批次 0212 起；文件待编写） |
+| `spec` | `spec/methods/skill-card.md`（已落盘，批次 0216） |
 | `scope` | 待定（预期覆盖规则组 A、C、D、E 的“活动规程”形态） |
 | `runtime_target` | 技能卡片宿主（AI 执行活动规程） |
 | `unmappable` | 待定（预期：需要跨卡片语义比对的规则可能不可映射） |
@@ -57,7 +57,7 @@
 | `method_id` | `CM-HUMAN-CHECK` |
 | `name` | 人类检查单方法 |
 | `status` | `candidate` |
-| `spec` | `spec/methods/human-checklist.md`（编写中，批次 0212 起；文件待编写） |
+| `spec` | `spec/methods/human-checklist.md`（已落盘，批次 0216） |
 | `scope` | 待定（预期覆盖规则组 F、G 的“需要判断而非计算”的检查项） |
 | `runtime_target` | 人类评审流程（评审点、检查单、评审记录） |
 | `unmappable` | 待定（预期：需要机器执行的检查项不可映射） |

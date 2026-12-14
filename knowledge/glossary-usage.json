@@ -1513,6 +1513,26 @@
           "file": "spec/methods/deterministic-checker.md",
           "line": 1666,
           "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 24,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 16,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 16,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 35,
+          "form": "code"
         }
       ]
     },
@@ -1563,6 +1583,16 @@
           "file": "spec/methods/deterministic-checker.md",
           "line": 900,
           "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 16,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 16,
+          "form": "glossary_link"
         }
       ]
     },
@@ -1663,6 +1693,21 @@
           "file": "spec/methods/deterministic-checker.md",
           "line": 838,
           "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 16,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 16,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 35,
+          "form": "code"
         }
       ]
     },
@@ -1717,6 +1762,21 @@
         {
           "file": "spec/methods/deterministic-checker.md",
           "line": 838,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 16,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 16,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 35,
           "form": "code"
         }
       ]
@@ -2695,6 +2755,46 @@
           "form": "code"
         },
         {
+          "file": "spec/methods/human-checklist.md",
+          "line": 8,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 10,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 18,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 32,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 32,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 40,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 41,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 42,
+          "form": "code"
+        },
+        {
           "file": "spec/pilot/pilot-artifact.md",
           "line": 23,
           "form": "code"
@@ -3520,6 +3620,16 @@
           "form": "code"
         },
         {
+          "file": "spec/methods/human-checklist.md",
+          "line": 36,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 36,
+          "form": "glossary_link"
+        },
+        {
           "file": "spec/pilot/M3_M4_PILOT_REPORT.md",
           "line": 5,
           "form": "code"
@@ -3583,7 +3693,13 @@
     },
     "T-B-004": {
       "term": "保守假设（conservative assumption）",
-      "locations": []
+      "locations": [
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 39,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-B-005": {
       "term": "可推翻指标（refutable indicator）",
@@ -3605,7 +3721,13 @@
     },
     "T-B-008": {
       "term": "槽位（slot）",
-      "locations": []
+      "locations": [
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 8,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-B-009": {
       "term": "连接实例（connection instance）",
@@ -3613,7 +3735,13 @@
     },
     "T-B-010": {
       "term": "契约（contract）",
-      "locations": []
+      "locations": [
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 38,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-B-011": {
       "term": "不可裁剪集（non-trimmable set）",
@@ -3621,7 +3749,18 @@
     },
     "T-B-012": {
       "term": "规则状态（rule status）",
-      "locations": []
+      "locations": [
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 4,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 99,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-B-013": {
       "term": "出处门槛",
@@ -3629,7 +3768,13 @@
     },
     "T-B-014": {
       "term": "自包含三级",
-      "locations": []
+      "locations": [
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 14,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-B-015": {
       "term": "论断级映射（claim_mapping）",
@@ -3649,7 +3794,13 @@
     },
     "T-B-019": {
       "term": "检查机械化",
-      "locations": []
+      "locations": [
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 104,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-B-020": {
       "term": "可选插件",
@@ -3658,6 +3809,11 @@
           "file": "CHANGELOG-archive.md",
           "line": 114,
           "form": "term_id"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 15,
+          "form": "glossary_link"
         }
       ]
     },
@@ -3863,6 +4019,11 @@
         {
           "file": "CHANGELOG.md",
           "line": 853,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 1117,
           "form": "code"
         },
         {
@@ -4331,6 +4492,61 @@
           "form": "code"
         },
         {
+          "file": "spec/methods/human-checklist.md",
+          "line": 10,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 10,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 22,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 24,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 77,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 81,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 81,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 91,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 93,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 99,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 101,
+          "form": "code"
+        },
+        {
           "file": "validation/reviews/2026-11-15-a2-comparison-scope.md",
           "line": 4,
           "form": "code"
@@ -4536,6 +4752,26 @@
           "form": "code"
         },
         {
+          "file": "spec/methods/human-checklist.md",
+          "line": 4,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 8,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 93,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 93,
+          "form": "glossary_link"
+        },
+        {
           "file": "validation/CHECKLIST.md",
           "line": 16,
           "form": "code"
@@ -4544,7 +4780,13 @@
     },
     "T-C-007": {
       "term": "规则状态携带（rule_status）",
-      "locations": []
+      "locations": [
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 91,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-C-008": {
       "term": "忠实性（fidelity）",
@@ -4569,6 +4811,11 @@
           "file": "CHANGELOG-archive.md",
           "line": 114,
           "form": "term_id"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 87,
+          "form": "glossary_link"
         }
       ]
     },
@@ -4578,11 +4825,23 @@
     },
     "T-C-014": {
       "term": "不可映射项（unmappable item）",
-      "locations": []
+      "locations": [
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 99,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-C-015": {
       "term": "编译产物版本对齐",
-      "locations": []
+      "locations": [
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 113,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-D-001": {
       "term": "CHARTER",
@@ -4846,6 +5105,11 @@
         {
           "file": "spec/methods/deterministic-checker.md",
           "line": 127,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 8,
           "form": "code"
         },
         {
@@ -5269,6 +5533,36 @@
           "form": "code"
         },
         {
+          "file": "spec/methods/human-checklist.md",
+          "line": 68,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 72,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 72,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 91,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 91,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 93,
+          "form": "code"
+        },
+        {
           "file": "spec/pilot/pilot-artifact.md",
           "line": 12,
           "form": "code"
@@ -5322,6 +5616,11 @@
           "file": "spec/VALIDATION_CHAIN.md",
           "line": 35,
           "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 74,
+          "form": "glossary_link"
         }
       ]
     },
@@ -5412,6 +5711,11 @@
           "file": "spec/INTERFACE_CONTRACT_SPEC.md",
           "line": 21,
           "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 31,
+          "form": "code"
         }
       ]
     },
@@ -5436,6 +5740,11 @@
         {
           "file": "spec/INTERFACE_CONTRACT_SPEC.md",
           "line": 205,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 32,
           "form": "code"
         }
       ]
@@ -5472,6 +5781,11 @@
           "file": "spec/INTERFACE_CONTRACT_SPEC.md",
           "line": 206,
           "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 33,
+          "form": "code"
         }
       ]
     },
@@ -5502,6 +5816,11 @@
           "file": "spec/INTERFACE_CONTRACT_SPEC.md",
           "line": 207,
           "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 34,
+          "form": "code"
         }
       ]
     },
@@ -5521,6 +5840,11 @@
         {
           "file": "spec/INTERFACE_CONTRACT_SPEC.md",
           "line": 213,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 35,
           "form": "code"
         }
       ]
@@ -5587,12 +5911,23 @@
           "file": "spec/methods/deterministic-checker.md",
           "line": 1040,
           "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 36,
+          "form": "code"
         }
       ]
     },
     "T-F-007": {
       "term": "扁平快照（flat snapshot）",
-      "locations": []
+      "locations": [
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 38,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-F-008": {
       "term": "契约解析失败状态",
@@ -5660,6 +5995,16 @@
           "file": "CHANGELOG-archive.md",
           "line": 1630,
           "form": "term_id"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 54,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 48,
+          "form": "glossary_link"
         }
       ]
     },
@@ -5800,6 +6145,11 @@
           "file": "spec/PREDICATION_RULINGS.md",
           "line": 206,
           "form": "term_id"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 46,
+          "form": "glossary_link"
         }
       ]
     },
