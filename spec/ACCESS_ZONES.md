@@ -89,7 +89,7 @@
 |---|---|---|
 | `knowledge/anchored-entries.jsonl` | jsonl | `contracts/schema/knowledge-entry.schema.json` |
 | `knowledge/glossary-usage.json` | json-object | 生成器 `scripts/check_glossary_usage.py` |
-| `knowledge/retrieval-testset.jsonl` | jsonl | 生成器 `scripts/retrieve_knowledge.py` |
+| `knowledge/retrieval-testset.jsonl` | jsonl | 结构化登记：人工撰写基线；消费方 `scripts/retrieve_knowledge.py` |
 | `manifest.json` | json-object | `contracts/schema/package-manifest.schema.json` |
 | `spec/pilot/pilot-entries.json` | json-array | `contracts/schema/knowledge-entry.schema.json` |
 | `spec/pilot/pilot-conflicts.jsonl` | jsonl | `contracts/schema/pilot-conflict.schema.json` |

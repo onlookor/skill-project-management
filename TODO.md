@@ -154,7 +154,7 @@
 | T-027 | M6 | 方法条目 | 填充 `quality` 类别：质量审计、因果图 | 来源治理 | 来源待定 | `open` |
 | T-028 | M6 | 本体条目 | 补充 `LegalEntity`、`HumanActor`、`AIActor` 的独立条目（当前在 `Actor` 条目中内联；与 T-092 合并执行） | 来源治理 | 无 | `open` |
 | T-029 | M6 | 本体条目 | 补充 `Contract`、`ProjectCharter`、`TailoringRecord` 的条目（G-F/G-G 组引用） | 来源治理 | T-002、T-003 | `open` |
-| T-040 | M6 | 验证套件 | 为首批方法条目设计检索测试集，验证 `CHARTER.md` 承诺 C1 的召回率阈值 | 结果登记 | T-020–T-027 | `done`（2026-12-14，批次 0218；证据 = 批次 0218 提交 + round90b-recall-run.md（实测召回率 36/36）+ 测试集基线 `knowledge/retrieval-testset.jsonl`，见 CHANGELOG 批次 0218） |
+| T-040 | M6 | 验证套件 | 为首批方法条目设计检索测试集，验证 `CHARTER.md` 承诺 C1 的召回率阈值；v1 测试集仅含 exact/derived 档，属自证类；C1 主口径由 T-245 承担（批次 0219） | 结果登记 | T-020–T-027 | `done`（2026-12-14，批次 0218；证据 = 批次 0218 提交 + round90b-recall-run.md（实测召回率 36/36）+ 测试集基线 `knowledge/retrieval-testset.jsonl`，见 CHANGELOG 批次 0218） |
 | T-050 | M6 | 治理实践 | 为 `CHARTER.md` 承诺 C1 的召回率阈值确定具体数值（当前为“待首批条目入库后确定”）；T-040 已完成，可据此定阈值（批次 0218） | ADR | T-040 | `open` |
 | T-060 | M6 | 方法声明 | 编写 `spec/methods/skill-card.md`（CM-SKILL-CARD 的声明文件，按 META 第 4 条格式）；批次 0216 首次落盘，批次 0217 按 META 第 4 条重写为 §0–§10 | 方法声明变更需 CHANGELOG；启用需 ADR | 无 | `done`（2026-12-14，批次 0217；证据 = 批次 0217 提交 + 文件 §0–§10 齐全，见 CHANGELOG 批次 0217） |
 | T-061 | M6 | 方法声明 | 编写 `spec/methods/human-checklist.md`（CM-HUMAN-CHECK 的声明文件，按 META 第 4 条格式）；批次 0216 首次落盘，批次 0217 按 META 第 4 条重写为 §0–§10 | 同上 | 无 | `done`（2026-12-14，批次 0217；证据 = 批次 0217 提交 + 文件 §0–§10 齐全，见 CHANGELOG 批次 0217） |
@@ -236,3 +236,4 @@
 | T-242 | M7 | 执行层补丁 | check_anchors.py 扫描未排除 gitignore 目录：dist/ 存在时其文件副本被误扫（批次 0208 实测 rc=1、移开即 rc=0）；修复为排除未跟踪/gitignore 路径 | 执行层 | — | `done`；批次 0210；实测：扫描基准改 git ls-files，三态（无 dist／dist 358 文件／dist 内违规副本）均 rc=0 且与改前基线逐字一致（136 文件、0 错误、6 警告、312 提示） |
 | T-243 | M7 | 治理 | checker.py 判定语义追溯复核（0201/0211 两次改动按 AGENTS 9.6 L1 标准补复核；结论记 CHANGELOG 0213b）；复核包已就绪（批次 0213a，/tmp/r87-review-pkg，基线 af4ff79）；关闭证据：复核产物 r87-checker-review.md（实质收敛，六要素齐备）+ CHANGELOG 批次 0213b；基线 af4ff79 | 治理 | — | `done` |
 | T-244 | M7 | 执行层补丁 | 方法文件两处文档口径修正（r87 复核发现 1：A 表 DUAL_DIMENSION_ANNOTATION 原因码列补 undefined_enum_value；发现 2：md:376 undefined_object_type→undefined_enum_value）；判定列相关改动按 AGENTS 9.6 L1 两条腿；执行腿提交 0214，待复核签收；关闭证据：r88-a2-signoff.md（实质收敛，六要素齐备）+ 批次 0214（修正）/ 0215（签收 + 残留补齐）；签收基线 c7b1de1 | 治理 | T-243 | done |
+| T-245 | M6 | 验证套件 | C1 检索召回率主口径：`paraphrase` 档测试集（18 条目各 1 条，非同源撰写 + 三项反抄袭校验）；C1 达标判定以此档为准 | 结果登记 | T-040 | open |

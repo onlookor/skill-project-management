@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""C1 检索通道（T-040，批次 0218）。
+"""C1 检索通道（T-040，批次 0218；分档报告 T-245，批次 0219）。
 
 只读两个数据源，不读取其他任何数据：
   knowledge/methods/registry-skeleton.md  方法条目（8 条）
   knowledge/anchored-entries.jsonl        本体条目（10 行）
 
 纯标准库、确定性、无外部索引、无模糊/语义匹配、无模型调用。
+测试集三档：exact（链路可用性）/ derived（归一化健壮性，自证类）/ paraphrase（C1 主口径）。
+impasse 行（status="impasse"）计入报告、不计入分母。
 退出码：0 = 运行成功（召回率不作门禁）；2 = 数据错误或用法错误。
 """
 
@@ -23,9 +25,12 @@ ONTOLOGY_PATH = ROOT / "knowledge" / "anchored-entries.jsonl"
 
 KEYS = ("term", "method_name", "scenario")
 KEY_FIELD = {"term": "term", "method_name": "method_name", "scenario": "when_to_use"}
+TRACKS = ("exact", "derived", "paraphrase")
+MAIN_TRACK = "paraphrase"
 RANK_RULE_SUBSTR = "子串匹配；按 entry_id 升序"
 RANK_RULE_EXACT_FIRST = "精确优先，其次子串；组内按 entry_id 升序"
-REPORT_NOTE = "本数值仅为 C1 召回率的实测候选值；阈值由 T-050 的 ADR 裁定，本通道不宣称 C1 达标。"
+REPORT_NOTE = ("本数值仅为 C1 召回率的实测候选值；C1 主口径 = paraphrase 档；"
+               "阈值由 T-050 的 ADR 裁定，本通道不宣称 C1 达标。")
 
 
 class DataError(Exception):
@@ -165,11 +170,18 @@ def load_testset(path):
             row = json.loads(raw)
         except json.JSONDecodeError as exc:
             raise DataError(f"测试集 {path} 第 {lineno} 行 JSON 解析失败: {exc}")
-        for field in ("query_id", "key", "value", "expected", "derivation"):
-            if not isinstance(row.get(field), str) or not row[field].strip():
-                raise DataError(f"测试集第 {lineno} 行缺少非空字段 {field}")
-        if row["key"] not in KEYS:
-            raise DataError(f"测试集第 {lineno} 行键名非法: {row['key']}（仅限 term/method_name/scenario）")
+        if row.get("status") == "impasse":
+            for field in ("query_id", "reason"):
+                if not isinstance(row.get(field), str) or not row[field].strip():
+                    raise DataError(f"测试集第 {lineno} 行 impasse 缺少非空字段 {field}")
+        else:
+            for field in ("query_id", "key", "value", "expected", "derivation", "track"):
+                if not isinstance(row.get(field), str) or not row[field].strip():
+                    raise DataError(f"测试集第 {lineno} 行缺少非空字段 {field}")
+            if row["key"] not in KEYS:
+                raise DataError(f"测试集第 {lineno} 行键名非法: {row['key']}（仅限 term/method_name/scenario）")
+            if row["track"] not in TRACKS:
+                raise DataError(f"测试集第 {lineno} 行 track 非法: {row['track']}（仅限 exact/derived/paraphrase）")
         if row["query_id"] in seen_ids:
             raise DataError(f"测试集 query_id 重复: {row['query_id']}")
         seen_ids.add(row["query_id"])
@@ -197,11 +209,17 @@ def build_report(rows, results, methods, ontology):
     ontology_by_id = {e["entry_id"]: e for e in ontology}
     known_ids = set(methods_by_id) | set(ontology_by_id)
     per_key = {k: {"total": 0, "hit": 0} for k in KEYS}
+    per_track = {t: {"total": 0, "hit": 0} for t in TRACKS}
     per_entry = {eid: {"total": 0, "hit": 0} for eid in
                  [e["entry_id"] for e in methods] + [e["entry_id"] for e in ontology]}
     failures = []
+    impasse = []
     total = hit = 0
-    for row, res in zip(rows, results):
+    scored = [row for row in rows if row.get("status") != "impasse"]
+    for row in rows:
+        if row.get("status") == "impasse":
+            impasse.append({"query_id": row["query_id"], "reason": row["reason"]})
+    for row, res in zip(scored, results):
         if row["expected"] not in known_ids:
             raise DataError(f"测试集 {row['query_id']} 的 expected 不是已知 entry_id: {row['expected']}")
         is_hit = row["expected"] in res["matched"]
@@ -209,21 +227,35 @@ def build_report(rows, results, methods, ontology):
         hit += int(is_hit)
         per_key[row["key"]]["total"] += 1
         per_key[row["key"]]["hit"] += int(is_hit)
+        per_track[row["track"]]["total"] += 1
+        per_track[row["track"]]["hit"] += int(is_hit)
         per_entry[row["expected"]]["total"] += 1
         per_entry[row["expected"]]["hit"] += int(is_hit)
         if not is_hit:
             failures.append({
                 "query_id": row["query_id"],
+                "track": row["track"],
                 "value": row["value"],
                 "expected": row["expected"],
                 "matched": res["matched"],
                 "reason": classify_failure(row, methods_by_id, ontology_by_id),
             })
+    main = per_track[MAIN_TRACK]
     return {
         "note": REPORT_NOTE,
+        "main_track": MAIN_TRACK,
+        "main_track_status": ("main_track_unavailable" if main["total"] == 0
+                              else main["hit"] / main["total"]),
+        "per_track": {
+            t: {"total": v["total"], "hit": v["hit"],
+                "recall": (v["hit"] / v["total"]) if v["total"] else None}
+            for t, v in per_track.items()
+        },
+        "impasse_count": len(impasse),
+        "impasse": impasse,
         "total_queries": total,
         "hit_queries": hit,
-        "recall": hit / total,
+        "recall": (hit / total) if total else None,
         "per_key": {
             k: {"total": v["total"], "hit": v["hit"],
                 "recall": (v["hit"] / v["total"]) if v["total"] else None}
@@ -243,8 +275,23 @@ def format_recall(hit, total):
 
 
 def print_report_human(report):
-    print("召回率汇总")
-    print(f"  总召回率: {format_recall(report['hit_queries'], report['total_queries'])}")
+    print("召回率汇总（分档）")
+    print(f"  C1 主口径 = {report['main_track']}")
+    print("  分档召回率:")
+    for t in TRACKS:
+        v = report["per_track"][t]
+        label = f"    {t}: {format_recall(v['hit'], v['total'])}"
+        if t == report["main_track"]:
+            label += "（C1 主口径）"
+        print(label)
+    if report["impasse_count"]:
+        print(f"  impasse: {report['impasse_count']} 条（计入报告，不计入分母）")
+        for item in report["impasse"]:
+            print(f"    {item['query_id']}: {item['reason']}")
+    if report["main_track_status"] == "main_track_unavailable":
+        print("  主口径: main_track_unavailable（paraphrase 档无有效查询）")
+    print(f"  总口径（三档合计，不作 C1 结论）: "
+          f"{format_recall(report['hit_queries'], report['total_queries'])}")
     print("  三分键:")
     for k in KEYS:
         v = report["per_key"][k]
@@ -255,7 +302,7 @@ def print_report_human(report):
     if report["failures"]:
         print(f"  失败清单（{len(report['failures'])} 条）:")
         for f in report["failures"]:
-            print(f"    {f['query_id']} value={f['value']!r} expected={f['expected']} "
+            print(f"    {f['query_id']} [{f['track']}] value={f['value']!r} expected={f['expected']} "
                   f"matched={f['matched']} 原因={f['reason']}")
     else:
         print("  失败清单: 无")
@@ -279,15 +326,18 @@ def main(argv=None):
             "\n"
             "输出: 每查询一行 {query_id, key, value, matched, rank_rule}；--json 供机读（JSON 行），默认人读。\n"
             "  --report 与 --json 联用时输出单个 JSON 对象 {results, report}。\n"
-            "召回率 = 命中查询数（expected ∈ matched）/ 总查询数；召回率不作门禁，运行成功 rc=0，数据/用法错误 rc=2。\n"
+            "测试集三档（track 键）: exact = 链路可用性；derived = 归一化健壮性（自证类）；paraphrase = C1 主口径。\n"
+            "  impasse 行（status=\"impasse\"）计入报告、不计入分母；paraphrase 全为 impasse 时输出 main_track_unavailable。\n"
+            "召回率 = 命中查询数（expected ∈ matched）/ 有效查询数；总口径为三档合计，不作 C1 结论。\n"
+            "召回率不作门禁，运行成功 rc=0，数据/用法错误 rc=2。\n"
             "数据源仅限 knowledge/methods/registry-skeleton.md 与 knowledge/anchored-entries.jsonl，不引外部索引、不做模糊/语义匹配、不调用模型。"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--query", action="append", default=[], metavar="KEY=VALUE",
                         help="单查询，可重复（如 --query term=Project）；query_id 自动编号 ADHOC-NNN")
-    parser.add_argument("--testset", metavar="PATH", help="批量测试集（JSONL，含 expected/derivation）")
-    parser.add_argument("--report", action="store_true", help="输出召回率汇总（需与 --testset 联用）")
+    parser.add_argument("--testset", metavar="PATH", help="批量测试集（JSONL，含 expected/derivation/track；允许 impasse 行）")
+    parser.add_argument("--report", action="store_true", help="输出分档召回率汇总（需与 --testset 联用；C1 主口径 = paraphrase）")
     parser.add_argument("--json", action="store_true", help="机读输出（JSON 行；与 --report 联用时为单个 JSON 对象）")
     args = parser.parse_args(argv)
 
@@ -316,6 +366,8 @@ def main(argv=None):
 
         results = []
         for row in rows:
+            if row.get("status") == "impasse":
+                continue
             matched, rank_rule = search(row["key"], row["value"], methods, ontology)
             results.append({
                 "query_id": row["query_id"],

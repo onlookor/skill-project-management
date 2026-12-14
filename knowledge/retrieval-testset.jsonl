@@ -1,36 +1,54 @@
-{"query_id":"Q-001","key":"method_name","value":"三点估算（PERT：Program Evaluation and Review Technique）","expected":"M-EST-01","derivation":"`method_name` 字段逐字值「三点估算（PERT：Program Evaluation and Review Technique）」（精确类）"}
-{"query_id":"Q-002","key":"scenario","value":"存在不确定性","expected":"M-EST-01","derivation":"`when_to_use` 字段条件短语「存在不确定性」（派生类：场景关键词）"}
-{"query_id":"Q-003","key":"method_name","value":"WBS（Work Breakdown Structure，工作分解结构）","expected":"M-DEC-01","derivation":"`method_name` 字段逐字值「WBS（Work Breakdown Structure，工作分解结构）」（精确类）"}
-{"query_id":"Q-004","key":"scenario","value":"分解为可管理的工作包","expected":"M-DEC-01","derivation":"`when_to_use` 字段条件短语「分解为可管理的工作包」（派生类：场景关键词）"}
-{"query_id":"Q-005","key":"method_name","value":"风险登记与评估（Risk Register and Assessment）","expected":"M-RISK-01","derivation":"`method_name` 字段逐字值「风险登记与评估（Risk Register and Assessment）」（精确类）"}
-{"query_id":"Q-006","key":"scenario","value":"每个阶段关口","expected":"M-RISK-01","derivation":"`when_to_use` 字段条件短语「每个阶段关口」（派生类：场景关键词）"}
-{"query_id":"Q-007","key":"method_name","value":"挣值分析（EVA：Earned Value Analysis）","expected":"M-EV-01","derivation":"`method_name` 字段逐字值「挣值分析（EVA：Earned Value Analysis）」（精确类）"}
-{"query_id":"Q-008","key":"scenario","value":"量化进度与成本偏差","expected":"M-EV-01","derivation":"`when_to_use` 字段条件短语「量化进度与成本偏差」（派生类：场景关键词）"}
-{"query_id":"Q-009","key":"method_name","value":"采购流程（Procurement Process）","expected":"M-PROC-01","derivation":"`method_name` 字段逐字值「采购流程（Procurement Process）」（精确类）"}
-{"query_id":"Q-010","key":"method_name","value":"Procurement Process","expected":"M-PROC-01","derivation":"`method_name` 字段括注英文片段「Procurement Process」（派生类：别名子串）"}
-{"query_id":"Q-011","key":"method_name","value":"项目章程制定（Project Charter Development）","expected":"M-CHAR-01","derivation":"`method_name` 字段逐字值「项目章程制定（Project Charter Development）」（精确类）"}
-{"query_id":"Q-012","key":"scenario","value":"正式授权","expected":"M-CHAR-01","derivation":"`when_to_use` 字段条件短语「正式授权」（派生类：场景关键词）"}
-{"query_id":"Q-013","key":"method_name","value":"验收与缺陷处置（Acceptance and Defect Handling）","expected":"M-QUAL-01","derivation":"`method_name` 字段逐字值「验收与缺陷处置（Acceptance and Defect Handling）」（精确类）"}
-{"query_id":"Q-014","key":"scenario","value":"验收发现缺陷","expected":"M-QUAL-01","derivation":"`when_to_use` 字段条件短语「验收发现缺陷」（派生类：场景关键词）"}
-{"query_id":"Q-015","key":"method_name","value":"状态报告与偏差升级（Status Reporting and Deviation Escalation）","expected":"M-STATUS-01","derivation":"`method_name` 字段逐字值「状态报告与偏差升级（Status Reporting and Deviation Escalation）」（精确类）"}
-{"query_id":"Q-016","key":"scenario","value":"偏差超出约定阈值","expected":"M-STATUS-01","derivation":"`when_to_use` 字段条件短语「偏差超出约定阈值」（派生类：场景关键词）"}
-{"query_id":"Q-017","key":"term","value":"Project","expected":"Project","derivation":"`term` 字段逐字值「Project」（精确类）"}
-{"query_id":"Q-018","key":"term","value":"project","expected":"Project","derivation":"`term` 字段值「Project」的大小写折叠派生（归一化测试；派生类）"}
-{"query_id":"Q-019","key":"term","value":"Actor","expected":"Actor","derivation":"`term` 字段逐字值「Actor」（精确类）"}
-{"query_id":"Q-020","key":"term","value":"actor","expected":"Actor","derivation":"`term` 字段值「Actor」的大小写折叠派生（归一化测试；派生类）"}
-{"query_id":"Q-021","key":"term","value":"Commitment","expected":"Commitment","derivation":"`term` 字段逐字值「Commitment」（精确类）"}
-{"query_id":"Q-022","key":"term","value":"commitment","expected":"Commitment","derivation":"`term` 字段值「Commitment」的大小写折叠派生（归一化测试；派生类）"}
-{"query_id":"Q-023","key":"term","value":"Deliverable","expected":"Deliverable","derivation":"`term` 字段逐字值「Deliverable」（精确类）"}
-{"query_id":"Q-024","key":"term","value":"deliverable","expected":"Deliverable","derivation":"`term` 字段值「Deliverable」的大小写折叠派生（归一化测试；派生类）"}
-{"query_id":"Q-025","key":"term","value":"Constraint","expected":"Constraint","derivation":"`term` 字段逐字值「Constraint」（精确类）"}
-{"query_id":"Q-026","key":"term","value":"constraint","expected":"Constraint","derivation":"`term` 字段值「Constraint」的大小写折叠派生（归一化测试；派生类）"}
-{"query_id":"Q-027","key":"term","value":"Outcome","expected":"Outcome","derivation":"`term` 字段逐字值「Outcome」（精确类）"}
-{"query_id":"Q-028","key":"term","value":"outcome","expected":"Outcome","derivation":"`term` 字段值「Outcome」的大小写折叠派生（归一化测试；派生类）"}
-{"query_id":"Q-029","key":"term","value":"Assertion","expected":"Assertion","derivation":"`term` 字段逐字值「Assertion」（精确类）"}
-{"query_id":"Q-030","key":"term","value":"assertion","expected":"Assertion","derivation":"`term` 字段值「Assertion」的大小写折叠派生（归一化测试；派生类）"}
-{"query_id":"Q-031","key":"term","value":"Accountable","expected":"Accountable","derivation":"`term` 字段逐字值「Accountable」（精确类）"}
-{"query_id":"Q-032","key":"term","value":"accountable","expected":"Accountable","derivation":"`term` 字段值「Accountable」的大小写折叠派生（归一化测试；派生类）"}
-{"query_id":"Q-033","key":"term","value":"Responsible","expected":"Responsible","derivation":"`term` 字段逐字值「Responsible」（精确类）"}
-{"query_id":"Q-034","key":"term","value":"responsible","expected":"Responsible","derivation":"`term` 字段值「Responsible」的大小写折叠派生（归一化测试；派生类）"}
-{"query_id":"Q-035","key":"term","value":"Subject","expected":"Subject","derivation":"`term` 字段逐字值「Subject」（精确类）"}
-{"query_id":"Q-036","key":"term","value":"subject","expected":"Subject","derivation":"`term` 字段值「Subject」的大小写折叠派生（归一化测试；派生类）"}
+{"query_id":"Q-001","key":"method_name","value":"三点估算（PERT：Program Evaluation and Review Technique）","expected":"M-EST-01","derivation":"`method_name` 字段逐字值「三点估算（PERT：Program Evaluation and Review Technique）」（精确类）","track":"exact"}
+{"query_id":"Q-002","key":"scenario","value":"存在不确定性","expected":"M-EST-01","derivation":"`when_to_use` 字段条件短语「存在不确定性」（派生类：场景关键词）","track":"derived"}
+{"query_id":"Q-003","key":"method_name","value":"WBS（Work Breakdown Structure，工作分解结构）","expected":"M-DEC-01","derivation":"`method_name` 字段逐字值「WBS（Work Breakdown Structure，工作分解结构）」（精确类）","track":"exact"}
+{"query_id":"Q-004","key":"scenario","value":"分解为可管理的工作包","expected":"M-DEC-01","derivation":"`when_to_use` 字段条件短语「分解为可管理的工作包」（派生类：场景关键词）","track":"derived"}
+{"query_id":"Q-005","key":"method_name","value":"风险登记与评估（Risk Register and Assessment）","expected":"M-RISK-01","derivation":"`method_name` 字段逐字值「风险登记与评估（Risk Register and Assessment）」（精确类）","track":"exact"}
+{"query_id":"Q-006","key":"scenario","value":"每个阶段关口","expected":"M-RISK-01","derivation":"`when_to_use` 字段条件短语「每个阶段关口」（派生类：场景关键词）","track":"derived"}
+{"query_id":"Q-007","key":"method_name","value":"挣值分析（EVA：Earned Value Analysis）","expected":"M-EV-01","derivation":"`method_name` 字段逐字值「挣值分析（EVA：Earned Value Analysis）」（精确类）","track":"exact"}
+{"query_id":"Q-008","key":"scenario","value":"量化进度与成本偏差","expected":"M-EV-01","derivation":"`when_to_use` 字段条件短语「量化进度与成本偏差」（派生类：场景关键词）","track":"derived"}
+{"query_id":"Q-009","key":"method_name","value":"采购流程（Procurement Process）","expected":"M-PROC-01","derivation":"`method_name` 字段逐字值「采购流程（Procurement Process）」（精确类）","track":"exact"}
+{"query_id":"Q-010","key":"method_name","value":"Procurement Process","expected":"M-PROC-01","derivation":"`method_name` 字段括注英文片段「Procurement Process」（派生类：别名子串）","track":"derived"}
+{"query_id":"Q-011","key":"method_name","value":"项目章程制定（Project Charter Development）","expected":"M-CHAR-01","derivation":"`method_name` 字段逐字值「项目章程制定（Project Charter Development）」（精确类）","track":"exact"}
+{"query_id":"Q-012","key":"scenario","value":"正式授权","expected":"M-CHAR-01","derivation":"`when_to_use` 字段条件短语「正式授权」（派生类：场景关键词）","track":"derived"}
+{"query_id":"Q-013","key":"method_name","value":"验收与缺陷处置（Acceptance and Defect Handling）","expected":"M-QUAL-01","derivation":"`method_name` 字段逐字值「验收与缺陷处置（Acceptance and Defect Handling）」（精确类）","track":"exact"}
+{"query_id":"Q-014","key":"scenario","value":"验收发现缺陷","expected":"M-QUAL-01","derivation":"`when_to_use` 字段条件短语「验收发现缺陷」（派生类：场景关键词）","track":"derived"}
+{"query_id":"Q-015","key":"method_name","value":"状态报告与偏差升级（Status Reporting and Deviation Escalation）","expected":"M-STATUS-01","derivation":"`method_name` 字段逐字值「状态报告与偏差升级（Status Reporting and Deviation Escalation）」（精确类）","track":"exact"}
+{"query_id":"Q-016","key":"scenario","value":"偏差超出约定阈值","expected":"M-STATUS-01","derivation":"`when_to_use` 字段条件短语「偏差超出约定阈值」（派生类：场景关键词）","track":"derived"}
+{"query_id":"Q-017","key":"term","value":"Project","expected":"Project","derivation":"`term` 字段逐字值「Project」（精确类）","track":"exact"}
+{"query_id":"Q-018","key":"term","value":"project","expected":"Project","derivation":"`term` 字段值「Project」的大小写折叠派生（归一化测试；派生类）","track":"derived"}
+{"query_id":"Q-019","key":"term","value":"Actor","expected":"Actor","derivation":"`term` 字段逐字值「Actor」（精确类）","track":"exact"}
+{"query_id":"Q-020","key":"term","value":"actor","expected":"Actor","derivation":"`term` 字段值「Actor」的大小写折叠派生（归一化测试；派生类）","track":"derived"}
+{"query_id":"Q-021","key":"term","value":"Commitment","expected":"Commitment","derivation":"`term` 字段逐字值「Commitment」（精确类）","track":"exact"}
+{"query_id":"Q-022","key":"term","value":"commitment","expected":"Commitment","derivation":"`term` 字段值「Commitment」的大小写折叠派生（归一化测试；派生类）","track":"derived"}
+{"query_id":"Q-023","key":"term","value":"Deliverable","expected":"Deliverable","derivation":"`term` 字段逐字值「Deliverable」（精确类）","track":"exact"}
+{"query_id":"Q-024","key":"term","value":"deliverable","expected":"Deliverable","derivation":"`term` 字段值「Deliverable」的大小写折叠派生（归一化测试；派生类）","track":"derived"}
+{"query_id":"Q-025","key":"term","value":"Constraint","expected":"Constraint","derivation":"`term` 字段逐字值「Constraint」（精确类）","track":"exact"}
+{"query_id":"Q-026","key":"term","value":"constraint","expected":"Constraint","derivation":"`term` 字段值「Constraint」的大小写折叠派生（归一化测试；派生类）","track":"derived"}
+{"query_id":"Q-027","key":"term","value":"Outcome","expected":"Outcome","derivation":"`term` 字段逐字值「Outcome」（精确类）","track":"exact"}
+{"query_id":"Q-028","key":"term","value":"outcome","expected":"Outcome","derivation":"`term` 字段值「Outcome」的大小写折叠派生（归一化测试；派生类）","track":"derived"}
+{"query_id":"Q-029","key":"term","value":"Assertion","expected":"Assertion","derivation":"`term` 字段逐字值「Assertion」（精确类）","track":"exact"}
+{"query_id":"Q-030","key":"term","value":"assertion","expected":"Assertion","derivation":"`term` 字段值「Assertion」的大小写折叠派生（归一化测试；派生类）","track":"derived"}
+{"query_id":"Q-031","key":"term","value":"Accountable","expected":"Accountable","derivation":"`term` 字段逐字值「Accountable」（精确类）","track":"exact"}
+{"query_id":"Q-032","key":"term","value":"accountable","expected":"Accountable","derivation":"`term` 字段值「Accountable」的大小写折叠派生（归一化测试；派生类）","track":"derived"}
+{"query_id":"Q-033","key":"term","value":"Responsible","expected":"Responsible","derivation":"`term` 字段逐字值「Responsible」（精确类）","track":"exact"}
+{"query_id":"Q-034","key":"term","value":"responsible","expected":"Responsible","derivation":"`term` 字段值「Responsible」的大小写折叠派生（归一化测试；派生类）","track":"derived"}
+{"query_id":"Q-035","key":"term","value":"Subject","expected":"Subject","derivation":"`term` 字段逐字值「Subject」（精确类）","track":"exact"}
+{"query_id":"Q-036","key":"term","value":"subject","expected":"Subject","derivation":"`term` 字段值「Subject」的大小写折叠派生（归一化测试；派生类）","track":"derived"}
+{"query_id":"Q-101","key":"scenario","value":"工期拿不准时，让专家分别给出最快、最慢和通常情况下的天数，再加权求出平均历时与波动幅度的做法叫什么","expected":"M-EST-01","track":"paraphrase","derivation":"独立撰写会话（非同源）：用最好、最坏、常规三种取值加权推算活动历时及其离散程度的估算方法。"}
+{"query_id":"Q-102","key":"scenario","value":"怎样把整个交付范围逐层拆成小块任务并编号，确保下层加起来不多不少正好覆盖上层，还能落实到具体负责人","expected":"M-DEC-01","track":"paraphrase","derivation":"独立撰写会话（非同源）：把范围层层拆解为可指派的小块并保证完整覆盖的结构化拆分方法。"}
+{"query_id":"Q-103","key":"scenario","value":"立项之初想系统梳理哪些事情可能出岔子，判断发生几率和后果轻重，排定优先级并给每项隐患安排对策和盯守人","expected":"M-RISK-01","track":"paraphrase","derivation":"独立撰写会话（非同源）：在启动与关口时点清点潜在威胁、衡量可能性与后果并落实应对与责任人的方法。"}
+{"query_id":"Q-104","key":"scenario","value":"施工中想量化到底落后计划多少、超支多少，用已完成工作的预算价值对比计划安排和真实花销，算出两个比值指标并预测完工总花费","expected":"M-EV-01","track":"paraphrase","derivation":"独立撰写会话（非同源）：以已完工作的预算口径对照计划与实耗，度量工期与花费差距并外推总成本的方法。"}
+{"query_id":"Q-105","key":"scenario","value":"团队做不了的部分要花钱找外部供应商，从决定自建还是买、写询价文件、挑卖家、签约到履约收口，整套做法怎么走","expected":"M-PROC-01","track":"paraphrase","derivation":"独立撰写会话（非同源）：向外部卖方购买货物或服务时从规划、选商、订立协议到履行完结的全流程方法。"}
+{"query_id":"Q-106","key":"scenario","value":"新立项时如何写一份让出资方批准的正式文件，把为什么做、做到什么程度、哪些不能碰、谁负总责说清楚，作为开工的授权凭据","expected":"M-CHAR-01","track":"paraphrase","derivation":"独立撰写会话（非同源）：启动期形成经批准的文件以正式赋权并统一目标、边界与权责认识的方法。"}
+{"query_id":"Q-107","key":"scenario","value":"东西做完后按事先定好的标准逐条检查，合格就让有签字权的人确认接收；查出的毛病怎么分类处理，修好后还要再查一遍","expected":"M-QUAL-01","track":"paraphrase","derivation":"独立撰写会话（非同源）：成果完成后依判据核验放行、由具名者签收并对不合格项分路处置与复查的方法。"}
+{"query_id":"Q-108","key":"scenario","value":"每隔固定时间向关心项目的人汇报进展，一旦实际与计划差距超过预设红线，就要把问题上报给能拍板的管理层并留下记录","expected":"M-STATUS-01","track":"paraphrase","derivation":"独立撰写会话（非同源）：周期性通报项目近况、偏离基准越限时向决策层上报并留证的方法。"}
+{"query_id":"Q-109","key":"term","value":"为达成某个受限定的预期成果而临时组织的一串相互衔接、有明确起点和终点的行动，在模型里作为最上层节点的那个概念","expected":"Project","track":"paraphrase","derivation":"独立撰写会话（非同源）：有起止时限、为达成受限定成果而协调开展的一次性活动整体，即模型的根概念。"}
+{"query_id":"Q-110","key":"term","value":"模型里泛指所有介入项目的参与方，不管是自然人、公司还是智能程序，都能认领活儿，这个统称叫什么","expected":"Actor","track":"paraphrase","derivation":"独立撰写会话（非同源）：涵盖人、法人与智能程序的参与实体统称。"}
+{"query_id":"Q-111","key":"term","value":"参与方对预期成果许下的允诺，构成范围基准的最小单元，每条都要落实拍板人和干活人，改动时须能追溯到限制条件，这叫什么","expected":"Commitment","track":"paraphrase","derivation":"独立撰写会话（非同源）：参与方向成果作出的允诺，是范围基准的组成单位并须绑定两类责任角色。"}
+{"query_id":"Q-112","key":"term","value":"项目做出来的、能明确指认的具体成果物，每一件都得附带可核查的陈述交代它的进展阶段和接收门槛，这在模型里叫什么","expected":"Deliverable","track":"paraphrase","derivation":"独立撰写会话（非同源）：项目产出的可指认工件，须有陈述交代其状态与接收条件。"}
+{"query_id":"Q-113","key":"term","value":"对预期成果或允诺事项施加的各类限定，比如目的层面、外部条件层面、技术路线层面的框框，这种限制性概念叫什么","expected":"Constraint","track":"paraphrase","derivation":"独立撰写会话（非同源）：作用于成果或允诺的限制，按目的、环境、路线三类划分的概念。"}
+{"query_id":"Q-114","key":"term","value":"参与方通过许下的允诺盼望实现的那个成效，也是限定条件瞄准的目标之一，模型里怎么称呼它","expected":"Outcome","track":"paraphrase","derivation":"独立撰写会话（非同源）：参与方借允诺期望达成的结果，受限制条件作用的概念。"}
+{"query_id":"Q-115","key":"term","value":"人对某个事物或其类别作出的、可以被证据证实或证伪的陈述，是模型里能核验的最小颗粒，这个概念叫什么","expected":"Assertion","track":"paraphrase","derivation":"独立撰写会话（非同源）：人类关于个体或类型作出的可验证陈述，作为可核验性的最小单位。"}
+{"query_id":"Q-116","key":"term","value":"对某项允诺负最后责任、出了事兜底的那个单一位子，只许真人或法人团体来坐，智能程序不能当，这个概念叫什么","expected":"Accountable","track":"paraphrase","derivation":"独立撰写会话（非同源）：对允诺负最终责任的唯一角色，仅限人或法人、禁止智能程序担任。"}
+{"query_id":"Q-117","key":"term","value":"实际动手把允诺事项干出来的那类角色，人、机构或智能体都行，若和兜底担责的由同一位兼任，还得附带说明，这叫什么","expected":"Responsible","track":"paraphrase","derivation":"独立撰写会话（非同源）：负责执行允诺的角色，可由人、法人或智能体担任，与兜底角色重合须声明。"}
+{"query_id":"Q-118","key":"term","value":"一条可核验陈述所指向的那个东西；判断两条陈述是否互斥时，要看它们是不是在谈同一个对象的同一个特征，这个对象概念叫什么","expected":"Subject","track":"paraphrase","derivation":"独立撰写会话（非同源）：陈述所关于的对象，互斥判定以同一对象的同一特征为基准。"}
