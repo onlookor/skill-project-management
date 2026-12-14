@@ -1188,3 +1188,31 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **发布口径**：C0、C2–C6 已交付且复跑不变；**C1 主口径自本批起 = paraphrase 档，实测 0.0000，不宣称达标**；M6 仍不称 closed；阈值裁定归 T-050（人类责任方）。
 - **涉及文件**：`knowledge/retrieval-testset.jsonl`（36 行补 track + 追加 18 行，共 54 行）、`scripts/retrieve_knowledge.py`（分档报告）、`TODO.md`（仅 T-245 新增行与 T-040 说明列）、`spec/ACCESS_ZONES.md`（仅第 2 节一行，执行单授权 + 停点裁定）、`CHANGELOG.md`（本条）。`knowledge/glossary-usage.json`/`GLOSSARY.md` 本批零改动（glossary 默认 rc=0，无漂移）。
 - **关联**：第九十一轮执行单 round91-testset-v2.md、执行报告 round91-exec-report.md、批次 0218（v1 基线）、T-040（done，说明追加）、T-245（open）、T-050（open，阈值 ADR 属人类责任方）。
+
+## 批次 0220 — 2026-12-14（第九十轮 L2 复核结论转录：实质收敛 + T-246/T-247 登记，第九十二轮）
+
+- **性质**：L2 抽查复核结论转录 + 登记（本批复核级别 L3：对象内容零改动，仅 CHANGELOG + TODO）。不落 `basis`（L2 结论记 CHANGELOG，AGENTS 9.6.2）。
+- **六要素逐字转录**（产物 `/home/wgz/projects/skills/2026-12-10/review-artifacts/r90-decl-retrieval-review.md`，PM 已验六要素齐全，执行方转录前复核实测一致）：
+  - 非同源复核：独立复核会话（未参与批次 0216–0218 的实现，未编写本单及其执行单），只读取证、不写仓库、不改测试集、不调期望值、不落 basis。
+  - 复核产物：/home/wgz/projects/skills/2026-12-10/review-artifacts/r90-decl-retrieval-review.md
+  - sha256：见同名侧车 r90-decl-retrieval-review.md.sha256（正文不内嵌自身哈希，由发单方以 sha256sum 核对）；侧车值 = 0d19dfbaa811ba8fd6ab8906fb34071dbd0e183b0271cd4d11dd821804cfb8c0，sha256sum -c 实测「成功」。
+  - 复核基线：880765b
+  - 区段：spec/methods/skill-card.md, spec/methods/human-checklist.md, knowledge/retrieval-testset.jsonl@880765b
+  - 结论：实质收敛
+- **C1–C7 结论转录**（对照复核产物 §8 逐项如实摘录）：
+  - C1：通过（两声明文件 11 节标题与 META 第 4 条逐字同序一致）。
+  - C2：机械标识与语义对齐通过；发现 1 项跨文件枚举口径冲突（`human-checklist.md:104` 人类枚举 `{符合, 不符合, 不适用, 无法判断}` 与 `deterministic-checker.md:97,104` 退化形态 `{符合, 不符合, 不适用, 未触发}` 互相冲突）与重复字瑕疵（「定义义」skill-card 6 处、human-checklist 8 处）。
+  - C3：通过（8 条规则 + 4 项不可映射归属准确，8+9=17 全覆盖）。
+  - C4：数值可复现、双跑确定（36/36、term 20/20、method_name 9/9、scenario 7/7，diff 空）。
+  - C5：通过（derivation 全量 36/36 核验通过、0 失败）。
+  - C6：明确判定 1.0000 为自证式构造命中、无信息量，不能度量 `CHARTER.md` C1，建议出 v2（自证 36/36）；测试集 v2 主口径已由批次 0219（T-245）承接。
+  - C7：形态准确；「生成器 `scripts/retrieve_knowledge.py`」描述不准确（脚本是消费方），该描述已由批次 0219 修正为「结构化登记：人工撰写基线；消费方 `scripts/retrieve_knowledge.py`」（`spec/ACCESS_ZONES.md` 第 2 节，执行单授权 + 停点裁定后的实际改动状态）。
+- **复核发现登记**（本批不改内容，仅登记）：
+  - 发现 1（枚举口径冲突）→ 新增 T-246，状态 `open`，待人类责任方裁定统一方向后另行修复。
+  - 发现 2（「定义义」重复字 14 处：skill-card 6 + human-checklist 8）→ 新增 T-247，状态 `open`，待另行清理。
+- **TODO**：新增 T-246/T-247 两行（改前最大号实测 T-245，+1 连续取号）；其余行零改动（T-040、T-050、T-245 状态不动）。
+- **门禁 5 条（追加本条后实测，全 rc=0）**：`test_pm_runtime.py`（通过 168 项、失败 0 项）/ `check_no_raw_material.py`（363 个跟踪文件，D 26/O 30/P 140/C 167，0 错误）/ `check_checker_pins.py`（登记 12 个对象 + 维护期 21 个未钉扎、快照一致、问题 0）/ `check_spec_pins.py`（区段 3、已登记 3、问题 0）/ `check_ledger_invariant.py`（键集合恰好相等）。
+- **维护期检查器（追加本条后实测，全 rc=0）**：`check_state.py`（发布点一致，开发态 HEAD 领先警告属预期）；`check_coverage_gate.py`（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py`（负例 4 条全部阻断）；`check_ledger_landings.py`（13 个条目、12 个 active、0 错误、1 警告=SPRINGER 既有）；`check_three_table.py`（A.2 指纹 `c4297dd2671d` 无漂移）；`check_anchors.py`（139 个 Markdown、17 条规则、12 个来源、24 个基线锚点；0 错误、6 警告、317 提示——较基线 315 多 2，为本条 C2 转录行与本 bullet 两处 `human-checklist.md:104` 冻结证据引用的 I-AS-OF 提示，按 as-of 保留，非缺失）；`check_glossary_usage.py` 默认模式 rc=0（106 条术语、1207 个使用位置、28 个零使用警告均为既有，无需 `--write`）；`validation/checker-prototype/checker.py --quiet`（69/69 样例、17/17 check_id）与 5 扫描（`--aggregation-order` 偏离 0 / `--missing-key-sweep` 43/43 / `--null-sweep --quick` 80/80 / `--nested-missing-sweep` 53/53 / `--enum-sweep` 5/5）全 rc=0。
+- **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`；`dist/` 为 gitignore 重建产物，不入库。复核产物与侧车一字未动（转录前后 sha256 核对一致）。
+- **涉及文件**：`CHANGELOG.md`（本条）、`TODO.md`（仅新增 T-246/T-247 两行）。
+- **关联**：第九十二轮执行单 round92-r90-review-transcript.md（复核级别 L3）、第九十轮 L2 复核单 round90-review-assignment.md、复核产物 r90-decl-retrieval-review.md（实质收敛）、批次 0217/0218（被复核对象）、批次 0219（C6/C7 承接与修正）、T-246/T-247（open）、T-245（open，不动）。

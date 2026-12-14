@@ -237,3 +237,5 @@
 | T-243 | M7 | 治理 | checker.py 判定语义追溯复核（0201/0211 两次改动按 AGENTS 9.6 L1 标准补复核；结论记 CHANGELOG 0213b）；复核包已就绪（批次 0213a，/tmp/r87-review-pkg，基线 af4ff79）；关闭证据：复核产物 r87-checker-review.md（实质收敛，六要素齐备）+ CHANGELOG 批次 0213b；基线 af4ff79 | 治理 | — | `done` |
 | T-244 | M7 | 执行层补丁 | 方法文件两处文档口径修正（r87 复核发现 1：A 表 DUAL_DIMENSION_ANNOTATION 原因码列补 undefined_enum_value；发现 2：md:376 undefined_object_type→undefined_enum_value）；判定列相关改动按 AGENTS 9.6 L1 两条腿；执行腿提交 0214，待复核签收；关闭证据：r88-a2-signoff.md（实质收敛，六要素齐备）+ 批次 0214（修正）/ 0215（签收 + 残留补齐）；签收基线 c7b1de1 | 治理 | T-243 | done |
 | T-245 | M6 | 验证套件 | C1 检索召回率主口径：`paraphrase` 档测试集（18 条目各 1 条，非同源撰写 + 三项反抄袭校验）；C1 达标判定以此档为准 | 结果登记 | T-040 | open |
+| T-246 | M6 | 治理 | 跨文件人类评审结论枚举口径冲突（r90 复核发现 1）：`spec/methods/human-checklist.md` 第 4 节人类枚举 `{符合, 不符合, 不适用, 无法判断}`（`不适用`↔`not_applicable`、`无法判断`↔`cannot_evaluate`）与 `spec/methods/deterministic-checker.md` 第 4.2 节退化形态 `{符合, 不符合, 不适用, 未触发}`（`不适用`↔`cannot_evaluate`、`未触发`↔`not_applicable`）互相冲突；待人类责任方裁定统一方向后再修（涉及方法文件口径，修复级别另判） | 治理 | T-060、T-061 | `open` |
+| T-247 | M6 | 文档修整 | 两方法声明文件「定义义」重复字 14 处清理（r90 复核发现 2：skill-card.md 6 处、human-checklist.md 8 处，均为「定义义」→「定义」） | 执行层 | T-060、T-061 | `open` |
