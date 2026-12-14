@@ -1230,3 +1230,29 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **发布口径**：不宣称 M6 closed；M6 出口 2 阈值裁定仍归 T-050（人类责任方）；T-246 枚举口径冲突仍待人类裁定；C1 主口径（paraphrase 档）不宣称达标。本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer、未 push；发布点仍为 `v0.9.0` = `9a6d0fa`；`dist/` 为 gitignore 重建产物，不入库（提交后 `build_dist.py` 重建 + `--check` rc=0）。
 - **涉及文件**：`spec/COMPILATION_METHODS.md`（A.1–A.4 共 9 行）、`spec/methods/skill-card.md`（§1 该句 + 6 处错字，7 行）、`spec/methods/human-checklist.md`（§1 该句 + 8 处错字，9 行）、新增 `scripts/check_method_registry.py`、`scripts/check_method_p6.py`、`scripts/test_method_consistency.py`、`scripts/test_method_p6.py`、`scripts/README.md`（+4 行）、`AGENTS.md`（仅第 4 条树 +4 行）、`TODO.md`（仅 T-071/T-072/T-247 三行）、`knowledge/glossary-usage.json` 与 `GLOSSARY.md` 第 4 节（`--write` 同批回写）、`CHANGELOG.md`（本条）。禁改面（deterministic-checker.md、retrieval-testset.jsonl、retrieve_knowledge.py、checker.py、GRAMMAR.md、CONSTITUTION.md、SOURCE_LEDGER.md）零改动。
 - **关联**：第九十三轮执行单 round93-method-consistency.md、执行报告 round93-exec-report.md、批次 0217（声明文件重写）、批次 0220（T-247 登记）、T-071/T-072/T-247（done）、T-050（open，阈值裁定属人类责任方）、T-246（open，待裁定）、`adr/0038`（accepted）。
+
+## 批次 0222 — 2026-12-14（第九十一轮 L2 复核结论转录：测试集 v2 口径修订与首次 paraphrase 实测，第九十四轮）
+
+- **性质**：L2 抽查复核结论转录 + 登记（本批复核级别 L3：对象内容零改动，仅 CHANGELOG；不改 TODO、不改任何 spec/scripts）。不落 `basis`（AGENTS 9.6）。
+- **依据**：第九十四轮执行单 round94-r91-review-transcript.md；复核产物 r91-testset-v2-review.md 已到达，PM 已核验六要素齐全，执行方转录前复核实测一致。基线 `d99b079`（批次 0221），开工实测 HEAD 一致、`git status --porcelain` 空，S1 未触发。
+- **六要素逐字转录**：
+  - 非同源复核：独立复核会话（未参与批次 0219 的实现与本单编写），只读取证、不写仓库、不改测试集、不调期望值、不落 basis。
+  - 复核产物：/home/wgz/projects/skills/2026-12-10/review-artifacts/r91-testset-v2-review.md
+  - sha256：侧车 r91-testset-v2-review.md.sha256 = 14afdd08f10f26254583731b362eba142eb0601a9cf6e0f041d515f43719a9fe，sha256sum -c 实测「成功」（正文不内嵌自身哈希）。
+  - 复核基线：23675d5
+  - 区段：knowledge/retrieval-testset.jsonl, scripts/retrieve_knowledge.py@23675d5
+  - 结论：通过
+- **C1–C7 结论转录**（对照复核产物 §8）：
+  - C1 通过（既有 36 行五字段与 `880765b` 逐字不变 36/36，仅新增 `track` 键，exact/derived 各 18）；
+  - C2 通过（脚本双跑逐字节一致；不 import 脚本的独立复算 exact 18/18、derived 18/18、paraphrase 0/18 = 0.0000、总 36/54、impasse=0，与执行方声明一致）；
+  - C3 通过（全量 18 条 Q-101…Q-118 语义等价、无歧义；三项反抄袭校验 18/18 PASS，最大 LCS 4；未命中确因纯子串匹配）；
+  - C4 通过（匹配/归一化/数据源/rc 语义零改动，差异仅在报告层与 track/impasse 校验处理）；
+  - C5 通过（全 impasse → `main_track_unavailable` 且不计分母；混合集正确；rc=2 保留）；
+  - C6 通过（T-245/T-040/ACCESS_ZONES/CHANGELOG 逐项在位准确）；
+  - C7 附录 A 与仓库测试集一致；复核单所指「附录 A/E」中「附录 E」不存在（复核单措辞偏差，如实记录）；撰写方非同源证据为自述 + `/tmp` 临时留档（不入库，属自述级），已评述证据强度边界，不影响 C1–C6。
+- **口径声明**：C1 主口径 paraphrase 实测 `0/18 = 0.0000`，**不宣称 C1 达标**；阈值归 T-050（人类责任方）；不宣称 M6 closed。
+- **门禁 5 条（追加本条后实测，全 rc=0）**：`test_pm_runtime.py`（通过 168 项、失败 0 项）/ `check_no_raw_material.py`（367 个跟踪文件，D 26/O 30/P 140/C 171，0 错误）/ `check_checker_pins.py`（登记 12 个对象 + 维护期 25 个未钉扎、快照一致、问题 0）/ `check_spec_pins.py`（区段 3、已登记 3、问题 0）/ `check_ledger_invariant.py`（键集合恰好相等）。
+- **维护期检查器（追加本条后实测，全 rc=0）**：`check_state.py`（发布点一致，开发态 HEAD 领先警告属预期）；`check_coverage_gate.py`（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py`（负例 4/4 阻断）；`check_ledger_landings.py`（13 条目、12 active、0 错、1 警=SPRINGER 既有）；`check_three_table.py`（A.2 指纹 `c4297dd2671d` 无漂移）；`check_anchors.py`（139 md、17 规则、12 来源、24 基线锚；0 错、6 警、316 提示=基线）；`check_glossary_usage.py`（106 术语、1209 使用位置、28 零使用警告均为既有，默认 rc=0）；`validation/checker-prototype/checker.py --quiet`（69/69 样例、17/17 check_id）与 5 扫描（aggregation-order 偏离 0 / missing-key-sweep 43/43 / null-sweep --quick 80/80 / nested-missing-sweep 53/53 / enum-sweep 5/5）全 rc=0；`check_method_registry.py`/`check_method_p6.py` 与两负例测试（批次 0221 新增，非门禁）全 rc=0。
+- **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`；`dist/` 为 gitignore 重建产物，不入库。复核产物与侧车一字未动（转录前后 sha256 核对一致）。
+- **涉及文件**：`CHANGELOG.md`（本条）。
+- **关联**：第九十四轮执行单 round94-r91-review-transcript.md（复核级别 L3）、第九十一轮 L2 复核单 round91-review-assignment.md、复核产物 r91-testset-v2-review.md（通过）、批次 0219（被复核对象）、T-245（open，不动）、T-050（open，阈值裁定属人类责任方）、执行报告 round94-exec-report.md。
