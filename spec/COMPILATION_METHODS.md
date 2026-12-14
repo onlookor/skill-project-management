@@ -25,7 +25,7 @@
 | `method_id` | `CM-DET-CHECKER` |
 | `name` | 确定性校验器方法 |
 | `status` | `enabled` |
-| `spec` | `spec/methods/deterministic-checker.md`（下一轮交付；当前暂以 `spec/COMPILATION_META.md` 的元框架与该文件已移植的方法内容为来源） |
+| `spec` | `spec/methods/deterministic-checker.md` |
 | `scope` | 规则组 A、B、C、D、E（`active`；B 组 `severity` 保持 `advisory`，产物携带状态）；规则组 F、G（`assumption`，产物携带状态）；**不可映射**：无（全部规则组可被本方法编译，但 B/F/G 组的产物按规则状态降级） |
 | `runtime_target` | 宿主提供的确定性校验器（Datalog / JSON 条件清单 / SQL / 其他可执行形态） |
 | `unmappable` | 无（本方法覆盖全部规则组；规则状态导致的降级不是不可映射，是 P6 的合规执行） |
@@ -41,10 +41,10 @@
 | `method_id` | `CM-SKILL-CARD` |
 | `name` | 技能卡片方法 |
 | `status` | `candidate` |
-| `spec` | `spec/methods/skill-card.md`（已落盘，批次 0216） |
-| `scope` | 待定（预期覆盖规则组 A、C、D、E 的“活动规程”形态） |
+| `spec` | `spec/methods/skill-card.md`（已落盘，批次 0217 重写） |
+| `scope` | 规则组 A、C、D、E 的“活动规程”形态（与 `spec/methods/skill-card.md` 第 1 节一致，批次 0221 同步） |
 | `runtime_target` | 技能卡片宿主（AI 执行活动规程） |
-| `unmappable` | 待定（预期：需要跨卡片语义比对的规则可能不可映射） |
+| `unmappable` | 4 项：全部 `check_id` 的机器判定、G-C2 互斥判定子句、`G-F2#2` 人类判定子句、规则组 B/F/G（由 CM-DET-CHECKER 承担）；详见声明文件第 1 节 |
 | `enabled_by` | 未启用 |
 | `enabled_date` | — |
 
@@ -57,10 +57,10 @@
 | `method_id` | `CM-HUMAN-CHECK` |
 | `name` | 人类检查单方法 |
 | `status` | `candidate` |
-| `spec` | `spec/methods/human-checklist.md`（已落盘，批次 0216） |
-| `scope` | 待定（预期覆盖规则组 F、G 的“需要判断而非计算”的检查项） |
+| `spec` | `spec/methods/human-checklist.md`（已落盘，批次 0217 重写） |
+| `scope` | 规则组 F、G 中“需人判断而非计算”的评审点（7 个评审点，人类判断子层；与 `spec/methods/human-checklist.md` 第 1 节一致，批次 0221 同步） |
 | `runtime_target` | 人类评审流程（评审点、检查单、评审记录） |
-| `unmappable` | 待定（预期：需要机器执行的检查项不可映射） |
+| `unmappable` | 3 项：A–E 组全部检查项与 F/G 组机械子句、AI 执行的活动规程、立法与规则变更的批准动作；详见声明文件第 1 节 |
 | `enabled_by` | 未启用 |
 | `enabled_date` | — |
 
@@ -73,7 +73,7 @@
 | `method_id` | `CM-PACT` |
 | `name` | PACT 规则方法（部分编译） |
 | `status` | `candidate` |
-| `spec` | `spec/methods/pact-rules.md`——暂缓（依 `adr/0038`，proposed）：无运行时，候选资格保留；声明文件尚未创建 |
+| `spec` | `spec/methods/pact-rules.md`——暂缓（依 `adr/0038`，accepted）：无运行时，候选资格保留；声明文件尚未创建 |
 | `scope` | 可映射项：`PROJECT_MINIMAL_EXISTENCE`、`CONSTRAINT_ANCHOR_REQUIRED`、`DELIVERABLE_ASSERTION_LINK`、`CHANGE_CONSTRAINT_LINK`、`ROLE_MINIMAL_COMPLETENESS`；**不可映射**：OR 分支、时钟相关规则、字段级问责写入、跨 Token 语义比对 |
 | `runtime_target` | PACT 运行时（Token + Precondition + Gate） |
 | `unmappable` | 见上；不可映射项由 CM-DET-CHECKER 承担 |
@@ -89,7 +89,7 @@
 | `method_id` | `CM-NEURO-SYMB` |
 | `name` | 神经符号编译方法 |
 | `status` | `candidate` |
-| `spec` | `spec/methods/neuro-symbolic.md`——暂缓（依 `adr/0038`，proposed）：不评估启用，候选资格保留；声明文件尚未创建 |
+| `spec` | `spec/methods/neuro-symbolic.md`——暂缓（依 `adr/0038`，accepted）：不评估启用，候选资格保留；声明文件尚未创建 |
 | `scope` | 待定 |
 | `runtime_target` | 待定 |
 | `unmappable` | 待定 |

@@ -22,7 +22,7 @@
 
 ## 1. 适用范围
 
-**覆盖声明**：本方法覆盖规则组 A、C、D、E 的"活动规程"形态，与 `spec/COMPILATION_METHODS.md` 的 CM-SKILL-CARD 行 `scope` 预期一致；注册表 `scope` 字段当前为"待定"，登记同步另批（本批不改注册表）。本方法当前状态 `candidate`，未启用。
+**覆盖声明**：本方法覆盖规则组 A、C、D、E 的"活动规程"形态，与 `spec/COMPILATION_METHODS.md` 的 CM-SKILL-CARD 行 `scope` 一致（批次 0221 同步）。本方法当前状态 `candidate`，未启用。
 
 | 规则 | 规则陈述要点 | 对应 check_id |
 |---|---|---|
@@ -51,7 +51,7 @@
 - 形状由 schema 约束，分档一致性由 `x-checks` 绑定的检查执行：`deviation.thresholds_configured`、`deviation.dimensions`、`deviation.custom_metric`、`deviation.band_consistent`；上游必需工件由 `x-provenance` 的 `requires` 声明：`deviation.work_packages`、`deviation.measurements`。
 - 偏差值由工件给出的 PV/EV/AC 复算；档位由 `CFG-03` 的 `metric` 与 `boundaries` 决定，标签必须落在 `CFG-02` 的 `labels` 内；分档维度由 `CFG-01` 决定。档位标签是配置映射的结果，不得由模型改写。
 
-**不可映射项清单**（定义义见 `GLOSSARY.md#T-C-014`）：
+**不可映射项清单**（定义见 `GLOSSARY.md#T-C-014`）：
 
 1. 全部 `check_id` 的机器判定（谓词求值、verdict 聚合、原因码输出）——需机器判定而非 AI 执行，由 CM-DET-CHECKER 承担。
 2. G-C2 的互斥判定子句——需对两条断言做跨断言语义比对（同一 `Subject` 同一属性的不相容值），卡片只承接"冲突时同时呈现两条断言及其 `grounding_ref`"的呈现规程，判定由 `ASSERTION_MUTUAL_EXCLUSION` 承担。
@@ -77,7 +77,7 @@
 | S3 日常使用 | 有项目上下文，完整走一次项目管理活动 | 在 S2 基础上追加 `AGENTS.md` 第 1、2、5、5bis、6 条，`spec/ASSUMPTION_PROTOCOL.md` 全文，`spec/INTERFACE_CONTRACT_SPEC.md` 第 2、4 节 | `knowledge/methods/registry-skeleton.md`（按 `category` 键检索） | `spec/COMPILATION_META.md`、`CONSTITUTION.md` | 单类别 8–12k；跨类别 12–18k |
 | S4 治理修改 | 需要修改成文法、来源、术语或编译方法 | `CONSTITUTION.md`、`adr/ADR-TEMPLATE.md`、`adr/0001-*.md`、`adr/0002-*.md` 全文，`CHANGELOG.md` 最近 3 个批次，`TODO.md` 全文，本次涉及的目标文件 | `GLOSSARY.md`（涉及条目 + 第 4、5 节）、`SOURCE_LEDGER.md`、`spec/COMPILATION_META.md` | — | 15–25k |
 
-表中 `check_id` 的定义义见 `GLOSSARY.md#T-C-005`。预算不足时按 `spec/CONTEXT_ASSEMBLY.md` 第 4 节降级：不可降级项（`spec/ASSUMPTION_PROTOCOL.md`、涉及的 `check_id` 行、涉及的契约文件）缺失即阻断并报告预算不足；可降级为摘要、可降级为按需检索、可完全省略的各档见该节。降级必须显式登记在装配清单中，不得静默。装配清单格式见 `spec/CONTEXT_ASSEMBLY.md` 第 5 节。
+表中 `check_id` 的定义见 `GLOSSARY.md#T-C-005`。预算不足时按 `spec/CONTEXT_ASSEMBLY.md` 第 4 节降级：不可降级项（`spec/ASSUMPTION_PROTOCOL.md`、涉及的 `check_id` 行、涉及的契约文件）缺失即阻断并报告预算不足；可降级为摘要、可降级为按需检索、可完全省略的各档见该节。降级必须显式登记在装配清单中，不得静默。装配清单格式见 `spec/CONTEXT_ASSEMBLY.md` 第 5 节。
 
 ### 契约槽位
 
@@ -92,7 +92,7 @@
 | `actor_roles` | 否 | 若填写，每项声明是否可承担 `Accountable`（仅 `HumanActor`/`LegalEntity` 可）；缺省时本技能使用通用角色 |
 | `subject_group_extension` | 否 | 若填写，每项声明与基础主题组的关系；缺省时不扩展基础枚举 |
 
-契约以声明文件形式提供（`*.pm-contract.yaml` 或 `*.pm-contract.json`，契约定义义见 `GLOSSARY.md#T-B-010`），文件格式见 `spec/INTERFACE_CONTRACT_SPEC.md` 第 4 节。解析由宿主运行时机械执行，产出扁平快照（`GLOSSARY.md#T-F-007`），生成模型只消费解析结果、不参与优先级判断。
+契约以声明文件形式提供（`*.pm-contract.yaml` 或 `*.pm-contract.json`，契约定义见 `GLOSSARY.md#T-B-010`），文件格式见 `spec/INTERFACE_CONTRACT_SPEC.md` 第 4 节。解析由宿主运行时机械执行，产出扁平快照（`GLOSSARY.md#T-F-007`），生成模型只消费解析结果、不参与优先级判断。
 
 ### 运行配置
 
@@ -106,7 +106,7 @@
 
 ### 检查执行的委托
 
-确定性校验器方法（`spec/methods/deterministic-checker.md`）的运行时目标是宿主提供的确定性校验器，运行时标识 `runtime: deterministic-checker`；宿主在装配时声明具体引擎类型，本方法不绑定引擎。宿主无谓词求值能力时退化为"检查清单 + 人类评审"，运行时标识 `runtime: deterministic-checker/human-fallback`（退化路径定义义见 `GLOSSARY.md#T-C-012`）。
+确定性校验器方法（`spec/methods/deterministic-checker.md`）的运行时目标是宿主提供的确定性校验器，运行时标识 `runtime: deterministic-checker`；宿主在装配时声明具体引擎类型，本方法不绑定引擎。宿主无谓词求值能力时退化为"检查清单 + 人类评审"，运行时标识 `runtime: deterministic-checker/human-fallback`（退化路径定义见 `GLOSSARY.md#T-C-012`）。
 
 **宿主须提供**：按 `spec/CHECKER_INPUT_SCHEMA.md` 组织的谓词快照；规则的适用性状态以 `applicability.state` 承载（`spec/CHECKER_INPUT_SCHEMA.md` 第 4 节），其求值由宿主提供，状态迁移与结论映射由方法文件第 4.4 节固定。
 
@@ -201,7 +201,7 @@
 
 卡片对假设的表示形式（承接 `spec/ASSUMPTION_PROTOCOL.md`）：
 
-1. **规则状态不编译为阻断**：`rule_status`（`GLOSSARY.md#T-B-012`）为 `assumption` / `pending_reanchor` 的规则不编译为阻断性步骤，只编译为提示性步骤；卡片元数据逐字携带规则状态（定义义见 `GLOSSARY.md#T-C-007`）。本方法覆盖的 A、C、D、E 组规则均为 `active`；F、G 组 assumption 级规则不在本方法覆盖内（第 1 节），若卡片步骤依赖其结论，必须显式标注依赖为假设级。
+1. **规则状态不编译为阻断**：`rule_status`（`GLOSSARY.md#T-B-012`）为 `assumption` / `pending_reanchor` 的规则不编译为阻断性步骤，只编译为提示性步骤；卡片元数据逐字携带规则状态（定义见 `GLOSSARY.md#T-C-007`）。本方法覆盖的 A、C、D、E 组规则均为 `active`；F、G 组 assumption 级规则不在本方法覆盖内（第 1 节），若卡片步骤依赖其结论，必须显式标注依赖为假设级。
 2. **假设块字段**：卡片若携带假设（如领域契约中的保守假设），按 `spec/ASSUMPTION_PROTOCOL.md` 第 2 节的块格式：`id`、`statement`、`purpose`、`basis`、`verification`、`scope`、`expires_at`、`grounding_ref: null`；无到期日的假设不合法（第 3 条）。
 3. **物理分离**：`grounded` 块与 `assumption` 块分开存放（第 7 节），卡片不得把假设混入事实性步骤的前提。
 4. **引用纪律**：依赖假设的卡片结论必须写成条件式（"在假设 X 成立的前提下"），不得写成无条件结论（第 8 节）；机器检查侧对应 `assumption_basis` 字段（第 8 节，`spec/methods/deterministic-checker.md` 第 5.2 节）。
@@ -237,7 +237,7 @@
 
 ## 10. 无插件完备性
 
-`CHARTER.md` 承诺 C4（可选插件定义义见 `GLOSSARY.md#T-B-020`）：本方法在没有 PACT、没有任何外部领域本体、没有任何外部协调引擎或本体框架的宿主上功能完备。卡片以仓内 markdown 承载，宿主 agent 按步骤执行，不依赖外部运行时。
+`CHARTER.md` 承诺 C4（可选插件定义见 `GLOSSARY.md#T-B-020`）：本方法在没有 PACT、没有任何外部领域本体、没有任何外部协调引擎或本体框架的宿主上功能完备。卡片以仓内 markdown 承载，宿主 agent 按步骤执行，不依赖外部运行时。
 
 **退化路径**：宿主无谓词求值能力时，检查执行退化为"检查清单 + 人类评审"（`runtime: deterministic-checker/human-fallback`，`GLOSSARY.md#T-C-012`）；退化路径同样满足 P1–P6——人类评审结论仍走封闭枚举（`spec/methods/human-checklist.md` 第 4 节），证据仍按第 5 节七要素留痕，假设分离不变。PACT 与外部本体均为可选插件：缺失时装配清单不含相关条目（`spec/CONTEXT_ASSEMBLY.md` 第 7 节），不构成技能不完整。
 

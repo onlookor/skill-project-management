@@ -303,7 +303,11 @@ project-management-grounding/
 │   ├── test_dependency_pins.py    # 依赖指纹检查器正负例（可运行）
 │   ├── test_spec_pins.py           # 规格区段绑定正负例（条数以该文件为准，可运行）
 │   ├── test_state.py               # STATE 对账脚本正负例（可运行）
+│   ├── test_method_consistency.py  # check_method_registry.py 的 5 变异负例（可运行）
+│   ├── test_method_p6.py           # check_method_p6.py 的 4 变异负例（可运行）
 │   ├── check_glossary_usage.py     # 术语使用位置生成与陈旧引用校验（可运行）
+│   ├── check_method_registry.py    # 方法注册表与声明一致性（T-071；非门禁、不进 pins，可运行）
+│   ├── check_method_p6.py          # META 第 4 条格式与 P1–P6 覆盖（T-072；非门禁、不进 pins，可运行）
 │   ├── validate_ontology.py        # 本体与 SHACL 形状校验，含逐形状负例矩阵（可选依赖）
 │   ├── build_dist.py               # 技能分发包构建工具（非检查器，不入门禁；产物 dist/ 已 gitignore）
 │   ├── retrieve_knowledge.py       # 知识条目检索通道（term/method_name/scenario；非检查器，不入门禁、不进 pins）

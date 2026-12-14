@@ -26,6 +26,8 @@
 | `check_three_table.py` | `python3 scripts/check_three_table.py` | 三表机械对照（正文 ↔ 判定列 ↔ schema），ADR-0013 交付物；**自批次 0170 起不再被 pre-commit 与 `check_state.py` 调用**，转维护期 | 改动规则/判定列/输入 schema 后 |
 | `check_coverage_gate.py` | `python3 scripts/check_coverage_gate.py` | 覆盖闸门（`coverage.json` 正负例归属与原因码，ADR-0014） | 改动 `coverage.json`/子句后 |
 | `check_glossary_usage.py` | `python3 scripts/check_glossary_usage.py` | 术语使用位置基线 `knowledge/glossary-usage.json` 与 `GLOSSARY.md` 第 4 节位置表（`AGENTS.md` 5bis.1） | 新增/删除/移动文件后 `--write` 同批提交 |
+| `check_method_registry.py` | `python3 scripts/check_method_registry.py` | T-071 方法注册表与声明文件一致性（5 项判定：spec 路径/名称标识/状态/scope 字母集合/启用字段；批次 0221，非门禁、不进 pins） | 方法登记/声明文件变更后 |
+| `check_method_p6.py` | `python3 scripts/check_method_p6.py` | T-072 META 第 4 条 11 节标题与 P1–P6 覆盖（论证块阈值 ≥40 非空白字符；批次 0221，非门禁、不进 pins） | 声明文件变更后 |
 | `check_changelog_archive.py` | `python3 scripts/check_changelog_archive.py <归档批的父提交> <截止批次>` | CHANGELOG 滚动归档的字节守恒五项核对（`AGENTS.md` 3.1「滚动归档」） | 每次归档后 |
 | `check_gap_ledger.py` | `python3 scripts/check_gap_ledger.py` | 缺口台账核查；**已冻结（ADR-0028）**，仅作历史核查工具 | 历史核查手工 |
 | `check_dependency_pins.py` | `python3 scripts/check_dependency_pins.py` | 外部校验依赖三重指纹（版本/wheel sha256/安装树，ADR-0019） | 升级依赖后（`--write --artifact`） |
@@ -82,6 +84,8 @@ spec/clause-registry.json
 | `test_coverage_gate.py` | `check_coverage_gate.py` | 维护期（批次 0170 退出钩子） |
 | `test_check_table_mutations.py` | `check_three_table.py` | 维护期（批次 0170 退出钩子） |
 | `test_state.py` | `check_state.py` | 维护期（改动 `check_state.py` 后手工） |
+| `test_method_consistency.py` | `check_method_registry.py` | 维护期（5 变异负例；改动 `check_method_registry.py` 后手工，批次 0221） |
+| `test_method_p6.py` | `check_method_p6.py` | 维护期（4 变异负例；改动 `check_method_p6.py` 后手工，批次 0221） |
 | `validate_ontology.py --matrix` | 本体与负例样例 | 维护期（缺 `rdflib`/`pyshacl` 时退出 2，按“无法评估”阻断） |
 
 `validate_ontology.py --matrix` 的依赖按 `scripts/dependency-pins.json` 登记版本、wheel sha256 与逐文件安装树；缺依赖不是“跳过”，而是阻断。

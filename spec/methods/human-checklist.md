@@ -1,17 +1,17 @@
 # 人类检查单方法（CM-HUMAN-CHECK）
 
 **读者与用途**：人类责任方与签批角色。本文件回答三件事——哪些产出必须由人核对、核对什么、什么条件下不能签。
-**权威关系**：本文件是方法声明文件，方法登记见 `spec/COMPILATION_METHODS.md`。severity 与规则状态的定义义以 `GLOSSARY.md#T-C-006`、`GLOSSARY.md#T-B-012` 为准；规则原文以 `GRAMMAR.md` 为准，检查执行与结论枚举以 `spec/methods/deterministic-checker.md` 为准。
+**权威关系**：本文件是方法声明文件，方法登记见 `spec/COMPILATION_METHODS.md`。severity 与规则状态的定义以 `GLOSSARY.md#T-C-006`、`GLOSSARY.md#T-B-012` 为准；规则原文以 `GRAMMAR.md` 为准，检查执行与结论枚举以 `spec/methods/deterministic-checker.md` 为准。
 
 ## 0. 定位
 
 本方法（CM-HUMAN-CHECK）把"需人判断而非计算"的检查项编译为人类评审流程的评审点与评审记录：评审点以既有 `check_id`（`GLOSSARY.md#T-C-005`）为标识，不另造编号；评审记录按第 5 节字段集留痕。不编译机器可判定的检查执行（由 CM-DET-CHECKER 承担），也不编译 AI 执行的活动规程（由 CM-SKILL-CARD 承担）。本文件与元框架的关系：它是 `spec/COMPILATION_META.md` 第 4 条规定的方法声明文件，准入受该文件第 3 条约束，P1–P6 在第 3–7 节逐条论证。
 
-本文件的核心：**`cannot_evaluate` 不是 `pass`**（`verdict` 定义义见 `GLOSSARY.md#T-D-023`）；**检查器沉默不等于检查通过**（`AGENTS.md` 第 8 条）。
+本文件的核心：**`cannot_evaluate` 不是 `pass`**（`verdict` 定义见 `GLOSSARY.md#T-D-023`）；**检查器沉默不等于检查通过**（`AGENTS.md` 第 8 条）。
 
 ## 1. 适用范围
 
-**覆盖声明**：本方法覆盖规则组 F、G 中"需人判断而非计算"的评审点，与 `spec/COMPILATION_METHODS.md` 的 CM-HUMAN-CHECK 行 `scope` 预期一致；注册表 `scope` 字段当前为"待定"，登记同步另批（本批不改注册表）。本方法当前状态 `candidate`，未启用。覆盖的是这些检查项的**人类判断子层**（充分性、合理性、签收确认）；机械存在性/链接判定仍由 CM-DET-CHECKER 承担，两者分层共存，启用时的优先级由 ADR 声明（`spec/COMPILATION_META.md` 第 5.2 条）。
+**覆盖声明**：本方法覆盖规则组 F、G 中"需人判断而非计算"的评审点，与 `spec/COMPILATION_METHODS.md` 的 CM-HUMAN-CHECK 行 `scope` 一致（批次 0221 同步）。本方法当前状态 `candidate`，未启用。覆盖的是这些检查项的**人类判断子层**（充分性、合理性、签收确认）；机械存在性/链接判定仍由 CM-DET-CHECKER 承担，两者分层共存，启用时的优先级由 ADR 声明（`spec/COMPILATION_META.md` 第 5.2 条）。
 
 **评审点清单**（标识复用 `validation/CHECKLIST.md` 的 `check_id`）：
 
@@ -25,9 +25,9 @@
 | `TAILORING_NON_TRIMMABLE_SET` | G-G2 | 不可裁剪集是否被违反（裁剪理由的充分性） |
 | `TAILORING_REASSESSMENT_CONDITION` | G-G3 | 重评估条件是否已触发并处置 |
 
-**severity 语义**（`GRAMMAR.md` 使用说明；定义义见 `GLOSSARY.md#T-C-006`）：`block` 违反即不合规、阻断；`warn` 违反需记录并说明；`advisory` 提示级、不阻断。规则状态为 `pending_reanchor` 或 `assumption` 时，产物中的实际 severity 降级为 `advisory`（`spec/methods/deterministic-checker.md` 第 4.5 节）。
+**severity 语义**（`GRAMMAR.md` 使用说明；定义见 `GLOSSARY.md#T-C-006`）：`block` 违反即不合规、阻断；`warn` 违反需记录并说明；`advisory` 提示级、不阻断。规则状态为 `pending_reanchor` 或 `assumption` 时，产物中的实际 severity 降级为 `advisory`（`spec/methods/deterministic-checker.md` 第 4.5 节）。
 
-**核对对象**：`validation/CHECKLIST.md` 是检查项规格的人类可读投影，不是检查执行器；清单与注册表不一致时以注册表为准。清单按规则组 A–G 列出全部 `check_id`（定义义见 `GLOSSARY.md#T-C-005`），每行携带规则编号、severity、规则状态、输入摘要与判定摘要。当前分布：A 组 2 项 `block`；B 组 2 项 `advisory`（规则状态 `active`）；C、D、E 组各 2 项（`block` 与 `warn` 各一）；F 组 4 项、G 组 3 项（规则状态 `assumption`，实际 severity 为 `advisory`）。
+**核对对象**：`validation/CHECKLIST.md` 是检查项规格的人类可读投影，不是检查执行器；清单与注册表不一致时以注册表为准。清单按规则组 A–G 列出全部 `check_id`（定义见 `GLOSSARY.md#T-C-005`），每行携带规则编号、severity、规则状态、输入摘要与判定摘要。当前分布：A 组 2 项 `block`；B 组 2 项 `advisory`（规则状态 `active`）；C、D、E 组各 2 项（`block` 与 `warn` 各一）；F 组 4 项、G 组 3 项（规则状态 `assumption`，实际 severity 为 `advisory`）。
 
 **按结论与 severity 分派人工义务**：
 
@@ -43,7 +43,7 @@
 
 **判定类型为 `human` 的子句**：附录 A.2 中判定类型登记为 `human` 的子句只有 `G-F2#2`（承接的 `check_id` 是 `CLOSURE_ACCEPTANCE_LINK`）：判据是存在"已验收"断言时由具名 `Accountable` 引用签收，布尔 true 不构成签收；未满足时原因码为 `pending_human`。该子句只能由人判（`spec/methods/deterministic-checker.md` 附录 A.2；`validation/CHECKLIST.md` 规则组 F）。
 
-**不可映射项清单**（定义义见 `GLOSSARY.md#T-C-014`）：
+**不可映射项清单**（定义见 `GLOSSARY.md#T-C-014`）：
 
 1. A–E 组全部检查项与 F、G 组的机械子句（谓词求值、verdict 聚合、原因码输出）——机器可判定，由 CM-DET-CHECKER 承担。
 2. AI 执行的活动规程（变更追溯、交付物断言等操作步骤）——由 CM-SKILL-CARD 承担。
@@ -67,7 +67,7 @@
 | L2 抽查复核 | 判定语义之外的检查器改动、运行期工件 schema 的 `x-checks`/正负例、判据口径改写 | 对账式：复核单抽查关键 diff + 独立复跑，结论记 `CHANGELOG.md`，不落 `basis` |
 | L3 免复核 | 转录、纯登记、构建工具与指针类、只读取证单 | 以单据验收判据为准，报告留痕 |
 
-表中 `verdict` 的定义义见 `GLOSSARY.md#T-D-023`。
+表中 `verdict` 的定义见 `GLOSSARY.md#T-D-023`。
 
 **边界**：一轮混合多级时按最高级；单据抬头须显式标注复核级别，未标注时执行方按停点处理；免复核不等于免验收；本标准只新增触发判定，不改变 `AGENTS.md` 第 9.1 节至第 9.5 节的语义（非同源定义见第 9.1 节，固定顺序与六要素见第 9.2、9.3 节，停点纪律见第 9.4 节，口径边界见第 9.5 节）。复核记录的签署角色只允许人类责任方，执行方与复核方不得填写该字段，缺签署的复审记录视为不存在（`GLOSSARY.md#T-D-024`）。本方法的人类评审不豁免上述义务：评审点核对的是项目产物，复核义务核对的是仓库改动，两者对象不同、并行不悖。
 
@@ -151,7 +151,7 @@
 
 ## 7. 假设与事实分离（P6）
 
-**assumption 不是事实**（`CONSTITUTION.md` 第 6 条；定义义见 `GLOSSARY.md#T-B-002`）：`assumption` 不是成文法的一部分，不经过立法程序；不得被 `GRAMMAR.md` 引用，不得编译为阻断性检查，也不得在 PACT 中生成强制性的 Gate。它可以生成告警，不能生成禁令。
+**assumption 不是事实**（`CONSTITUTION.md` 第 6 条；定义见 `GLOSSARY.md#T-B-002`）：`assumption` 不是成文法的一部分，不经过立法程序；不得被 `GRAMMAR.md` 引用，不得编译为阻断性检查，也不得在 PACT 中生成强制性的 Gate。它可以生成告警，不能生成禁令。
 
 **下列任一情形不得签**（`spec/ASSUMPTION_PROTOCOL.md`）：
 
@@ -212,7 +212,7 @@
 
 ## 10. 无插件完备性
 
-`CHARTER.md` 承诺 C4（可选插件定义义见 `GLOSSARY.md#T-B-020`）：本方法在没有 PACT、没有任何外部领域本体、没有任何外部协调引擎或本体框架的宿主上功能完备。评审点以仓内 markdown 承载，人类责任方按清单评审，不依赖外部运行时。
+`CHARTER.md` 承诺 C4（可选插件定义见 `GLOSSARY.md#T-B-020`）：本方法在没有 PACT、没有任何外部领域本体、没有任何外部协调引擎或本体框架的宿主上功能完备。评审点以仓内 markdown 承载，人类责任方按清单评审，不依赖外部运行时。
 
 **退化路径**：宿主无谓词求值能力时，检查执行退化为"检查清单 + 人类评审"（`runtime: deterministic-checker/human-fallback`，`GLOSSARY.md#T-C-012`）；本方法正是该退化路径的人类评审子层，退化仍满足 P1–P6——结论仍走第 4 节封闭枚举，证据仍按第 5 节字段集留痕，假设分离不变。PACT 与外部本体均为可选插件：缺失时装配清单不含相关条目（`spec/CONTEXT_ASSEMBLY.md` 第 7 节），不构成技能不完整。
 
