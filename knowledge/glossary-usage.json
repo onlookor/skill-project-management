@@ -5043,7 +5043,28 @@
     },
     "T-C-010": {
       "term": "结论封闭性",
-      "locations": []
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 1266,
+          "form": "term_id"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 1268,
+          "form": "term_id"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 1272,
+          "form": "term_id"
+        },
+        {
+          "file": "TODO.md",
+          "line": 240,
+          "form": "term_id"
+        }
+      ]
     },
     "T-C-011": {
       "term": "证据保全（evidence preservation）",

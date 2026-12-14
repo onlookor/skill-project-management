@@ -110,7 +110,7 @@
 
 禁止的中间态："待定""基本通过""大致符合""部分满足"。
 
-**与机器结论的关系**：机器结论枚举是 `{pass, fail, cannot_evaluate, not_applicable}`（`spec/methods/deterministic-checker.md` 第 4.2 节）；人类评审结论是对人类判断子层的判定，不改写机器 `verdict`。机器输出 `cannot_evaluate`（原因码 `pending_human`）时由人类评审闭环，结论记入评审记录；两者冲突时以机器判定为准并记保真缺陷（第 8 节）。
+**与机器结论的关系**：机器结论枚举是 `{pass, fail, cannot_evaluate, not_applicable}`（`spec/methods/deterministic-checker.md` 第 4.2 节）；人类评审结论是对人类判断子层的判定，不改写机器 `verdict`。机器输出 `cannot_evaluate`（原因码 `pending_human`）时由人类评审闭环，结论记入评审记录；两者冲突时以机器判定为准并记保真缺陷（第 8 节）。人类评审结论与 `spec/methods/deterministic-checker.md` 第 4.2 节退化形态四值同构使用同一组中文标签与同一映射（人类裁定 T-246，方案 A）。
 
 **来源**：`spec/COMPILATION_META.md` P2/P3；`CONSTITUTION.md` 第 1 条；`spec/methods/deterministic-checker.md` 第 4.2 节与附录 A.2。
 

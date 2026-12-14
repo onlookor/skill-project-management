@@ -308,7 +308,7 @@
 - `status`：`active`
 
 **T-C-010 结论封闭性**
-- 定义：P3。执行/检查的结论必须是封闭枚举，不得有中间态（“待定”“基本通过”等）。封闭枚举的具体取值由方法声明（如确定性校验器的 `{pass, fail, cannot_evaluate}`，人类检查单的 `{符合, 不符合, 不适用}`）。
+- 定义：P3。执行/检查的结论必须是封闭枚举，不得有中间态（“待定”“基本通过”等）。封闭枚举的具体取值由方法声明（如确定性校验器的 `{pass, fail, cannot_evaluate, not_applicable}`，人类检查单的 `{符合, 不符合, 不适用, 无法判断}`）。
 - `first_used_in`：`spec/COMPILATION_META.md` 第 2 条
 - `status`：`active`
 
@@ -708,7 +708,7 @@
 | T-C-007 | 规则状态携带（rule_status） | [`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
 | T-C-008 | 忠实性（fidelity） | （无） |
 | T-C-009 | 可判定性（decidability） | （无） |
-| T-C-010 | 结论封闭性 | （无） |
+| T-C-010 | 结论封闭性 | [`CHANGELOG.md`](CHANGELOG.md)、[`TODO.md`](TODO.md) |
 | T-C-011 | 证据保全（evidence preservation） | （无） |
 | T-C-012 | 退化路径（degradation path） | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
 | T-C-013 | 运行时目标（runtime target） | （无） |
