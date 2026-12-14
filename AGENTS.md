@@ -238,7 +238,8 @@ project-management-grounding/
 ├── knowledge/
 │   ├── anchored-entries.jsonl      # 本体条目（term/definition/relations/grounding_ref）
 │   ├── glossary-usage.json         # 术语使用位置基线（check_glossary_usage.py 生成）
-│   └── methods/
+│   ├── retrieval-testset.jsonl     # C1 检索召回率测试集（36 条查询；批次 0218 冻结为基线，只增不改）
+│   ├── methods/
 │       └── registry-skeleton.md    # 方法注册表（估算、WBS、风险、挣值、采购；首批 5 条）
 │
 ├── ontology/
@@ -305,6 +306,7 @@ project-management-grounding/
 │   ├── check_glossary_usage.py     # 术语使用位置生成与陈旧引用校验（可运行）
 │   ├── validate_ontology.py        # 本体与 SHACL 形状校验，含逐形状负例矩阵（可选依赖）
 │   ├── build_dist.py               # 技能分发包构建工具（非检查器，不入门禁；产物 dist/ 已 gitignore）
+│   ├── retrieve_knowledge.py       # 知识条目检索通道（term/method_name/scenario；非检查器，不入门禁、不进 pins）
 │   └── check_state.py              # STATE 与 git 跟踪文件的对账脚本（可运行）
 │
 └── validation/

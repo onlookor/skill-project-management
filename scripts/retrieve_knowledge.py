@@ -1,0 +1,349 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""C1 检索通道（T-040，批次 0218）。
+
+只读两个数据源，不读取其他任何数据：
+  knowledge/methods/registry-skeleton.md  方法条目（8 条）
+  knowledge/anchored-entries.jsonl        本体条目（10 行）
+
+纯标准库、确定性、无外部索引、无模糊/语义匹配、无模型调用。
+退出码：0 = 运行成功（召回率不作门禁）；2 = 数据错误或用法错误。
+"""
+
+import argparse
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+METHODS_PATH = ROOT / "knowledge" / "methods" / "registry-skeleton.md"
+ONTOLOGY_PATH = ROOT / "knowledge" / "anchored-entries.jsonl"
+
+KEYS = ("term", "method_name", "scenario")
+KEY_FIELD = {"term": "term", "method_name": "method_name", "scenario": "when_to_use"}
+RANK_RULE_SUBSTR = "子串匹配；按 entry_id 升序"
+RANK_RULE_EXACT_FIRST = "精确优先，其次子串；组内按 entry_id 升序"
+REPORT_NOTE = "本数值仅为 C1 召回率的实测候选值；阈值由 T-050 的 ADR 裁定，本通道不宣称 C1 达标。"
+
+
+class DataError(Exception):
+    pass
+
+
+def normalize(text):
+    """NFKC → 去首尾空白 → 连续空白折叠 → 大小写折叠（中文不受影响）。"""
+    text = unicodedata.normalize("NFKC", text)
+    text = text.strip()
+    text = re.sub(r"\s+", " ", text)
+    return text.casefold()
+
+
+def _strip_cell_backticks(value):
+    if value.startswith("`") and value.endswith("`") and value.count("`") == 2:
+        return value[1:-1]
+    return value
+
+
+def _parse_method_section(header_id, lines):
+    fields = {}
+    for line in lines:
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 2:
+            continue
+        if not re.fullmatch(r"`[a-z_]+`", cells[0]):
+            continue
+        fields[cells[0][1:-1]] = _strip_cell_backticks(cells[1])
+    for required in ("method_id", "method_name", "when_to_use"):
+        if not fields.get(required):
+            raise DataError(f"方法节 {header_id} 缺少字段 {required}")
+    if fields["method_id"] != header_id:
+        raise DataError(f"方法节标题 {header_id} 与 method_id {fields['method_id']} 不一致")
+    return {
+        "entry_id": fields["method_id"],
+        "fields": fields,
+        "text": "\n".join(lines),
+    }
+
+
+def load_methods(path):
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise DataError(f"无法读取方法数据源 {path}: {exc}")
+    entries = []
+    current_id = None
+    current_lines = []
+    for line in text.splitlines():
+        m = re.match(r"^####\s+(M-[A-Z]+-\d+)\b", line)
+        if m:
+            if current_id is not None:
+                entries.append(_parse_method_section(current_id, current_lines))
+            current_id, current_lines = m.group(1), [line]
+        elif current_id is not None:
+            if line.startswith("#"):
+                entries.append(_parse_method_section(current_id, current_lines))
+                current_id, current_lines = None, []
+            else:
+                current_lines.append(line)
+    if current_id is not None:
+        entries.append(_parse_method_section(current_id, current_lines))
+    if not entries:
+        raise DataError(f"方法数据源 {path} 未解析到任何方法条目")
+    return entries
+
+
+def load_ontology(path):
+    try:
+        raw_lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        raise DataError(f"无法读取本体数据源 {path}: {exc}")
+    entries = []
+    for lineno, raw in enumerate(raw_lines, 1):
+        if not raw.strip():
+            continue
+        try:
+            obj = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise DataError(f"本体数据源 {path} 第 {lineno} 行 JSON 解析失败: {exc}")
+        term = obj.get("term")
+        if not isinstance(term, str) or not term.strip():
+            raise DataError(f"本体数据源 {path} 第 {lineno} 行缺少 term 字段")
+        entries.append({
+            "entry_id": term,
+            "fields": {"term": term, "definition": obj.get("definition", "")},
+            "text": raw,
+        })
+    if not entries:
+        raise DataError(f"本体数据源 {path} 未解析到任何本体条目")
+    return entries
+
+
+def check_unique(entries, source):
+    seen = set()
+    for e in entries:
+        if e["entry_id"] in seen:
+            raise DataError(f"{source} 存在重复 entry_id: {e['entry_id']}")
+        seen.add(e["entry_id"])
+
+
+def search(key, value, methods, ontology):
+    v = normalize(value)
+    if not v:
+        raise DataError(f"查询值为空（归一化后）: key={key}")
+    if key == "term":
+        entries = ontology
+    else:
+        entries = methods
+    field = KEY_FIELD[key]
+    exact, substr = [], []
+    for e in entries:
+        f = normalize(e["fields"][field])
+        if f == v:
+            exact.append(e["entry_id"])
+        elif v in f:
+            substr.append(e["entry_id"])
+    if key == "scenario":
+        return sorted(exact + substr), RANK_RULE_SUBSTR
+    return sorted(exact) + sorted(substr), RANK_RULE_EXACT_FIRST
+
+
+def load_testset(path):
+    try:
+        raw_lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        raise DataError(f"无法读取测试集 {path}: {exc}")
+    rows = []
+    seen_ids = set()
+    for lineno, raw in enumerate(raw_lines, 1):
+        if not raw.strip():
+            continue
+        try:
+            row = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise DataError(f"测试集 {path} 第 {lineno} 行 JSON 解析失败: {exc}")
+        for field in ("query_id", "key", "value", "expected", "derivation"):
+            if not isinstance(row.get(field), str) or not row[field].strip():
+                raise DataError(f"测试集第 {lineno} 行缺少非空字段 {field}")
+        if row["key"] not in KEYS:
+            raise DataError(f"测试集第 {lineno} 行键名非法: {row['key']}（仅限 term/method_name/scenario）")
+        if row["query_id"] in seen_ids:
+            raise DataError(f"测试集 query_id 重复: {row['query_id']}")
+        seen_ids.add(row["query_id"])
+        rows.append(row)
+    if not rows:
+        raise DataError(f"测试集 {path} 为空")
+    return rows
+
+
+def classify_failure(row, methods_by_id, ontology_by_id):
+    entry = methods_by_id.get(row["expected"]) or ontology_by_id.get(row["expected"])
+    raw_field = entry["fields"][KEY_FIELD[row["key"]]]
+    v = normalize(row["value"])
+    if row["value"] in raw_field and v not in normalize(raw_field):
+        return "归一化问题"
+    if v in normalize(entry["text"]) and v not in normalize(raw_field):
+        return "匹配语义"
+    if v not in normalize(entry["text"]):
+        return "条目文本不含该表述"
+    return "其他"
+
+
+def build_report(rows, results, methods, ontology):
+    methods_by_id = {e["entry_id"]: e for e in methods}
+    ontology_by_id = {e["entry_id"]: e for e in ontology}
+    known_ids = set(methods_by_id) | set(ontology_by_id)
+    per_key = {k: {"total": 0, "hit": 0} for k in KEYS}
+    per_entry = {eid: {"total": 0, "hit": 0} for eid in
+                 [e["entry_id"] for e in methods] + [e["entry_id"] for e in ontology]}
+    failures = []
+    total = hit = 0
+    for row, res in zip(rows, results):
+        if row["expected"] not in known_ids:
+            raise DataError(f"测试集 {row['query_id']} 的 expected 不是已知 entry_id: {row['expected']}")
+        is_hit = row["expected"] in res["matched"]
+        total += 1
+        hit += int(is_hit)
+        per_key[row["key"]]["total"] += 1
+        per_key[row["key"]]["hit"] += int(is_hit)
+        per_entry[row["expected"]]["total"] += 1
+        per_entry[row["expected"]]["hit"] += int(is_hit)
+        if not is_hit:
+            failures.append({
+                "query_id": row["query_id"],
+                "value": row["value"],
+                "expected": row["expected"],
+                "matched": res["matched"],
+                "reason": classify_failure(row, methods_by_id, ontology_by_id),
+            })
+    return {
+        "note": REPORT_NOTE,
+        "total_queries": total,
+        "hit_queries": hit,
+        "recall": hit / total,
+        "per_key": {
+            k: {"total": v["total"], "hit": v["hit"],
+                "recall": (v["hit"] / v["total"]) if v["total"] else None}
+            for k, v in per_key.items()
+        },
+        "per_entry": [
+            {"entry_id": eid, "total": v["total"], "hit": v["hit"],
+             "recall": (v["hit"] / v["total"]) if v["total"] else None}
+            for eid, v in per_entry.items()
+        ],
+        "failures": failures,
+    }
+
+
+def format_recall(hit, total):
+    return f"{hit}/{total} = {hit / total:.4f}" if total else f"{hit}/{total} = N/A"
+
+
+def print_report_human(report):
+    print("召回率汇总")
+    print(f"  总召回率: {format_recall(report['hit_queries'], report['total_queries'])}")
+    print("  三分键:")
+    for k in KEYS:
+        v = report["per_key"][k]
+        print(f"    {k}: {format_recall(v['hit'], v['total'])}")
+    print("  逐条目命中表:")
+    for item in report["per_entry"]:
+        print(f"    {item['entry_id']}: {format_recall(item['hit'], item['total'])}")
+    if report["failures"]:
+        print(f"  失败清单（{len(report['failures'])} 条）:")
+        for f in report["failures"]:
+            print(f"    {f['query_id']} value={f['value']!r} expected={f['expected']} "
+                  f"matched={f['matched']} 原因={f['reason']}")
+    else:
+        print("  失败清单: 无")
+    print(f"  声明: {report['note']}")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        prog="retrieve_knowledge.py",
+        description="C1 检索通道：按 term / method_name / scenario 三键检索方法条目与本体条目（只读、确定性、纯标准库）。",
+        epilog=(
+            "查询键（与 CHARTER.md C1 逐字对应）:\n"
+            "  term         对本体条目（anchored-entries.jsonl）的 term 字段\n"
+            "  method_name  对方法条目（registry-skeleton.md）的 method_name 字段\n"
+            "  scenario     对方法条目的 when_to_use 字段（适用场景）\n"
+            "\n"
+            "匹配语义:\n"
+            "  归一化: Unicode NFKC → 去首尾空白 → 连续空白折叠 → 大小写折叠（中文不受影响）\n"
+            "  term / method_name: 先精确匹配，再子串匹配；两类都命中时精确优先排序，组内按 entry_id 升序\n"
+            "  scenario: 子串匹配（查询词出现在 when_to_use 内即命中），按 entry_id 升序\n"
+            "\n"
+            "输出: 每查询一行 {query_id, key, value, matched, rank_rule}；--json 供机读（JSON 行），默认人读。\n"
+            "  --report 与 --json 联用时输出单个 JSON 对象 {results, report}。\n"
+            "召回率 = 命中查询数（expected ∈ matched）/ 总查询数；召回率不作门禁，运行成功 rc=0，数据/用法错误 rc=2。\n"
+            "数据源仅限 knowledge/methods/registry-skeleton.md 与 knowledge/anchored-entries.jsonl，不引外部索引、不做模糊/语义匹配、不调用模型。"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument("--query", action="append", default=[], metavar="KEY=VALUE",
+                        help="单查询，可重复（如 --query term=Project）；query_id 自动编号 ADHOC-NNN")
+    parser.add_argument("--testset", metavar="PATH", help="批量测试集（JSONL，含 expected/derivation）")
+    parser.add_argument("--report", action="store_true", help="输出召回率汇总（需与 --testset 联用）")
+    parser.add_argument("--json", action="store_true", help="机读输出（JSON 行；与 --report 联用时为单个 JSON 对象）")
+    args = parser.parse_args(argv)
+
+    if not args.query and not args.testset:
+        parser.error("需要 --query 或 --testset 之一")
+    if args.report and not args.testset:
+        parser.error("--report 需与 --testset 联用")
+
+    try:
+        methods = load_methods(METHODS_PATH)
+        ontology = load_ontology(ONTOLOGY_PATH)
+        check_unique(methods, "方法数据源")
+        check_unique(ontology, "本体数据源")
+
+        if args.testset:
+            rows = load_testset(Path(args.testset))
+        else:
+            rows = []
+            for i, item in enumerate(args.query, 1):
+                if "=" not in item:
+                    raise DataError(f"--query 需要 KEY=VALUE 形态: {item!r}")
+                key, value = item.split("=", 1)
+                if key not in KEYS:
+                    raise DataError(f"键名非法: {key!r}（仅限 term/method_name/scenario）")
+                rows.append({"query_id": f"ADHOC-{i:03d}", "key": key, "value": value})
+
+        results = []
+        for row in rows:
+            matched, rank_rule = search(row["key"], row["value"], methods, ontology)
+            results.append({
+                "query_id": row["query_id"],
+                "key": row["key"],
+                "value": row["value"],
+                "matched": matched,
+                "rank_rule": rank_rule,
+            })
+
+        report = build_report(rows, results, methods, ontology) if args.report else None
+    except DataError as exc:
+        print(f"错误: {exc}", file=sys.stderr)
+        return 2
+
+    if args.json:
+        if report is not None:
+            print(json.dumps({"results": results, "report": report}, ensure_ascii=False))
+        else:
+            for res in results:
+                print(json.dumps(res, ensure_ascii=False))
+    else:
+        for res in results:
+            matched = ", ".join(res["matched"]) if res["matched"] else "（无命中）"
+            print(f"{res['query_id']} [{res['key']}] {res['value']!r} -> {matched} | {res['rank_rule']}")
+        if report is not None:
+            print_report_human(report)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

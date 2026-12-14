@@ -154,8 +154,8 @@
 | T-027 | M6 | 方法条目 | 填充 `quality` 类别：质量审计、因果图 | 来源治理 | 来源待定 | `open` |
 | T-028 | M6 | 本体条目 | 补充 `LegalEntity`、`HumanActor`、`AIActor` 的独立条目（当前在 `Actor` 条目中内联；与 T-092 合并执行） | 来源治理 | 无 | `open` |
 | T-029 | M6 | 本体条目 | 补充 `Contract`、`ProjectCharter`、`TailoringRecord` 的条目（G-F/G-G 组引用） | 来源治理 | T-002、T-003 | `open` |
-| T-040 | M6 | 验证套件 | 为首批方法条目设计检索测试集，验证 `CHARTER.md` 承诺 C1 的召回率阈值 | 结果登记 | T-020–T-027 | `open` |
-| T-050 | M6 | 治理实践 | 为 `CHARTER.md` 承诺 C1 的召回率阈值确定具体数值（当前为“待首批条目入库后确定”） | ADR | T-040 | `open` |
+| T-040 | M6 | 验证套件 | 为首批方法条目设计检索测试集，验证 `CHARTER.md` 承诺 C1 的召回率阈值 | 结果登记 | T-020–T-027 | `done`（2026-12-14，批次 0218；证据 = 批次 0218 提交 + round90b-recall-run.md（实测召回率 36/36）+ 测试集基线 `knowledge/retrieval-testset.jsonl`，见 CHANGELOG 批次 0218） |
+| T-050 | M6 | 治理实践 | 为 `CHARTER.md` 承诺 C1 的召回率阈值确定具体数值（当前为“待首批条目入库后确定”）；T-040 已完成，可据此定阈值（批次 0218） | ADR | T-040 | `open` |
 | T-060 | M6 | 方法声明 | 编写 `spec/methods/skill-card.md`（CM-SKILL-CARD 的声明文件，按 META 第 4 条格式）；批次 0216 首次落盘，批次 0217 按 META 第 4 条重写为 §0–§10 | 方法声明变更需 CHANGELOG；启用需 ADR | 无 | `done`（2026-12-14，批次 0217；证据 = 批次 0217 提交 + 文件 §0–§10 齐全，见 CHANGELOG 批次 0217） |
 | T-061 | M6 | 方法声明 | 编写 `spec/methods/human-checklist.md`（CM-HUMAN-CHECK 的声明文件，按 META 第 4 条格式）；批次 0216 首次落盘，批次 0217 按 META 第 4 条重写为 §0–§10 | 同上 | 无 | `done`（2026-12-14，批次 0217；证据 = 批次 0217 提交 + 文件 §0–§10 齐全，见 CHANGELOG 批次 0217） |
 | T-062 | M6 | 方法声明 | 编写 `spec/methods/pact-rules.md`（CM-PACT 的声明文件；文件待编写）；`adr/0038` 已 accepted（批次 0212），本条目 dropped 生效。 | 同上 | 无 | `dropped`（2026-12-13，批次 0211：暂缓登记依 `adr/0038`（proposed），无运行时，候选资格保留；PACT 运行时出现后另启声明编写，新登记工作项） |
