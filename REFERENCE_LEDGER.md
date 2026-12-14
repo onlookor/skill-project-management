@@ -75,8 +75,8 @@
 | R-062 | manifest.json | scripts/README.md:126 | I-PLANNED | scripts/README.md#运行方式 | 人类责任方 | planned |
 | R-063 | spec/methods/deterministic-checker.md | spec/COMPILATION_METHODS.md:28 | I-PLANNED | spec/COMPILATION_METHODS.md#CM-DET-CHECKER | 人类责任方 | planned |
 | R-064 | spec/COMPILATION_META.md | spec/COMPILATION_METHODS.md:28 | I-PLANNED | spec/COMPILATION_METHODS.md#CM-DET-CHECKER | 人类责任方 | planned |
-| R-065 | spec/methods/skill-card.md | spec/COMPILATION_METHODS.md:44 | I-PLANNED | spec/COMPILATION_METHODS.md#CM-SKILL-CARD | 人类责任方 | planned |
-| R-066 | spec/methods/human-checklist.md | spec/COMPILATION_METHODS.md:60 | I-PLANNED | spec/COMPILATION_METHODS.md#CM-HUMAN-CHECK | 人类责任方 | planned |
+| R-065 | spec/methods/skill-card.md | spec/COMPILATION_METHODS.md:44 | I-PLANNED | spec/methods/skill-card.md（§0–§10，批次 0217） | 人类责任方 | 已落盘（批次 0217；原 I-PLANNED 引用随批次 0216 的 spec 字段改写消失，本批按第 3 条更新） |
+| R-066 | spec/methods/human-checklist.md | spec/COMPILATION_METHODS.md:60 | I-PLANNED | spec/methods/human-checklist.md（§0–§10，批次 0217） | 人类责任方 | 已落盘（批次 0217；原 I-PLANNED 引用随批次 0216 的 spec 字段改写消失，本批按第 3 条更新） |
 | R-067 | spec/methods/pact-rules.md | spec/COMPILATION_METHODS.md:76 | I-PLANNED | spec/COMPILATION_METHODS.md#CM-PACT | 人类责任方 | planned |
 | R-068 | spec/methods/neuro-symbolic.md | spec/COMPILATION_METHODS.md:92 | I-PLANNED | spec/COMPILATION_METHODS.md#CM-NEURO-SYMB | 人类责任方 | planned |
 | R-069 | runtime/task-catalog.yaml | spec/D6_REBASELINE_PROPOSAL.md:282 | I-PLANNED | spec/D6_REBASELINE_PROPOSAL.md#4.2 | 人类责任方 | planned |

@@ -156,12 +156,12 @@
 | T-029 | M6 | 本体条目 | 补充 `Contract`、`ProjectCharter`、`TailoringRecord` 的条目（G-F/G-G 组引用） | 来源治理 | T-002、T-003 | `open` |
 | T-040 | M6 | 验证套件 | 为首批方法条目设计检索测试集，验证 `CHARTER.md` 承诺 C1 的召回率阈值 | 结果登记 | T-020–T-027 | `open` |
 | T-050 | M6 | 治理实践 | 为 `CHARTER.md` 承诺 C1 的召回率阈值确定具体数值（当前为“待首批条目入库后确定”） | ADR | T-040 | `open` |
-| T-060 | M6 | 方法声明 | 编写 `spec/methods/skill-card.md`（CM-SKILL-CARD 的声明文件，按 META 第 4 条格式；文件待编写）；CM-SKILL-CARD 落盘路径确认（批次 0211），声明文件编写另轮 | 方法声明变更需 CHANGELOG；启用需 ADR | 无 | `open` |
-| T-061 | M6 | 方法声明 | 编写 `spec/methods/human-checklist.md`（CM-HUMAN-CHECK 的声明文件；文件待编写）；CM-HUMAN-CHECK 落盘路径确认（批次 0211），声明文件编写另轮 | 同上 | 无 | `open` |
+| T-060 | M6 | 方法声明 | 编写 `spec/methods/skill-card.md`（CM-SKILL-CARD 的声明文件，按 META 第 4 条格式）；批次 0216 首次落盘，批次 0217 按 META 第 4 条重写为 §0–§10 | 方法声明变更需 CHANGELOG；启用需 ADR | 无 | `done`（2026-12-14，批次 0217；证据 = 批次 0217 提交 + 文件 §0–§10 齐全，见 CHANGELOG 批次 0217） |
+| T-061 | M6 | 方法声明 | 编写 `spec/methods/human-checklist.md`（CM-HUMAN-CHECK 的声明文件，按 META 第 4 条格式）；批次 0216 首次落盘，批次 0217 按 META 第 4 条重写为 §0–§10 | 同上 | 无 | `done`（2026-12-14，批次 0217；证据 = 批次 0217 提交 + 文件 §0–§10 齐全，见 CHANGELOG 批次 0217） |
 | T-062 | M6 | 方法声明 | 编写 `spec/methods/pact-rules.md`（CM-PACT 的声明文件；文件待编写）；`adr/0038` 已 accepted（批次 0212），本条目 dropped 生效。 | 同上 | 无 | `dropped`（2026-12-13，批次 0211：暂缓登记依 `adr/0038`（proposed），无运行时，候选资格保留；PACT 运行时出现后另启声明编写，新登记工作项） |
 | T-063 | M6 | 方法声明 | 编写 `spec/methods/neuro-symbolic.md`（CM-NEURO-SYMB 的声明文件；v0.1 不评估启用；文件待编写）；`adr/0038` 已 accepted（批次 0212），本条目 dropped 生效。 | 同上 | 无 | `dropped`（2026-12-13，批次 0211：暂缓登记依 `adr/0038`（proposed），不评估启用，候选资格保留；启用评估重启后另启声明编写，新登记工作项） |
-| T-071 | M6 | 一致性检查 | 建立 `spec/COMPILATION_METHODS.md` 的方法登记与 `spec/methods/{method-id}.md` 声明文件的一致性检查项（名称、适用范围、状态）；对象已落盘（批次 0216） | 执行层补丁 | T-060–T-063 | `open` |
-| T-072 | M6 | 一致性检查 | 建立 `spec/COMPILATION_META.md` 第 2 条（P1–P6）与各方法声明文件第 3–7 节的覆盖检查项（每个方法必须逐条论证 P1–P6）；对象已落盘（批次 0216） | 执行层补丁 | T-060–T-063 | `open` |
+| T-071 | M6 | 一致性检查 | 建立 `spec/COMPILATION_METHODS.md` 的方法登记与 `spec/methods/{method-id}.md` 声明文件的一致性检查项（名称、适用范围、状态）；对象已按 META 第 4 条落盘（批次 0217） | 执行层补丁 | T-060–T-063 | `open` |
+| T-072 | M6 | 一致性检查 | 建立 `spec/COMPILATION_META.md` 第 2 条（P1–P6）与各方法声明文件第 3–7 节的覆盖检查项（每个方法必须逐条论证 P1–P6）；对象已按 META 第 4 条落盘（批次 0217） | 执行层补丁 | T-060–T-063 | `open` |
 | T-090 | M6 | 一致性检查 | 建立 `GLOSSARY.md` 的 A 类条目与 `knowledge/anchored-entries.jsonl` 的同步检查项（定义一致、`anchored_entry` 指针有效） | 执行层补丁 | 无 | `in-progress`（`scripts/check_glossary_sync.md` 已给出检查规格，检查执行记录待补） |
 | T-091 | M6 | 术语补充 | 补充 `GLOSSARY.md` 第 6 节列出的待补充术语（编译域执行失败分类、ADR 状态、`merge: append`、`immutable`、`SLA`、`SLO`、`RPO`、`RTO`、`CI/CD`、`API`、`IDL`） | E/F 类走 CHANGELOG；B/C/D 类走 ADR | 无 | `open` |
 | T-092 | M6 | 术语补充 | 为 `GLOSSARY.md` A 类的 `HumanActor`、`LegalEntity`、`AIActor`、`Contract`、`ProjectCharter`、`TailoringRecord` 补充 `anchored-entries.jsonl` 的独立条目（与 T-028、T-029 合并执行） | ADR + JSONL 同步 | T-028、T-029 | `open` |

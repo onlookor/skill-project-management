@@ -745,6 +745,11 @@
           "form": "code"
         },
         {
+          "file": "spec/methods/human-checklist.md",
+          "line": 81,
+          "form": "code"
+        },
+        {
           "file": "validation/independent-review-package.md",
           "line": 55,
           "form": "code"
@@ -1330,6 +1335,11 @@
           "form": "code"
         },
         {
+          "file": "spec/methods/human-checklist.md",
+          "line": 81,
+          "form": "code"
+        },
+        {
           "file": "validation/independent-review-package.md",
           "line": 55,
           "form": "code"
@@ -1516,22 +1526,57 @@
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 24,
+          "line": 44,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 58,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 58,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 81,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 82,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 91,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 123,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 201,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 16,
+          "line": 18,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 16,
+          "line": 18,
           "form": "glossary_link"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 35,
+          "line": 92,
           "form": "code"
         }
       ]
@@ -1585,13 +1630,23 @@
           "form": "code"
         },
         {
+          "file": "spec/methods/human-checklist.md",
+          "line": 58,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 58,
+          "form": "glossary_link"
+        },
+        {
           "file": "spec/methods/skill-card.md",
-          "line": 16,
+          "line": 18,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 16,
+          "line": 18,
           "form": "glossary_link"
         }
       ]
@@ -1632,6 +1687,11 @@
         {
           "file": "spec/methods/deterministic-checker.md",
           "line": 1124,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 57,
           "form": "code"
         }
       ]
@@ -1695,18 +1755,38 @@
           "form": "code"
         },
         {
-          "file": "spec/methods/skill-card.md",
-          "line": 16,
+          "file": "spec/methods/human-checklist.md",
+          "line": 58,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 58,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 123,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 201,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 16,
+          "line": 18,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 18,
           "form": "glossary_link"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 35,
+          "line": 92,
           "form": "code"
         }
       ]
@@ -1765,18 +1845,38 @@
           "form": "code"
         },
         {
-          "file": "spec/methods/skill-card.md",
-          "line": 16,
+          "file": "spec/methods/human-checklist.md",
+          "line": 58,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 58,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 123,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 201,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 16,
+          "line": 18,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 18,
           "form": "glossary_link"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 35,
+          "line": 92,
           "form": "code"
         }
       ]
@@ -1978,6 +2078,11 @@
           "file": "spec/methods/deterministic-checker.md",
           "line": 1786,
           "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 80,
+          "form": "code"
         }
       ]
     },
@@ -2097,6 +2202,16 @@
         {
           "file": "spec/methods/deterministic-checker.md",
           "line": 179,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 170,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 206,
           "form": "code"
         }
       ]
@@ -2756,42 +2871,67 @@
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 8,
+          "line": 28,
           "form": "code"
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 10,
+          "line": 30,
           "form": "code"
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 18,
+          "line": 38,
           "form": "code"
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 32,
+          "line": 96,
           "form": "code"
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 32,
+          "line": 107,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 154,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 154,
           "form": "glossary_link"
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 40,
+          "line": 162,
           "form": "code"
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 41,
+          "line": 163,
           "form": "code"
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 42,
+          "line": 164,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 136,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 204,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 206,
           "form": "code"
         },
         {
@@ -3621,13 +3761,18 @@
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 36,
+          "line": 158,
           "form": "code"
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 36,
+          "line": 158,
           "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 57,
+          "form": "code"
         },
         {
           "file": "spec/pilot/M3_M4_PILOT_REPORT.md",
@@ -3696,7 +3841,7 @@
       "locations": [
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 39,
+          "line": 161,
           "form": "glossary_link"
         }
       ]
@@ -3738,7 +3883,7 @@
       "locations": [
         {
           "file": "spec/methods/skill-card.md",
-          "line": 38,
+          "line": 95,
           "form": "glossary_link"
         }
       ]
@@ -3757,7 +3902,12 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 99,
+          "line": 61,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 204,
           "form": "glossary_link"
         }
       ]
@@ -3770,8 +3920,18 @@
       "term": "自包含三级",
       "locations": [
         {
+          "file": "spec/methods/human-checklist.md",
+          "line": 142,
+          "form": "glossary_link"
+        },
+        {
           "file": "spec/methods/skill-card.md",
-          "line": 14,
+          "line": 16,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 190,
           "form": "glossary_link"
         }
       ]
@@ -3797,7 +3957,7 @@
       "locations": [
         {
           "file": "spec/methods/skill-card.md",
-          "line": 104,
+          "line": 159,
           "form": "glossary_link"
         }
       ]
@@ -3811,8 +3971,18 @@
           "form": "term_id"
         },
         {
+          "file": "spec/methods/human-checklist.md",
+          "line": 215,
+          "form": "glossary_link"
+        },
+        {
           "file": "spec/methods/skill-card.md",
-          "line": 15,
+          "line": 17,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 240,
           "form": "glossary_link"
         }
       ]
@@ -4493,57 +4663,97 @@
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 10,
+          "line": 8,
           "form": "code"
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 10,
+          "line": 8,
           "form": "glossary_link"
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 22,
+          "line": 16,
           "form": "code"
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 24,
+          "line": 30,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 30,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 42,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 44,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 84,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 125,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 146,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 77,
+          "line": 56,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 81,
+          "line": 61,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 81,
+          "line": 76,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 80,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 80,
           "form": "glossary_link"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 91,
+          "line": 123,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 93,
+          "line": 157,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 99,
+          "line": 180,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 101,
+          "line": 182,
           "form": "code"
         },
         {
@@ -4758,17 +4968,32 @@
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 8,
+          "line": 28,
           "form": "glossary_link"
         },
         {
-          "file": "spec/methods/skill-card.md",
-          "line": 93,
+          "file": "spec/methods/human-checklist.md",
+          "line": 94,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 93,
+          "line": 134,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 136,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 182,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 182,
           "form": "glossary_link"
         },
         {
@@ -4782,8 +5007,18 @@
       "term": "规则状态携带（rule_status）",
       "locations": [
         {
+          "file": "spec/methods/human-checklist.md",
+          "line": 129,
+          "form": "glossary_link"
+        },
+        {
           "file": "spec/methods/skill-card.md",
-          "line": 91,
+          "line": 180,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 204,
           "form": "glossary_link"
         }
       ]
@@ -4813,8 +5048,18 @@
           "form": "term_id"
         },
         {
+          "file": "spec/methods/human-checklist.md",
+          "line": 217,
+          "form": "glossary_link"
+        },
+        {
           "file": "spec/methods/skill-card.md",
-          "line": 87,
+          "line": 109,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 242,
           "form": "glossary_link"
         }
       ]
@@ -4827,8 +5072,13 @@
       "term": "不可映射项（unmappable item）",
       "locations": [
         {
+          "file": "spec/methods/human-checklist.md",
+          "line": 46,
+          "form": "glossary_link"
+        },
+        {
           "file": "spec/methods/skill-card.md",
-          "line": 99,
+          "line": 54,
           "form": "glossary_link"
         }
       ]
@@ -4837,8 +5087,13 @@
       "term": "编译产物版本对齐",
       "locations": [
         {
+          "file": "spec/methods/human-checklist.md",
+          "line": 207,
+          "form": "glossary_link"
+        },
+        {
           "file": "spec/methods/skill-card.md",
-          "line": 113,
+          "line": 230,
           "form": "glossary_link"
         }
       ]
@@ -5109,7 +5364,12 @@
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 8,
+          "line": 28,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 204,
           "form": "code"
         },
         {
@@ -5534,32 +5794,47 @@
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 68,
+          "line": 10,
           "form": "code"
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 72,
+          "line": 10,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 66,
           "form": "code"
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 72,
+          "line": 70,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 70,
           "form": "glossary_link"
         },
         {
-          "file": "spec/methods/skill-card.md",
-          "line": 91,
+          "file": "spec/methods/human-checklist.md",
+          "line": 113,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 91,
+          "line": 180,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 180,
           "form": "glossary_link"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 93,
+          "line": 182,
           "form": "code"
         },
         {
@@ -5619,7 +5894,7 @@
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 74,
+          "line": 72,
           "form": "glossary_link"
         }
       ]
@@ -5714,7 +5989,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 31,
+          "line": 88,
           "form": "code"
         }
       ]
@@ -5744,7 +6019,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 32,
+          "line": 89,
           "form": "code"
         }
       ]
@@ -5784,7 +6059,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 33,
+          "line": 90,
           "form": "code"
         }
       ]
@@ -5819,7 +6094,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 34,
+          "line": 91,
           "form": "code"
         }
       ]
@@ -5844,7 +6119,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 35,
+          "line": 92,
           "form": "code"
         }
       ]
@@ -5914,7 +6189,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 36,
+          "line": 93,
           "form": "code"
         }
       ]
@@ -5924,7 +6199,7 @@
       "locations": [
         {
           "file": "spec/methods/skill-card.md",
-          "line": 38,
+          "line": 95,
           "form": "glossary_link"
         }
       ]
@@ -5998,12 +6273,17 @@
         },
         {
           "file": "spec/methods/human-checklist.md",
-          "line": 54,
+          "line": 130,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 180,
           "form": "glossary_link"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 48,
+          "line": 105,
           "form": "glossary_link"
         }
       ]
@@ -6148,7 +6428,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 46,
+          "line": 103,
           "form": "glossary_link"
         }
       ]
