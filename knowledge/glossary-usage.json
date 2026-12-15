@@ -6713,6 +6713,21 @@
           "form": "term_id"
         },
         {
+          "file": "CHANGELOG.md",
+          "line": 1475,
+          "form": "term_id"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 1484,
+          "form": "term_id"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 1491,
+          "form": "term_id"
+        },
+        {
           "file": "TODO.md",
           "line": 56,
           "form": "term_id"
