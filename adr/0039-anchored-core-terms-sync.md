@@ -58,6 +58,7 @@
 - 人类裁定（2026-12-15，选项 A）：将 `contracts/schema/knowledge-entry.schema.json` 纳入本批允许面，在 `relations` 白名单按字母序追加上述六键（均 `"$ref": "#/$defs/relation_value"`）；数据契约变更的治理依据并入本 ADR（本节），不另立 ADR；复核级别仍 L1。2026-12-14 裁定行「2026-12-14 人类责任方：批准0039」逐字保持不变（见文首裁定行）。
 - 口径修订：本批提交由 8 路径扩为 9 路径，`affected_files` 已补第 9 条；执行单以末尾裁定附录同步修订，不改原文。
 - 钉扎核实与实测：该 schema 不在 `scripts/spec-pins.json` 3 区段与 `scripts/checker-pins.json` 12 对象内，修改不触 pins；修 schema 后 `check_no_raw_material.py` 复跑 rc=0（368 个跟踪文件，0 错误），schema diff +18/−0（仅六键各 3 行）。
+- 未采纳的替代选项（2026-12-15 选项 A 裁定，事实见 round99-exec-report.md §8；2026-12-15 人类责任方选定第 102 轮 F1 补录，批次 0228 补录）：选项 B（改 JSONL `relations` 键）——`subclass_of` 等无白名单等价键（`specialized_by` 方向相反、`instance_of` 语义不符），必然偏离执行单 §2 固定语义，构成重大偏离；选项 C（回滚本批）——放弃已完成的落地，待执行单修订后重开。均未被裁定采纳。
 
 ## 钉扎面与复核要求
 
