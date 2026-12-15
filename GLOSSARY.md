@@ -779,7 +779,7 @@
 | T-F-013 | 算子闭集（operator closed set） | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
 | T-F-014 | 配置摘要（config digest） | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
 | T-F-015 | 五值退出码 | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`GAP_LEDGER.md`](GAP_LEDGER.md)、[`TODO.md`](TODO.md)、[`scripts/README.md`](scripts/README.md)、[`spec/PREDICATION_RULINGS.md`](spec/PREDICATION_RULINGS.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
-| T-F-016 | technical（技术风险类别） | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`TODO.md`](TODO.md)、[`spec/PREDICATION_RULINGS.md`](spec/PREDICATION_RULINGS.md) |
+| T-F-016 | technical（技术风险类别） | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHANGELOG.md`](CHANGELOG.md)、[`TODO.md`](TODO.md)、[`spec/PREDICATION_RULINGS.md`](spec/PREDICATION_RULINGS.md) |
 | T-F-017 | resource（资源风险类别） | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
 | T-F-018 | external（外部风险类别） | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
 | T-F-019 | organizational（组织风险类别） | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
