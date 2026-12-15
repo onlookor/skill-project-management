@@ -82,6 +82,9 @@
         "accountable_for": {
           "$ref": "#/$defs/relation_value"
         },
+        "anchors": {
+          "$ref": "#/$defs/relation_value"
+        },
         "asserted_about_by": {
           "$ref": "#/$defs/relation_value"
         },
@@ -109,10 +112,16 @@
         "constrains": {
           "$ref": "#/$defs/relation_value"
         },
+        "delegated_to": {
+          "$ref": "#/$defs/relation_value"
+        },
         "delegates_autonomy_to": {
           "$ref": "#/$defs/relation_value"
         },
         "delegates_to": {
+          "$ref": "#/$defs/relation_value"
+        },
+        "forbids": {
           "$ref": "#/$defs/relation_value"
         },
         "has_actor": {
@@ -163,10 +172,16 @@
         "produced_by": {
           "$ref": "#/$defs/relation_value"
         },
+        "records": {
+          "$ref": "#/$defs/relation_value"
+        },
         "records_state": {
           "$ref": "#/$defs/relation_value"
         },
         "reports_on": {
+          "$ref": "#/$defs/relation_value"
+        },
+        "requires": {
           "$ref": "#/$defs/relation_value"
         },
         "responsible_by": {
@@ -176,6 +191,9 @@
           "$ref": "#/$defs/relation_value"
         },
         "specialized_by": {
+          "$ref": "#/$defs/relation_value"
+        },
+        "subclass_of": {
           "$ref": "#/$defs/relation_value"
         },
         "supports": {

@@ -4,7 +4,7 @@
 
 只读两个数据源，不读取其他任何数据：
   knowledge/methods/registry-skeleton.md  方法条目（8 条）
-  knowledge/anchored-entries.jsonl        本体条目（10 行）
+  knowledge/anchored-entries.jsonl        本体条目（16 行）
 
 纯标准库、确定性、无外部索引、无模糊/语义匹配、无模型调用。
 测试集三档：exact（链路可用性）/ derived（归一化健壮性，自证类）/ paraphrase（C1 主口径）。

@@ -46,8 +46,8 @@
 | `verified_date` | 2026-11-12 |
 | `verification_method` | `local_copy_check`（62 页全文逐页提取；第 6、7 章与附录 A 已定位核对） |
 | `allowed_uses` | 项目定义、约束管理、治理与业务论证（4.3）、采购实践（7.17）、进度管理实践（7.6）、收尾过程（6.8）与收尾后活动（6.9） |
-| `claim_mapping` | `GRAMMAR.md`：G-A1、G-A2、G-B1、G-B2、G-D1、G-D2、G-F3、G-F4；`knowledge/`：`Project`、`Constraint`、`Outcome` 条目定义 |
-| `compilation_landing` | `rule:G-A1`；`rule:G-A2`；`rule:G-B1`；`rule:G-B2`；`rule:G-D1`；`rule:G-D2`；`rule:G-F3`；`rule:G-F4`；`knowledge:Project`；`knowledge:Constraint`；`knowledge:Outcome` |
+| `claim_mapping` | `GRAMMAR.md`：G-A1、G-A2、G-B1、G-B2、G-D1、G-D2、G-F3、G-F4；`knowledge/`：`Project`、`Constraint`、`Outcome`、`Contract` 条目定义 |
+| `compilation_landing` | `rule:G-A1`；`rule:G-A2`；`rule:G-B1`；`rule:G-B2`；`rule:G-D1`；`rule:G-D2`；`rule:G-F3`；`rule:G-F4`；`knowledge:Project`；`knowledge:Constraint`；`knowledge:Outcome`；`knowledge:Contract` |
 | **核验状态** | **已逐页核对（2026-11-12）**。62 页均可提取文本层，仅封面与末页近空白。核对结论：ISO 21502:2020 **不含**“五过程组 × 十主题组”矩阵——正文由第 6 章“Integrated project management practices”（6.2–6.9，印刷页 18–26）与第 7 章“Management practices for a project”（7.2–7.18，印刷页 26–45）两套实践构成；附录 A（资料性）表 A.1 把 ISO 21500:2012 的 39 个过程映射到本文档实践，表 A.2 仅以 ISO 21500:2012 的五个过程组为列首做反向对照（印刷页 47–51）。G-B1、G-B2 已按此改写并解除 `pending_reanchor`（ADR-0008）。 |
 
 #### GB-T-37507-2025
@@ -80,8 +80,8 @@
 | `verified_date` | 2026-11-12 |
 | `verification_method` | `local_copy_check`（官方水印版；第 2 章原则、第 8 章质量实践、第 19 章收尾过程已逐页核对） |
 | `allowed_uses` | 七项原则（ensure continued business justification、learn from experience、define roles, responsibilities, and relationships、manage by exception、manage by stages、focus on products、tailor to suit the project）；角色模型（最终责任不可委托）；产品验收与阶段/项目收尾；裁剪原则 |
-| `claim_mapping` | `GRAMMAR.md`：G-C1（关注产品）、G-E1（定义角色与职责、问责不可委托）、G-E2（同上）、G-F1（持续业务验证 + 定义角色与职责）、G-F2（关注产品 + 阶段收尾）、G-G1、G-G2、G-G3（根据环境裁剪）；`knowledge/`：`Accountable`、`Responsible`、`Deliverable` 条目定义 |
-| `compilation_landing` | `rule:G-C1`；`rule:G-E1`；`rule:G-E2`；`rule:G-F1`；`rule:G-F2`；`rule:G-G1`；`rule:G-G2`；`rule:G-G3`；`knowledge:Accountable`；`knowledge:Responsible`；`knowledge:Deliverable` |
+| `claim_mapping` | `GRAMMAR.md`：G-C1（关注产品）、G-E1（定义角色与职责、问责不可委托）、G-E2（同上）、G-F1（持续业务验证 + 定义角色与职责）、G-F2（关注产品 + 阶段收尾）、G-G1、G-G2、G-G3（根据环境裁剪）；`knowledge/`：`Accountable`、`Responsible`、`Deliverable`、`ProjectCharter`、`TailoringRecord` 条目定义 |
+| `compilation_landing` | `rule:G-C1`；`rule:G-E1`；`rule:G-E2`；`rule:G-F1`；`rule:G-F2`；`rule:G-G1`；`rule:G-G2`；`rule:G-G3`；`knowledge:Accountable`；`knowledge:Responsible`；`knowledge:Deliverable`；`knowledge:ProjectCharter`；`knowledge:TailoringRecord` |
 | **核验状态** | **关键条款已核对（2026-11-12）**。七项原则在 7th edition 中的措辞为：ensure continued business justification（2.1，印刷页 21）、learn from experience（2.2，印刷页 22）、define roles, responsibilities, and relationships（2.3，印刷页 24）、manage by exception（2.4，印刷页 25）、manage by stages（2.5，印刷页 27）、focus on products（2.6，印刷页 28）、tailor to suit the project（2.7，印刷页 29）；并明确“unless all of them are applied, it is not a PRINCE2 project”（印刷页 20）。授权链：project mandate → project brief → 项目委员会 authorizing initiation（印刷页 58）→ 完整业务论证 → authorizing the project（印刷页 61）。产品验收：质量实践的 “accepting products”（印刷页 135、138）；收尾过程 Closing a project（第 19 章，印刷页 277 起）。问责与委派：“those accountable … delegated to those responsible”（印刷页 50）。**未逐条核对**：角色模型的全部章节、产品描述模板字段（不影响现有 G-F1、G-F2、G-G1–G3 的 `advisory` 判定）。 |
 | **非官方镜像排除** | `resources/pm/Managing Successful Projects with PRINCE2®（无水印） - Andy Murray - 7, 2023 - PeopleCert International Limited - isbn139789925344505.pdf` 为未经授权的水印移除版本，按 `CONSTITUTION.md` 第 2.3 条**不得**作为 `grounding_ref` 的依据；仅官方水印版可用于核对。 |
 

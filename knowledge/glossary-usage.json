@@ -5,6 +5,11 @@
       "term": "Project",
       "locations": [
         {
+          "file": "CHANGELOG.md",
+          "line": 1341,
+          "form": "term_id"
+        },
+        {
           "file": "CONSTITUTION.md",
           "line": 163,
           "form": "code"
@@ -92,6 +97,11 @@
         {
           "file": "adr/0007-anchor-discipline.md",
           "line": 23,
+          "form": "term_id"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 13,
           "form": "term_id"
         },
         {
@@ -247,6 +257,16 @@
         {
           "file": "adr/0013-unified-adjudication-of-check-semantics.md",
           "line": 77,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 23,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 33,
           "form": "code"
         },
         {
@@ -1725,6 +1745,26 @@
           "form": "code"
         },
         {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 12,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 13,
+          "form": "term_id"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 23,
+          "form": "term_id"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 29,
+          "form": "code"
+        },
+        {
           "file": "spec/CHECKER_INPUT_SCHEMA.md",
           "line": 228,
           "form": "code"
@@ -1817,6 +1857,16 @@
         {
           "file": "TODO.md",
           "line": 167,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 12,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 29,
           "form": "code"
         },
         {
@@ -1915,6 +1965,16 @@
           "form": "code"
         },
         {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 12,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 29,
+          "form": "code"
+        },
+        {
           "file": "contracts/resolver.md",
           "line": 17,
           "form": "code"
@@ -1965,6 +2025,11 @@
           "form": "code"
         },
         {
+          "file": "SOURCE_LEDGER.md",
+          "line": 49,
+          "form": "code"
+        },
+        {
           "file": "TODO.md",
           "line": 156,
           "form": "code"
@@ -1972,6 +2037,31 @@
         {
           "file": "TODO.md",
           "line": 167,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 12,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 14,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 25,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 29,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 34,
           "form": "code"
         },
         {
@@ -2000,6 +2090,11 @@
           "form": "code"
         },
         {
+          "file": "SOURCE_LEDGER.md",
+          "line": 83,
+          "form": "code"
+        },
+        {
           "file": "TODO.md",
           "line": 156,
           "form": "code"
@@ -2012,6 +2107,31 @@
         {
           "file": "adr/0013-unified-adjudication-of-check-semantics.md",
           "line": 77,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 12,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 14,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 25,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 29,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 34,
           "form": "code"
         },
         {
@@ -2040,6 +2160,11 @@
       "term": "TailoringRecord",
       "locations": [
         {
+          "file": "CHANGELOG.md",
+          "line": 1341,
+          "form": "term_id"
+        },
+        {
           "file": "GRAMMAR.md",
           "line": 206,
           "form": "code"
@@ -2060,6 +2185,11 @@
           "form": "code"
         },
         {
+          "file": "SOURCE_LEDGER.md",
+          "line": 83,
+          "form": "code"
+        },
+        {
           "file": "TODO.md",
           "line": 156,
           "form": "code"
@@ -2067,6 +2197,31 @@
         {
           "file": "TODO.md",
           "line": 167,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 12,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 14,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 25,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 29,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 34,
           "form": "code"
         },
         {
@@ -3522,6 +3677,21 @@
         {
           "file": "adr/0035-ontology-dormant.md",
           "line": 34,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 25,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 34,
+          "form": "code"
+        },
+        {
+          "file": "adr/0039-anchored-core-terms-sync.md",
+          "line": 41,
           "form": "code"
         },
         {

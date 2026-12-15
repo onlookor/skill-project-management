@@ -47,6 +47,7 @@
 - 定义：由一组经协调的、有开始和结束日期的活动组成的独特过程，以达成受约束的 `Outcome`。在本技能中是根节点；存在条件见 G-A1。
 - `anchored_entry`：`Project`
 - `grounding_ref`：`ProjectCO-2024`；`ISO21502-2020`
+- `provenance_note`：定义综合自 ProjectCO 核心层 Project 概念与 ISO 21502:2020 的项目定义；'根节点'与存在条件的表述为技能自身贡献。
 - `first_used_in`：`GRAMMAR.md` G-A1
 - `status`：`active`
 
@@ -54,6 +55,7 @@
 - 定义：参与项目的实体。子类包括 `HumanActor`、`LegalEntity`、`AIActor`。可承担 `Responsible`；`Accountable` 仅限 `HumanActor` 或 `LegalEntity`（G-E1）。
 - `anchored_entry`：`Actor`
 - `grounding_ref`：`ProjectCO-2024`
+- `provenance_note`：Actor 作为核心层基元来自 ProjectCO；子类划分与问责约束为技能自身对 AI 环境的治理性表达（依据 CHARTER.md 承诺 C5）。
 - `first_used_in`：`GRAMMAR.md` G-A1
 - `status`：`active`
 
@@ -61,6 +63,7 @@
 - 定义：`Actor` 对 `Outcome` 的承诺。项目范围基线的组成单元；必须关联 `Accountable` 与 `Responsible`（G-E1），变更必须追溯到 `Constraint`（G-D1）。
 - `anchored_entry`：`Commitment`
 - `grounding_ref`：`ProjectCO-2024`
+- `provenance_note`：Commitment 作为核心层基元来自 ProjectCO；问责与变更锚定的关系约束为技能自身贡献（G-E1、G-D1）。
 - `first_used_in`：`GRAMMAR.md` G-A1
 - `status`：`active`
 
@@ -68,6 +71,7 @@
 - 定义：项目产出的可识别工件。必须至少关联一条 `Assertion`（G-C1）。领域形态由接口契约的 `deliverable_forms` 槽位填充。
 - `anchored_entry`：`Deliverable`
 - `grounding_ref`：`ProjectCO-2024`
+- `provenance_note`：Deliverable 作为核心层基元来自 ProjectCO；与 Assertion 的强制关联为技能自身贡献（G-C1），其合理性依据 ThingFO 的 Assertion 定义（见 Assertion 条目）。
 - `first_used_in`：`GRAMMAR.md` G-C1
 - `status`：`active`
 
@@ -75,6 +79,7 @@
 - 定义：作用于 `Outcome` 或 `Commitment` 的限制。通用分类为 `goal`（目标类）、`environment`（环境类）、`solution`（方案类）。领域子类由接口契约的 `constraint_domains` 槽位声明。
 - `anchored_entry`：`Constraint`
 - `grounding_ref`：`ProjectCO-2024`
+- `provenance_note`：Constraint 作为核心层基元来自 ProjectCO；三类通用分类为技能自身贡献，用于在宿主未启用任何领域本体插件时提供领域无关的约束分类（CHARTER.md 承诺 C4）。
 - `first_used_in`：`GRAMMAR.md` G-A1
 - `status`：`active`
 
@@ -82,6 +87,7 @@
 - 定义：`Actor` 通过 `Commitment` 期望达成的结果。`Constraint` 的作用对象之一。
 - `anchored_entry`：`Outcome`
 - `grounding_ref`：`ProjectCO-2024`
+- `provenance_note`：Outcome 作为核心层基元来自 ProjectCO。
 - `first_used_in`：`GRAMMAR.md` G-A1
 - `status`：`active`
 
@@ -89,6 +95,7 @@
 - 定义：关于实体（Particulars）与类型（Universals）的人类陈述，是本体中可验证性的最小单元。在本技能中是 `Deliverable` 可验证性的载体（G-C1），也是 `assumption` 与 `grounded` 分离的基础。
 - `anchored_entry`：`Assertion`
 - `grounding_ref`：`ThingFO-2021`
+- `provenance_note`：Assertion 的定义来自 ThingFO；'可验证性最小单元'的定位与在 G-C1 中的强制关联为技能自身贡献。
 - `first_used_in`：`GRAMMAR.md` G-C1
 - `status`：`active`
 
@@ -96,6 +103,7 @@
 - 定义：对 `Commitment` 承担最终责任的唯一角色。必须是 `HumanActor` 或 `LegalEntity`；不得为 `AIActor`（G-E1）。
 - `anchored_entry`：`Accountable`
 - `grounding_ref`：`PRINCE2-2023`
+- `provenance_note`：'最终责任不可委托'的原则来自 PRINCE2 的角色模型；'AI 不得承担 Accountable'的约束为技能自身对 AI 环境的治理性表达（CHARTER.md 承诺 C5），PRINCE2 原文未涉及 AI。
 - `first_used_in`：`GRAMMAR.md` G-E1
 - `status`：`active`
 
@@ -103,6 +111,7 @@
 - 定义：执行 `Commitment` 的角色。可以是 `HumanActor`、`LegalEntity` 或 `AIActor`。与 `Accountable` 可以重合，但重合时须携带 `role_merge_declaration`（G-E1）。
 - `anchored_entry`：`Responsible`
 - `grounding_ref`：`PRINCE2-2023`
+- `provenance_note`：'执行责任'与'最终责任'的区分来自 PRINCE2；角色合并的声明要求为技能自身贡献（RACI 与 PRINCE2 实践允许小项目角色合并）。
 - `first_used_in`：`GRAMMAR.md` G-E1
 - `status`：`active`
 
@@ -110,48 +119,55 @@
 - 定义：断言所关于的对象。在 G-C2（断言的可区分性）中，互斥判定以“同一 `Subject` 的同一属性”为基准。领域类型由接口契约的 `subject_type` 槽位填充。
 - `anchored_entry`：`Subject`
 - `grounding_ref`：`ThingFO-2021`
+- `provenance_note`：Subject 作为 Assertion 的对象来自 ThingFO 的 Particulars/Universals 区分；在 G-C2 中的具体用法为技能自身贡献。
 - `first_used_in`：`GRAMMAR.md` G-C2
 - `status`：`active`
 
 **T-A-011 HumanActor**
 - 定义：`Actor` 的子类，人类参与者。可承担 `Accountable` 与 `Responsible`。
-- `anchored_entry`：`HumanActor`（待补充独立条目，见 `TODO.md` T-028）
+- `anchored_entry`：`HumanActor`
 - `grounding_ref`：无（技能自身对 `Actor` 的子类化，依据 `CHARTER.md` 承诺 C5）
+- `provenance_note`：Actor 作为核心层基元来自 ProjectCO；人类参与者子类的划分与问责约束为技能自身对 AI 环境的治理性表达（依据 CHARTER.md 承诺 C5）。
 - `first_used_in`：`CHARTER.md` 承诺 C5
 - `status`：`active`
 
 **T-A-012 LegalEntity**
 - 定义：`Actor` 的子类，法人实体。可承担 `Accountable` 与 `Responsible`。
-- `anchored_entry`：`LegalEntity`（待补充独立条目，见 `TODO.md` T-028）
+- `anchored_entry`：`LegalEntity`
 - `grounding_ref`：无（技能自身对 `Actor` 的子类化，依据 `CHARTER.md` 承诺 C5）
+- `provenance_note`：Actor 作为核心层基元来自 ProjectCO；法人实体子类的划分与问责约束为技能自身对 AI 环境的治理性表达（依据 CHARTER.md 承诺 C5）。
 - `first_used_in`：`CHARTER.md` 承诺 C5
 - `status`：`active`
 
 **T-A-013 AIActor**
 - 定义：`Actor` 的子类，AI 参与者。只能承担 `Responsible` 或经显式委托链的 `delegated_to` 位置；不得承担 `Accountable`（G-E1、G-E2）。
-- `anchored_entry`：`AIActor`（待补充独立条目，见 `TODO.md` T-028）
+- `anchored_entry`：`AIActor`
 - `grounding_ref`：无（技能自身对 `Actor` 的子类化，依据 `CHARTER.md` 承诺 C5）
+- `provenance_note`：Actor 作为核心层基元来自 ProjectCO；AI 参与者子类的划分、委托链与不得承担 Accountable 的约束为技能自身对 AI 环境的治理性表达（依据 CHARTER.md 承诺 C5）。
 - `first_used_in`：`CHARTER.md` 承诺 C5
 - `status`：`active`
 
 **T-A-014 Contract**
 - 定义：外部采购承诺的锚定节点。至少声明交付物形态、验收判据、约束锚定、`Accountable` 签署（G-F3）。
-- `anchored_entry`：`Contract`（待补充条目，见 `TODO.md` T-029）
+- `anchored_entry`：`Contract`
 - `grounding_ref`：`ISO21502-2020`
+- `provenance_note`：Contract 的采购实践背景来自 ISO 21502:2020 第 7.17 节；作为外部采购承诺锚定节点并至少声明交付物形态、验收判据、约束锚定与 Accountable 签署的结构要求为技能自身贡献（G-F3）。
 - `first_used_in`：`GRAMMAR.md` G-F3
 - `status`：`active`
 
 **T-A-015 ProjectCharter**
 - 定义：项目启动授权节点。至少关联 `Outcome` 初始陈述、`Constraint`、`Accountable`、启动授权 `Assertion`（G-F1）。
-- `anchored_entry`：`ProjectCharter`（待补充条目，见 `TODO.md` T-029）
+- `anchored_entry`：`ProjectCharter`
 - `grounding_ref`：`PRINCE2-2023`
+- `provenance_note`：ProjectCharter 的授权链背景来自 PRINCE2（manage by stages，2.5，印刷页 27；授权链：project brief 与启动授权，印刷页 58、61）；至少关联 Outcome 初始陈述、Constraint、Accountable 与启动授权 Assertion 的结构要求为技能自身贡献（G-F1）。
 - `first_used_in`：`GRAMMAR.md` G-F1
 - `status`：`active`
 
 **T-A-016 TailoringRecord**
 - 定义：规则集裁剪的记录。至少声明被裁剪规则 ID、裁剪理由、适用范围、批准者（G-G1）。不得裁剪不可裁剪集（G-G2）。
-- `anchored_entry`：`TailoringRecord`（待补充条目，见 `TODO.md` T-029）
+- `anchored_entry`：`TailoringRecord`
 - `grounding_ref`：`PRINCE2-2023`
+- `provenance_note`：TailoringRecord 的裁剪原则背景来自 PRINCE2（tailor to suit the project，2.7，印刷页 29）；记录字段（被裁剪规则 ID、裁剪理由、适用范围、批准者）与不可裁剪集约束为技能自身贡献（G-G1、G-G2）。
 - `first_used_in`：`GRAMMAR.md` G-G1
 - `status`：`active`
 
@@ -663,8 +679,8 @@
 <!-- BEGIN GLOSSARY USAGE -->
 | term_id | term | 使用位置 |
 |---|---|---|
-| T-A-001 | Project | [`CONSTITUTION.md`](CONSTITUTION.md)、[`ERRATA.md`](ERRATA.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`README.en.md`](README.en.md)、[`README.md`](README.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`adr/0007-anchor-discipline.md`](adr/0007-anchor-discipline.md)、[`spec/ANCHOR_SPEC.md`](spec/ANCHOR_SPEC.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/D6_REBASELINE_PROPOSAL.md`](spec/D6_REBASELINE_PROPOSAL.md)、[`spec/M3_M4_PLAN.md`](spec/M3_M4_PLAN.md)、[`spec/ONTOLOGY_FEASIBILITY.md`](spec/ONTOLOGY_FEASIBILITY.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`validation/independent-review-package.md`](validation/independent-review-package.md) |
-| T-A-002 | Actor | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHARTER.md`](CHARTER.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`ERRATA.md`](ERRATA.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`README.en.md`](README.en.md)、[`README.md`](README.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`adr/0008-reanchor-dimension-rules.md`](adr/0008-reanchor-dimension-rules.md)、[`adr/0013-unified-adjudication-of-check-semantics.md`](adr/0013-unified-adjudication-of-check-semantics.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`validation/independent-review-package.md`](validation/independent-review-package.md) |
+| T-A-001 | Project | [`CHANGELOG.md`](CHANGELOG.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`ERRATA.md`](ERRATA.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`README.en.md`](README.en.md)、[`README.md`](README.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`adr/0007-anchor-discipline.md`](adr/0007-anchor-discipline.md)、[`adr/0039-anchored-core-terms-sync.md`](adr/0039-anchored-core-terms-sync.md)、[`spec/ANCHOR_SPEC.md`](spec/ANCHOR_SPEC.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/D6_REBASELINE_PROPOSAL.md`](spec/D6_REBASELINE_PROPOSAL.md)、[`spec/M3_M4_PLAN.md`](spec/M3_M4_PLAN.md)、[`spec/ONTOLOGY_FEASIBILITY.md`](spec/ONTOLOGY_FEASIBILITY.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`validation/independent-review-package.md`](validation/independent-review-package.md) |
+| T-A-002 | Actor | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHARTER.md`](CHARTER.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`ERRATA.md`](ERRATA.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`README.en.md`](README.en.md)、[`README.md`](README.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`adr/0008-reanchor-dimension-rules.md`](adr/0008-reanchor-dimension-rules.md)、[`adr/0013-unified-adjudication-of-check-semantics.md`](adr/0013-unified-adjudication-of-check-semantics.md)、[`adr/0039-anchored-core-terms-sync.md`](adr/0039-anchored-core-terms-sync.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`validation/independent-review-package.md`](validation/independent-review-package.md) |
 | T-A-003 | Commitment | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHARTER.md`](CHARTER.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`ERRATA.md`](ERRATA.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`README.en.md`](README.en.md)、[`README.md`](README.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`adr/0008-reanchor-dimension-rules.md`](adr/0008-reanchor-dimension-rules.md)、[`adr/0012-gap-ledger-and-adjudication.md`](adr/0012-gap-ledger-and-adjudication.md)、[`adr/0013-unified-adjudication-of-check-semantics.md`](adr/0013-unified-adjudication-of-check-semantics.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`validation/independent-review-package.md`](validation/independent-review-package.md) |
 | T-A-004 | Deliverable | [`AGENTS.md`](AGENTS.md)、[`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHARTER.md`](CHARTER.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`ERRATA.md`](ERRATA.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`README.en.md`](README.en.md)、[`README.md`](README.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/D6_REBASELINE_PROPOSAL.md`](spec/D6_REBASELINE_PROPOSAL.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`validation/independent-review-package.md`](validation/independent-review-package.md) |
 | T-A-005 | Constraint | [`AGENTS.md`](AGENTS.md)、[`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHARTER.md`](CHARTER.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`ERRATA.md`](ERRATA.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`README.en.md`](README.en.md)、[`README.md`](README.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`adr/0008-reanchor-dimension-rules.md`](adr/0008-reanchor-dimension-rules.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`validation/independent-review-package.md`](validation/independent-review-package.md) |
@@ -673,15 +689,15 @@
 | T-A-008 | Accountable | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHARTER.md`](CHARTER.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`spec/D6_REBASELINE_PROPOSAL.md`](spec/D6_REBASELINE_PROPOSAL.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
 | T-A-009 | Responsible | [`CHARTER.md`](CHARTER.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
 | T-A-010 | Subject | [`AGENTS.md`](AGENTS.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
-| T-A-011 | HumanActor | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`TODO.md`](TODO.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
-| T-A-012 | LegalEntity | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`TODO.md`](TODO.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
-| T-A-013 | AIActor | [`GAP_LEDGER.md`](GAP_LEDGER.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`TODO.md`](TODO.md)、[`contracts/resolver.md`](contracts/resolver.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`validation/reviews/2026-11-14-d8bf413-review.md`](validation/reviews/2026-11-14-d8bf413-review.md) |
-| T-A-014 | Contract | [`GRAMMAR.md`](GRAMMAR.md)、[`TODO.md`](TODO.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md) |
-| T-A-015 | ProjectCharter | [`GRAMMAR.md`](GRAMMAR.md)、[`TODO.md`](TODO.md)、[`adr/0013-unified-adjudication-of-check-semantics.md`](adr/0013-unified-adjudication-of-check-semantics.md)、[`spec/M3_M4_PLAN.md`](spec/M3_M4_PLAN.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md) |
-| T-A-016 | TailoringRecord | [`GRAMMAR.md`](GRAMMAR.md)、[`TODO.md`](TODO.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md) |
+| T-A-011 | HumanActor | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`TODO.md`](TODO.md)、[`adr/0039-anchored-core-terms-sync.md`](adr/0039-anchored-core-terms-sync.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
+| T-A-012 | LegalEntity | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`TODO.md`](TODO.md)、[`adr/0039-anchored-core-terms-sync.md`](adr/0039-anchored-core-terms-sync.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
+| T-A-013 | AIActor | [`GAP_LEDGER.md`](GAP_LEDGER.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`TODO.md`](TODO.md)、[`adr/0039-anchored-core-terms-sync.md`](adr/0039-anchored-core-terms-sync.md)、[`contracts/resolver.md`](contracts/resolver.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`validation/reviews/2026-11-14-d8bf413-review.md`](validation/reviews/2026-11-14-d8bf413-review.md) |
+| T-A-014 | Contract | [`GRAMMAR.md`](GRAMMAR.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`adr/0039-anchored-core-terms-sync.md`](adr/0039-anchored-core-terms-sync.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md) |
+| T-A-015 | ProjectCharter | [`GRAMMAR.md`](GRAMMAR.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`adr/0013-unified-adjudication-of-check-semantics.md`](adr/0013-unified-adjudication-of-check-semantics.md)、[`adr/0039-anchored-core-terms-sync.md`](adr/0039-anchored-core-terms-sync.md)、[`spec/M3_M4_PLAN.md`](spec/M3_M4_PLAN.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md) |
+| T-A-016 | TailoringRecord | [`CHANGELOG.md`](CHANGELOG.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`adr/0039-anchored-core-terms-sync.md`](adr/0039-anchored-core-terms-sync.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md) |
 | T-B-001 | grounded | [`AGENTS.md`](AGENTS.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`QUICKSTART.md`](QUICKSTART.md)、[`spec/ASSUMPTION_PROTOCOL.md`](spec/ASSUMPTION_PROTOCOL.md)、[`spec/COMPILATION_META.md`](spec/COMPILATION_META.md)、[`spec/CONTEXT_ASSEMBLY.md`](spec/CONTEXT_ASSEMBLY.md)、[`spec/GROUNDING_CRITERIA.md`](spec/GROUNDING_CRITERIA.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
 | T-B-002 | assumption | [`AGENTS.md`](AGENTS.md)、[`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHANGELOG.md`](CHANGELOG.md)、[`CHARTER.md`](CHARTER.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`ERRATA.md`](ERRATA.md)、[`GAP_LEDGER.md`](GAP_LEDGER.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`QUICKSTART.md`](QUICKSTART.md)、[`README.en.md`](README.en.md)、[`README.md`](README.md)、[`ROADMAP.md`](ROADMAP.md)、[`TODO.md`](TODO.md)、[`adr/0005-source-ledger-scope.md`](adr/0005-source-ledger-scope.md)、[`adr/0012-gap-ledger-and-adjudication.md`](adr/0012-gap-ledger-and-adjudication.md)、[`adr/0013-unified-adjudication-of-check-semantics.md`](adr/0013-unified-adjudication-of-check-semantics.md)、[`adr/0017-grounding-ref-vs-evidence.md`](adr/0017-grounding-ref-vs-evidence.md)、[`contracts/resolver.md`](contracts/resolver.md)、[`spec/ASSUMPTION_PROTOCOL.md`](spec/ASSUMPTION_PROTOCOL.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/COMPILATION_META.md`](spec/COMPILATION_META.md)、[`spec/COMPILATION_METHODS.md`](spec/COMPILATION_METHODS.md)、[`spec/CONTEXT_ASSEMBLY.md`](spec/CONTEXT_ASSEMBLY.md)、[`spec/GROUNDING_CRITERIA.md`](spec/GROUNDING_CRITERIA.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/M3_M4_PLAN.md`](spec/M3_M4_PLAN.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md)、[`spec/pilot/pilot-artifact.md`](spec/pilot/pilot-artifact.md)、[`validation/CHECKLIST.md`](validation/CHECKLIST.md) |
-| T-B-003 | grounding_ref | [`AGENTS.md`](AGENTS.md)、[`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHANGELOG.md`](CHANGELOG.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`GAP_LEDGER.md`](GAP_LEDGER.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`README.en.md`](README.en.md)、[`README.md`](README.md)、[`ROADMAP.md`](ROADMAP.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`adr/0001-separate-grammar-from-governance.md`](adr/0001-separate-grammar-from-governance.md)、[`adr/0005-source-ledger-scope.md`](adr/0005-source-ledger-scope.md)、[`adr/0006-knowledge-sources-vs-normative-basis.md`](adr/0006-knowledge-sources-vs-normative-basis.md)、[`adr/0007-anchor-discipline.md`](adr/0007-anchor-discipline.md)、[`adr/0010-self-authored-ontology-in-git.md`](adr/0010-self-authored-ontology-in-git.md)、[`adr/0017-grounding-ref-vs-evidence.md`](adr/0017-grounding-ref-vs-evidence.md)、[`adr/0020-case-material-handling.md`](adr/0020-case-material-handling.md)、[`adr/0021-evm-source-admission.md`](adr/0021-evm-source-admission.md)、[`adr/0027-fix-constitution-cross-reference.md`](adr/0027-fix-constitution-cross-reference.md)、[`adr/0031-evm-source-verification-and-landing.md`](adr/0031-evm-source-verification-and-landing.md)、[`adr/0032-landing-pending-criterion-alignment.md`](adr/0032-landing-pending-criterion-alignment.md)、[`adr/0035-ontology-dormant.md`](adr/0035-ontology-dormant.md)、[`knowledge/methods/registry-skeleton.md`](knowledge/methods/registry-skeleton.md)、[`ontology/README.md`](ontology/README.md)、[`scripts/README.md`](scripts/README.md)、[`scripts/check_glossary_sync.md`](scripts/check_glossary_sync.md)、[`spec/ANCHOR_SPEC.md`](spec/ANCHOR_SPEC.md)、[`spec/ASSUMPTION_PROTOCOL.md`](spec/ASSUMPTION_PROTOCOL.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/COMPILATION_META.md`](spec/COMPILATION_META.md)、[`spec/GOVERNANCE_RESTRUCTURE.md`](spec/GOVERNANCE_RESTRUCTURE.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/M3_M4_DECISIONS.md`](spec/M3_M4_DECISIONS.md)、[`spec/M3_M4_PLAN.md`](spec/M3_M4_PLAN.md)、[`spec/ONTOLOGY_FEASIBILITY.md`](spec/ONTOLOGY_FEASIBILITY.md)、[`spec/RAW_MATERIAL_ADMISSION.md`](spec/RAW_MATERIAL_ADMISSION.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md)、[`spec/pilot/M3_M4_PILOT_REPORT.md`](spec/pilot/M3_M4_PILOT_REPORT.md)、[`validation/reviews/2026-11-14-t139-user-adjudication.md`](validation/reviews/2026-11-14-t139-user-adjudication.md)、[`validation/reviews/2026-11-15-admission-r2-review.md`](validation/reviews/2026-11-15-admission-r2-review.md) |
+| T-B-003 | grounding_ref | [`AGENTS.md`](AGENTS.md)、[`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHANGELOG.md`](CHANGELOG.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`GAP_LEDGER.md`](GAP_LEDGER.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`README.en.md`](README.en.md)、[`README.md`](README.md)、[`ROADMAP.md`](ROADMAP.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`adr/0001-separate-grammar-from-governance.md`](adr/0001-separate-grammar-from-governance.md)、[`adr/0005-source-ledger-scope.md`](adr/0005-source-ledger-scope.md)、[`adr/0006-knowledge-sources-vs-normative-basis.md`](adr/0006-knowledge-sources-vs-normative-basis.md)、[`adr/0007-anchor-discipline.md`](adr/0007-anchor-discipline.md)、[`adr/0010-self-authored-ontology-in-git.md`](adr/0010-self-authored-ontology-in-git.md)、[`adr/0017-grounding-ref-vs-evidence.md`](adr/0017-grounding-ref-vs-evidence.md)、[`adr/0020-case-material-handling.md`](adr/0020-case-material-handling.md)、[`adr/0021-evm-source-admission.md`](adr/0021-evm-source-admission.md)、[`adr/0027-fix-constitution-cross-reference.md`](adr/0027-fix-constitution-cross-reference.md)、[`adr/0031-evm-source-verification-and-landing.md`](adr/0031-evm-source-verification-and-landing.md)、[`adr/0032-landing-pending-criterion-alignment.md`](adr/0032-landing-pending-criterion-alignment.md)、[`adr/0035-ontology-dormant.md`](adr/0035-ontology-dormant.md)、[`adr/0039-anchored-core-terms-sync.md`](adr/0039-anchored-core-terms-sync.md)、[`knowledge/methods/registry-skeleton.md`](knowledge/methods/registry-skeleton.md)、[`ontology/README.md`](ontology/README.md)、[`scripts/README.md`](scripts/README.md)、[`scripts/check_glossary_sync.md`](scripts/check_glossary_sync.md)、[`spec/ANCHOR_SPEC.md`](spec/ANCHOR_SPEC.md)、[`spec/ASSUMPTION_PROTOCOL.md`](spec/ASSUMPTION_PROTOCOL.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/COMPILATION_META.md`](spec/COMPILATION_META.md)、[`spec/GOVERNANCE_RESTRUCTURE.md`](spec/GOVERNANCE_RESTRUCTURE.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/M3_M4_DECISIONS.md`](spec/M3_M4_DECISIONS.md)、[`spec/M3_M4_PLAN.md`](spec/M3_M4_PLAN.md)、[`spec/ONTOLOGY_FEASIBILITY.md`](spec/ONTOLOGY_FEASIBILITY.md)、[`spec/RAW_MATERIAL_ADMISSION.md`](spec/RAW_MATERIAL_ADMISSION.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md)、[`spec/pilot/M3_M4_PILOT_REPORT.md`](spec/pilot/M3_M4_PILOT_REPORT.md)、[`validation/reviews/2026-11-14-t139-user-adjudication.md`](validation/reviews/2026-11-14-t139-user-adjudication.md)、[`validation/reviews/2026-11-15-admission-r2-review.md`](validation/reviews/2026-11-15-admission-r2-review.md) |
 | T-B-004 | 保守假设（conservative assumption） | [`spec/methods/human-checklist.md`](spec/methods/human-checklist.md) |
 | T-B-005 | 可推翻指标（refutable indicator） | （无） |
 | T-B-006 | 待对齐映射（alignment mapping） | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
