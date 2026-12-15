@@ -1392,3 +1392,28 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`；`main` 仍 `d82247c`、未 push；`dist/` 为 gitignore 重建产物，不入库。
 - **涉及文件**：`adr/0039-anchored-core-terms-sync.md`（裁定补记节 +1 条）、`CHANGELOG.md`（本条）、`knowledge/glossary-usage.json`（`--write` 产物，如有变化）、`GLOSSARY.md`（仅第 4 节生成块，如 `--write` 导致变化）。
 - **关联**：第一百零二轮执行单 round102-f1-adr0039-supplement.md；复核产物 r99-batch0226-l1-review.md（F1，实质收敛）；round99-exec-report.md §8（事实底稿）；批次 0226（被补录裁定的批次）、批次 0227（F1 登记与人类裁定选项 1）；ADR-0039；2026-12-15 人类责任方第 102 轮 A 授权；执行报告 round102-exec-report.md。
+
+## 批次 0229 — 2026-12-15（第一百零二轮 L1 复核结论转录：批次 0228 通过，F1 闭环，第一百零三轮）
+
+- **性质**：第一百零二轮 L1 复核结论六要素转录 + F1 闭环登记（本批复核级别 L3：判定语义零改动，不落 `basis`）。批次 0228 复核状态由「待 L1 非同源复核」更新为「已复核：通过（0 阻塞、0 非阻塞偏差）」；r99 复核遗留的唯一 F1（ADR-0039 补记缺未采纳 B/C 及理由）经批次 0228 补录并复核通过，**F1 关闭**。
+- **依据**：第一百零三轮执行单 round103-r102-review-transcript.md；复核产物 r102-batch0228-l1-review.md，PM 已核验六要素齐全、侧车哈希一致、`区段：` 全文计数 = 1、`结论：通过` 行；执行方转录前实测 `sha256sum` 侧车值一致、`sha256sum -c`「成功」、复核产物第 3/5/9/11/13 行与六要素逐字比对一致（6/6，sha256 行按 0227 先例以侧车实测值写入）。复核基线 `c4d7e48`（批次 0228）；开工实测 HEAD `c4d7e48`、`git status --porcelain` 空，S1/S2 未触发。
+- **六要素逐字转录**：
+  - 非同源复核：独立复核会话，未参与批次 0226/0227/0228 的实现、F1 事实对账与执行单编写，只读取证、不写仓库、不落 basis。
+  - 复核产物：/home/wgz/projects/skills/2026-12-10/review-artifacts/r102-batch0228-l1-review.md
+  - sha256：侧车 r102-batch0228-l1-review.md.sha256 = e1f88696bdd86f6cabf7e5f0c618794c60c775226a5550bf0b1fde29f14b975f，sha256sum -c 实测「成功」（正文不内嵌自身哈希）。
+  - 复核基线：c4d7e48
+  - 区段：adr/0039-anchored-core-terms-sync.md, CHANGELOG.md@c4d7e48
+  - 结论：通过
+- **复核摘要（L1-A–L1-E 全过，0 偏差）**：
+  - L1-A ADR 补录对账：`git diff 9b55bd8 c4d7e48 --numstat -- adr/0039-anchored-core-terms-sync.md` = `1 0`（仅 +1/−0）；`diff <(sed '61d' 新ADR) 基线ADR` 为空证明既有 66 行逐字零改动（含状态 `accepted`、第 5 行裁定行「2026-12-14 人类责任方：批准0039」、第 55–60 行既有 4 条补记与选项 A 裁定条、`affected_files` 9 条、决定/替代方案/跟进/钉扎各节）；新增第 61 行补录全文与 round99-exec-report.md §8 第 129 行逐项一致（选项 B/C 名称、拒绝理由、均未被裁定采纳，仅补反引号，无新造）；`affected_files` 仍 9 路径且与 `git show --numstat 6f531a4` 9 路径集合恰相等；ADR 12 项清单全合格。
+  - L1-B CHANGELOG 与改动面：全批 2 文件 +13/−0（CHANGELOG 12/0、ADR 1/0）；`CHANGELOG.md` diff 仅文末追加 12 行 0 删除，历史条目零改动；批次 0228 结构完整、边界口径正确（未正向宣称已复核/F1 已关闭/M6 closed/C1 达标）；禁改面 diff 为空；review-artifacts 原 14 文件全部 `sha256sum -c` 成功，r99 产物 `dcf5a750…c7267b51` 未变。
+  - L1-C 钉扎面/门禁/维护期：pins 两文件 diff 0 行、不覆盖本批对象、不落 basis；复核方在 `/tmp/r102-git` 检出 `c4d7e48` 实跑门禁 5 条与维护期全套、checker 5 扫描、build_dist 全 rc=0，数值与执行报告/CHANGELOG 0228 一致（anchors 0 错 8 警 358 提示，唯一文本差异为既有 I-AS-OF（adr/0039-anchored-core-terms-sync.md）随第 61 行插入行号由 64 顺移为 65，属行号平移非新增提示；glossary-usage 106/1256/27 与基线一致；build_dist file_count=367、source_commit=`c4d7e48…`、dist 不入库）。
+  - L1-D 提交卫生：单提交、父 `9b55bd8` 未重写、无 tag、`main`=`origin/main`=`origin/p1-1`=`d82247c` 未 push、工作区干净、无 Hook-Bypass trailer；`--no-verify` 不可从 git 对象直证，如实注明。
+  - L1-E 边界口径：仅事实补录，未改既有裁定/`affected_files`/批次 0226 9 路径面；未改 TODO、未改批次 0226/0227 历史条目、未改 scripts/check_glossary_sync.md 第 48 行笔误；`knowledge/glossary-usage.json` 与 GLOSSARY.md 本批零改动。
+  - 判定：无阻塞或非阻塞偏差，结论 **通过**；F1 补录已获非同源复核确认。
+- **口径声明**：本批不落 `basis`（批次 0228 未触钉扎面）；批次 0228 完成 L1 非同源复核闭环（`通过`，0 偏差）；**F1 关闭**（批次 0226 实质收敛 + 批次 0228 通过，关闭依据为 r102 复核结论「通过」）；仍**不宣称 M6 整体 closed**、**不宣称 C1 达标**（阈值归 T-050）；不修改任何复核产物与侧车；不修改 ADR-0039（F1 已闭环，无待补事项）。
+- **门禁 5 条（追加本条后实测，全 rc=0）**：`test_pm_runtime.py`（通过 168 项、失败 0 项）/ `check_no_raw_material.py`（368 个跟踪文件，D 26/O 30/P 141/C 171，0 错误）/ `check_checker_pins.py`（登记 12 个对象 + 维护期 25 个未钉扎、快照一致、问题 0）/ `check_spec_pins.py`（区段 3、已登记 3、问题 0）/ `check_ledger_invariant.py`（键集合恰好相等）。两 pins 文件零改动。
+- **维护期检查器（追加本条后实测，全 rc=0，无需 `--write`）**：`check_state.py`（发布点 0.9.0↔v0.9.0 一致，开发态 HEAD 领先 `v0.9.0` 22 个提交（提交前实测，本批提交后为 23）警告属预期）；`check_coverage_gate.py`（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py`（负例 4/4 阻断）；`check_ledger_landings.py`（13 条目、12 active、0 错、1 警=SPRINGER 既有）；`check_three_table.py`（三表一致、A.2 指纹 `c4297dd2671d` 无漂移）；`check_anchors.py`（140 md、17 规则、12 来源、24 基线锚；0 错、8 警、363 提示——8 警与基线 `c4d7e48` 相同（含 ISO21502-2020/PRINCE2-2023 两来源块指纹漂移既有 2 警）；基线 358 提示，+5 提示均为 I-AS-OF，全部来自执行单 §1.3 要求转录的复核摘要中的冻结证据行号描述：L1-A 项引 ADR 裁定行/补录行与事实底稿行号共 3 处、L1-C 项引 ADR 补录行号 1 处、L1-E 项引 check_glossary_sync.md 笔误观察行号 1 处，无未解释增量）；`check_glossary_usage.py`（106 术语、1256 使用位置、27 零使用警告；与基线完全一致、rc=0，本条未引入新术语使用位置，无需 `--write` 回写，`knowledge/glossary-usage.json` 与 GLOSSARY.md 零改动）；`validation/checker-prototype/checker.py --quiet`（69/69 样例、17/17 check_id）与 5 扫描（aggregation-order 偏离 0 / missing-key-sweep 43/43 / null-sweep --quick 80/80 / nested-missing-sweep 53/53 / enum-sweep 5/5）全 rc=0；`check_method_registry.py`（5 方法 17/17 PASS）/ `check_method_p6.py`（3 份声明文件 27/27 PASS）与两负例测试（5/5、4/4 阻断）全 rc=0；`build_dist.py` 重建 + `--check` rc=0（368 个文件，file_count=367，提交后复核 source_commit=本提交）。
+- **发布口径**：本批不打 tag、不使用 `--no-verify`、无 Hook-Bypass trailer；发布点仍为 `v0.9.0` = `9a6d0fa`；`main` 仍 `d82247c`、未 push；`dist/` 为 gitignore 重建产物，不入库。复核产物与侧车一字未动（review-artifacts 全部 16 个文件转录前后 sha256 核对一致）。
+- **涉及文件**：`CHANGELOG.md`（本条）、`knowledge/glossary-usage.json`（`--write` 产物，如有变化）、`GLOSSARY.md`（仅第 4 节生成块，如 `--write` 导致变化）。
+- **关联**：第一百零三轮执行单 round103-r102-review-transcript.md（复核级别 L3）、复核产物 r102-batch0228-l1-review.md（通过）、批次 0228（被复核对象）、r99 复核产物（F1 来源，实质收敛）、ADR-0039、T-028/T-029/T-090/T-092（done）、M6 出口 3、2026-12-15 人类责任方第 102 轮 A 授权、执行报告 round103-exec-report.md。
