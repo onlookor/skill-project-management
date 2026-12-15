@@ -92,10 +92,10 @@ CFG_IDS = tuple(f"CFG-{index:02d}" for index in range(1, 20))
 # 仅这两项是非判定性项，允许有默认值；其余一律判定性、无默认。
 NON_JUDGMENTAL = ("CFG-10", "CFG-11")
 JUDGMENTAL = tuple(key for key in CFG_IDS if key not in NON_JUDGMENTAL)
-JUDGMENTAL_REQUIRED = ("CFG-01", "CFG-02", "CFG-03", "CFG-04", "CFG-09")
+JUDGMENTAL_REQUIRED = ("CFG-01", "CFG-02", "CFG-03", "CFG-04", "CFG-09", "CFG-16", "CFG-17")
 # 条件必填的判定性项：CFG-15 在按 cost_account 分档/汇总时必填；
 # CFG-14 的触发条件在任务卡（是否执行风险方法），不在配置内部，故无结构规则。
-JUDGMENTAL_CONDITIONAL = ("CFG-05", "CFG-06", "CFG-07", "CFG-08", "CFG-13", "CFG-14", "CFG-15", "CFG-16", "CFG-17", "CFG-18", "CFG-19")
+JUDGMENTAL_CONDITIONAL = ("CFG-05", "CFG-06", "CFG-07", "CFG-08", "CFG-13", "CFG-14", "CFG-15", "CFG-18", "CFG-19")
 
 COMMENT_KEYS = ("cfg", "class", "defaultable", "absent")
 

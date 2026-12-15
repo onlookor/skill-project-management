@@ -3,10 +3,10 @@
   "note": "规格区段指纹。区段新增或改动必须 --write --basis；basis 只接受合格的非同源复核记录，或无复核字面量（后者不放行，须 --no-verify 并在 scripts/no-review-declarations.json 与 TODO.md 到期项留痕）。每个登记项带内容锚 anchor；变更只追加 history（旧指纹永不丢弃），无复核声明下的变更还须 --change-reason。指纹只证明内容一致，不证明签收人身份。",
   "sections": {
     "contracts/schema/runtime-config.schema.json": {
-      "sha256": "1ffc3297f7d585914832159b618dfcf344a1c9c0a7433cbbe31c1394f44f3a84",
+      "sha256": "28c6206136d509c9cab1c29a47740d0083919161a7b7c5d7eada1d838fbb0646",
       "path": "contracts/schema/runtime-config.schema.json",
       "anchor": "f9f675fdf97b42d2dc119fb58a63f32d580a676111c3429c100421c52778cf9c",
-      "basis": "非同源复核：第五十五轮复核，复核方独立于批次 0181 执行方；复核产物：/home/wgz/projects/skills/2026-12-10/review-r55/REPORT_c491db4_runtime_schema.md；sha256：0aed9743a43cd7bc0753dd7022db8ba29741ff6be61ba441b64f5c03b158a0b1；复核基线：c491db461140b3e011a5c6b7d46e6b21a30be73e；区段：contracts/schema/runtime-config.schema.json；结论：认可。",
+      "basis": "无复核声明（不构成认可，不放行）",
       "history": [
         {
           "section": "contracts/schema/runtime-config.schema.json",
@@ -37,6 +37,16 @@
           "at": "2026-12-10T14:02:08+00:00",
           "commit": "236692557b9b86821468f313c35f8bfc77e4a4eb",
           "summary": "2026-12-10T14:02:08+00:00（HEAD 2366925 之后的工作区改动）：区段 contracts/schema/runtime-config.schema.json（contracts/schema/runtime-config.schema.json）指纹自 a0370f072e51 变为 1ffc3297f7d5；理由：批次 0181：CFG-17 描述批次号更正（0122→0129/0130）"
+        },
+        {
+          "section": "contracts/schema/runtime-config.schema.json",
+          "path": "contracts/schema/runtime-config.schema.json",
+          "from": "1ffc3297f7d585914832159b618dfcf344a1c9c0a7433cbbe31c1394f44f3a84",
+          "to": "28c6206136d509c9cab1c29a47740d0083919161a7b7c5d7eada1d838fbb0646",
+          "reason": "批次 0234（T-192）：runtime-config.schema.json 的 config.required 追加 CFG-16/CFG-17",
+          "at": "2026-12-15T14:14:03+00:00",
+          "commit": "318dafeff70d2dcfaf4f75297e0ecdc29f43b468",
+          "summary": "2026-12-15T14:14:03+00:00（HEAD 318dafe 之后的工作区改动）：区段 contracts/schema/runtime-config.schema.json（contracts/schema/runtime-config.schema.json）指纹自 1ffc3297f7d5 变为 28c6206136d5；理由：批次 0234（T-192）：runtime-config.schema.json 的 config.required 追加 CFG-16/CFG-17"
         }
       ]
     },

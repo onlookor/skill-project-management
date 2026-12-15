@@ -98,7 +98,7 @@
 
 配置实例的形状由 `contracts/schema/runtime-config.schema.json` 约束；它只约束项目参数的取值形状，不执行判定求值。
 
-- 顶层必填 `schema_version` 与 `config`；`config` 的键只允许 CFG-01～CFG-19，其中 `CFG-01`、`CFG-02`、`CFG-03`、`CFG-04`、`CFG-09` 必填；未注册键按配置非法处理。
+- 顶层必填 `schema_version` 与 `config`；`config` 的键只允许 CFG-01～CFG-19，其中 `CFG-01`、`CFG-02`、`CFG-03`、`CFG-04`、`CFG-09`、`CFG-16`、`CFG-17` 必填；未注册键按配置非法处理。
 - 四类归属中只有 project_parameter 能写入本文件；skill_criterion、acceptance_parameter、capability_switch 被 `propertyNames` 与 `additionalProperties` 双重拒绝。
 - 判定性配置项无默认值，缺失即 `cannot_evaluate`（退出码 3，五值退出码见 `GLOSSARY.md#T-F-015`），不得回落为通过；只有非判定性项（`CFG-10`、`CFG-11`）允许默认值，取默认时在产物 `config_used.defaulted` 中登记。
 - schema 不含任何 enable/disable/skip/ignore/waive 类字段，每一层 `additionalProperties` 均为 false——没有字段可以关闭某个检查。

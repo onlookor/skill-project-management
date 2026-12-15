@@ -36,7 +36,9 @@
         "CFG-02",
         "CFG-03",
         "CFG-04",
-        "CFG-09"
+        "CFG-09",
+        "CFG-16",
+        "CFG-17"
       ],
       "description": "配置项集合。键只允许 CFG-01～CFG-19；任何未注册键（含 SKILL-*、ACCEPT-*、SWITCH-* 前缀）按 config_invalid（退出码 2）处理，防止拼写错误被当成新参数。",
       "properties": {

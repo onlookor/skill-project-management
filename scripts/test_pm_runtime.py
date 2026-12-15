@@ -880,14 +880,14 @@ def main() -> int:
         )
         check("锁多 CFG-07 → 1", pm_config.evaluate(CONFIG, lock_extra).exit_code, 1)
         cfg_missing = mutate(
-            CONFIG, temp / "cfg-missing.json", lambda b: b["config"].pop("CFG-17")
+            CONFIG, temp / "cfg-missing.json", lambda b: b["config"].pop("CFG-13")
         )
         st_missing = pm_config.evaluate(cfg_missing, LOCK)
-        check("配置删 CFG-17（锁不动）→ 1", st_missing.exit_code, 1)
+        check("配置删 CFG-13（锁不动）→ 1", st_missing.exit_code, 1)
         check(
             "反向差集 finding 点名多余项",
             any(
-                "含配置没有的项" in f["detail"] and "CFG-17" in f["detail"]
+                "含配置没有的项" in f["detail"] and "CFG-13" in f["detail"]
                 for f in st_missing.findings
             ),
             True,
@@ -1549,6 +1549,44 @@ def main() -> int:
             CONFIG, temp / "cfg-09-alien.json", lambda b: b["config"].__setitem__("CFG-09", "XXX")
         )
         check("CFG-09 不在 CFG-16 集合内 → 2", pm_config.main(["--check", str(alien09)]), 2)
+
+        # T-192：CFG-16/CFG-17 收入判定性必填；缺任一：pm_config --check 与运行时同码 3
+        no16 = mutate(
+            CONFIG, temp / "cfg-no-16.json", lambda b: b["config"].pop("CFG-16")
+        )
+        check(
+            "顶层缺 CFG-16 → 3（pm_config --check）",
+            pm_config.main(["--check", str(no16)]),
+            3,
+        )
+        st_no16 = pm_config.evaluate(no16, None)
+        check("顶层缺 CFG-16 → 3（运行时同码）", st_no16.exit_code, 3)
+        check(
+            "缺 CFG-16 归因 cannot_evaluate",
+            any(
+                f.get("code") == "cannot_evaluate" and "CFG-16" in f.get("detail", "")
+                for f in st_no16.findings
+            ),
+            True,
+        )
+        no17 = mutate(
+            CONFIG, temp / "cfg-no-17.json", lambda b: b["config"].pop("CFG-17")
+        )
+        check(
+            "顶层缺 CFG-17 → 3（pm_config --check）",
+            pm_config.main(["--check", str(no17)]),
+            3,
+        )
+        st_no17 = pm_config.evaluate(no17, None)
+        check("顶层缺 CFG-17 → 3（运行时同码）", st_no17.exit_code, 3)
+        check(
+            "缺 CFG-17 归因 cannot_evaluate",
+            any(
+                f.get("code") == "cannot_evaluate" and "CFG-17" in f.get("detail", "")
+                for f in st_no17.findings
+            ),
+            True,
+        )
 
         # 必修二：名称来自 --procedure（输入）→ 2，与 --artifact 路同码；
         # 程序自带模板文件不可读（名称合法）→ 4。
