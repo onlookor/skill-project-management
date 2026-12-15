@@ -107,7 +107,7 @@ run_check "规格钉扎" python3 scripts/check_spec_pins.py
 run_check "登记键不变量" python3 scripts/check_ledger_invariant.py
 ```
 
-钉扎面计数：`checker-pins.json` 登记 **12 个对象**（含本脚本与 `.githooks/pre-commit`）；`spec-pins.json` 只钉 **3 个运行期契约区段**——`contracts/schema/runtime-config.schema.json`、`contracts/schema/runtime-config-lock.schema.json`、`runtime/artifacts/deviation-report.schema.json`；门禁 **5 条**。其余检查器与规格区段退出门禁，转维护期按需运行（清单见 `.githooks/pre-commit` 注释与 `scripts/README.md`）。`AGENTS.md` 3.5（含 3.5.1–3.5.3）自本批起**不再受 spec-pins 钉扎**，其变更转人工审阅。依据：`adr/0029-pin-shrink-and-release-path.md`（accepted）。维护期检查器的触发条件、周期与责任方见 `scripts/README.md`「维护期核查清单」。
+钉扎面计数：`checker-pins.json` 登记 **14 个对象**（含本脚本与 `.githooks/pre-commit`、`.githooks/commit-msg`、`.githooks/pre-push`）；`spec-pins.json` 只钉 **3 个运行期契约区段**——`contracts/schema/runtime-config.schema.json`、`contracts/schema/runtime-config-lock.schema.json`、`runtime/artifacts/deviation-report.schema.json`；门禁 **5 条**。其余检查器与规格区段退出门禁，转维护期按需运行（清单见 `.githooks/pre-commit` 注释与 `scripts/README.md`）。`AGENTS.md` 3.5（含 3.5.1–3.5.3）自本批起**不再受 spec-pins 钉扎**，其变更转人工审阅。依据：`adr/0029-pin-shrink-and-release-path.md`（accepted）。维护期检查器的触发条件、周期与责任方见 `scripts/README.md`「维护期核查清单」。
 
 ##### 3.5.1 钉扎面未复核例外的绕过留痕（硬要求）
 
@@ -142,7 +142,7 @@ Hook-Bypass-Items: <T-xxx[,T-yyy]>                      # 必填
 
 #### 3.5.3 钉扎面未复核例外（临时通道）
 
-**适用对象**：`scripts/checker-pins.json` 与 `scripts/spec-pins.json` 登记的对象。检查器侧以 `checker-pins.json` 的 `scripts` 键为**唯一作用域**（批次 0170 起 12 个对象，含 `.githooks/pre-commit`）：`check_checker_pins.py` 不再 `git ls-files` 全仓枚举，`--write` 也不自动新增键，维护期脚本不在钉扎面内。规格侧只钉 `spec-pins.json` 登记的 **3 个运行期契约区段**（清单与数量以该文件为准）；新增运行期工件契约（`runtime/artifacts/*.schema.json`）时，必须在其 `x-checks` 落定后同步更新 `scripts/test_pm_runtime.py` 的绑定基线；工件契约正文**不做内容钉扎**（ADR-0030）。`contracts/schema/` 两份配置 schema 与 `runtime/artifacts/deviation-report.schema.json` 的既有钉扎不变。登记表 `scripts/no-review-declarations.json` 自身**不在内容钉扎面内**（ADR-0026：派生物钉状态，不钉内容），改由 `scripts/check_ledger_invariant.py` 校验键集合不变量。
+**适用对象**：`scripts/checker-pins.json` 与 `scripts/spec-pins.json` 登记的对象。检查器侧以 `checker-pins.json` 的 `scripts` 键为**唯一作用域**（批次 0170 起 12 个对象；批次 0232 起 14 个对象，增 `.githooks/commit-msg` 与 `.githooks/pre-push`，含 `.githooks/pre-commit`）：`check_checker_pins.py` 不再 `git ls-files` 全仓枚举，`--write` 也不自动新增键，维护期脚本不在钉扎面内。规格侧只钉 `spec-pins.json` 登记的 **3 个运行期契约区段**（清单与数量以该文件为准）；新增运行期工件契约（`runtime/artifacts/*.schema.json`）时，必须在其 `x-checks` 落定后同步更新 `scripts/test_pm_runtime.py` 的绑定基线；工件契约正文**不做内容钉扎**（ADR-0030）。`contracts/schema/` 两份配置 schema 与 `runtime/artifacts/deviation-report.schema.json` 的既有钉扎不变。登记表 `scripts/no-review-declarations.json` 自身**不在内容钉扎面内**（ADR-0026：派生物钉状态，不钉内容），改由 `scripts/check_ledger_invariant.py` 校验键集合不变量。
 
 **硬规则**：
 

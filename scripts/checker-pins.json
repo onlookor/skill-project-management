@@ -1,9 +1,17 @@
 {
   "version": 1,
   "scripts": {
+    ".githooks/commit-msg": {
+      "sha256": "aaca2c9176f1fbf6e48a4ff15328ae0ac7afdc97cb7c751ca0e2cfb57ac59a99",
+      "basis": "非同源复核：第五十八至六十轮合并复核（review-r58），复核方独立于批次 0186–0188 实现与执行，基线处内容逐字节一致；复核产物：/home/wgz/projects/skills/2026-12-10/review-r58/REPORT_b462730_commitmsg.md；sha256：16265ae74ac45e566783c0f8557f00fd3b0d72ceae3759032033b4282e4661b1；复核基线：b462730；区段：.githooks/commit-msg；结论：认可"
+    },
     ".githooks/pre-commit": {
       "sha256": "8e9d671f966e6cddf98c4e1aa75a6c6bffbaac1b3b6dd8fd0a69be3c63e96810",
       "basis": "非同源复核：第四十轮复核（复核单 round40-review.md），独立取证，2026-11-24；复核产物：/home/wgz/projects/skills/2026-11-23/review-b40/REPORT_8837f2.md；sha256：1546140b7467742527527f57cc7a8750461a60234944be7895b300c72d826d1e；复核基线：8837f2745de9063004ead03fce96e895a559b779；区段：.githooks/pre-commit；结论：认可"
+    },
+    ".githooks/pre-push": {
+      "sha256": "273ac9b7fbacc37c115214cd1d196a84ee31055ec3bc2ac1a97a15acf0da0341",
+      "basis": "非同源复核：第五十八至六十轮合并复核（review-r58），复核方独立于批次 0186–0188 实现与执行，基线处内容逐字节一致；复核产物：/home/wgz/projects/skills/2026-12-10/review-r58/REPORT_b462730_prepush.md；sha256：4549abe448fb5e9145ff5244573b8bff2960a6811713078bccfeb6101bd1e4ee；复核基线：b462730；区段：.githooks/pre-push；结论：认可"
     },
     "scripts/check_checker_pins.py": {
       "sha256": "495ef2072928213616799f2fe9d7071638d1c5280efb24ef2ffe98e3224ce9aa",
@@ -50,5 +58,5 @@
       "basis": "非同源复核：第三十四轮复核（复核单 round34-review.md），独立取证，2026-11-23；复核产物：/home/wgz/projects/skills/2026-11-23/review-b31/REPORT_eca77cb.md；sha256：586bdb575c5123f9c77c72e7d4c8ee89eb007473a4c576f68b4bc0d61ca1b64f；复核基线：eca77cb；区段：scripts/check_runtime_objects.py；结论：认可"
     }
   },
-  "note": "受保护对象的哈希登记：以本文件 scripts 键为唯一作用域（ADR-0029 甲一），当前 12 个运行期相关对象（含本脚本）与 .githooks/pre-commit；维护期脚本未钉扎。例外登记表 scripts/no-review-declarations.json 不在内容钉扎面内（ADR-0026：派生物钉状态不钉内容，由 check_ledger_invariant.py 校验不变量）。改动必须 --write --basis 并附非同源复核记录；无复核时只能写固定声明并以 --no-verify 提交。本文件与快照检测都不提供权限分离。"
+  "note": "受保护对象的哈希登记：以本文件 scripts 键为唯一作用域（ADR-0029 甲一），当前 14 个运行期相关对象（含本脚本）与 .githooks/pre-commit、.githooks/commit-msg、.githooks/pre-push；维护期脚本未钉扎。例外登记表 scripts/no-review-declarations.json 不在内容钉扎面内（ADR-0026：派生物钉状态不钉内容，由 check_ledger_invariant.py 校验不变量）。改动必须 --write --basis 并附非同源复核记录；无复核时只能写固定声明并以 --no-verify 提交。本文件与快照检测都不提供权限分离。"
 }
