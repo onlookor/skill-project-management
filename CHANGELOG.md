@@ -1582,3 +1582,38 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **发布口径**：本批不使用 `--no-verify`、无 Hook-Bypass trailer；单提交、父 `eb94221`、提交信息以「批次 0236：」开头；不打 tag、不 push；`main` 仍 `d82247c`；发布点仍 `v0.9.0` = `9a6d0fa`（`v0.9.0^{commit}`）；`dist/` 为 gitignore 重建产物，不入库（改脚本后按既有流程重建并跑 `--check`）。
 - **涉及文件**：`scripts/retrieve_knowledge.py`、`TODO.md`（T-050/T-245 描述列追记 + 末尾新增 T-252）、`CHANGELOG.md`（本条）——恰 3 个。
 - **关联**：round111-t050-c1-threshold-options.md；round111-t050-d-retrieval-improve.md；T-050（追记，仍 open）；T-245（追记，仍 open）；T-252（新立并 done）；批次 0235（基线）；执行报告 round111-exec-report.md。
+
+## 批次 0237 — 2026-12-16（第一百一十一轮 L2 复核结论转录：批次 0236 通过 + 观察项 O1–O3 登记，第一百一十二轮）
+
+- **性质**：第一百一十一轮 L2（抽查对账）复核结论转录 + 观察项登记（本批 L3：对象内容零改动，仅 `CHANGELOG.md`；不改 `TODO.md`、不改 `CHARTER.md`/测试集/条目/pins/台账/复核产物）。不落 `basis`（L2 结论不构成 basis）。
+- **依据**：第一百一十二轮执行单 round112-r111-l2-review-transcript.md；复核产物 r111-batch0236-l2-retrieval-review.md（通过，复核基线 `b7711c88349a9cbd0d11b1b879d5b73c5c2411cf`）；第一百一十一轮执行单 round111-t050-d-retrieval-improve.md 与执行报告 round111-exec-report.md；PM 已核验侧车哈希一致（`3d27a1ad…1f7a8`）、六要素齐全、`区段：` 全文计数 = 1、结论 `通过`；人类 2026-12-16 裁定 D（T-050 保持 open、CHARTER 不改）。执行方转录前实测：`sha256sum -c` 侧车「成功」（值 3d27a1adbd177d7591dd380c34a9899f4aeb1853baa9439b09d835b0c2e1f7a8），产物 :3/:5/:9/:11/:13 行与六要素逐字比对一致（5/5；:7 sha256 行按 0222/0233 先例以侧车实测值写入），产物「区段：」全文计数 = 1、:13 为「结论：通过。」；开工实测 HEAD `b7711c8`、`git status --porcelain` 空、`core.hooksPath`=`.githooks`——S1/S2 未触发。
+- **六要素逐字转录**（sha256 行以侧车实测值写入，其余五行逐字取产物原文）：
+
+```
+非同源复核：独立复核会话，未参与批次 0236 的实现、执行、执行单/执行报告撰写，亦未参与 PM 的规则原型设计；仓库全程只读，验证仅在 `/tmp` 副本进行，未修改任何追踪文件、pins 或 basis。
+复核产物：/home/wgz/projects/skills/2026-12-10/review-artifacts/r111-batch0236-l2-retrieval-review.md
+sha256：侧车 r111-batch0236-l2-retrieval-review.md.sha256 = 3d27a1adbd177d7591dd380c34a9899f4aeb1853baa9439b09d835b0c2e1f7a8，sha256sum -c 实测「成功」（正文不内嵌自身哈希）。
+复核基线：b7711c88349a9cbd0d11b1b879d5b73c5c2411cf
+区段：scripts/retrieve_knowledge.py@b7711c88349a9cbd0d11b1b879d5b73c5c2411cf
+结论：通过。
+```
+
+- **复核摘要（R1–R8 结论照实转录，关键数值与产物一致）**：
+  - R1 基线与提交卫生：HEAD `b7711c88349a9cbd0d11b1b879d5b73c5c2411cf`、父 `eb942214c5954529abd232988b049cf3e347bb24`、工作区干净、提交信息以「批次 0236：」开头、无 Hook-Bypass trailer；`git diff --name-status` 恰 3 个 M（`CHANGELOG.md`、`TODO.md`、`scripts/retrieve_knowledge.py`）；无 tag、`main`=`d82247c…`、`v0.9.0^{commit}`=`9a6d0fa…`；禁改面 0 改动；改后脚本 sha256 `bbd21bf1…dc7055`、测试集 `9546fcbe…6e4d3` 与基线逐字节一致。判读：全部吻合，未触发停点。
+  - R2 脚本逐行 diff 审计：净 +45/−3；新增 `FALLBACK_TOP_K = 3`、逐字 `RANK_RULE_FALLBACK` 与 `_bigrams`/`_fallback_text_bigrams`/`_fallback_search`；`search()` 仅当 exact 与 substr 均空时调用降级，原精确/子串收集与命中分支零 −/+ 行、逐字节不变；load_* /classify_failure/build_report/CLI/输出结构未变；旧否定式「无模糊/语义匹配」「不做模糊/语义匹配」已移除；search() 不读 expected/derivation/track，无测试集字面量、无外部依赖/模型。判读：符合执行单精确规格。
+  - R3 核心独立复算（不 import 检索脚本的 /tmp 自写脚本 vs CLI 人读/JSON 双跑）：exact 18/18 = 1.0000、derived 18/18 = 1.0000、paraphrase 15/18 = 0.8333、总 51/54 = 0.9444；分歧项 term 29/30、method_name 9/9、scenario 13/15；失败恰为 Q-101（matched=['M-RISK-01']）、Q-107（matched=['M-DEC-01','M-EST-01','M-PROC-01']）、Q-112（matched=['ProjectCharter','Actor','Assertion']）；两次 --json 逐字节一致（sha256 `8140a1d2507ff1a02c07dd24337b9761ff0a49d633570d3d7944e39208a986a3`）；18 条 paraphrase 的 rank_rule 全为 `RANK_RULE_FALLBACK`；抽核 7 条 paraphrase 命中（Q-102/Q-104/Q-106/Q-109/Q-113/Q-116/Q-117）确认排序由交集数降序/同分 entry_id 升序产生；另测 paraphrase 仅看首位 top-1 为 11/18。判读：数值、失败清单、排序机理、确定性全部吻合。
+  - R4 口径与纪律：15/18 = 0.8333 为每查询最多 3 候选的候选列表（≤3）条目级召回，**不是 recall@1、不是语义检索能力**；执行报告与 CHANGELOG 0236 已如实限定、未越界；规则参数落码即固定、无按 query_id/expected/track 特判或逐条调参；边界实测（term=Project 保留 `RANK_RULE_EXACT_FIRST`、scenario=存在不确定性 保留 `RANK_RULE_SUBSTR`、零重叠查询空命中且 rank_rule=降级原文、空查询 rc=2、单字查询走降级 rc=0）均符合。判读：口径如实、纪律合格。
+  - R5 裁定记录与治理留痕：`TODO.md` 246 行/197 数据行/最大 T-252、按第 7 列 done 108/open 75（基线 done 107/open 75）；T-050/T-245 仍 `open` 且描述列按执行单追记；T-252 为 7 列 M6 `done` 行；`CHARTER.md` 零改动（C1 当前状态原文不变）、无新增 ADR、无 `unusable_at_small_scale` 新增；`CHANGELOG.md` 仅追加批次 0236、无越前宣称。判读：治理留痕准确。
+  - R6 门禁与维护期独立自测：门禁 5 条与维护期全套全 rc=0（`test_pm_runtime.py` 174/0；`check_no_raw_material.py` 368 文件/0 错；`check_checker_pins.py` 14 对象/25 未钉扎/快照一致/问题 0；`check_spec_pins.py` 区段 3/已登记 3/复核记录 0/问题 0；`check_ledger_invariant.py` 一致；`check_anchors.py` 0 错/8 警/372 提示、与基线 diff 0 行；`check_glossary_usage.py` 106 术语/1261 位置/0 错/27 警、与基线 diff 0 行；`check_coverage_gate.py` 覆盖矩阵 41/41 样例 69；`checker.py --quiet` 69/69 与 5 扫描全过；`build_dist.py --check` 368 文件逐字节一致、`dist/` 不入库）。判读：独立复测全通过、零增量。
+  - R7 执行报告与留档抽核：报告数值/清单/边界/提交元数据与独立复测一致；改前基线 36/54 等一致；/tmp 留档可复现（重跑 JSON sha256 同 `8140a1d2…`）；报告如实披露 PM 执行单基线全哈希笔误（`eb94221459e4…` 为笔误，实际 `eb942214c595…`，短哈希一致）且未掩盖；报告明示「复核级别待 PM 判定、不宣称已复核」。判读：披露完整。
+  - R8 综合判读：实现符合精确规格、确定可复现、无按测试集调参/泄漏、治理记录准确、无阻塞缺陷；观察项 O1–O3 非阻塞；结论词 **`通过`**。
+- **观察项登记（O1–O3，非阻塞，供后续 T-050 ADR 参考；不改变本轮结论）**：
+  - O1（top-3 口径边界，后续 T-050 ADR 必须明确）：本批 15/18 是每查询最多 3 候选的候选列表条目级召回（独立复算 top-1 为 11/18），不是 recall@1 或语义能力。未来 T-050 ADR 须界定候选截断长度、是否按 top-k 判定、以及阈值对应的 k 与统计口径；本批报告/CHANGELOG 已如实限定，未越界。
+  - O2（样本内评估性质）：降级规则字段集与 `FALLBACK_TOP_K = 3` 在既有 18 条 paraphrase 测试集上一次设定，本次 15/18 属同一测试集内的候选召回观测值；虽无逐条调参/泄漏，但泛化性未有留出集验证。建议未来定阈值时使用独立留出或预注册查询，避免把样本内候选提升直接外推为泛化能力。
+  - O3（词面降级局限，已披露）：3 条失败及部分候选排序显示字符二元组仅反映词面重叠、可能被高频字面误导（如 Q-112 expected Deliverable 而命中 ProjectCharter/Actor/Assertion）。执行报告已明确非语义匹配、不宣称语义检索，属预期边界而非缺陷。
+- **口径声明**：本批仅转录 L2 结论与观察项；**不宣称 C1 达标、不设阈值、不改 `CHARTER.md`、不宣称 M6 出口 2 或 M6 整体 closed、不宣称语义检索能力**。15/18 = 0.8333 仅为 top-3 候选条目级召回候选值，C1 主口径 paraphrase 阈值仍归 T-050（人类责任方，2026-12-16 裁定 D 暂缓定值、先改检索）；T-050 与 T-245 保持 `open`，T-252 保持已登记 `done`。本批不落 `basis`、不动 `scripts/checker-pins.json`/`scripts/spec-pins.json`/`scripts/no-review-declarations.json`、不改 `TODO.md`、不动复核产物与侧车（转录前后哈希一致）。
+- **门禁 5 条（追加本条后末次实测，全 rc=0）**：`test_pm_runtime.py`（通过 174 项、失败 0 项）/ `check_no_raw_material.py`（368 个跟踪文件，D 26/O 30/P 141/C 171，0 错误）/ `check_checker_pins.py`（登记 14 个对象（含本脚本），维护期脚本 25 个未钉扎，快照一致，问题 0）/ `check_spec_pins.py`（区段 3、已登记 3、复核记录 0、问题 0）/ `check_ledger_invariant.py`（一致）。
+- **维护期检查器（追加本条后末次实测，全 rc=0，无需 `--write`）**：`check_state.py`（发布点 0.9.0↔v0.9.0 一致；开发态 HEAD 领先 `v0.9.0` 30 个提交（提交前实测，本批提交后为 31）警告属预期）；`check_anchors.py`（140 md、17 规则、12 来源、24 基线锚；0 错、8 警、372 提示——相对基线 `b7711c8`（0 错/8 警/372 提示）错误仍 0、警告不增、提示零增量，输出与基线逐行 diff 为空；本条新文本行号一律裸 :NNN，外部执行单/复核产物/报告文件名用裸文本不带反引号，反引号引用均为仓库内既有路径/标识符，措辞避开检查器计划项标记词）；`check_glossary_usage.py`（106 术语、1261 使用位置、27 零使用警告均为既有，rc=0；输出与基线逐行 diff 为空、零增量，未触发 `--write`）；`check_three_table.py`（三表一致、A.2 指纹 `c4297dd2671d` 无漂移）；`check_coverage_gate.py`（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py`（负例 4/4 阻断）；`check_ledger_landings.py`（13 条目、12 active、0 错、1 警=SPRINGER 既有）；`check_method_registry.py`（5 方法 17/17 PASS）；`check_method_p6.py`（3 份声明文件 27/27 PASS）；`test_method_consistency.py`（5/5 阻断）；`test_method_p6.py`（4/4 阻断）；`validation/checker-prototype/checker.py --quiet`（69/69 样例、17/17 check_id）与 5 扫描（aggregation-order 偏离 0 / missing-key-sweep 43/43 / null-sweep --quick 80/80 / nested-missing-sweep 53/53 / enum-sweep 5/5）全 rc=0；`build_dist.py` 重建 + `--check` rc=0（368 个文件，file_count=367，提交后复核 source_commit=本提交）。诊断附加：`check_gap_ledger.py` rc=0（29 条，open 8/closed 21，无到期未裁定条目）。
+- **发布口径**：本批不使用 `--no-verify`、无 Hook-Bypass trailer；单提交、父 `b7711c8`、提交信息以「批次 0237：」开头；不打 tag、不 push；`main` 仍 `d82247c`；发布点仍 `v0.9.0` = `9a6d0fa`（`v0.9.0^{commit}`）；`dist/` 为 gitignore 重建产物，不入库。复核产物与侧车一字未动（转录前后 sha256 核对一致：产物 3d27a1ad…1f7a8、侧车 a4c6f668…9757da）。
+- **涉及文件**：`CHANGELOG.md`（仅末尾追加本条）——恰 1 个。
+- **关联**：第一百一十二轮执行单 round112-r111-l2-review-transcript.md（L3）；复核产物 r111-batch0236-l2-retrieval-review.md（通过）；第一百一十一轮 L2 复核单 round111-l2-retrieval-review-assignment.md；第一百一十一轮执行单 round111-t050-d-retrieval-improve.md 与执行报告 round111-exec-report.md；批次 0236（被复核对象）；人类裁定 D 选项单 round111-t050-c1-threshold-options.md；T-050（open，不动）、T-245（open，不动）、T-252（done，不动）；观察项 O1–O3；执行报告 round112-exec-report.md。
