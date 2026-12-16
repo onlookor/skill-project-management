@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""C1 检索通道（T-040，批次 0218；分档报告 T-245，批次 0219）。
+"""C1 检索通道（T-040，批次 0218；分档报告 T-245，批次 0219；降级匹配 T-252，批次 0236）。
 
 只读两个数据源，不读取其他任何数据：
   knowledge/methods/registry-skeleton.md  方法条目（8 条）
   knowledge/anchored-entries.jsonl        本体条目（16 行）
 
-纯标准库、确定性、无外部索引、无模糊/语义匹配、无模型调用。
+纯标准库、确定性、无外部索引、不调用模型；精确/子串均无命中时使用确定性词面重叠（字符二元组覆盖率）降级匹配取前 3 候选（非语义模型匹配）。
 测试集三档：exact（链路可用性）/ derived（归一化健壮性，自证类）/ paraphrase（C1 主口径）。
 impasse 行（status="impasse"）计入报告、不计入分母。
 退出码：0 = 运行成功（召回率不作门禁）；2 = 数据错误或用法错误。
@@ -29,6 +29,8 @@ TRACKS = ("exact", "derived", "paraphrase")
 MAIN_TRACK = "paraphrase"
 RANK_RULE_SUBSTR = "子串匹配；按 entry_id 升序"
 RANK_RULE_EXACT_FIRST = "精确优先，其次子串；组内按 entry_id 升序"
+FALLBACK_TOP_K = 3
+RANK_RULE_FALLBACK = "无精确/子串命中 → 词面重叠降级（字符二元组覆盖率降序，同分按 entry_id 升序，取前 3）"
 REPORT_NOTE = ("本数值仅为 C1 召回率的实测候选值；C1 主口径 = paraphrase 档；"
                "阈值由 T-050 的 ADR 裁定，本通道不宣称 C1 达标。")
 
@@ -135,6 +137,42 @@ def check_unique(entries, source):
         seen.add(e["entry_id"])
 
 
+def _bigrams(text):
+    """归一化后去空白/标点/符号/下划线，取相邻字符二元组集合（空→空集，单字→{s}）。"""
+    s = re.sub(r"[\W_]+", "", normalize(text))
+    if not s:
+        return set()
+    if len(s) == 1:
+        return {s}
+    return {s[i:i + 2] for i in range(len(s) - 1)}
+
+
+def _fallback_text_bigrams(key, entry):
+    """条目文本二元组集合：逐字段取二元组后求并集，避免跨字段拼接产生伪二元组。"""
+    if key == "term":
+        names = ("term", "definition")
+    else:
+        names = ("method_name", "when_to_use", "steps")
+    bigrams = set()
+    for name in names:
+        bigrams |= _bigrams(entry["fields"].get(name, ""))
+    return bigrams
+
+
+def _fallback_search(key, value, entries):
+    """确定性词面重叠降级：覆盖率 |Q∩T|/|Q|（同查询等价交集数降序），同分 entry_id 升序取前 3。"""
+    q = _bigrams(value)
+    if not q:
+        return [], RANK_RULE_FALLBACK
+    scored = []
+    for e in entries:
+        overlap = len(q & _fallback_text_bigrams(key, e))
+        if overlap > 0:
+            scored.append((-overlap, e["entry_id"]))
+    scored.sort()
+    return [eid for _, eid in scored[:FALLBACK_TOP_K]], RANK_RULE_FALLBACK
+
+
 def search(key, value, methods, ontology):
     v = normalize(value)
     if not v:
@@ -151,6 +189,8 @@ def search(key, value, methods, ontology):
             exact.append(e["entry_id"])
         elif v in f:
             substr.append(e["entry_id"])
+    if not exact and not substr:
+        return _fallback_search(key, value, entries)
     if key == "scenario":
         return sorted(exact + substr), RANK_RULE_SUBSTR
     return sorted(exact) + sorted(substr), RANK_RULE_EXACT_FIRST
@@ -323,6 +363,8 @@ def main(argv=None):
             "  归一化: Unicode NFKC → 去首尾空白 → 连续空白折叠 → 大小写折叠（中文不受影响）\n"
             "  term / method_name: 先精确匹配，再子串匹配；两类都命中时精确优先排序，组内按 entry_id 升序\n"
             "  scenario: 子串匹配（查询词出现在 when_to_use 内即命中），按 entry_id 升序\n"
+            "  降级匹配: 精确与子串均无命中时，按字段集（term: term/definition；method_name/scenario: method_name/when_to_use/steps）\n"
+            "    的字符二元组覆盖率降序取前 3 候选，同分按 entry_id 升序；rank_rule 记为「无精确/子串命中 → 词面重叠降级（字符二元组覆盖率降序，同分按 entry_id 升序，取前 3）」\n"
             "\n"
             "输出: 每查询一行 {query_id, key, value, matched, rank_rule}；--json 供机读（JSON 行），默认人读。\n"
             "  --report 与 --json 联用时输出单个 JSON 对象 {results, report}。\n"
@@ -330,7 +372,7 @@ def main(argv=None):
             "  impasse 行（status=\"impasse\"）计入报告、不计入分母；paraphrase 全为 impasse 时输出 main_track_unavailable。\n"
             "召回率 = 命中查询数（expected ∈ matched）/ 有效查询数；总口径为三档合计，不作 C1 结论。\n"
             "召回率不作门禁，运行成功 rc=0，数据/用法错误 rc=2。\n"
-            "数据源仅限 knowledge/methods/registry-skeleton.md 与 knowledge/anchored-entries.jsonl，不引外部索引、不做模糊/语义匹配、不调用模型。"
+            "数据源仅限 knowledge/methods/registry-skeleton.md 与 knowledge/anchored-entries.jsonl，不引外部索引、不调用模型；降级匹配为确定性字符二元组词面重叠（非语义模型匹配）。"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
