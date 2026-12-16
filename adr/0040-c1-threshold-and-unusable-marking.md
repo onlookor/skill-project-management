@@ -58,3 +58,7 @@
 - 本批 10 路径均不在 `scripts/checker-pins.json` 14 对象与 `scripts/spec-pins.json` 3 区段内；不改 `.githooks` 下任何钩子；新增检查脚本为维护期用途，非门禁、不进 pins、不接入钩子。
 - 因修改 `CHARTER.md`、新增 accepted ADR 并给知识条目加 `unusable_at_small_scale` 强语义状态标记（`CONSTITUTION.md` 已登记语义），按 `AGENTS.md` 9.6 属立法层支撑变更，于提交后另派第 114 轮同号 L1 非同源复核；未复核前不得据本 ADR 宣称 C1 达标、标记生效或 M6 closed。
 - 本 ADR 不引入未登记来源或术语；理由只登记在本 ADR，`CHANGELOG.md` 批次 0238 只记批次、文件与实测事实，不重复叙述「为什么」。
+
+## 勘误补记（2026-12-16，第一百一十六轮）
+
+- 原文负面结果句「6 个本体条目中 Actor 以外未入测试集者不在本次判定与标记范围，不影响其未标记状态」措辞含混且与实际不符：6 个未入 paraphrase 测试集的本体条目为 HumanActor、LegalEntity、AIActor、Contract、ProjectCharter、TailoringRecord，其中不含 Actor（Actor 属测试集 18 个条目之一，已有覆盖）。本补记仅更正该句文字描述；本 ADR 的状态、裁定行、决定、阈值 0.9、口径甲、标记集合（3 条）与 affected_files 逐字不变，第一百一十四轮 L1 非同源复核「通过」结论与批次 0239 转录不受影响。
