@@ -1512,3 +1512,44 @@ STATE 对账：357 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **发布口径**：本批 `--no-verify` 仅限 AGENTS §3.5.3 钉扎面未复核例外（trailer 见提交信息）；不打 tag、不 push；发布点仍 `v0.9.0` = `9a6d0fa`；`main` 仍 `d82247c`；`dist/` 为 gitignore 重建产物，不入库。不宣称已复核/已关闭，不宣称 M6 整体 closed 或 C1 达标；T-192 仍 `open`，待第 109 轮同号 L1 复核（3 份按受钉对象分立的复核产物）签收后另批关闭。
 - **涉及文件**：`scripts/config_codes.py`、`contracts/schema/runtime-config.schema.json`、`scripts/test_pm_runtime.py`、`spec/methods/skill-card.md`、`scripts/checker-pins.json`、`scripts/spec-pins.json`、`scripts/no-review-declarations.json`、`TODO.md`、`CHANGELOG.md`（本条）。
 - **关联**：第一百零九轮执行单 round109-t192-judgmental-required.md；批次 0233（基线）；第一百零八轮执行报告 round108-exec-report.md；T-192（追记，仍 open）、T-249/T-250/T-251（新增到期项）；AGENTS §3.5.3、ADR-0026；执行报告 round109-exec-report.md。
+
+## 批次 0235 — 2026-12-15（第一百一十轮 L3：第一百零九轮 L1 复核结论清偿——三对象落 basis、清空无复核登记、关闭 T-192/T-249/T-250/T-251）
+
+- **性质**：L3 转录 + 清偿。将第 109 轮同号 L1 非同源复核三份合格复核记录落为 3 个对象的 `basis`（checker-pins 2 条 + spec-pin 1 区段）、清空 `scripts/no-review-declarations.json` 两组登记、关闭 T-192/T-249/T-250/T-251；不改任何受钉对象内容（`scripts/config_codes.py`、`scripts/test_pm_runtime.py`、`contracts/schema/runtime-config.schema.json` 工作区内容与基线 `e5ae444` 逐字节一致），不新增到期项，不另派复核；本批为正常提交（**不使用 `--no-verify`**、无 Hook-Bypass trailer）。
+- **依据**：第一百一十轮执行单 round110-settle-t192-batch0235.md；三份复核产物结论均为「实质收敛。」、复核基线均为 `e5ae444cd386a30f7e910780da65ac4b45568fc3`；PM 已核六要素标签各恰 1 次、`区段：` 精确等于对应受钉键、侧车值等于产物实算哈希；开工实测 HEAD `e5ae444`、`git status --porcelain` 空、`core.hooksPath`=`.githooks`，三条 `basis` 均为固定字面量「无复核声明（不构成认可，不放行）」、登记恰 3 条（checker 2 + spec 1）、TODO 四行均 `open`、三对象哈希与基线一致（`d25aa61e…` / `38da2be1…` / 区段指纹 `28c62061…`），S1/S2 未触发。
+- **复核结论转录（三份六要素，sha256 行以侧车实测值写入，不内嵌产物自身哈希；三份 `sha256sum -c` 均「成功」）**：
+  - 第一份（对应 `scripts/config_codes.py`）：
+    - 非同源复核：独立复核会话，未参与批次 0234 的实现、执行、执行单编写与执行报告撰写；仅只读取证，不修改仓库、不落 basis。
+    - 复核产物：/home/wgz/projects/skills/2026-12-10/review-artifacts/r109-batch0234-l1-config-codes.md
+    - sha256：8404360cdac1a4244733818c939a27c0196b5c3e64d12e9f8947b2e8672fd7c6（侧车实测值）
+    - 复核基线：e5ae444cd386a30f7e910780da65ac4b45568fc3
+    - 区段：scripts/config_codes.py
+    - 结论：实质收敛。
+  - 第二份（对应 `scripts/test_pm_runtime.py`）：
+    - 非同源复核：独立复核会话，未参与批次 0234 的实现、执行、执行单编写与执行报告撰写；仅只读取证，不修改仓库、不落 basis。
+    - 复核产物：/home/wgz/projects/skills/2026-12-10/review-artifacts/r109-batch0234-l1-test-pm-runtime.md
+    - sha256：db5449e77922a951496e9d4825430af35c4ef5f238dd6ea237dc26cf287a74cd（侧车实测值）
+    - 复核基线：e5ae444cd386a30f7e910780da65ac4b45568fc3
+    - 区段：scripts/test_pm_runtime.py
+    - 结论：实质收敛。
+  - 第三份（对应 `contracts/schema/runtime-config.schema.json`）：
+    - 非同源复核：独立复核会话，未参与批次 0234 的实现、执行、执行单编写与执行报告撰写；仅只读取证，不修改仓库、不落 basis。
+    - 复核产物：/home/wgz/projects/skills/2026-12-10/review-artifacts/r109-batch0234-l1-runtime-config-schema.md
+    - sha256：62e5159fd18d837ab8265dde4a5334b363534252f1993e847473600f011e3744（侧车实测值）
+    - 复核基线：e5ae444cd386a30f7e910780da65ac4b45568fc3
+    - 区段：contracts/schema/runtime-config.schema.json
+    - 结论：实质收敛。
+- **清偿变更明细**：
+  - `scripts/checker-pins.json`（手工编辑 2 条，**未运行 `check_checker_pins.py --write`**）：`scripts/config_codes.py`、`scripts/test_pm_runtime.py` 两条 `basis` 由固定字面量「无复核声明（不构成认可，不放行）」改为合格六要素复核记录（含产物路径/侧车哈希/复核基线 `e5ae444`/区段/结论「实质收敛」，逐字按执行单 §1.1）；两条 `sha256`、其余 12 条与顶层 `version`/`note`（14 对象文案）逐字节不变；`git diff` 仅 2 处 basis 行（±2）；改后默认模式 rc=0。
+  - `scripts/spec-pins.json`（`check_spec_pins.py --write --basis` 产物，未手改）：仅 `contracts/schema/runtime-config.schema.json` 区段 `basis` 由固定字面量改为合格六要素复核记录（逐字按执行单 §1.2）；输出「[完成] 已登记 3 个规格区段指纹（本次新增或变更 0 个，basis 升级 1 个）。」；区段 `sha256` 仍 `28c6206136d509c9cab1c29a47740d0083919161a7b7c5d7eada1d838fbb0646`、`anchor` 仍 `f9f675fdf97b42d2dc119fb58a63f32d580a676111c3429c100421c52778cf9c`、`history` 仍 4 条（未追加）、其余 2 区段逐字节不变；diff ±1。
+  - `scripts/no-review-declarations.json`：删除 `checker` 组 2 条（`scripts/config_codes.py`、`scripts/test_pm_runtime.py`）与 `spec` 组 1 条（`contracts/schema/runtime-config.schema.json`），两组均落 `{}`；`version`（1）/`note`/`date_unverified`（`{}`）逐字节不变；`check_ledger_invariant.py` rc=0。
+  - `TODO.md`：T-192（`:57`）/T-249（`:243`）/T-250（`:244`）/T-251（`:245`）仅第 7 列 `open`→`done`（附证据，逐字按执行单 §1.4）；第 4 列描述单元与其余 192 条数据行逐字节不变；总行 245、数据行 196、GFM 7 列不变、无未转义 `|`；状态词计数 done 103→107（+4）、open 79→75（−4），in-progress 3 / blocked-external 8 / dropped 2 / pending 1 不变。
+- **关闭口径**：T-192 因批次 0234 修复经第 109 轮同号 L1 三份产物均判「实质收敛」、三对象 basis 落盘、无复核债务清零而关闭；T-249/T-250/T-251 因对应受钉对象 basis 已落合格记录、台账登记删除而关闭；**仍不宣称 M6 整体 closed、C1 达标（阈值归 T-050）**；不宣称机械校验扩面。
+- **非阻塞偏差更正与观察项（照实记录，不修改历史条目/不改代码）**：
+  - **0234 措辞更正**：批次 0234 写 `check_spec_pins.py` 默认模式「仅该区段 3 条声明态报错」；实际提交入库后默认模式为 2 条错误行/「问题 2」（「同提交缺合格复核记录」随登记入库消解；round109 执行报告已区分提交前 3 条/提交后 2 条）。本批以实测「问题 2」为准在本说明栏更正，不篡改 0234 正文，不影响 basis、声明与门禁。
+  - **既有边界观察（非本批引入，不改）**：`CFG-13` 在 schema `$comment` 标注 absent=cannot_evaluate，但配置层 `JUDGMENTAL_CONDITIONAL` 仅条件要求；本批以 /tmp 临时副本（`runtime/demo/config.json` pop CFG-13）复测：无锁 `--check` 返回 0、带锁（`runtime/demo/config.lock.json`）返回 1，demo 原样未动；如统一口径须另立批次登记。
+- **门禁 5 条（追加本条后末次实测，全 rc=0）**：`test_pm_runtime.py`（通过 174 项、失败 0 项）/ `check_no_raw_material.py`（368 个跟踪文件，D 26/O 30/P 141/C 171，0 错误）/ `check_checker_pins.py`（登记 14 个对象（含本脚本），维护期脚本 25 个未钉扎，快照一致，问题 0）/ `check_spec_pins.py`（区段 3、已登记 3、复核记录 0、问题 0）/ `check_ledger_invariant.py`（一致）。两 pins 中字面量「无复核声明（不构成认可，不放行）」grep 计数均为 0。
+- **维护期检查器（追加本条后末次实测，全 rc=0，无需 `--write`）**：`check_state.py`（发布点 0.9.0↔v0.9.0 一致，开发态 HEAD 领先 `v0.9.0` 28 个提交（提交前实测，本批提交后为 29）警告属预期）；`check_anchors.py`（140 md、17 规则、12 来源、24 基线锚；0 错、8 警、372 提示——相对基线 `e5ae444`（0 错/8 警/366 提示）错误仍 0、警告不增，新增 6 条提示均为 [I-PLANNED] 且逐条溯源：TODO.md `:57` 新状态文本引用 r109-batch0234-l1-config-codes.md / r109-batch0234-l1-test-pm-runtime.md / r109-batch0234-l1-runtime-config-schema.md 各 1 条（共 3 条），`:243`/`:244`/`:245` 各引用对应产物 1 条（共 3 条）；产物位于仓库外 review-artifacts 目录，检查器对 TODO.md 中解析不到仓库内文件的引用按 [I-PLANNED] 提示；状态文本为执行单 §1.4 逐字文本，不得改写；本条 CHANGELOG 新文本行号一律裸 `:NNN`，未引入「文件:行号」锚点或汉字序数行号；本行溯源措辞避开检查器计划项标记词，使本行维护期脚本名按仓库内既有文件正常解析，无新增错误/警告）；`check_glossary_usage.py`（106 术语、1261 使用位置、27 零使用警告，rc=0；输出与基线逐行 diff 为空、零增量，未触发 `--write`）；`check_three_table.py`（三表一致、A.2 指纹 `c4297dd2671d` 无漂移）；`check_coverage_gate.py`（子句 41、正例 43、负例 48、样例 69、问题 0）；`test_coverage_gate.py`（负例 4/4 阻断）；`check_ledger_landings.py`（13 条目、12 active、0 错、1 警=SPRINGER 既有）；`check_method_registry.py`（5 方法 17/17 PASS）；`check_method_p6.py`（3 份声明文件 27/27 PASS）；`test_method_consistency.py`（5/5 阻断）；`test_method_p6.py`（4/4 阻断）；`validation/checker-prototype/checker.py --quiet`（69/69 样例、17/17 check_id）与 5 扫描（aggregation-order 偏离 0 / missing-key-sweep 43/43 / null-sweep --quick 80/80 / nested-missing-sweep 53/53 / enum-sweep 5/5）全 rc=0；`build_dist.py` 重建 + `--check` rc=0（368 个文件，file_count=367，提交后复核 source_commit=本提交）。诊断附加：`check_gap_ledger.py` rc=0（29 条，open 8/closed 21，无到期未裁定条目）。
+- **发布口径**：本批不使用 `--no-verify`、无 Hook-Bypass trailer；单提交、父 `e5ae444`、提交信息以「批次 0235：」开头；不打 tag、不 push；`main` 仍 `d82247c`；发布点仍 `v0.9.0` = `9a6d0fa`；`dist/` 为 gitignore 重建产物，不入库。复核产物与侧车一字未动（三份 r109 产物与侧车清偿前后 `sha256sum -c` 均「成功」，值见转录）。
+- **涉及文件**：`CHANGELOG.md`（本条）、`TODO.md`（4 行状态列）、`scripts/checker-pins.json`（2 条 basis）、`scripts/spec-pins.json`（1 条 basis）、`scripts/no-review-declarations.json`（清空 3 条登记）——恰 5 个。
+- **关联**：第一百一十轮执行单 round110-settle-t192-batch0235.md；三份 r109 复核产物（r109-batch0234-l1-config-codes.md / r109-batch0234-l1-test-pm-runtime.md / r109-batch0234-l1-runtime-config-schema.md）；批次 0234（被清偿批）；round109 执行单与复核单；T-192/T-249/T-250/T-251（open→done）；执行报告 round110-exec-report.md。

@@ -6,7 +6,7 @@
       "sha256": "28c6206136d509c9cab1c29a47740d0083919161a7b7c5d7eada1d838fbb0646",
       "path": "contracts/schema/runtime-config.schema.json",
       "anchor": "f9f675fdf97b42d2dc119fb58a63f32d580a676111c3429c100421c52778cf9c",
-      "basis": "无复核声明（不构成认可，不放行）",
+      "basis": "非同源复核：第 109 轮同号 L1 非同源复核（独立复核会话，未参与批次 0234 的实现、执行、执行单编写与执行报告撰写；只读取证）；复核产物：/home/wgz/projects/skills/2026-12-10/review-artifacts/r109-batch0234-l1-runtime-config-schema.md；sha256：62e5159fd18d837ab8265dde4a5334b363534252f1993e847473600f011e3744；复核基线：e5ae444cd386a30f7e910780da65ac4b45568fc3；区段：contracts/schema/runtime-config.schema.json；结论：实质收敛",
       "history": [
         {
           "section": "contracts/schema/runtime-config.schema.json",

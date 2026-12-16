@@ -27,7 +27,7 @@
     },
     "scripts/config_codes.py": {
       "sha256": "d25aa61e23c7ec0f6a515e2a4b3aa7955e746e2b8d03c76cb0e95c90abf339b9",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第 109 轮同号 L1 非同源复核（独立复核会话，未参与批次 0234 的实现、执行、执行单编写与执行报告撰写；只读取证）；复核产物：/home/wgz/projects/skills/2026-12-10/review-artifacts/r109-batch0234-l1-config-codes.md；sha256：8404360cdac1a4244733818c939a27c0196b5c3e64d12e9f8947b2e8672fd7c6；复核基线：e5ae444cd386a30f7e910780da65ac4b45568fc3；区段：scripts/config_codes.py；结论：实质收敛"
     },
     "scripts/pm_caps.py": {
       "sha256": "c45d610bb89f2e92fdb62ea467723c4f450f079f204697099a6f5b62e939a2fe",
@@ -47,7 +47,7 @@
     },
     "scripts/test_pm_runtime.py": {
       "sha256": "38da2be166f0ff01d2c66a8dbb72c171db97787e0f0e2f894d8e6866ab4a059c",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第 109 轮同号 L1 非同源复核（独立复核会话，未参与批次 0234 的实现、执行、执行单编写与执行报告撰写；只读取证）；复核产物：/home/wgz/projects/skills/2026-12-10/review-artifacts/r109-batch0234-l1-test-pm-runtime.md；sha256：db5449e77922a951496e9d4825430af35c4ef5f238dd6ea237dc26cf287a74cd；复核基线：e5ae444cd386a30f7e910780da65ac4b45568fc3；区段：scripts/test_pm_runtime.py；结论：实质收敛"
     },
     "scripts/check_ledger_invariant.py": {
       "sha256": "106c028448573f2469c2645f2b1b98a5e832dcd33bbdbaa0bcc6b52f1e7bde7b",
