@@ -37,6 +37,7 @@
 | `config_codes.py` | `python3 scripts/config_codes.py --self-check` | 配置层错误分类与配置摘要、配置 schema 四条设计约束自核 | 改动配置 schema 后 |
 | 原型快检（6 扫描） | `python3 validation/checker-prototype/checker.py --quiet` 及 `--aggregation-order`/`--missing-key-sweep`/`--null-sweep --quick`/`--nested-missing-sweep`/`--enum-sweep` | T-107 最小原型 69 条样例与关键扫描 | 改动原型/子句后 |
 | `check_glossary_sync` | —（未实现，T-090） | `GLOSSARY.md` A 类条目与 `knowledge/anchored-entries.jsonl` 定义一致性 | 实现后 |
+| `check_unusable_at_small_scale.py` | `python3 scripts/check_unusable_at_small_scale.py` | `unusable_at_small_scale` 标记与 C1 阈值 0.9/口径甲判定一致性（读取测试集、两条知识数据源与 `CHARTER.md` C1 当前状态；批次 0238，非门禁、不进 pins） | 条目状态/阈值/测试集变更后或发布点前手工 |
 
 #### 维护期核查清单
 

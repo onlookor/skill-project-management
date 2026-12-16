@@ -616,7 +616,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 419,
+          "line": 420,
           "form": "code"
         },
         {
@@ -801,7 +801,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 419,
+          "line": 420,
           "form": "code"
         },
         {
@@ -1211,7 +1211,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 419,
+          "line": 420,
           "form": "code"
         },
         {
@@ -1686,7 +1686,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 419,
+          "line": 420,
           "form": "code"
         },
         {
@@ -2261,17 +2261,17 @@
         },
         {
           "file": "AGENTS.md",
-          "line": 377,
+          "line": 378,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 380,
+          "line": 381,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 423,
+          "line": 424,
           "form": "code"
         },
         {
@@ -2391,32 +2391,32 @@
         },
         {
           "file": "AGENTS.md",
-          "line": 378,
+          "line": 379,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 380,
+          "line": 381,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 420,
+          "line": 421,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 423,
+          "line": 424,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 438,
+          "line": 439,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 440,
+          "line": 441,
           "form": "code"
         },
         {
@@ -3161,17 +3161,17 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 377,
+          "line": 378,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 457,
+          "line": 458,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 462,
+          "line": 463,
           "form": "code"
         },
         {
@@ -3716,17 +3716,12 @@
         },
         {
           "file": "knowledge/methods/registry-skeleton.md",
-          "line": 51,
+          "line": 52,
           "form": "code"
         },
         {
           "file": "knowledge/methods/registry-skeleton.md",
-          "line": 66,
-          "form": "code"
-        },
-        {
-          "file": "knowledge/methods/registry-skeleton.md",
-          "line": 81,
+          "line": 67,
           "form": "code"
         },
         {
@@ -3736,12 +3731,12 @@
         },
         {
           "file": "knowledge/methods/registry-skeleton.md",
-          "line": 96,
+          "line": 83,
           "form": "code"
         },
         {
           "file": "knowledge/methods/registry-skeleton.md",
-          "line": 111,
+          "line": 97,
           "form": "code"
         },
         {
@@ -3751,7 +3746,7 @@
         },
         {
           "file": "knowledge/methods/registry-skeleton.md",
-          "line": 126,
+          "line": 113,
           "form": "code"
         },
         {
@@ -3761,12 +3756,17 @@
         },
         {
           "file": "knowledge/methods/registry-skeleton.md",
-          "line": 141,
+          "line": 128,
           "form": "code"
         },
         {
           "file": "knowledge/methods/registry-skeleton.md",
-          "line": 142,
+          "line": 143,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 144,
           "form": "code"
         },
         {
@@ -4638,7 +4638,7 @@
         },
         {
           "file": "scripts/README.md",
-          "line": 126,
+          "line": 127,
           "form": "code"
         },
         {
@@ -4973,7 +4973,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 423,
+          "line": 424,
           "form": "code"
         },
         {
@@ -5630,7 +5630,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 402,
+          "line": 403,
           "form": "code"
         },
         {
@@ -5700,7 +5700,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 402,
+          "line": 403,
           "form": "code"
         },
         {
@@ -6659,7 +6659,7 @@
         },
         {
           "file": "scripts/README.md",
-          "line": 64,
+          "line": 65,
           "form": "glossary_link"
         },
         {

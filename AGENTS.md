@@ -311,6 +311,7 @@ project-management-grounding/
 │   ├── validate_ontology.py        # 本体与 SHACL 形状校验，含逐形状负例矩阵（可选依赖）
 │   ├── build_dist.py               # 技能分发包构建工具（非检查器，不入门禁；产物 dist/ 已 gitignore）
 │   ├── retrieve_knowledge.py       # 知识条目检索通道（term/method_name/scenario；非检查器，不入门禁、不进 pins）
+│   ├── check_unusable_at_small_scale.py  # unusable_at_small_scale 标记与 C1 阈值判定一致性（非门禁、不进 pins，可运行）
 │   └── check_state.py              # STATE 与 git 跟踪文件的对账脚本（可运行）
 │
 └── validation/
