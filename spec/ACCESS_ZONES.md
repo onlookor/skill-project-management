@@ -93,6 +93,7 @@
 | `knowledge/holdout-testset.jsonl` | jsonl | 结构化登记：C1 留出集（独立撰写、批次 0241 预注册冻结，只增不改）；消费方 `scripts/retrieve_knowledge.py` |
 | `knowledge/validation-testset.jsonl` | jsonl | 结构化登记：C1 验证集（独立撰写、批次 0244 预注册冻结，只增不改）；消费方 `scripts/retrieve_knowledge.py` |
 | `knowledge/concept-bridges.jsonl` | jsonl | 结构化登记：C1 概念桥接表（批次 0245 预注册冻结，只增不改；ADR-0042）；消费方 `scripts/retrieve_knowledge.py`（opt-in 桥接模式，默认关闭） |
+| `knowledge/confirmation-testset.jsonl` | jsonl | 结构化登记：C1 确认集（独立撰写、批次 0247 预注册冻结，只增不改；ADR-0043）；消费方 `scripts/retrieve_knowledge.py` |
 | `manifest.json` | json-object | `contracts/schema/package-manifest.schema.json` |
 | `spec/pilot/pilot-entries.json` | json-array | `contracts/schema/knowledge-entry.schema.json` |
 | `spec/pilot/pilot-conflicts.jsonl` | jsonl | `contracts/schema/pilot-conflict.schema.json` |

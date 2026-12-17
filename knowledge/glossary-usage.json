@@ -616,7 +616,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 424,
+          "line": 425,
           "form": "code"
         },
         {
@@ -801,7 +801,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 424,
+          "line": 425,
           "form": "code"
         },
         {
@@ -1211,7 +1211,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 424,
+          "line": 425,
           "form": "code"
         },
         {
@@ -1686,7 +1686,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 424,
+          "line": 425,
           "form": "code"
         },
         {
@@ -2261,17 +2261,17 @@
         },
         {
           "file": "AGENTS.md",
-          "line": 382,
+          "line": 383,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 385,
+          "line": 386,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 428,
+          "line": 429,
           "form": "code"
         },
         {
@@ -2391,32 +2391,32 @@
         },
         {
           "file": "AGENTS.md",
-          "line": 383,
+          "line": 384,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 385,
+          "line": 386,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 425,
+          "line": 426,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 428,
+          "line": 429,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 443,
+          "line": 444,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 445,
+          "line": 446,
           "form": "code"
         },
         {
@@ -3161,17 +3161,17 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 382,
+          "line": 383,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 462,
+          "line": 463,
           "form": "code"
         },
         {
           "file": "AGENTS.md",
-          "line": 467,
+          "line": 468,
           "form": "code"
         },
         {
@@ -4973,7 +4973,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 428,
+          "line": 429,
           "form": "code"
         },
         {
@@ -5630,7 +5630,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 407,
+          "line": 408,
           "form": "code"
         },
         {
@@ -5700,7 +5700,7 @@
       "locations": [
         {
           "file": "AGENTS.md",
-          "line": 407,
+          "line": 408,
           "form": "code"
         },
         {
@@ -5785,7 +5785,7 @@
         },
         {
           "file": "spec/ACCESS_ZONES.md",
-          "line": 124,
+          "line": 125,
           "form": "code"
         }
       ]
@@ -5795,7 +5795,7 @@
       "locations": [
         {
           "file": "spec/ACCESS_ZONES.md",
-          "line": 126,
+          "line": 127,
           "form": "code"
         }
       ]
@@ -5805,7 +5805,7 @@
       "locations": [
         {
           "file": "spec/ACCESS_ZONES.md",
-          "line": 125,
+          "line": 126,
           "form": "code"
         }
       ]
@@ -5815,7 +5815,7 @@
       "locations": [
         {
           "file": "spec/ACCESS_ZONES.md",
-          "line": 127,
+          "line": 128,
           "form": "code"
         }
       ]
@@ -5855,7 +5855,7 @@
         },
         {
           "file": "spec/ACCESS_ZONES.md",
-          "line": 138,
+          "line": 139,
           "form": "code"
         }
       ]
