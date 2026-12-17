@@ -38,6 +38,7 @@
 | 原型快检（6 扫描） | `python3 validation/checker-prototype/checker.py --quiet` 及 `--aggregation-order`/`--missing-key-sweep`/`--null-sweep --quick`/`--nested-missing-sweep`/`--enum-sweep` | T-107 最小原型 69 条样例与关键扫描 | 改动原型/子句后 |
 | `check_glossary_sync` | —（未实现，T-090） | `GLOSSARY.md` A 类条目与 `knowledge/anchored-entries.jsonl` 定义一致性 | 实现后 |
 | `check_unusable_at_small_scale.py` | `python3 scripts/check_unusable_at_small_scale.py` | `unusable_at_small_scale` 标记与 C1 阈值 0.9/口径甲双测试集并集判定一致性（读取主测试集与留出集、两条知识数据源与 `CHARTER.md` C1 当前状态；批次 0238 建立、批次 0242 改为并集口径，非门禁、不进 pins） | 条目状态/阈值/测试集变更后或发布点前手工 |
+| `check_concept_bridges.py` | `python3 scripts/check_concept_bridges.py` | 概念桥接表 schema/排序/唯一性/来源白名单/证据逐字回指/表 sha256 与语义源锁一致性（批次 0245 建立，ADR-0042 冻结锁；非门禁、不进 pins、不接钩子；`--root` 支持副本负例） | 桥接表/label_zh/语义源变更后或发布点前手工 |
 
 #### 维护期核查清单
 

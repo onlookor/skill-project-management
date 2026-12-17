@@ -21,6 +21,7 @@
 |---|---|---|
 | `term_id` | 稳定标识，格式 `T-{分类字母}-{序号}`；一经发布永不复用 | 是 |
 | `term` | 术语名（人类可读） | 是 |
+| `label_zh` | 中文规范标签（可选；单值、≤120 字符、标准短中性；仅 A 类，与 `knowledge/anchored-entries.jsonl` 的 `label_zh` 字段镜像一致；批次 0245 引入，见 `adr/0042-c1-concept-bridges-prereg.md`） | 否 |
 | `category` | 分类：A 领域无关核心概念 / B 框架自创机制 / C 编译域 / D 治理 / E 行业缩写与标准 / F 接口契约 | 是 |
 | `definition` | 一句话定义（自足，不依赖其他术语才能理解；若依赖，被依赖术语必须先定义） | 是 |
 | `relations` | 与其他术语的关系（可选） | 否 |
@@ -45,6 +46,7 @@
 
 **T-A-001 Project**
 - 定义：由一组经协调的、有开始和结束日期的活动组成的独特过程，以达成受约束的 `Outcome`。在本技能中是根节点；存在条件见 G-A1。
+- `label_zh`：项目
 - `anchored_entry`：`Project`
 - `grounding_ref`：`ProjectCO-2024`；`ISO21502-2020`
 - `provenance_note`：定义综合自 ProjectCO 核心层 Project 概念与 ISO 21502:2020 的项目定义；'根节点'与存在条件的表述为技能自身贡献。
@@ -53,6 +55,7 @@
 
 **T-A-002 Actor**
 - 定义：参与项目的实体。子类包括 `HumanActor`、`LegalEntity`、`AIActor`。可承担 `Responsible`；`Accountable` 仅限 `HumanActor` 或 `LegalEntity`（G-E1）。
+- `label_zh`：参与者
 - `anchored_entry`：`Actor`
 - `grounding_ref`：`ProjectCO-2024`
 - `provenance_note`：Actor 作为核心层基元来自 ProjectCO；子类划分与问责约束为技能自身对 AI 环境的治理性表达（依据 CHARTER.md 承诺 C5）。
@@ -61,6 +64,7 @@
 
 **T-A-003 Commitment**
 - 定义：`Actor` 对 `Outcome` 的承诺。项目范围基线的组成单元；必须关联 `Accountable` 与 `Responsible`（G-E1），变更必须追溯到 `Constraint`（G-D1）。
+- `label_zh`：承诺
 - `anchored_entry`：`Commitment`
 - `grounding_ref`：`ProjectCO-2024`
 - `provenance_note`：Commitment 作为核心层基元来自 ProjectCO；问责与变更锚定的关系约束为技能自身贡献（G-E1、G-D1）。
@@ -69,6 +73,7 @@
 
 **T-A-004 Deliverable**
 - 定义：项目产出的可识别工件。必须至少关联一条 `Assertion`（G-C1）。领域形态由接口契约的 `deliverable_forms` 槽位填充。
+- `label_zh`：交付物
 - `anchored_entry`：`Deliverable`
 - `grounding_ref`：`ProjectCO-2024`
 - `provenance_note`：Deliverable 作为核心层基元来自 ProjectCO；与 Assertion 的强制关联为技能自身贡献（G-C1），其合理性依据 ThingFO 的 Assertion 定义（见 Assertion 条目）。
@@ -85,6 +90,7 @@
 
 **T-A-006 Outcome**
 - 定义：`Actor` 通过 `Commitment` 期望达成的结果。`Constraint` 的作用对象之一。
+- `label_zh`：成果
 - `anchored_entry`：`Outcome`
 - `grounding_ref`：`ProjectCO-2024`
 - `provenance_note`：Outcome 作为核心层基元来自 ProjectCO。
@@ -101,6 +107,7 @@
 
 **T-A-008 Accountable**
 - 定义：对 `Commitment` 承担最终责任的唯一角色。必须是 `HumanActor` 或 `LegalEntity`；不得为 `AIActor`（G-E1）。
+- `label_zh`：问责人
 - `anchored_entry`：`Accountable`
 - `grounding_ref`：`PRINCE2-2023`
 - `provenance_note`：'最终责任不可委托'的原则来自 PRINCE2 的角色模型；'AI 不得承担 Accountable'的约束为技能自身对 AI 环境的治理性表达（CHARTER.md 承诺 C5），PRINCE2 原文未涉及 AI。
@@ -149,6 +156,7 @@
 
 **T-A-014 Contract**
 - 定义：外部采购承诺的锚定节点。至少声明交付物形态、验收判据、约束锚定、`Accountable` 签署（G-F3）。
+- `label_zh`：合同
 - `anchored_entry`：`Contract`
 - `grounding_ref`：`ISO21502-2020`
 - `provenance_note`：Contract 的采购实践背景来自 ISO 21502:2020 第 7.17 节；作为外部采购承诺锚定节点并至少声明交付物形态、验收判据、约束锚定与 Accountable 签署的结构要求为技能自身贡献（G-F3）。
@@ -157,6 +165,7 @@
 
 **T-A-015 ProjectCharter**
 - 定义：项目启动授权节点。至少关联 `Outcome` 初始陈述、`Constraint`、`Accountable`、启动授权 `Assertion`（G-F1）。
+- `label_zh`：项目章程
 - `anchored_entry`：`ProjectCharter`
 - `grounding_ref`：`PRINCE2-2023`
 - `provenance_note`：ProjectCharter 的授权链背景来自 PRINCE2（manage by stages，2.5，印刷页 27；授权链：project brief 与启动授权，印刷页 58、61）；至少关联 Outcome 初始陈述、Constraint、Accountable 与启动授权 Assertion 的结构要求为技能自身贡献（G-F1）。
@@ -165,6 +174,7 @@
 
 **T-A-016 TailoringRecord**
 - 定义：规则集裁剪的记录。至少声明被裁剪规则 ID、裁剪理由、适用范围、批准者（G-G1）。不得裁剪不可裁剪集（G-G2）。
+- `label_zh`：裁剪记录
 - `anchored_entry`：`TailoringRecord`
 - `grounding_ref`：`PRINCE2-2023`
 - `provenance_note`：TailoringRecord 的裁剪原则背景来自 PRINCE2（tailor to suit the project，2.7，印刷页 29）；记录字段（被裁剪规则 ID、裁剪理由、适用范围、批准者）与不可裁剪集约束为技能自身贡献（G-G1、G-G2）。
@@ -758,11 +768,11 @@
 | T-E-002 | PRINCE2 | （无） |
 | T-E-003 | ISO 21502:2020 | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
 | T-E-004 | GB/T 37507—2025 | （无） |
-| T-E-005 | WBS | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`TODO.md`](TODO.md) |
-| T-E-006 | PERT | [`TODO.md`](TODO.md) |
-| T-E-007 | EVM / EVA | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
-| T-E-008 | RACI | （无） |
-| T-E-009 | SOW / RFQ / RFP | （无） |
+| T-E-005 | WBS | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`TODO.md`](TODO.md)、[`knowledge/concept-bridges.jsonl`](knowledge/concept-bridges.jsonl) |
+| T-E-006 | PERT | [`TODO.md`](TODO.md)、[`knowledge/concept-bridges.jsonl`](knowledge/concept-bridges.jsonl) |
+| T-E-007 | EVM / EVA | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`knowledge/concept-bridges.jsonl`](knowledge/concept-bridges.jsonl) |
+| T-E-008 | RACI | [`adr/0042-c1-concept-bridges-prereg.md`](adr/0042-c1-concept-bridges-prereg.md) |
+| T-E-009 | SOW / RFQ / RFP | [`knowledge/concept-bridges.jsonl`](knowledge/concept-bridges.jsonl) |
 | T-E-010 | MTTR | （无） |
 | T-F-001 | subject_type | [`contracts/resolver.md`](contracts/resolver.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
 | T-F-002 | deliverable_forms | [`contracts/resolver.md`](contracts/resolver.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |

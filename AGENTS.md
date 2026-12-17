@@ -241,6 +241,7 @@ project-management-grounding/
 │   ├── retrieval-testset.jsonl     # C1 检索召回率测试集（36 条查询；批次 0218 冻结为基线，只增不改）
 │   ├── holdout-testset.jsonl       # C1 留出集（18 条 paraphrase 查询；批次 0241 预注册冻结，只增不改）
 │   ├── validation-testset.jsonl    # C1 验证集（18 条 paraphrase 查询；批次 0244 预注册冻结，只增不改）
+│   ├── concept-bridges.jsonl       # C1 概念桥接表（60 行冻结，批次 0245 预注册，只增不改；ADR-0042）
 │   ├── methods/
 │       └── registry-skeleton.md    # 方法注册表（估算、WBS、风险、挣值、采购；首批 5 条）
 │
@@ -314,6 +315,7 @@ project-management-grounding/
 │   ├── build_dist.py               # 技能分发包构建工具（非检查器，不入门禁；产物 dist/ 已 gitignore）
 │   ├── retrieve_knowledge.py       # 知识条目检索通道（term/method_name/scenario；非检查器，不入门禁、不进 pins）
 │   ├── check_unusable_at_small_scale.py  # unusable_at_small_scale 标记与 C1 阈值判定一致性（非门禁、不进 pins，可运行）
+│   ├── check_concept_bridges.py    # 概念桥接表冻结锁维护检查（非门禁、不进 pins、不接钩子，可运行；ADR-0042）
 │   └── check_state.py              # STATE 与 git 跟踪文件的对账脚本（可运行）
 │
 └── validation/

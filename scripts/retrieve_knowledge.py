@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 METHODS_PATH = ROOT / "knowledge" / "methods" / "registry-skeleton.md"
 ONTOLOGY_PATH = ROOT / "knowledge" / "anchored-entries.jsonl"
+BRIDGES_PATH = ROOT / "knowledge" / "concept-bridges.jsonl"
 
 KEYS = ("term", "method_name", "scenario")
 KEY_FIELD = {"term": "term", "method_name": "method_name", "scenario": "when_to_use"}
@@ -31,6 +32,13 @@ RANK_RULE_SUBSTR = "子串匹配；按 entry_id 升序"
 RANK_RULE_EXACT_FIRST = "精确优先，其次子串；组内按 entry_id 升序"
 FALLBACK_TOP_K = 3
 RANK_RULE_FALLBACK = "无精确/子串命中 → 词面重叠降级（字符二元组覆盖率降序，同分按 entry_id 升序，取前 3）"
+# 桥接模式（T-254，批次 0245，ADR-0042 冻结；默认关闭，--concept-bridges 开启）
+EXACT_WEIGHT = 100
+SUBSTR_WEIGHT = 60
+BRIDGE_WEIGHT = 40
+BRIDGE_TOP_K = 3
+RANK_RULE_BRIDGE = ("桥接模式：精确100/子串60/桥接40 加和降序，同分按 entry_id 升序取前 3；"
+                    "无命中时沿用词面重叠降级")
 REPORT_NOTE = ("本数值仅为 C1 召回率的实测候选值；C1 主口径 = paraphrase 档；"
                "阈值由 T-050 的 ADR 裁定，本通道不宣称 C1 达标。")
 
@@ -194,6 +202,82 @@ def search(key, value, methods, ontology):
     if key == "scenario":
         return sorted(exact + substr), RANK_RULE_SUBSTR
     return sorted(exact) + sorted(substr), RANK_RULE_EXACT_FIRST
+
+
+def load_bridges(path):
+    """加载冻结桥接表（仅桥接模式调用；默认模式不读取该文件）。"""
+    try:
+        raw_lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        raise DataError(f"无法读取桥接表 {path}: {exc}")
+    rows = []
+    for lineno, raw in enumerate(raw_lines, 1):
+        if not raw.strip():
+            continue
+        try:
+            row = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise DataError(f"桥接表 {path} 第 {lineno} 行 JSON 解析失败: {exc}")
+        for field in ("surface", "entry_id", "source", "evidence"):
+            if not isinstance(row.get(field), str) or not row[field].strip():
+                raise DataError(f"桥接表第 {lineno} 行缺少非空字段 {field}")
+        rows.append(row)
+    if not rows:
+        raise DataError(f"桥接表 {path} 为空")
+    return rows
+
+
+def bridge_hit_surfaces(v, bridges):
+    """最长表面匹配（ADR-0042 冻结）：取归一化查询中全部 surface 出现区间，
+    按（长度降序, 起点升序, surface 升序）扫描；被更长已保留区间严格包含的区间丢弃，
+    同长并列与部分重叠均保留。返回命中 surface 集合。"""
+    spans = []
+    for row in bridges:
+        s = row["surface"]
+        start = v.find(s)
+        while start != -1:
+            spans.append((start, start + len(s), s))
+            start = v.find(s, start + 1)
+    spans.sort(key=lambda x: (-(x[1] - x[0]), x[0], x[2]))
+    kept = []
+    for a, b, s in spans:
+        if any(ka <= a and b <= kb and (kb - ka) > (b - a) for ka, kb, _ in kept):
+            continue
+        kept.append((a, b, s))
+    return {s for _, _, s in kept}
+
+
+def search_bridged(key, value, methods, ontology, bridges):
+    """桥接模式检索：精确 100 / 子串 60 / 桥接 40（每条目计一次）加和，
+    降序、同分按 entry_id 升序取前 3；无任何命中时沿用现有词面重叠降级。
+    返回 (matched, rank_rule, trace)；trace 为命中桥接行（可解释输出）。"""
+    v = normalize(value)
+    if not v:
+        raise DataError(f"查询值为空（归一化后）: key={key}")
+    entries = ontology if key == "term" else methods
+    field = KEY_FIELD[key]
+    scores = {}
+    for e in entries:
+        f = normalize(e["fields"][field])
+        if f == v:
+            scores[e["entry_id"]] = EXACT_WEIGHT
+        elif v in f:
+            scores[e["entry_id"]] = SUBSTR_WEIGHT
+    hit_surfaces = bridge_hit_surfaces(v, bridges)
+    trace = []
+    bridged_entries = set()
+    for row in sorted(bridges, key=lambda r: (r["surface"], r["entry_id"])):
+        if row["surface"] in hit_surfaces:
+            trace.append({"surface": row["surface"], "entry_id": row["entry_id"],
+                          "source": row["source"], "evidence": row["evidence"]})
+            if row["entry_id"] not in bridged_entries:
+                bridged_entries.add(row["entry_id"])
+                scores[row["entry_id"]] = scores.get(row["entry_id"], 0) + BRIDGE_WEIGHT
+    if not scores:
+        matched, rank_rule = _fallback_search(key, value, entries)
+        return matched, rank_rule, []
+    ranked = sorted(scores, key=lambda eid: (-scores[eid], eid))
+    return ranked[:BRIDGE_TOP_K], RANK_RULE_BRIDGE, trace
 
 
 def load_testset(path):
@@ -372,7 +456,13 @@ def main(argv=None):
             "  impasse 行（status=\"impasse\"）计入报告、不计入分母；paraphrase 全为 impasse 时输出 main_track_unavailable。\n"
             "召回率 = 命中查询数（expected ∈ matched）/ 有效查询数；总口径为三档合计，不作 C1 结论。\n"
             "召回率不作门禁，运行成功 rc=0，数据/用法错误 rc=2。\n"
-            "数据源仅限 knowledge/methods/registry-skeleton.md 与 knowledge/anchored-entries.jsonl，不引外部索引、不调用模型；降级匹配为确定性字符二元组词面重叠（非语义模型匹配）。"
+            "数据源仅限 knowledge/methods/registry-skeleton.md 与 knowledge/anchored-entries.jsonl，不引外部索引、不调用模型；降级匹配为确定性字符二元组词面重叠（非语义模型匹配）。\n"
+            "\n"
+            "桥接模式（--concept-bridges，默认关闭；T-254，ADR-0042 冻结）:\n"
+            "  开启后额外读取冻结桥接表 knowledge/concept-bridges.jsonl（中文表面 → 条目映射，含证据回指）。\n"
+            "  匹配: 归一化查询含桥接 surface 即命中；最长表面匹配（被更长命中区间严格包含的短区间丢弃，同长并列保留）。\n"
+            "  计分: 精确 100 / 子串 60 / 桥接 40（每条目计一次）加和降序，同分按 entry_id 升序取前 3；无命中时沿用词面重叠降级。\n"
+            "  输出: 每结果附 bridges 追溯行（surface/entry_id/source/evidence）；默认模式行为与输出不变。"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -381,6 +471,8 @@ def main(argv=None):
     parser.add_argument("--testset", metavar="PATH", help="批量测试集（JSONL，含 expected/derivation/track；允许 impasse 行）")
     parser.add_argument("--report", action="store_true", help="输出分档召回率汇总（需与 --testset 联用；C1 主口径 = paraphrase）")
     parser.add_argument("--json", action="store_true", help="机读输出（JSON 行；与 --report 联用时为单个 JSON 对象）")
+    parser.add_argument("--concept-bridges", action="store_true",
+                        help="开启概念桥接模式（默认关闭；读取冻结桥接表，计分与追溯见 epilog；ADR-0042）")
     args = parser.parse_args(argv)
 
     if not args.query and not args.testset:
@@ -393,6 +485,7 @@ def main(argv=None):
         ontology = load_ontology(ONTOLOGY_PATH)
         check_unique(methods, "方法数据源")
         check_unique(ontology, "本体数据源")
+        bridges = load_bridges(BRIDGES_PATH) if args.concept_bridges else None
 
         if args.testset:
             rows = load_testset(Path(args.testset))
@@ -410,14 +503,27 @@ def main(argv=None):
         for row in rows:
             if row.get("status") == "impasse":
                 continue
-            matched, rank_rule = search(row["key"], row["value"], methods, ontology)
-            results.append({
-                "query_id": row["query_id"],
-                "key": row["key"],
-                "value": row["value"],
-                "matched": matched,
-                "rank_rule": rank_rule,
-            })
+            if bridges is None:
+                matched, rank_rule = search(row["key"], row["value"], methods, ontology)
+                res = {
+                    "query_id": row["query_id"],
+                    "key": row["key"],
+                    "value": row["value"],
+                    "matched": matched,
+                    "rank_rule": rank_rule,
+                }
+            else:
+                matched, rank_rule, trace = search_bridged(
+                    row["key"], row["value"], methods, ontology, bridges)
+                res = {
+                    "query_id": row["query_id"],
+                    "key": row["key"],
+                    "value": row["value"],
+                    "matched": matched,
+                    "rank_rule": rank_rule,
+                    "bridges": trace,
+                }
+            results.append(res)
 
         report = build_report(rows, results, methods, ontology) if args.report else None
     except DataError as exc:
@@ -434,6 +540,8 @@ def main(argv=None):
         for res in results:
             matched = ", ".join(res["matched"]) if res["matched"] else "（无命中）"
             print(f"{res['query_id']} [{res['key']}] {res['value']!r} -> {matched} | {res['rank_rule']}")
+            for b in res.get("bridges", []):
+                print(f"  桥接: {b['surface']} -> {b['entry_id']}（{b['source']}；{b['evidence']}）")
         if report is not None:
             print_report_human(report)
     return 0

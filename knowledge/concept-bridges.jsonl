@@ -1,0 +1,60 @@
+{"surface": "ai 参与者", "concept": "AIActor", "entry_id": "AIActor", "source": "derived:def-phrase", "evidence": "anchored-entries.jsonl AIActor.definition 同位释义「Actor 的子类，AI 参与者」", "lang": "zh", "note": ""}
+{"surface": "aiactor", "concept": "AIActor", "entry_id": "AIActor", "source": "derived:variant", "evidence": "anchored-entries.jsonl AIActor.term「AIActor」", "lang": "zh", "note": ""}
+{"surface": "ai参与者", "concept": "AIActor", "entry_id": "AIActor", "source": "manual:curated-alias", "evidence": "anchored-entries.jsonl AIActor.definition 同位释义「Actor 的子类，AI 参与者」", "lang": "zh", "note": "人工审校：同位释义「AI 参与者」的无空格写法变体"}
+{"surface": "accountable", "concept": "Accountable", "entry_id": "Accountable", "source": "derived:variant", "evidence": "anchored-entries.jsonl Accountable.term「Accountable」", "lang": "zh", "note": ""}
+{"surface": "问责人", "concept": "Accountable", "entry_id": "Accountable", "source": "derived:label-zh", "evidence": "anchored-entries.jsonl Accountable.label_zh「问责人」", "lang": "zh", "note": ""}
+{"surface": "actor", "concept": "Actor", "entry_id": "Actor", "source": "derived:variant", "evidence": "anchored-entries.jsonl Actor.term「Actor」", "lang": "zh", "note": ""}
+{"surface": "参与者", "concept": "Actor", "entry_id": "Actor", "source": "derived:label-zh", "evidence": "anchored-entries.jsonl Actor.label_zh「参与者」", "lang": "zh", "note": ""}
+{"surface": "assertion", "concept": "Assertion", "entry_id": "Assertion", "source": "derived:variant", "evidence": "anchored-entries.jsonl Assertion.term「Assertion」", "lang": "zh", "note": ""}
+{"surface": "commitment", "concept": "Commitment", "entry_id": "Commitment", "source": "derived:variant", "evidence": "anchored-entries.jsonl Commitment.term「Commitment」", "lang": "zh", "note": ""}
+{"surface": "承诺", "concept": "Commitment", "entry_id": "Commitment", "source": "derived:label-zh", "evidence": "anchored-entries.jsonl Commitment.label_zh「承诺」", "lang": "zh", "note": ""}
+{"surface": "constraint", "concept": "Constraint", "entry_id": "Constraint", "source": "derived:variant", "evidence": "anchored-entries.jsonl Constraint.term「Constraint」", "lang": "zh", "note": ""}
+{"surface": "方案类", "concept": "Constraint", "entry_id": "Constraint", "source": "derived:def-phrase", "evidence": "anchored-entries.jsonl Constraint.definition 分类释义「方案类」", "lang": "zh", "note": ""}
+{"surface": "环境类", "concept": "Constraint", "entry_id": "Constraint", "source": "derived:def-phrase", "evidence": "anchored-entries.jsonl Constraint.definition 分类释义「环境类」", "lang": "zh", "note": ""}
+{"surface": "目标类", "concept": "Constraint", "entry_id": "Constraint", "source": "derived:def-phrase", "evidence": "anchored-entries.jsonl Constraint.definition 分类释义「目标类」", "lang": "zh", "note": ""}
+{"surface": "contract", "concept": "Contract", "entry_id": "Contract", "source": "derived:variant", "evidence": "anchored-entries.jsonl Contract.term「Contract」", "lang": "zh", "note": ""}
+{"surface": "合同", "concept": "Contract", "entry_id": "Contract", "source": "derived:label-zh", "evidence": "anchored-entries.jsonl Contract.label_zh「合同」", "lang": "zh", "note": ""}
+{"surface": "deliverable", "concept": "Deliverable", "entry_id": "Deliverable", "source": "derived:variant", "evidence": "anchored-entries.jsonl Deliverable.term「Deliverable」", "lang": "zh", "note": ""}
+{"surface": "交付物", "concept": "Deliverable", "entry_id": "Deliverable", "source": "derived:label-zh", "evidence": "anchored-entries.jsonl Deliverable.label_zh「交付物」", "lang": "zh", "note": ""}
+{"surface": "humanactor", "concept": "HumanActor", "entry_id": "HumanActor", "source": "derived:variant", "evidence": "anchored-entries.jsonl HumanActor.term「HumanActor」", "lang": "zh", "note": ""}
+{"surface": "人类参与者", "concept": "HumanActor", "entry_id": "HumanActor", "source": "derived:def-phrase", "evidence": "anchored-entries.jsonl HumanActor.definition 同位释义「Actor 的子类，人类参与者」", "lang": "zh", "note": ""}
+{"surface": "legalentity", "concept": "LegalEntity", "entry_id": "LegalEntity", "source": "derived:variant", "evidence": "anchored-entries.jsonl LegalEntity.term「LegalEntity」", "lang": "zh", "note": ""}
+{"surface": "法人实体", "concept": "LegalEntity", "entry_id": "LegalEntity", "source": "derived:def-phrase", "evidence": "anchored-entries.jsonl LegalEntity.definition 同位释义「Actor 的子类，法人实体」", "lang": "zh", "note": ""}
+{"surface": "项目章程制定", "concept": "项目章程制定", "entry_id": "M-CHAR-01", "source": "derived:term-split", "evidence": "registry-skeleton.md M-CHAR-01.method_name 主名「项目章程制定」", "lang": "zh", "note": ""}
+{"surface": "wbs", "concept": "WBS", "entry_id": "M-DEC-01", "source": "derived:term-split", "evidence": "registry-skeleton.md M-DEC-01.method_name 主名「WBS」", "lang": "zh", "note": ""}
+{"surface": "工作分解", "concept": "WBS", "entry_id": "M-DEC-01", "source": "manual:curated-alias", "evidence": "GLOSSARY.md T-E-005.definition 中文释义「，工作分解结构。」", "lang": "zh", "note": "人工审校：注册释义「工作分解结构」去后缀「结构」的短形式"}
+{"surface": "工作分解结构", "concept": "WBS", "entry_id": "M-DEC-01", "source": "derived:def-phrase", "evidence": "GLOSSARY.md T-E-005.definition 中文释义「，工作分解结构。」", "lang": "zh", "note": ""}
+{"surface": "pert", "concept": "三点估算", "entry_id": "M-EST-01", "source": "derived:term-split", "evidence": "registry-skeleton.md M-EST-01.method_name 括号片段「PERT」", "lang": "zh", "note": ""}
+{"surface": "三点估算", "concept": "三点估算", "entry_id": "M-EST-01", "source": "derived:term-split", "evidence": "registry-skeleton.md M-EST-01.method_name 主名「三点估算」", "lang": "zh", "note": ""}
+{"surface": "计划评审", "concept": "三点估算", "entry_id": "M-EST-01", "source": "manual:curated-alias", "evidence": "GLOSSARY.md T-E-006.definition 中文释义「，计划评审技术。」", "lang": "zh", "note": "人工审校：注册释义「计划评审技术」去后缀「技术」的短形式"}
+{"surface": "计划评审技术", "concept": "三点估算", "entry_id": "M-EST-01", "source": "derived:def-phrase", "evidence": "GLOSSARY.md T-E-006.definition 中文释义「，计划评审技术。」", "lang": "zh", "note": ""}
+{"surface": "eva", "concept": "挣值分析", "entry_id": "M-EV-01", "source": "derived:term-split", "evidence": "registry-skeleton.md M-EV-01.method_name 括号片段「EVA」", "lang": "zh", "note": ""}
+{"surface": "evm", "concept": "挣值分析", "entry_id": "M-EV-01", "source": "derived:variant", "evidence": "GLOSSARY.md T-E-007 注册术语「EVM / EVA」；definition「登记为方法条目 `M-EV-01`」", "lang": "zh", "note": ""}
+{"surface": "挣值分析", "concept": "挣值分析", "entry_id": "M-EV-01", "source": "derived:def-phrase", "evidence": "GLOSSARY.md T-E-007.definition 中文释义「，挣值管理/挣值分析。」", "lang": "zh", "note": ""}
+{"surface": "挣值管理", "concept": "挣值分析", "entry_id": "M-EV-01", "source": "derived:def-phrase", "evidence": "GLOSSARY.md T-E-007.definition 中文释义「，挣值管理/挣值分析。」", "lang": "zh", "note": ""}
+{"surface": "procurement process", "concept": "采购流程", "entry_id": "M-PROC-01", "source": "derived:term-split", "evidence": "registry-skeleton.md M-PROC-01.method_name 括号片段「Procurement Process」", "lang": "zh", "note": ""}
+{"surface": "request for proposal", "concept": "采购流程", "entry_id": "M-PROC-01", "source": "derived:variant", "evidence": "GLOSSARY.md T-E-009.definition 英文全称「Request for Proposal」", "lang": "zh", "note": ""}
+{"surface": "rfp", "concept": "采购流程", "entry_id": "M-PROC-01", "source": "derived:variant", "evidence": "GLOSSARY.md T-E-009 注册术语「SOW / RFQ / RFP」；definition「登记于方法条目 `M-PROC-01`」", "lang": "zh", "note": ""}
+{"surface": "rfq", "concept": "采购流程", "entry_id": "M-PROC-01", "source": "derived:variant", "evidence": "GLOSSARY.md T-E-009 注册术语「SOW / RFQ / RFP」；definition「登记于方法条目 `M-PROC-01`」", "lang": "zh", "note": ""}
+{"surface": "sow", "concept": "采购流程", "entry_id": "M-PROC-01", "source": "derived:variant", "evidence": "GLOSSARY.md T-E-009 注册术语「SOW / RFQ / RFP」；definition「登记于方法条目 `M-PROC-01`」", "lang": "zh", "note": ""}
+{"surface": "statement of work", "concept": "采购流程", "entry_id": "M-PROC-01", "source": "derived:variant", "evidence": "GLOSSARY.md T-E-009.definition 英文全称「Statement of Work」", "lang": "zh", "note": ""}
+{"surface": "工作说明书", "concept": "采购流程", "entry_id": "M-PROC-01", "source": "derived:def-phrase", "evidence": "GLOSSARY.md T-E-009.definition 中文括号释义「（工作说明书）」", "lang": "zh", "note": ""}
+{"surface": "建议书邀请", "concept": "采购流程", "entry_id": "M-PROC-01", "source": "derived:def-phrase", "evidence": "GLOSSARY.md T-E-009.definition 中文括号释义「（建议书邀请）」", "lang": "zh", "note": ""}
+{"surface": "询价书", "concept": "采购流程", "entry_id": "M-PROC-01", "source": "derived:def-phrase", "evidence": "GLOSSARY.md T-E-009.definition 中文括号释义「（询价书）」", "lang": "zh", "note": ""}
+{"surface": "采购流程", "concept": "采购流程", "entry_id": "M-PROC-01", "source": "derived:term-split", "evidence": "registry-skeleton.md M-PROC-01.method_name 主名「采购流程」", "lang": "zh", "note": ""}
+{"surface": "缺陷处置", "concept": "验收与缺陷处置", "entry_id": "M-QUAL-01", "source": "manual:curated-alias", "evidence": "registry-skeleton.md M-QUAL-01.method_name 主名「验收与缺陷处置」", "lang": "zh", "note": "人工审校：方法主名「验收与缺陷处置」的后段短形式"}
+{"surface": "验收与缺陷处置", "concept": "验收与缺陷处置", "entry_id": "M-QUAL-01", "source": "derived:term-split", "evidence": "registry-skeleton.md M-QUAL-01.method_name 主名「验收与缺陷处置」", "lang": "zh", "note": ""}
+{"surface": "风险登记", "concept": "风险登记与评估", "entry_id": "M-RISK-01", "source": "manual:curated-alias", "evidence": "registry-skeleton.md M-RISK-01.method_name 主名「风险登记与评估」", "lang": "zh", "note": "人工审校：方法主名「风险登记与评估」的前段短形式"}
+{"surface": "风险登记与评估", "concept": "风险登记与评估", "entry_id": "M-RISK-01", "source": "derived:term-split", "evidence": "registry-skeleton.md M-RISK-01.method_name 主名「风险登记与评估」", "lang": "zh", "note": ""}
+{"surface": "状态报告", "concept": "状态报告与偏差升级", "entry_id": "M-STATUS-01", "source": "manual:curated-alias", "evidence": "registry-skeleton.md M-STATUS-01.method_name 主名「状态报告与偏差升级」", "lang": "zh", "note": "人工审校：方法主名「状态报告与偏差升级」的前段短形式"}
+{"surface": "状态报告与偏差升级", "concept": "状态报告与偏差升级", "entry_id": "M-STATUS-01", "source": "derived:term-split", "evidence": "registry-skeleton.md M-STATUS-01.method_name 主名「状态报告与偏差升级」", "lang": "zh", "note": ""}
+{"surface": "outcome", "concept": "Outcome", "entry_id": "Outcome", "source": "derived:variant", "evidence": "anchored-entries.jsonl Outcome.term「Outcome」", "lang": "zh", "note": ""}
+{"surface": "成果", "concept": "Outcome", "entry_id": "Outcome", "source": "derived:label-zh", "evidence": "anchored-entries.jsonl Outcome.label_zh「成果」", "lang": "zh", "note": ""}
+{"surface": "project", "concept": "Project", "entry_id": "Project", "source": "derived:variant", "evidence": "anchored-entries.jsonl Project.term「Project」", "lang": "zh", "note": ""}
+{"surface": "项目", "concept": "Project", "entry_id": "Project", "source": "derived:label-zh", "evidence": "anchored-entries.jsonl Project.label_zh「项目」", "lang": "zh", "note": ""}
+{"surface": "projectcharter", "concept": "ProjectCharter", "entry_id": "ProjectCharter", "source": "derived:variant", "evidence": "anchored-entries.jsonl ProjectCharter.term「ProjectCharter」", "lang": "zh", "note": ""}
+{"surface": "项目章程", "concept": "ProjectCharter", "entry_id": "ProjectCharter", "source": "derived:label-zh", "evidence": "anchored-entries.jsonl ProjectCharter.label_zh「项目章程」", "lang": "zh", "note": ""}
+{"surface": "responsible", "concept": "Responsible", "entry_id": "Responsible", "source": "derived:variant", "evidence": "anchored-entries.jsonl Responsible.term「Responsible」", "lang": "zh", "note": ""}
+{"surface": "subject", "concept": "Subject", "entry_id": "Subject", "source": "derived:variant", "evidence": "anchored-entries.jsonl Subject.term「Subject」", "lang": "zh", "note": ""}
+{"surface": "tailoringrecord", "concept": "TailoringRecord", "entry_id": "TailoringRecord", "source": "derived:variant", "evidence": "anchored-entries.jsonl TailoringRecord.term「TailoringRecord」", "lang": "zh", "note": ""}
+{"surface": "裁剪记录", "concept": "TailoringRecord", "entry_id": "TailoringRecord", "source": "derived:label-zh", "evidence": "anchored-entries.jsonl TailoringRecord.label_zh「裁剪记录」", "lang": "zh", "note": ""}
