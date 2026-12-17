@@ -240,6 +240,7 @@ project-management-grounding/
 │   ├── glossary-usage.json         # 术语使用位置基线（check_glossary_usage.py 生成）
 │   ├── retrieval-testset.jsonl     # C1 检索召回率测试集（36 条查询；批次 0218 冻结为基线，只增不改）
 │   ├── holdout-testset.jsonl       # C1 留出集（18 条 paraphrase 查询；批次 0241 预注册冻结，只增不改）
+│   ├── validation-testset.jsonl    # C1 验证集（18 条 paraphrase 查询；批次 0244 预注册冻结，只增不改）
 │   ├── methods/
 │       └── registry-skeleton.md    # 方法注册表（估算、WBS、风险、挣值、采购；首批 5 条）
 │

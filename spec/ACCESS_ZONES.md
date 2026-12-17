@@ -91,6 +91,7 @@
 | `knowledge/glossary-usage.json` | json-object | 生成器 `scripts/check_glossary_usage.py` |
 | `knowledge/retrieval-testset.jsonl` | jsonl | 结构化登记：人工撰写基线；消费方 `scripts/retrieve_knowledge.py` |
 | `knowledge/holdout-testset.jsonl` | jsonl | 结构化登记：C1 留出集（独立撰写、批次 0241 预注册冻结，只增不改）；消费方 `scripts/retrieve_knowledge.py` |
+| `knowledge/validation-testset.jsonl` | jsonl | 结构化登记：C1 验证集（独立撰写、批次 0244 预注册冻结，只增不改）；消费方 `scripts/retrieve_knowledge.py` |
 | `manifest.json` | json-object | `contracts/schema/package-manifest.schema.json` |
 | `spec/pilot/pilot-entries.json` | json-array | `contracts/schema/knowledge-entry.schema.json` |
 | `spec/pilot/pilot-conflicts.jsonl` | jsonl | `contracts/schema/pilot-conflict.schema.json` |
