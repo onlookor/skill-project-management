@@ -142,6 +142,7 @@ method = {
 | `scale_applicability` | `small` / `medium` / `large` |
 | `grounding_ref` | `PMBOK8-2025`（仅原则层交叉验证） |
 | `provenance_note` | 通用方法学条目，`grounding_ref` 指向 PMBOK8-2025 仅作原则层一致性检查，不宣称 PMBOK 原文包含本条目的步骤表述。支撑关系：状态证据对应 `SCHEDULE_EVIDENCE_LINK`（G-F4，时间承诺关联依据断言）；偏差报告与状态快照对应运行期工件契约 `runtime/artifacts/deviation-report.schema.json` 与 `runtime/artifacts/status-snapshot.schema.json`。**待补充更精确的来源锚定**（登记于 `TODO.md`）。 |
+| `status` | `unusable_at_small_scale` |
 
 ### 待填充类别
 

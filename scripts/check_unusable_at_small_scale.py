@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""维护期检查：unusable_at_small_scale 标记集合与 C1 阈值判定一致性（批次 0238，ADR-0040）。
+"""维护期检查：unusable_at_small_scale 标记集合与 C1 阈值判定一致性（批次 0238 建立，ADR-0040；
+批次 0242 改为双测试集并集口径，ADR-0041，见 adr/0041-c1-holdout-union-marking.md）。
 
-核对「知识条目中 unusable_at_small_scale 标记集合」恰等于「按 C1 口径甲
-（paraphrase 档、每查询取 top-3 候选、条目级召回）与阈值 0.9 判定的低于阈值
-条目集合」，并核对 CHARTER.md C1 当前状态与判定一致。
+并集规则：任一口径甲测试集低于阈值即标记。对主测试集
+（knowledge/retrieval-testset.jsonl）与留出集（knowledge/holdout-testset.jsonl）
+分别按 C1 口径甲（paraphrase 档、每查询取 top-3 候选、条目级召回）与阈值 0.9
+实算低于阈值条目集合，并集 flagged = 主测试集低于阈值集合 ∪ 留出集低于阈值集合；
+核对「知识条目中 unusable_at_small_scale 标记集合」恰等于该并集，并核对
+CHARTER.md C1 当前状态与判定一致（须含阈值、标记、并集各条目 ID 与两套实测合计）。
 
-检索结果复用 scripts/retrieve_knowledge.py（子进程 --json，按 query_id 与
-测试集连接取 track/expected；命中判定 expected in matched 与其报告一致），
-不另写匹配逻辑、不硬编码判定集合。
+检索结果复用 scripts/retrieve_knowledge.py（每个测试集分别子进程 --testset --json，
+按 query_id 与测试集连接取 track/expected；命中判定 expected in matched 与其报告
+一致），不另写匹配逻辑、不硬编码判定集合、不做条目特判。
 
 纯标准库、确定性、只读、无网络/模型/第三方依赖、不写文件。
 非门禁、不进 pins、不接入 .githooks；维护期手工运行。
@@ -23,7 +27,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TESTSET_PATH = ROOT / "knowledge" / "retrieval-testset.jsonl"
+TESTSETS = (
+    ("主测试集", ROOT / "knowledge" / "retrieval-testset.jsonl"),
+    ("留出集", ROOT / "knowledge" / "holdout-testset.jsonl"),
+)
 ONTOLOGY_PATH = ROOT / "knowledge" / "anchored-entries.jsonl"
 METHODS_PATH = ROOT / "knowledge" / "methods" / "registry-skeleton.md"
 CHARTER_PATH = ROOT / "CHARTER.md"
@@ -62,10 +69,10 @@ def load_jsonl(path):
     return rows
 
 
-def retrieval_results():
+def retrieval_results(testset_path):
     """子进程调用既有检索通道，返回 query_id -> matched。"""
     proc = subprocess.run(
-        [sys.executable, str(RETRIEVE_PATH), "--testset", str(TESTSET_PATH), "--json"],
+        [sys.executable, str(RETRIEVE_PATH), "--testset", str(testset_path), "--json"],
         cwd=ROOT, capture_output=True, text=True,
     )
     if proc.returncode != 0:
@@ -84,10 +91,10 @@ def retrieval_results():
     return results
 
 
-def compute_flagged():
-    """按口径甲与阈值实算低于阈值条目集合（不硬编码）。"""
-    rows = load_jsonl(TESTSET_PATH)
-    results = retrieval_results()
+def compute_flagged(label, testset_path):
+    """按口径甲与阈值实算单个测试集低于阈值条目集合（不硬编码）。"""
+    rows = load_jsonl(testset_path)
+    results = retrieval_results(testset_path)
     per_entry = {}
     track_hit = track_total = 0
     for lineno, _raw, row in rows:
@@ -95,9 +102,9 @@ def compute_flagged():
             continue
         qid, expected = row.get("query_id"), row.get("expected")
         if not isinstance(qid, str) or not isinstance(expected, str):
-            fail_parse(f"测试集第 {lineno} 行缺少 query_id/expected")
+            fail_parse(f"{label}第 {lineno} 行缺少 query_id/expected")
         if qid not in results:
-            fail_parse(f"测试集查询 {qid} 无对应检索结果")
+            fail_parse(f"{label}查询 {qid} 无对应检索结果")
         is_hit = expected in results[qid]
         agg = per_entry.setdefault(expected, {"hit": 0, "total": 0})
         agg["hit"] += int(is_hit)
@@ -105,7 +112,7 @@ def compute_flagged():
         track_hit += int(is_hit)
         track_total += 1
     if track_total == 0:
-        fail_parse(f"测试集无 {MAIN_TRACK} 档有效查询，无法判定")
+        fail_parse(f"{label}无 {MAIN_TRACK} 档有效查询，无法判定")
     flagged = sorted(
         eid for eid, v in per_entry.items()
         if v["total"] > 0 and v["hit"] / v["total"] < THRESHOLD
@@ -150,8 +157,8 @@ def scan_marked():
     return marked_onto, marked_methods
 
 
-def check_charter(flagged):
-    """C1 块当前状态行须含阈值 0.9、标记与每个低于阈值条目 ID。"""
+def check_charter(flagged, totals):
+    """C1 块当前状态行须含阈值 0.9、标记、并集各条目 ID 与两套实测合计字面量。"""
     try:
         lines = CHARTER_PATH.read_text(encoding="utf-8").splitlines()
     except OSError as exc:
@@ -163,7 +170,8 @@ def check_charter(flagged):
             in_c1 = m.group(1) == "C1"
             continue
         if in_c1 and line.startswith("**当前状态**："):
-            missing = [token for token in ["0.9", MARKER, *flagged] if token not in line]
+            tokens = ["0.9", MARKER, *flagged, *(f"{hit}/{total}" for hit, total in totals)]
+            missing = [token for token in tokens if token not in line]
             if missing:
                 fail_inconsistent(f"CHARTER C1 当前状态行缺少要素: {missing}")
             return line
@@ -173,32 +181,41 @@ def check_charter(flagged):
 def main():
     argparse.ArgumentParser(
         prog="check_unusable_at_small_scale.py",
-        description="维护期检查：unusable_at_small_scale 标记集合 = 按 C1 阈值 0.9/口径甲判定的低于阈值条目集合，且 CHARTER C1 当前状态一致（只读，非门禁、不进 pins）。",
+        description="维护期检查：unusable_at_small_scale 标记集合 = 主测试集与留出集按 C1 阈值 0.9/口径甲判定的低于阈值条目集合并集（任一口径甲测试集低于阈值即标记，adr/0041-c1-holdout-union-marking.md，批次 0242），且 CHARTER C1 当前状态一致（只读，非门禁、不进 pins）。",
     ).parse_args()
 
-    per_entry, track_hit, track_total, flagged = compute_flagged()
+    print(f"阈值: {THRESHOLD}")
+    print(f"主口径: {MAIN_TRACK}（每查询取 top-3 候选，条目级召回，命中 = expected in matched）")
+    print("并集规则: 任一口径甲测试集低于阈值即标记（adr/0041-c1-holdout-union-marking.md，批次 0242）")
+    union_flagged = set()
+    totals = []
+    for label, testset_path in TESTSETS:
+        per_entry, track_hit, track_total, flagged = compute_flagged(label, testset_path)
+        totals.append((track_hit, track_total))
+        union_flagged |= set(flagged)
+        print(f"[{label}] {testset_path.relative_to(ROOT)}")
+        print(f"{MAIN_TRACK} 档合计: {track_hit}/{track_total} = {track_hit / track_total:.4f}")
+        print("逐条目命中（仅计入判定分母的条目）:")
+        for eid in sorted(per_entry):
+            v = per_entry[eid]
+            recall = v["hit"] / v["total"]
+            verdict = "低于阈值" if recall < THRESHOLD else "不低于阈值"
+            print(f"  {eid}: {v['hit']}/{v['total']} = {recall:.4f}（{verdict}）")
+        print(f"低于阈值集合（{label}）: {flagged}")
+    flagged = sorted(union_flagged)
     marked_onto, marked_methods = scan_marked()
     marked = marked_onto | marked_methods
     missing = sorted(set(flagged) - marked)
     extra = sorted(marked - set(flagged))
 
-    print(f"阈值: {THRESHOLD}")
-    print(f"主口径: {MAIN_TRACK}（每查询取 top-3 候选，条目级召回，命中 = expected in matched）")
-    print(f"{MAIN_TRACK} 档合计: {track_hit}/{track_total} = {track_hit / track_total:.4f}")
-    print("逐条目命中（仅计入判定分母的条目）:")
-    for eid in sorted(per_entry):
-        v = per_entry[eid]
-        recall = v["hit"] / v["total"]
-        verdict = "低于阈值" if recall < THRESHOLD else "不低于阈值"
-        print(f"  {eid}: {v['hit']}/{v['total']} = {recall:.4f}（{verdict}）")
-    print(f"flagged（实算低于阈值集合）: {flagged}")
+    print(f"并集 flagged（两测试集低于阈值集合并集）: {flagged}")
     print(f"marked（本体）: {sorted(marked_onto)}")
     print(f"marked（方法）: {sorted(marked_methods)}")
     print(f"missing（应标未标）: {missing}")
     print(f"extra（多标）: {extra}")
     if missing or extra:
-        fail_inconsistent(f"标记集合与判定集合不一致: missing={missing} extra={extra}")
-    charter_line = check_charter(flagged)
+        fail_inconsistent(f"标记集合与并集判定集合不一致: missing={missing} extra={extra}")
+    charter_line = check_charter(flagged, totals)
     print(f"CHARTER C1 当前状态一致性: 一致（{charter_line[:60]}…）")
     print("通过")
     return 0
