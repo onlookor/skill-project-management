@@ -99,7 +99,8 @@
   "config": {
     "primary": "validation/d6/acceptance-config.json",
     "lock": "validation/d6/acceptance-config.lock.json",
-    "config_digest": "sha256:228bcbd6c6bd4f95869de18650e5dc0acd3de204ffc49ad2846ddb3af10abe8c",
+    "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+    "previous_config_digest": "sha256:228bcbd6c6bd4f95869de18650e5dc0acd3de204ffc49ad2846ddb3af10abe8c",
     "rule": "双臂锁同一快照；跨配置不可比；变体题单列"
   },
   "sensitivity": {
@@ -157,9 +158,57 @@
       "single_observation_caveat": "temperature=0 下 12 题×2 次抽测，findings 翻转 7/24 = 29.2%，退出码翻转 6/24 = 25.0%；34 题 1 题 = 2.94pp，噪声 2–4 题 = 5.9–11.8pp。弱档与对照档 A 差 14.7pp（约 5 题），处于单次测量分辨力边界：单次测量下不能判定两者存在真实差异，需重复测量定夺；B2/C 口径同理。所有口径均为单次观测，不是稳定值。",
       "mechanical_threshold_check": "A 口径弱档 76.47% < 90% 门槛，未达标；不宣称 D6 通过。",
       "control_delta_note": "S1（有技能 vs 无技能）差 76.47pp，但无技能臂 34/34 invalid 属区分度饱和，该差值平凡成立，不能当作技能价值证据；诊断臂 noskill-schema 用于剥离格式合规与方法贡献。",
-      "repeat_measurement": {"plan": "每臂每题补 2 次，共 204 次，串行", "records_dir": "2026-11-17/d6-model-arms/runs/repeats/", "merged_into_pass_rate": false, "majority_vote_adoption": "pending_upper_decision"},
+      "repeat_measurement": {"plan": "每臂每题补 2 次，共 204 次，串行", "records_dir": "2026-11-17/d6-model-arms/runs/repeats/", "merged_into_pass_rate": false, "majority_vote_adoption": "decided_2026-12-18: 人类裁定三轮多数票（n=3）；三码互异取主跑轮码（按 v1 数据，严格≥2/3 同码仅 D6-PUB-19 一题不同：A=25/34 vs 26/34）。该规则仅适用于 D6-v2 整轮重跑；v1 单次观测结果保持归档，不重算、不与 v2 拼接。"},
       "human_review": {"status": "pending_independent_reviewer", "denominator": "有合法输出题次", "primary_metric": "H5 总体可用性", "sampling": "全量不抽样", "blind": true},
       "evidence": ["validation/d6/results/model-arms/weak.json", "validation/d6/results/model-arms/control.json", "validation/d6/results/model-arms/noskill.json"]
     }
+  },
+  "preregistration_d6v2": {
+    "version": "d6-v2",
+    "status": "frozen_awaiting_probe_and_full_rerun",
+    "registered_at": "2026-12-18T21:03:54+08:00",
+    "authority": "人类责任方 2026-12-18 裁定（四项前置裁定）",
+    "rulings": {
+      "aggregation": "三轮多数票：每臂每题 3 轮独立运行，按退出码与 expected.exit_code 一致计题次通过，取三码多数；三码互异取主跑轮码（与 v1 weak-n3-analysis 同口径）。不得跨配置或跨版本拼接题次。",
+      "success_criteria": {
+        "mechanical_pass_rate_min": 0.9,
+        "mechanical_pass_min_cases": 31,
+        "mechanical_note": "34 题中 ≥31 题退出码一致；cannot_evaluate 计不通过；每臂须附错误清单",
+        "human_review_pass_rate_min": 0.7,
+        "human_review_metric": "H5 总体可用性（全量盲评；分母=有合法输出题次）",
+        "control_arm_delta_pp_min": 20,
+        "control_arm_delta_definition": "弱档挂技能臂通过率 − 弱档无技能臂通过率 ≥ 20 个百分点（同一任务集、同一配置快照；BASELINE.md §2）",
+        "control_arm_delta_correction_note": "S0 观测（弱档 vs 对照档 glm-5.2，v1 为 14.71pp）不是阈值；第 132 轮评估单中把 20pp 写成弱档−对照档属引用错误，2026-12-18 以 BASELINE.md §2 定义更正并冻结。",
+        "saturation_warning": "v1 无技能臂 34/34 invalid（A=0），控制臂差值条件存在区分度饱和风险；v2 只有整轮重跑后如实记录的观察，不得因该条件平凡成立而单独宣称达标。"
+      },
+      "independent_reviewer": "非同源独立评审 agent（不得由执行会话、PM 会话或同源子代理担任；不得接触匿名映射；H5 全量盲评）",
+      "api_probe_authorized": true,
+      "api_probe_note": "授权在后续轮次执行单中先跑外部模型 API 可用性探针，探针失败即终止；本轮冻结不调用外部 API"
+    },
+    "frozen_change_set": {
+      "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+      "variant_config_digest_V-CFG09-GBP": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
+      "previous_main_config_digest": "sha256:228bcbd6c6bd4f95869de18650e5dc0acd3de204ffc49ad2846ddb3af10abe8c",
+      "previous_variant_config_digest": "sha256:9c08d7c34304511af1bd0c8e9480282ae20314362521861dc3f9fffb172cf548",
+      "config_registration": "主配置与 V-CFG09-GBP 注册 CFG-16={currencies:[CNY,USD,EUR,JPY,GBP]}、CFG-17=36500（其余键不变）；lock history 各追加一条，旧摘要保留",
+      "input_restamp": "34 个输入工件 config_ref 重戳新摘要（主 25 / 变体 9，item_digests 含 CFG-16/17 完整 16 项）",
+      "currency_fill": "8 题补 data.currency：CNY=D6-PUB-04/11、D6-SYN-08/09；GBP=D6-PUB-05/06/17/19",
+      "expectation_revisions": {
+        "D6-PUB-08": "cannot_evaluate/3 → invalid/2（must_flag artifact.strict_required）",
+        "D6-SYN-03": "cannot_evaluate/3 → invalid/2（must_flag artifact.strict_required）"
+      },
+      "metadata_fix": "D6-PUB-07/08/09 input_status planned→ready",
+      "task_set_version": "0.2.0-d6v2-preregistered",
+      "v1_archive_ref": "/home/wgz/projects/skills/2026-12-10/round133-artifacts/v1-frozen-snapshot/",
+      "comparability": "v1 结果（228bcbd6…）与待跑 v2 结果（904a0dcf…）跨配置不可比，不得拼接或合并计分；v1 results/ 与 runtime_evidence 保留为历史证据",
+      "s2_variants_note": "S2 变体配置 V-CFG03/05/14/15 与 V-CFG09-GBP-CFG05/15 及其输入不在本冻结变更集内，保持 v1 现状、不用于 D6-v2 主运行通过率"
+    },
+    "reopen_guards": [
+      "单次预注册：冻结后不得修改阈值、聚合口径、任务集或配置；本轮若失败或未达标即终止并如实记录，不得重调到过线",
+      "外部模型 API 可用性探针前置门（后续轮次执行）；探针失败即终止",
+      "T-150：跨配置不可比，换任一配置项须整体重跑，不得拼接分数",
+      "T-154：未满足 D6 验收不得宣称 v1.0.0 可发布；本预注册不等于达标"
+    ],
+    "not_claim": "本预注册仅冻结 D6-v2 变更集与判定口径；D6 未验收，C1 未达标声明、M6 未 closed、v1.0.0 不可发布。"
   }
 }

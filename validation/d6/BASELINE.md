@@ -159,7 +159,7 @@
 
 ## 3. 配置随题的方式
 
-1. **主运行锁同一快照**：任务集主运行的全部题目引用 `acceptance-config.json` 与 `acceptance-config.lock.json`，结果表逐题记录 `config_digest = sha256:228bcbd6c6bd4f95869de18650e5dc0acd3de204ffc49ad2846ddb3af10abe8c`。
+1. **主运行锁同一快照**：任务集主运行的全部题目引用 `acceptance-config.json` 与 `acceptance-config.lock.json`，结果表逐题记录 `config_digest = sha256:228bcbd6c6bd4f95869de18650e5dc0acd3de204ffc49ad2846ddb3af10abe8c`。（D6-v2 单次预注册，2026-12-18：主配置重生成摘要为 sha256:904a0dcf…cab8d9，v1 摘要 sha256:228bcbd6…abe8c 保留于 lock history 与归档；§2 阈值与定义条款不变，见 CHANGELOG 批次 0250。）
 2. **逐题留痕**：每张任务卡含 `config_ref`；缺 `config_ref` 的题目不得进入主运行。
 3. **变体题单列**：任何改变 CFG-01～CFG-15 取值的题目记为 `config_variant`，使用独立的配置快照与摘要，**不计入主运行通过率**，也不与主运行拼比。
 4. **跨配置不可比**：`config_digest` 不同的两次结果只能并列为“敏感性观察”，不得合并统计；报告缺摘要即不得用于验收或对外宣称。

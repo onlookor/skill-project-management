@@ -1,6 +1,6 @@
 {
   "schema_version": "config.schema/1",
-  "config_digest": "sha256:9c08d7c34304511af1bd0c8e9480282ae20314362521861dc3f9fffb172cf548",
+  "config_digest": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
   "item_digests": {
     "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
     "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
@@ -15,7 +15,9 @@
     "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
     "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
     "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
-    "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce"
+    "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+    "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+    "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
   },
   "defaulted": [],
   "history": [
@@ -26,6 +28,14 @@
       "before_digest": "sha256:228bcbd6c6bd4f95869de18650e5dc0acd3de204ffc49ad2846ddb3af10abe8c",
       "after_digest": "sha256:9c08d7c34304511af1bd0c8e9480282ae20314362521861dc3f9fffb172cf548",
       "ts": "2026-11-16T23:10:00+08:00"
+    },
+    {
+      "actor": "非同源第三方执行子代理（第133轮）",
+      "role": "D6-v2 预注册执行方（非同源第三方）",
+      "reason": "D6-v2 单次预注册（2026-12-18 人类裁定）：同步注册判定性必填配置项 CFG-16（允许货币集合）与 CFG-17（工期上限天数 36500）；CFG-09 保持 GBP 不变，其余键取值不变；旧摘要 sha256:9c08d7c3…cf548 保留于本 history 与归档",
+      "before_digest": "sha256:9c08d7c34304511af1bd0c8e9480282ae20314362521861dc3f9fffb172cf548",
+      "after_digest": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
+      "ts": "2026-12-18T20:59:04+08:00"
     }
   ]
 }

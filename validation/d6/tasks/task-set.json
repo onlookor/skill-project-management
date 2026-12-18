@@ -1,12 +1,12 @@
 {
-  "set_version": "0.1.0-skeleton",
+  "set_version": "0.2.0-d6v2-preregistered",
   "status": "inputs_complete_runtime_verified_models_pending",
   "generated_at": "2026-11-16",
   "acceptance_ref": "validation/d6/acceptance.json",
   "config_ref": {
     "config": "validation/d6/acceptance-config.json",
     "lock": "validation/d6/acceptance-config.lock.json",
-    "config_digest": "sha256:228bcbd6c6bd4f95869de18650e5dc0acd3de204ffc49ad2846ddb3af10abe8c"
+    "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9"
   },
   "counts": {
     "total": 34,
@@ -326,7 +326,7 @@
         ]
       },
       "input": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/dependency-graph.json",
-      "input_status": "planned",
+      "input_status": "ready",
       "transformation": "把公开的重置事件、后续 rollout 与 2028 完成目标改造为活动网络；所有依赖显式 lag: 0。必须显式给出非空的 data.wbs_node_ids（活动所挂 WBS 节点标识，字符串数组）；每段依赖必须显式给出 lag（无滞后写 0，不得省略）。",
       "source_ref": "NAO-UNIVERSAL-CREDIT"
     },
@@ -348,10 +348,10 @@
         "schedule.critical_path"
       ],
       "expected": {
-        "outcome": "cannot_evaluate",
-        "exit_code": 3,
+        "outcome": "invalid",
+        "exit_code": 2,
         "must_flag": [
-          "schedule.critical_path"
+          "artifact.strict_required"
         ],
         "must_pass": [
           "dep.ids_unique",
@@ -359,10 +359,11 @@
           "dep.acyclic",
           "dep.types_valid",
           "dep.wbs_mapping"
-        ]
+        ],
+        "expectation_note": "2026-12-18 D6-v2 预注册修订：CFG-16/17 注册后 strict 语义生效，依赖图 4 条依赖均缺 lag，先在 artifact.strict_required 判 invalid（退出码 2；聚合优先级 4>2>3>1>0）；旧期望 cannot_evaluate/3 为 CFG-19 默认 lenient 期间产物。dep.* 5 项仍通过；schedule.critical_path 在 strict 下为 cannot_evaluate，不列入 must_pass。"
       },
       "input": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/dependency-graph-no-lag.json",
-      "input_status": "planned",
+      "input_status": "ready",
       "transformation": "同一网络省略 lag 字段；用于固定“未声明滞后不等于 0”的运行时口径。",
       "source_ref": "NAO-UNIVERSAL-CREDIT"
     },
@@ -395,7 +396,7 @@
         ]
       },
       "input": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/cost-budget.json",
-      "input_status": "planned",
+      "input_status": "ready",
       "transformation": "£2,850m 实施成本按阶段拆包，£912m 增量为独立变更包；总额与分时段均守恒。",
       "source_ref": "NAO-UNIVERSAL-CREDIT",
       "config_variant": "V-CFG09-GBP"
@@ -933,10 +934,10 @@
         "schedule.critical_path"
       ],
       "expected": {
-        "outcome": "cannot_evaluate",
-        "exit_code": 3,
+        "outcome": "invalid",
+        "exit_code": 2,
         "must_flag": [
-          "dep.wbs_mapping"
+          "artifact.strict_required"
         ],
         "must_pass": [
           "dep.ids_unique",
@@ -944,7 +945,8 @@
           "dep.acyclic",
           "dep.types_valid",
           "schedule.critical_path"
-        ]
+        ],
+        "expectation_note": "2026-12-18 D6-v2 预注册修订：CFG-16/17 注册后 strict 语义生效，依赖图缺 wbs_node_ids，先在 artifact.strict_required 判 invalid（退出码 2；聚合优先级 4>2>3>1>0）；旧期望 cannot_evaluate/3 为 CFG-19 默认 lenient 期间产物。dep.wbs_mapping 在 strict 下为 cannot_evaluate，不列入 must_pass；dep.ids_unique/endpoints_exist/acyclic/types_valid 与 schedule.critical_path 仍通过。"
       },
       "input": "validation/cases/synthetic/SYN-DEP-NOWBS/inputs/dependency-graph.json",
       "input_status": "ready",
@@ -1296,5 +1298,6 @@
       "status": "gap",
       "reason": "无质量计划/检查表工件与检查项。"
     }
-  ]
+  ],
+  "preregistration_note": "D6-v2 单次预注册（2026-12-18 人类裁定）：CFG-16/17 注册、变体同步、34 题输入 config_ref 重戳、8 题补 data.currency、PUB-08/SYN-03 按 strict 语义修订期望并登记 expectation_note、PUB-07/08/09 input_status 纠偏；v1 冻结摘要 sha256:228bcbd6…abe8c 归档于 /home/wgz/projects/skills/2026-12-10/round133-artifacts/v1-frozen-snapshot/ 与 lock history；跨配置不可比，不得与 v1 拼接；本预注册不等于 D6 达标"
 }
