@@ -88,7 +88,7 @@
       "boundary": "本地权重可用时作为独立任务推进，不阻断编译主流程与最终发布；主流程不等待该任务。"
     },
     "preregistered_d6v3_arms": {
-      "status": "preregistered_not_executed",
+      "status": "preregistered_initial_binding_not_executed",
       "weak": {
         "provider": "sensenova",
         "endpoint": "https://token.sensenova.cn/v1/chat/completions",
@@ -111,7 +111,8 @@
         "skill_mounted": false
       },
       "selection_rule_ref": "round136-listed-models-fixed-param-probe.md §1.3",
-      "selection_note": "glm-5.3 探针 1/2 不可用（run2 429）→ kimi-k3 0/2（2×400 temperature 参数冲突，未改参）→ sensenova-6.9-flash 2/2 可用，按事前优先序首个可用；弱档固定 sensenova-6.8-flash-lite（2/2 可用）。"
+      "selection_note": "glm-5.3 探针 1/2 不可用（run2 429）→ kimi-k3 0/2（2×400 temperature 参数冲突，未改参）→ sensenova-6.9-flash 2/2 可用，按事前优先序首个可用；弱档固定 sensenova-6.8-flash-lite（2/2 可用）。",
+      "binding_policy_ref": "acceptance.json#/preregistration_d6v3/model_binding_policy"
     }
   },
   "thresholds": {
@@ -239,7 +240,7 @@
   },
   "preregistration_d6v3": {
     "version": "d6-v3",
-    "status": "frozen_awaiting_full_rerun",
+    "status": "method_frozen_binding_runtime_verified_awaiting_full_rerun",
     "registered_at": "2026-12-19T09:23:37+08:00",
     "authority": "人类责任方 2026-12-18 授权（第 135 轮反馈）：模型更换授权；选型按第 136 轮事前规则机械套用，不征求同意",
     "authority_quote": "flash-lite 应该比较符合我们弱知识小模型的预期，GLM-5.3 和 K3 若可用，可以充当高智模型，若不可用，则从另外几个可用的模型中选择替代。模型更换我现在就可以授权，你或者执行者自行决定选择，不必征求我的同意",
@@ -267,9 +268,37 @@
       }
     },
     "arms": {
-      "weak": {"provider": "sensenova", "endpoint": "https://token.sensenova.cn/v1/chat/completions", "model_id": "sensenova-6.8-flash-lite", "key_env_name": "HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY", "skill_mounted": true},
-      "control": {"provider": "sensenova", "endpoint": "https://token.sensenova.cn/v1/chat/completions", "model_id": "sensenova-6.9-flash", "key_env_name": "HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY", "skill_mounted": true},
-      "no_skill_arm": {"provider": "sensenova", "endpoint": "https://token.sensenova.cn/v1/chat/completions", "model_id": "sensenova-6.8-flash-lite", "key_env_name": "HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY", "skill_mounted": false}
+      "weak": {"provider": "sensenova", "endpoint": "https://token.sensenova.cn/v1/chat/completions", "model_id": "sensenova-6.8-flash-lite", "key_env_name": "HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY", "skill_mounted": true, "binding_role": "initial_expected_binding_not_perpetually_frozen"},
+      "control": {"provider": "sensenova", "endpoint": "https://token.sensenova.cn/v1/chat/completions", "model_id": "sensenova-6.9-flash", "key_env_name": "HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY", "skill_mounted": true, "binding_role": "initial_expected_binding_not_perpetually_frozen"},
+      "no_skill_arm": {"provider": "sensenova", "endpoint": "https://token.sensenova.cn/v1/chat/completions", "model_id": "sensenova-6.8-flash-lite", "key_env_name": "HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY", "skill_mounted": false, "binding_role": "initial_expected_binding_not_perpetually_frozen"}
+    },
+    "model_binding_policy": {
+      "summary": "预注册冻结方法与规则，不永久冻结模型型号字符串；每次整轮运行开始时按选型规则绑定并记录实际服务模型",
+      "frozen": [
+        "三臂结构（弱档挂技能 / 对照档挂同一技能 / 无技能臂同弱档不挂技能）",
+        "选型规则（弱档取低阶 lite 档可用模型；对照档按事前优先序取首个可用且不得等于弱档）",
+        "三臂锁定请求参数（BASELINE.md §1.2）",
+        "配置摘要、任务集版本与 34 题数据、输入工件、阈值、三轮多数票聚合、H5 盲评协议、非宣称口径"
+      ],
+      "runtime_bound": [
+        "具体模型型号/版本字符串及其可用性",
+        "每次整轮运行开工前生成的 binding-manifest（binding_id、三臂 provider/端点/请求 model/密钥变量名/挂载状态、/models 快照哈希、时间戳、跑题前固定参数探针观察到的响应 model 字段、selected_by_rule、status）"
+      ],
+      "rules": [
+        "跑题前绑定写入 binding-manifest 即固定；一次 campaign 只允许一个绑定",
+        "不得试跑多个模型后挑选结果最好的；禁止按任务结果反选或替换模型",
+        "运行中响应 model 字段与绑定不一致、或 provider 中途替换/下架模型：停跑、作废本轮 campaign、如实记录、按新绑定整轮重跑",
+        "已产生任何结果后再换绑定/模型：记为新版本（D6-v4…）并整轮重跑，不得与既有结果拼接（T-150）",
+        "尚未跑题前（当前状态）按规则重绑并记录 binding-manifest，仍属 D6-v3"
+      ],
+      "initial_expected_binding": {
+        "weak": "sensenova-6.8-flash-lite",
+        "no_skill_arm": "sensenova-6.8-flash-lite",
+        "control": "sensenova-6.9-flash",
+        "note": "开工前须按规则复核可用性；不可用则按优先序重选并记录；不改变阈值与参数"
+      },
+      "intelligence_density_claim_note": "人类提及的『小模型智力密度每三个月翻番』为产业方说法，未经独立验证；本口径不以其为前提，修订依据为同名模型可能被服务商替换及可复现性要求",
+      "supersedes_note": "批次 0251 的『模型档位永久冻结、不得更改』表述过度且不可验证，由本字段与 BASELINE.md §1.7.1 修订；批次 0251 历史条目保留不改写"
     },
     "request_params_locked": {
       "ref": "BASELINE.md §1.2（不变）",
@@ -293,7 +322,7 @@
       "sensitivity_note": "S0/S1/S2 定义不变；S2 变体沿用 v1 现状，不用于 D6-v3 主运行通过率"
     },
     "frozen_change_set": {
-      "scope": "仅模型档位映射（三档）；配置、任务集、输入工件、阈值、聚合口径、人评盲评协议一律不变",
+      "scope": "仅模型档位映射（三档）；配置、任务集、输入工件、阈值、聚合口径、人评盲评协议一律不变；模型身份按 model_binding_policy 运行时绑定并记录，跨绑定结果不得拼接",
       "changed_paths": ["validation/d6/BASELINE.md", "validation/d6/acceptance.json", "validation/d6/README.md", "CHANGELOG.md", "TODO.md"],
       "unchanged_refs": {
         "acceptance-config.json": "sha256:afaea2fbc77ea30841eef2e5847eb029af341d635d268697fa194e6868382440",
@@ -305,11 +334,11 @@
         "v1_snapshot": "/home/wgz/projects/skills/2026-12-10/round133-artifacts/v1-frozen-snapshot/",
         "v1_acceptance_status_preserved": "model_arms_executed_single_observation_not_accepted"
       },
-      "comparability": "D6-v3 为新版本（模型档位变更），须整轮重跑；不得与 v1（配置 228bcbd6…、模型 deepseek-v4-flash/glm-5.2）或 v2（未跑）结果拼接或合并计分（T-150）"
+      "comparability": "D6-v3 为新版本（模型档位变更），须整轮重跑；不得与 v1（配置 228bcbd6…、模型 deepseek-v4-flash/glm-5.2）或 v2（未跑）结果拼接或合并计分（T-150）；模型身份按 model_binding_policy 运行时绑定并记录，跨绑定结果不得拼接"
     },
     "reopen_guards": [
-      "单次预注册：冻结后不得修改模型映射、阈值、聚合口径、任务集或配置；整轮重跑若失败或未达标即终止并如实记录，不得重调到过线",
-      "模型档位只能按 round136 §1.3 事前规则机械套用；不得按任务结果反选模型或替换模型",
+      "单次预注册：冻结后不得修改冻结的方法与规则（臂结构、选型规则、锁定参数、阈值、聚合口径、任务集与配置）；模型身份按 model_binding_policy 运行时绑定并记录；整轮重跑若失败或未达标即终止并如实记录，不得重调到过线",
+      "模型档位按事前选型规则在开工前绑定并记录；禁止试多模型挑结果或按任务结果反选/替换模型；provider 替换/下架须作废重跑或升版本整轮重跑",
       "T-150：跨配置/跨版本不可比，换模型或换任一配置项须整体重跑，不得拼接分数",
       "T-154：未满足 D6 验收不得宣称 v1.0.0 可发布；本预注册不等于达标"
     ],
