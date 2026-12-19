@@ -1852,3 +1852,55 @@ sha256：侧车 r118-batch0242-l1-review-v2.md.sha256 = d2a7edb9818473687e3661c4
 - **门禁与检查**：5 条门禁（`test_pm_runtime.py` / `check_no_raw_material.py` / `check_checker_pins.py` / `check_spec_pins.py` / `check_ledger_invariant.py`）与维护检查（`check_state.py`、`check_anchors.py`、`check_glossary_usage.py` 只读（本轮未运行 `--write`）、`check_unusable_at_small_scale.py`、`check_concept_bridges.py`、`build_dist.py` 重建后 `--check`）全 rc=0（追加本条后末次实测，输出存包外 round141-artifacts/gates.txt；提交时钩子复跑；`check_state.py` 的 HEAD 领先 `v0.9.0` 提交数 46→提交后 47 属预期，只记录不改 manifest）。单提交、提交信息以「批次 0253：」开头并含「第一百四十一轮」、正常提交（钩子全开，不使用 `--no-verify`、无 Hook-Bypass trailer）、不打 tag、不 push；`main` 仍 `d82247c8…`；`dist/` 不入库；提交 hash 实测见第 141 轮执行报告 round141-exec-report.md。
 - **非宣称口径（原样）**：**D6 未验收**，**C1 未达标声明**，**M6 未 closed**，**`v1.0.0` 不可发布**（T-154）；T-256 保持 `open`，T-154 不关闭。本批为治理登记，不产生新结论、不改阈值/配置/任务集/脚本/冻结证据，未调用任何外部模型 API、未产生任何新的模型通过率数字。v1/v2/v3 数据不得拼接、不得合并计分（T-150）。
 - **关联**：执行单 task-briefs/round141-register-d6v3-termination.md；PM 更正函 round141-artifacts/pm-erratum-r141.md；执行报告 round141-exec-report.md（含停点经过；初版停点报告 round141-artifacts/stop-report-initial.md）；第 140 轮执行单 round140-d6v3-single-rerun.md、执行报告 round140-exec-report.md 与 round140-artifacts/**；批次 0251/0252（D6-v3 预注册与运行时绑定修订）；T-256（保持 `open`）；T-150/T-154；T-254（保持 `open` 挂起，不动）；T-248（不动）；同号第 141 轮复核验收记录待 PM 另出。
+
+## 批次 0254 — 2026-12-19（v0.10.0 发布批：非 D6 收尾 + T-248 取消 p1-1 工作流 + 周期维护清单，第一百四十二轮）
+
+- **授权与版本判定**：用户 2026-12-19 指令原话：「B，先做非D6的其它边边角角收尾，包括p1-1分支合并到main并取消该分支。然后做c，调整验收要件。先做B，看看能不能一轮收拾干净，打tag并推送，然后再讨论调整验收要件」。三裁定：tag 取 v0.10.0；范围仅发布收尾（其余 73 open 原样保留）；check_clause_basis 既有 rc=1 记录不修。按 ADR-0003：v0.9.0..HEAD 47 提交新增 21 文件（6 ADR+2 方法声明+5 知识测试集+8 脚本），无不相容变更→minor→0.10.0，非纯勘误不取 patch。发布按 ROADMAP §7（5 门禁 rc=0、对应批次、manifest↔tag 一致）；不改发布点表与 v1.0.0 门槛。
+- **范围（恰 4 文件，无新增/删除，ls-files 仍 378）**：manifest.json 仅 3 字段（package_version 0.9.0→0.10.0、release_tag v0.9.0→v0.10.0、release_state development→released；pm_contract_version 仍 "0.1"，10 行）；CHANGELOG.md 仅追加本条（前 1854 行逐字节不变）；TODO.md 仅 T-248 行 open→done（250 行不变，done 114/open 73）；ROADMAP.md 仅第 13 行（313 行不变）。
+- **T-248（done）**：按人类裁定 2026-12-14「取消 p1-1 留待下一次仓库 tag」，本轮 tag 触发。main ff-only 快进 d82247c→5dc1359（无合并提交，发布提交之父即 5dc1359）；删 .pm-worktrees/p1-1 工作树、本地分支 p1-1、origin/p1-1（pre-push 正常通道）；此后主检出 main 直接提交。backup-* 分支保留。
+- **ROADMAP 第 13 行**：v0.5.1（2026-11-14）→v0.10.0（2026-12-19，已推送 origin）；仅该行；§8「发布点以 annotated tag 为准」不变。
+- **周期维护清单全表**（scripts/README.md 维护期表全部行；只读，未用 --write；rc 为打 tag 后终态；check_state 预跑 rc=1 属预期）：
+
+| 命令 | rc | 摘要 |
+|---|---|---|
+| `python3 scripts/check_state.py` | 0 | STATE 对账 378 文件；manifest 0.10.0↔v0.10.0（released）；[通过] |
+| `python3 scripts/check_anchors.py` | 0 | 144 md/17 规则；0 错/8 警/396 提示（既有） |
+| `python3 scripts/check_ledger_landings.py` | 0 | 13 条目/12 active；0 错/1 警（SPRINGER 既有） |
+| `python3 scripts/check_three_table.py` | 0 | 三表一致；A.2 指纹 c4297dd2671d |
+| `python3 scripts/check_coverage_gate.py` | 0 | 子句 41/正例 43/负例 48/样例 69/问题 0 |
+| `python3 scripts/test_coverage_gate.py` | 0 | 负例 4 条全阻断 |
+| `python3 scripts/check_glossary_usage.py` | 0 | 106 术语/1277 位置；0 错/25 警（既有） |
+| `python3 scripts/check_method_registry.py` | 0 | 5 方法/17 判定 PASS 17/FAIL 0 |
+| `python3 scripts/check_method_p6.py` | 0 | 3 声明/27 判定 PASS 27/FAIL 0 |
+| `python3 scripts/check_gap_ledger.py` | 0 | 29 条（open 8/closed 21）；到期 0 |
+| `python3 scripts/check_dependency_pins.py` | 0 | 3 包/279 文件；RECORD 262 项一致 |
+| `python3 scripts/check_clause_basis.py` | 1 | 既有缺陷记录不修：D6-5-MILESTONES 漂移（spec/D6_REBASELINE_PROPOSAL.md#5.），v0.9.0 归档同 rc=1；人类裁定 2026-12-19 记录不修、不阻断发布，未 --write |
+| `python3 scripts/check_runtime_objects.py --check` | 0 | 再生成字节一致（4 警既有） |
+| `python3 scripts/validate_ontology.py --matrix` | 0 | 24 shapes/0 unexpected |
+| `python3 scripts/config_codes.py --self-check` | 0 | 19 项四类归属可区分 |
+| `python3 validation/checker-prototype/checker.py --quiet` | 0 | 样例 69/69 通过 |
+| `python3 validation/checker-prototype/checker.py --aggregation-order` | 0 | 顺序无关偏离 0 |
+| `python3 validation/checker-prototype/checker.py --missing-key-sweep --quiet` | 0 | 空对象 17/17 抛 KeyError |
+| `python3 validation/checker-prototype/checker.py --null-sweep --quick` | 0 | null 80/80 cannot_evaluate |
+| `python3 validation/checker-prototype/checker.py --nested-missing-sweep --quiet` | 0 | 嵌套缺键 53/53 偏离 0 |
+| `python3 validation/checker-prototype/checker.py --enum-sweep --quiet` | 0 | 枚举 5/5 偏离 0 |
+| `python3 scripts/check_unusable_at_small_scale.py` | 0 | 通过；与 C1 现状一致 |
+| `python3 scripts/check_concept_bridges.py` | 0 | PASS 60 行；冲突 0 |
+| `python3 scripts/build_dist.py` 重建后 `--check` | 0 | 重建字节一致；dist/ 未入库 |
+| `check_glossary_sync` | 不适用 | 未实现（T-090） |
+| `python3 scripts/check_changelog_archive.py` | 不适用 | 本批无归档动作；不猜参数、不改脚本 |
+
+完整原始输出见 round142-artifacts/maintenance-pretag.txt / maintenance-posttag.txt 与第 142 轮执行报告。
+
+- **发布路径**：H1→annotated tag→check_state 取证→确认远程无 tag→删本地 tag→回填→amend（同一信息，独立顶格行 Release-Target: v0.10.0）→重打 tag→复跑逐字核对（沿 0206/0207 先例）。钩子全开，无 --no-verify/Hook-Bypass trailer，不 force push，旧 4 tag 不动；提交 hash 不自引用（见执行报告）。
+- **发布证据**（python3 scripts/check_state.py 打 tag 后 rc=0 输出原文；adr/0029 D5 第 2 项，位置固定）：
+
+```
+STATE 对账：378 个跟踪文件，16 条目录默认值，5 条例外，状态取值 6 个
+发布一致性：manifest 0.10.0 ↔ v0.10.0（released）
+[通过] 全部跟踪文件均有合法状态，例外表无悬空条目；发布点一致。
+```
+
+- **非宣称口径（逐条）**：D6 未验收（D6-v3 机械面失败按预注册终止，不构成达标）；C1 未达标声明不撤销；M6 未 closed；v1.0.0 不可发布，T-154 保持 open；T-256 保持 open；T-254 保持 open 挂起不动；T-209 保持 open（pm_contract_version 仍 "0.1"）；T-147/T-148/T-149/T-150/T-155/T-158～T-165/T-168～T-183 等全部保持 open；v1/v2/v3 数据不得拼接（T-150）；第 133–141 轮封存证据与 v1 目录不改动；dist/ 不入库。
+- **S3 停点与更正**：初稿追加 9332B 触 RM-SIZE（HEAD 517441B+追加须≤524288B）停 S3/S7；更正函 pm-erratum-r142.md（sha256=dd596cb1ec9503e0d9d1a288271e53f82c9b3c31147528c55146e35f1f922970）裁定仅压文辞、要素保留，完整输出移至证据与报告。
+- **关联**：执行单 task-briefs/round142-release-cleanup-v0100.md；执行报告 round142-exec-report.md 与 round142-artifacts/（含 release-evidence.txt）；先例批次 0206/0207。
