@@ -72,7 +72,7 @@
       "sha256": "686efe7189681683ca9839f5bd528e00b4977aa26eeb239083d1bb36d8030cc3",
       "path": "runtime/artifacts/deviation-report.schema.json",
       "anchor": "d98597ba124c296dc1cf25972623c9fcb195c44befb8396a70a24db7030b3e2e",
-      "basis": "无复核声明（不构成认可，不放行）",
+      "basis": "非同源复核：第 143 轮批次 0255 L1 非同源复核（独立复核会话，复核方未参与第 143 轮执行单/更正函撰写、批次 0255 执行与 PM 核收，只读取证）；复核产物：/home/wgz/projects/skills/2026-12-10/round143-artifacts/r143-batch0255-l1-review.md；sha256：95be6237bb0148f1e8929e3bcf472ab42a3cfdb78e5d3d330f63f3c9f0632bda；复核基线：401ee3df91f082e417f8088c5ec1fa686586c23b；区段：runtime/artifacts/deviation-report.schema.json；结论：认可",
       "history": [
         {
           "section": "runtime/artifacts/deviation-report.schema.json",
