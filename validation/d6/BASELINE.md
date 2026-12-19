@@ -55,6 +55,26 @@
 
 **档位状态**：三档均在 SenseNova 执行——弱档 `deepseek-v4-flash`（续跑中，§1.6）、对照档 `glm-5.3`、无技能臂 `deepseek-v4-flash`。**不得**在任何报告中把机械臂结果冒充模型臂结果；不得以本文件之外的模型标识替换上述三档而不整轮重跑。
 
+### 1.7 D6-v3 模型档位（2026-12-18 预注册）
+
+**授权（2026-12-18 人类责任方，第 135 轮反馈，原话）**：「flash-lite 应该比较符合我们弱知识小模型的预期，GLM-5.3 和 K3 若可用，可以充当高智模型，若不可用，则从另外几个可用的模型中选择替代。模型更换我现在就可以授权，你或者执行者自行决定选择，不必征求我的同意」。依据：第 136 轮执行报告 round136-exec-report.md（sha256=`835d83058107a786c545458a6d478ae1a66af3b7a5e57ef5b42af1c64fabfc9f`，PM 第 136 轮验收 V1–V6 通过）与执行单 round136-listed-models-fixed-param-probe.md §1.3 事前固定选型规则（均为仓库外归档，位于 /home/wgz/projects/skills/2026-12-10/）。
+
+**D6-v3 三档映射（批次 0251 冻结，不得更改）**：
+
+| 档位 | provider / 端点 | 模型标识 | 密钥变量名（仅名） | 参数 | 角色 |
+|---|---|---|---|---|---|
+| 弱档 | SenseNova / `https://token.sensenova.cn/v1` | `sensenova-6.8-flash-lite` | `HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY` | 见 §1.2（不变） | 被测对象；挂载本技能 |
+| 对照档 | SenseNova / `https://token.sensenova.cn/v1` | `sensenova-6.9-flash` | `HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY` | 见 §1.2（不变） | 同任务集对照；挂载同一技能 |
+| 无技能臂 | 与弱档**同一** provider / 端点 / 模型标识 | `sensenova-6.8-flash-lite` | `HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY` | 见 §1.2（不变） | 弱档模型；**不挂**技能 |
+
+**选型记录（事前规则机械套用）**：对照档优先序（第 136 轮跑前写死）`glm-5.3`→`kimi-k3`→`sensenova-6.9-flash`→`deepseek-flash`→`sensenova-6.8-flash`，取首个可用。第 136 轮探针可用性事实：`glm-5.3` 1/2 不可用（run2 HTTP 429）→ 顺延；`kimi-k3` 0/2（2×HTTP 400 `temperature` 参数冲突，锁定 `temperature=0` 未改参）→ 顺延；`sensenova-6.9-flash` 2/2 可用 → 首个可用命中。弱档固定 `sensenova-6.8-flash-lite`（探针 2/2 可用）。`sensenova-u1.6-lite` 0/2（2×HTTP 503）仅事实登记，不作选型依据。排除项：`sensenova-6.8-flash-lite`（已为弱档且 lite 档，对照档不得等于弱档）；`sensenova-u1.6-lite`（lite 档，不作高智档候选）。
+
+**表述边界**：该模型映射由第 136 轮 §1.3 事前规则机械套用得出，**非按任务结果反选**；能力差未经独立评测——`sensenova-6.9-flash` 高于 `sensenova-6.8-flash-lite` 仅按 provider 目录层级与版本次序，非独立评测结论；两档同属 SenseNova/provider，S0 差值不含 provider 差异；三臂锁定参数（§1.2）未变，不得为任何模型放宽。
+
+**版本与可比性**：D6-v3 为新版本（模型档位变更），须单次整轮重跑（3 臂 × 3 轮 × 34 题）方可产生结果；v1（`deepseek-v4-flash`/`glm-5.2`，配置 `228bcbd6…`）与 v2 的历史记录与冻结摘要保留于本文件与 `acceptance.json`，不改写、不删除；v1/v2/v3 结果不得拼接、不得合并计分（T-150）。v3 未跑，本节不构成达标（T-154）。
+
+**预注册引用**：见 `acceptance.json#/preregistration_d6v3` 与 CHANGELOG 批次 0251。
+
 ### 1.2 固定参数（三档一致，写进快照）
 
 | 参数 | 取值 | 说明 |

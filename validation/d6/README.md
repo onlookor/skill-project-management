@@ -10,7 +10,7 @@
 | 基准档位 `BASELINE.md` / `acceptance.json` | 已定义 | 三档均写明模型族、规模、量化位宽、上下文长度；模型臂 `not_executed` |
 | 配置快照 `acceptance-config.json` + `acceptance-config.lock.json` | 已冻结（D6-v2 预注册更新，2026-12-18） | `config_digest = sha256:904a0dcf…cab8d9`；v1 摘要 `sha256:228bcbd6…abe8c` 保留于 lock history 与归档；未取默认值 |
 | 机械臂运行 | 批次 1 合成题已跑；真实案例题待素材改造 | 结果见 `results/` |
-| 模型双臂（弱档 / 对照档 / 无技能臂） | `not_executed` | 本机无对应权重，不得以机械臂结果替代 |
+| 模型双臂（弱档 / 对照档 / 无技能臂） | D6-v3 预注册（批次 0251，未执行） | 弱档/无技能臂 `sensenova-6.8-flash-lite`、对照档 `sensenova-6.9-flash`；待单次整轮重跑；本行不构成达标 |
 
 **不得宣称**：本目录当前不构成 D6 达标结论；阶段 1 只交付骨架、档位、阈值与首批合成题运行记录。
 
