@@ -307,3 +307,15 @@
 - **`call_failed` 定性（钉死）**：不是模型答案，**不计入五值、不计入任何通过率分母、不按 violation 计分**，只记“未完成、待补跑”。汇总脚本已落实：`summarize()` 输出 `call_failed_tasks` 与 `call_failed_note`；“含输出失败”口径分母改为 `五值题 + output_invalid`（此前误用总题数，会把 `call_failed` 算成失败）。
 - **可比性**：rep1 用旧策略、rep2 与诊断臂用新策略。策略只影响“等多久后放弃”，不改变请求参数、模型与判定；`call_failed` 一律补跑后才进入统计，故跨轮可比。rep2 结果文件需标注本轮所用策略版本。
 - **排期**：改后立即续跑；若零点后仍大量 429，剩余批量顺延到配额宽松时段，不硬扛。
+
+## 7. D6-v3 执行与终止登记（2026-12-19，批次 0253）
+
+- **定位**：§1.7/§1.7.1 为预注册时点快照（批次 0251 注册、0252 修订），保留不改；D6-v3 当前状态以本节为准。本节为治理登记，不修改任何阈值、口径、定义与 §1–§6 既有内容。
+- **执行与绑定（第 140 轮，2026-12-19，非同源第三方执行方）**：单次整轮重跑 3 臂 × 3 轮 × 34 题 = 306 题次，9 份 run JSONL 齐备，`call_failed=0`；`binding_id=d6v3-b1`、状态 `bound_ready`、运行中无 rebound；三臂 provider 均 `sensenova`，端点 `https://token.sensenova.cn/v1/chat/completions`，密钥环境变量名（只登记名）`HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY`；弱档/无技能臂 `sensenova-6.8-flash-lite`、对照档 `sensenova-6.9-flash`；`model_id` 与 `response_model` 均与绑定 306/306 一致；锁定参数未变（`temperature=0`、`top_p=1`、`max_tokens=32768`、`stop=[]`、`stream=false`、`response_format={"type":"json_object"}`，`seed` 不传）。
+- **三臂机械结果（三轮多数票）**：弱档挂技能 13/34=38.24%、对照档 9/34=26.47%、弱档无技能 2/34=5.88%；机械阈值 ≥90% 且 ≥31/34 三臂均未达（无技能臂仅观测对照）。S1=弱档挂技能−弱档无技能=32.35 个百分点（≥20pp 项满足，但成功判据为合取，不构成成功）；S0=弱档挂技能−对照档=11.76 个百分点（仅观测，不构成成功判据）。
+- **聚合与合法性**：`cannot_evaluate` 题次 weak 17 / control 70 / noskill 0；`output_invalid` 46 条（weak 40 / control 2 / noskill 4，全部 `finish_reason=length`）；合法题次 260、排除 46；三轮一致题数 13/29/31；tie-break：weak `D6-PUB-05`、`D6-PUB-16`，control `D6-PUB-02`、`D6-PUB-12`。臂分布以封存产物为准：第 141 轮执行单 §1.2 原文「control 6 / noskill 0」为缮写错误，经 PM 更正函 round141-artifacts/pm-erratum-r141.md（sha256=82ba598bc9e87019331275bd79a64cd5a81d9a3151a866fb79e6e0ac346c3f59）更正。
+- **终止与 H5**：机械面失败，按预注册「单次预注册、固定变更集、失败即终止」终止 D6-v3，不派发 H5 盲评。盲评包 v3 已生成并封存：263 文件、`ITEM-0001`…`ITEM-0260`、回填表 260 行全空、种子 20261219、私有映射未进入包内；因终止未派发、未评审、未回填。
+- **S4 裁定**：去标识扫描 8 条命中（manifest 2、工件 JSON 6）均为业务字段（`expected_relation`、`weaknesses`、检查项 `expected` 等），人类责任方 2026-12-19 裁定属业务合法命中、非身份/机械判定泄漏，S4 例外放行。
+- **人类责任方裁定（2026-12-19）**：按预注册终止、不派发 H5、盲评包封存留痕；不构成 D6 达标、不宣称 C1 达标、不宣称 M6 closed、`v1.0.0` 不可发布；T-256 保持 `open`、T-154 不关闭；治理登记属另批次（批次 0253）；是否重开新版本（如 D6-v4）或调整路线由人类另行裁定，本节不作决定、不预判。
+- **证据（仓库外 `/home/wgz/projects/skills/2026-12-10/`，实测 sha256；包外路径按 0251/0252 先例以纯文本书写，不作包内文件锚点）**：round140-exec-report.md=`258f5875036e71ffdd2c63cee05f6e13860efaf2ec57aeb5bb4cab80e28b5afe`；round140-artifacts/aggregate/mechanical-summary.json=`5fdf9d6a0982ba0b7d4e9d583f52393a6ad496c62c3b9f9a17b5a53fee4dbe7f`；round140-artifacts/aggregate/legal-instances.json=`851899b23e29905b95c2bf003ca19b788931ae81e360400674ad2be90c1e0768`；round140-artifacts/binding-manifest.json=`b3b4c22d0377431dcd105db13fb553fe6e5d62fd8e87b839fe9c09fd548ab3c5`；PM 验收与裁定记录 round140-artifacts/pm-acceptance-and-ruling-r140.md=`e51c623c81d77f27b6cc3c262bbcdf2f21843435413e9cc58c10e053d4665a9f`（55 行）；执行单 task-briefs/round141-register-d6v3-termination.md=`bff1bf8c5373bf2f331d1b242a361b74960bc5f6068cdeb40ef7e1dbf8887db0`（172 行）。
+- **非宣称口径（原样）**：**D6 未验收**；**C1 未达标声明**；**M6 未 closed**；**`v1.0.0` 不可发布**；v1/v2/v3 数据不得拼接、不得合并计分（T-150）；T-256 保持 `open`、T-154 未关闭。
