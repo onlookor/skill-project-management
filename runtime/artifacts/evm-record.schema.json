@@ -97,7 +97,14 @@
         "type": "string",
         "minLength": 1,
         "maxLength": 200
-      }
+      },
+      "description": "技能能力未覆盖、无法机械判定的项；数据/素材局限请写 limitations（不参与判定）"
+    },
+    "limitations": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200},
+      "description": "数据与素材局限的显式披露：不改判定、不产生 finding、不参与聚合"
     },
     "data": {
       "type": "object",

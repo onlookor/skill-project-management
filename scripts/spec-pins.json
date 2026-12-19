@@ -69,10 +69,22 @@
       ]
     },
     "runtime/artifacts/deviation-report.schema.json": {
-      "sha256": "d98597ba124c296dc1cf25972623c9fcb195c44befb8396a70a24db7030b3e2e",
+      "sha256": "686efe7189681683ca9839f5bd528e00b4977aa26eeb239083d1bb36d8030cc3",
       "path": "runtime/artifacts/deviation-report.schema.json",
       "anchor": "d98597ba124c296dc1cf25972623c9fcb195c44befb8396a70a24db7030b3e2e",
-      "basis": "非同源复核：钉扎专项复核（非执行方，2026-11-21）针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-21/review-pins/deviation-report.md；sha256：ca603b8874fb86938d6643e9310df09442d2eaf47fc60e2c8e0f5624d68535b8；复核基线：ca31aea4b1a0ea0bdd3a3ec8b2a2e200826055e2；区段：runtime/artifacts/deviation-report.schema.json；结论：通过"
+      "basis": "无复核声明（不构成认可，不放行）",
+      "history": [
+        {
+          "section": "runtime/artifacts/deviation-report.schema.json",
+          "path": "runtime/artifacts/deviation-report.schema.json",
+          "from": "d98597ba124c296dc1cf25972623c9fcb195c44befb8396a70a24db7030b3e2e",
+          "to": "686efe7189681683ca9839f5bd528e00b4977aa26eeb239083d1bb36d8030cc3",
+          "reason": "D6-v4 裁定 r143：deviation-report 契约新增 limitations 字段（另有 6 个工件 schema 同步，不在 spec-pin 面内）",
+          "at": "2026-12-19T14:07:34+00:00",
+          "commit": "958d06ded1cd6ef2631b9cdc3ee188d98ff0d0e7",
+          "summary": "2026-12-19T14:07:34+00:00（HEAD 958d06d 之后的工作区改动）：区段 runtime/artifacts/deviation-report.schema.json（runtime/artifacts/deviation-report.schema.json）指纹自 d98597ba124c 变为 686efe718968；理由：D6-v4 裁定 r143：deviation-report 契约新增 limitations 字段（另有 6 个工件 schema 同步，不在 spec-pin 面内）"
+        }
+      ]
     }
   }
 }

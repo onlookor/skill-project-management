@@ -2,165 +2,7 @@
 
 **登记规则**：见 `AGENTS.md` 第 3.1 条。按批次追加，禁止改写已登记批次。
 
-> 批次 < 0150 已归档至 CHANGELOG-archive.md（逐字保留，不再追加）。
-
-### 批次 0150 — 2026-11-22 — 关闭 T-215
-
-- **性质**：复核欠账收口，不改对象内容。
-- **关闭 T-215**：`check_spec_pins.py` 与 `test_spec_pins.py` 的合格 basis 已在批次 0149 落盘（review-b25，基线 `50a60c7`，结论认可），台账 `checker` 组已清空；本条关闭 T-215。父提交 `69243ca` 不带 `Hook-Bypass` trailer，满足 T-207 时序约束。
-- **检查器实测**：`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0。
-- **关联**：T-213（done）、T-215（done）。
-- **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
-
----
-
-### 批次 0151 — 2026-11-22 — 修复 T-216：`check_checker_pins.py` 哈希未变时 basis 可升级
-
-- **性质**：执行层工具补丁（需非同源复核），与 T-213 同构。
-- **缺陷**：`check_checker_pins.py --write` 只在对象哈希变化时消费 `--basis`；哈希未变时提供合格复核记录会被静默忽略，导致“无复核声明 → 合格 basis”结构性不可达（T-213 修复仅及 `check_spec_pins.py`，本脚本仍有同缺口）。
-- **修复**：新增 `upgrade_basis()`——哈希未变时，仅当旧 basis 为无复核声明或已失效，才用第一个合格（非无复核字面量）的 `--basis` 替换；只换 `basis`，不改 `sha256`、不动 `invalidated` 标记（显式失效只能人工增删）。旧 basis 已合格时不做无谓改写。`--write` 输出新增“basis 升级 N 个”。
-- **测试**：`test_checker_pins.py` 新增 CP22（声明升级、指纹不变）、CP23（旧 basis 合格时不改写）、CP24（仅声明不误升级）；实测 24/24，钩子等价环境（`GIT_DIR`／`GIT_WORK_TREE`）亦 24/24、HEAD 不变。`test_spec_pins` 仍 56/56。
-- **登记**：两文件均属钉扎面且改动无复核，`checker-pins.json` 写入无复核声明，`no-review-declarations.json` 的 `checker` 组登记两条（`due` 与 `todo` 指向 T-216）。
-- **钩子绕过**：`Hook-Bypass: pin-review-debt`；`Hook-Bypass-Items: T-216`。原因：`check_checker_pins.py` 与 `test_checker_pins.py` 的修复尚无批次 0151 基线的非同源复核，`check_checker_pins` 按 3.5.3 必 rc≠0。
-- **检查器实测**：`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0；`check_checker_pins` rc=1（仅两条 T-216 的无复核声明，预期）。
-- **关联**：T-216（open，0152 落 basis，0153 关闭）。
-- **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-216）
-
----
-
-### 批次 0152 — 2026-11-22 — 落 T-216 修复两份 basis（review-b26）
-
-- **性质**：钉扎面复核落盘，不改对象内容。
-- **复核产物**：`review-b26/check-checker-pins-basis-upgrade.md`（sha256 `e593df3d9535…`）与 `review-b26/test-checker-pins-cp22-24.md`（sha256 `3d387e4dba94…`），复核基线均为 `4cfde4979b41…`，结论“认可”；覆盖批次 0151 的 `upgrade_basis` 路径与 CP22–CP24。
-- **落盘**：`scripts/checker-pins.json` 两对象 basis 由无复核声明替换为合格 basis（`sha256` 未动、未追加 history）；`scripts/no-review-declarations.json` 的 `checker` 组清空。因 `check_checker_pins.py --write` 的升级修复尚待自身复核（自指对象不能用自己的未复核代码为自己升级 basis），basis 按产物逐字手工写入，落前用 `valid_basis()` 回灌验证为真。
-- **T-216 不关闭**：父提交 `4cfde49` 的 `Hook-Bypass-Items` 引用 T-216，按 T-207 须先落地一个不带该引用的批次，再由下一批（0153）关闭。
-- **检查器实测**：`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0。
-- **关联**：T-216（open，0153 关闭）。
-- **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
-
----
-
-### 批次 0153 — 2026-11-22 — 关闭 T-216
-
-- **性质**：复核欠账收口，不改对象内容。
-- **关闭 T-216**：`check_checker_pins.py` 与 `test_checker_pins.py` 的合格 basis 已在批次 0152 落盘（review-b26，基线 `4cfde49`，结论认可），台账 `checker` 组已清空；本条关闭 T-216。父提交 `2546e2c` 不带 `Hook-Bypass` trailer，满足 T-207 时序约束。
-- **检查器实测**：`check_checker_pins` rc=0；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_state` rc=0。
-- **关联**：T-216（done）。
-- **状态**：提交（常规提交，钩子全绿，未走 `--no-verify`）
-
----
-
-### 批次 0154 — 2026-11-22 — 修复 T-207：`check_state` 的 `Hook-Bypass-Items` 核对改读 HEAD 提交的 `TODO.md` 快照
-
-- **性质**：执行层工具补丁（核对时序修复，需非同源复核）。
-- **缺陷**：`scripts/check_state.py` 的 `check_debt_items()` 读**工作区** `TODO.md`，却与**HEAD 提交**的 `Hook-Bypass-Items` 比对。两者不同时点，导致「关闭上一绕过提交引用的到期项」的批次在钩子里必然误报（T-207 死锁：清偿批自身无法在不绕过钩子的情况下落地）。
-- **修复**：`check_debt_items()` 改读 `git show HEAD:TODO.md`，让 trailer 与台账快照处于同一时点；解析、编号校验、行存在性、`done`/`dropped` 判定与错误文案（除「无法读取」一条）保持不变。不加豁免开关、不放宽规则、不改状态取值逻辑；`main()`／`check_release()`／退出码语义未动。
-- **测试**：新增 `scripts/test_state.py`（TS01–TS06，只测 `check_debt_items()` 单元）：TS01 HEAD `open`＋工作区 `done` → `[]`（死锁解除，回归主证据）；TS02 HEAD 已 `done` → 1 条含「已关闭」；TS03 无该行 → 1 条含「不在」；TS04 两位编号 → 1 条含「非法编号」；TS05 HEAD 无 `TODO.md` → 1 条含「无法读取 HEAD 提交中的 TODO.md」且不抛异常；TS06 HEAD `open`＋工作区删行 → `[]`。常规与钩子等价环境（`GIT_DIR`／`GIT_WORK_TREE`）均 6/6，跑前跑后 HEAD 不变。旧实现对照（`/tmp/rev29` 载入 `37761e9` 版本）：同构造下旧版 1 条错误、新版 0 条。
-- **接线**：`.githooks/pre-commit` 在 `scripts/check_state.py` 之前新增一行 `run_check "scripts/test_state.py" python3 scripts/test_state.py`。
-- **文档**：`AGENTS.md` §9.4「关闭时序」改为「只与同一 HEAD 提交中的 `TODO.md` 快照对齐」；`scripts/README.md` 的 `check_state.py` 行追加 `--no-verify` 留痕核对口径。`AGENTS.md` §3.5 未触碰。
-- **登记**：三对象（`scripts/check_state.py`、`scripts/test_state.py`、`.githooks/pre-commit`）均属钉扎面且改动无复核，`checker-pins.json` 写入无复核声明，`no-review-declarations.json` 的 `checker` 组逐对象登记 3 条（每条五字段，`due` 为「批次 0155 复核完成前」，`todo` 指向 T-217），`TODO.md` 新建 T-217（`open`）。
-- **术语基线**：`TODO.md` 新增一行导致行号后移，`check_glossary_usage.py --write` 同批重生成 `knowledge/glossary-usage.json`（内容仅为行号平移）。
-- **钩子绕过**：`Hook-Bypass: pin-review-debt`；`Hook-Bypass-Items: T-217`。同一提交即本批次；原因：三对象的修复尚无批次 0154 基线的非同源复核，`check_checker_pins` 按 3.5.3 必 rc≠0。
-- **检查器实测**：`check_checker_pins` rc=1（恰 3 条，仅三对象的无复核声明，预期）；`check_spec_pins` rc=0；`check_ledger_invariant` rc=0；`check_anchors` rc=0；`check_state` rc=0；`test_state` 6/6。
-- **关联**：T-207（open，随本批修复；0155 复核落盘后与 T-217 同批关闭）、T-217（open，待批次 0155）。
-- **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-217）
-
----
-
-### 批次 0155 — 2026-11-22 — 落批次 0154 三份复核 basis，同批关闭 T-207 与 T-217（全量钩子，不绕过）
-
-- **性质**：复核结果落盘与欠账清偿（无代码改动）。
-- **复核产物**（仓库外，基线均为 `57b84b0761f7856bf9c8033624ab43c8a646f061`，结论均为「认可」）：
-  - `2026-11-22/review-b27/check-state-t207.md`（sha256 `5919de17797c5e5d80000921387df7cd39a2e52f22f87fa48c96b083ba586d4c`）→ `scripts/check_state.py`
-  - `2026-11-22/review-b27/test-state-ts01-06.md`（sha256 `fb8dee6c9df4f9632ae101ba46b096ec537c1e08852069cedb5297cd16da877e`）→ `scripts/test_state.py`
-  - `2026-11-22/review-b27/pre-commit-test-state-line.md`（sha256 `89635131626b0b7aa4bbb3a60a65ee1e16b2a1be4d0e839710f7ab31a7b79803`）→ `.githooks/pre-commit`
-  三份 `.sha256` 旁证与实算逐一一致。
-- **落盘**：先用 `check_checker_pins.valid_basis()` 对三条 basis 回灌验证（三条均 True），再经 `--write --basis` 逐字写入 `checker-pins.json`；`sha256` 三项均未变、未追加 `history`、未动 `invalidated`，diff 恰 3 行（`3 insertions(+), 3 deletions(-)`，全为 basis 字符串）。basis 升级 3 个，登记 28 个对象。
-- **台账**：`scripts/no-review-declarations.json` 的 `checker` 组清空（3 条 → `{}`）；`check_ledger_invariant` rc=0（键集合与两 pins 无复核对象集合恰好相等）。
-- **到期项**：`TODO.md` 的 T-207 与 T-217 **同批**改为 `done`，各追记关闭证据。这正是 T-207 修复要证明的事——清偿批不再需要过渡批。
-- **检查器实测**（提交前）：`check_checker_pins` rc=0（问题 0）；`check_ledger_invariant` rc=0；`check_state` rc=0（HEAD=0154 的 trailer 引用 T-217，而 HEAD 快照中 T-217 仍 `open`，工作区已 `done` 不再误报）；`check_glossary_usage` rc=0；`test_state` 6/6。
-- **提交**：正常提交，**未使用 `--no-verify`**，全量钩子通过；本批提交不带任何 `Hook-Bypass` trailer。
-- **关联**：T-207（done）、T-217（done）。
-- **状态**：提交（全量钩子）
-
----
-
-### 批次 0156 — 2026-11-22 — T-205：登记 `check_ledger_invariant.py`，撤除 `PY_EXCLUDE` 唯一例外
-
-- **性质**：执行层补丁（钉扎面改动，需非同源复核）。
-- **代码**：`scripts/check_checker_pins.py` 四处（`5 insertions(+), 9 deletions(-)`）——① 删除 `PY_EXCLUDE` 常量与其两行注释；② `discover()` 的 `names = {name for name in candidates if name not in PY_EXCLUDE}` 改为 `names = set(candidates)`；③ 模块 docstring 与 `discover()` docstring 去掉 `PY_EXCLUDE` 字样，改为「无例外」；④ `--write` 写出的 `note` 中「全仓 .py（含本脚本，PY_EXCLUDE 除外）」改为「全仓 .py（含本脚本，无例外）」。发现命令、`EXTRA_PATHS`、哈希比对、`valid_basis`、`upgrade_basis`、`writable`、退出码语义均未动，无第五处改动。全仓 `.py` 自此无任何显式例外。
-- **测试**：`scripts/test_checker_pins.py` 新增 **CP25**（临时仓放未登记的 `scripts/check_ledger_invariant.py`，期望默认模式 rc=1 且报「未登记」）与一行 docstring；既有 CP01–CP24 断言、期望值、退出码零改动。常规与钩子等价环境（`GIT_DIR`／`GIT_WORK_TREE`）均 **25/25**、rc=0，跑前跑后 HEAD 不变。`check_ledger_invariant --self-test` 8/8。
-- **`check_ledger_invariant.py` 内容未改**（`git diff --quiet 0bbf1b5 -- scripts/check_ledger_invariant.py` rc=0），本批只首次登记。
-- **规格**：`AGENTS.md` §3.5.3 适用对象一句「检查器脚本（全仓 `.py` 除 `PY_EXCLUDE`）」→「检查器脚本（全仓 `.py`，无例外）」，为该节唯一改动；区段指纹 `b2bea6941a81` → `81f5cc044625`，`history` 2 → 3 条，`anchor` 按设计保持链首 `a1dd58513b30`（`anchor` 是首次登记指纹，不随改动更新；更新的是 `sha256` 与 `history`）。
-- **文档**：`scripts/README.md` 两行——`check_checker_pins.py` 行覆盖面改为「无例外（全仓 `.py` 一律受保护）」、负例数 21 → 25；`check_ledger_invariant.py` 行状态「已实现（暂不登记进 checker-pins，T-205）」→「已实现（已登记进 checker-pins）」。
-- **冻结与登记**：`checker-pins.json` 登记 28 → **29**（新增 `scripts/check_ledger_invariant.py`，`sha256` `106c02844857…` 与实算一致），另两对象换指纹与 basis；其余 26 个对象逐条零改动。`spec-pins.json` 21 区段中仅 `AGENTS.md#3.5` 变更，其余 20 个零改动。四对象 basis 均为固定字面量 `无复核声明（不构成认可，不放行）`。
-- **台账**：`no-review-declarations.json` 的 `checker` 组 3 条＋`spec` 组 1 条，每条五字段齐备，`due` 均为「批次 0157 复核完成前」，`todo` 均指向新建的 **T-218**（`open`）。`check_ledger_invariant` rc=0。T-205 保持 `open`（待 0157 与 T-218 同批关闭）。
-- **术语基线**：`TODO.md` 新增一行导致行号后移，`check_glossary_usage.py --write` 同批重生成 `knowledge/glossary-usage.json`（仅行号平移）。
-- **钩子绕过**：`Hook-Bypass: pin-review-debt`；`Hook-Bypass-Items: T-218`。原因：四对象的本批改动尚无批次 0156 基线的非同源复核，两 pins 检查器按 3.5.3 必 rc≠0。
-- **检查器实测**：`check_checker_pins` rc=1（登记 29／工作区 29，错误恰 3 条，仅三对象声明）；`check_spec_pins` rc=1（3 条错误行，全部指向唯一对象 `AGENTS.md#3.5`：basis 不合格、无复核下已变更 3 次、区段改动缺同批复核记录）；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_anchors` rc=0；`check_glossary_usage` rc=0。
-- **遗留（本单范围外，未改动）**：`spec/VALIDATION_CHAIN.md` 第 25 行仍有两处 `PY_EXCLUDE` 表述（「减去 `PY_EXCLUDE`」「当前 `PY_EXCLUDE` 仅含暂不登记的 `check_ledger_invariant.py`，T-205」）。该文件属规格钉扎面，改它需第五个对象的重冻与复核，超出第三十轮执行单 §2/§4 授权范围，故本批不动，留待另批。`TODO.md`／`CHANGELOG.md`／`adr/0026` 中的 `PY_EXCLUDE` 均为历史记录，按原样保留。
-- **关联**：T-205（open，本批实施）、T-218（open，待批次 0157）。
-- **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-218）
-
----
-
-### 批次 0157 — 2026-11-22 — 落批次 0156 四份复核 basis，同批关闭 T-205 与 T-218，清 VALIDATION_CHAIN 遗留（全量钩子）
-
-- **性质**：复核结果落盘与欠账清偿（无代码改动）。
-- **复核产物**（仓库外 `2026-11-22/review-b28/`，复核基线均为 `c5c037c24aa809a4aa3b6567eb39f263ff5292ba`，末行均为「结论：认可」，`.sha256` 旁证与实算逐一一致）：
-  - `check-checker-pins-py-exclude.md`（`f882d35d840c99b0a22f77b182a8f991f71411984396d2830f9b99976949e576`）→ `scripts/check_checker_pins.py`
-  - `test-checker-pins-cp25.md`（`97a69e344f4457d4634809479b6587335f3a0d4d15f4a9673e602560e718244c`）→ `scripts/test_checker_pins.py`
-  - `ledger-invariant-registration.md`（`5388b5a73e4c048688a4b858e6820a259829d9d2497b62792386a15c9473b949`）→ `scripts/check_ledger_invariant.py`
-  - `agents-3-5-3-no-exception.md`（`384e871424f1788817e7d41286f18c17a881426e1a8089e57f8b96062e1f1086`）→ `AGENTS.md#3.5`
-- **落盘**：四条 basis 先分别经 `check_checker_pins.valid_basis()`（三条）与 `check_spec_pins.valid_basis()`（一条）回灌验证，**四条均 True**，再经各自 `--write --basis` 逐字写入。两 pins **只动 `basis`**：`sha256`／`anchor`／`history` 全表逐项未动（程序化比对），checker-pins 变更 3 条、spec-pins 变更 1 条（`AGENTS.md#3.5`），其余对象零改动；diff 为 `3/3` 与 `1/1`。basis 升级 3＋1。
-- **台账**：`no-review-declarations.json` 的 `checker`（3 条）与 `spec`（1 条）两组清空为 `{}`；`check_ledger_invariant` rc=0（键集合与两 pins 无复核对象集合恰好相等）。
-- **到期项**：`TODO.md` 的 **T-205**（结构债，自批次 0139 挂起）与 **T-218** 同批改为 `done`，各追记实施与关闭证据。全仓 `.py` 自此无任何显式例外。
-- **VALIDATION_CHAIN 遗留清理**：`spec/VALIDATION_CHAIN.md` 第 25 行两处 `PY_EXCLUDE` 表述改为「无例外」口径（`1 insertion(+), 1 deletion(-)`）。**已核实该文件不在 `spec-pins.json` 的 21 个区段内**（无任何 VALIDATION_CHAIN 区段），故本改动不触发钉扎、无需重冻或新欠账——改后 `check_spec_pins` rc=0、`check_checker_pins` rc=0 实测为证。批次 0156 CHANGELOG 记的「遗留」就此消除。
-- **检查器实测**（提交前）：`check_checker_pins` rc=0（登记 29／工作区 29，问题 0）；`check_spec_pins` rc=0（区段 21，问题 0）；`check_ledger_invariant` rc=0；`check_state` rc=0；`check_glossary_usage` rc=0（TODO 为行内追记、行数未变，基线无需重生成）。
-- **提交**：正常提交，**未使用 `--no-verify`**，全量钩子通过；本批提交不带任何 `Hook-Bypass` trailer。
-- **关联**：T-205（done）、T-218（done）。
-- **状态**：提交（全量钩子）
-
----
-
-### 批次 0158 — 2026-11-22 — T-206：关键字容器形状校验统一进 `pm_schema` 预扫描
-
-- **性质**：执行层补丁（内核形状校验，需非同源复核）。
-- **缺陷**：`pm_schema._scan_schema` 对非对象的容器关键字静默跳过——`properties: []` 使属性约束全失效并滑到 rc=2，`$defs: []` / `definitions: []` 甚至假绿 rc=0。批次 0140 只在 `pm_check.validate_artifact` 对**选中契约的顶层**三键做局部预检，嵌套子 schema 与 `pm_config` 自带 schema 的同类问题未覆盖。
-- **范围**（关键字容器形状）：对象容器 `properties`／`definitions`／`$defs`／`propertyNames`／`items`／`if`／`then`／`else` 必须为对象；数组容器 `allOf`／`anyOf`／`oneOf` 必须为数组且元素为对象，`required`／`enum` 必须为数组；`additionalProperties` 必须为布尔或对象。**不在本批**：标量关键字值类型、`required` 元素是否全为字符串、`$ref` 解析／枚举语义／深度限制、`pm_config.py`／`spec/`／`contracts/`／`validation/`（均零改动）。
-- **代码**：
-  - `scripts/pm_schema.py`：模块 docstring 追加容器形状一段；新增 `VALUE_ARRAY_KEYS = ("required", "enum")`；`_scan_schema()` 三段下钻循环改为「先判形状、再下钻」并追加 `VALUE_ARRAY_KEYS` 形状段；删除 `SUBSCHEMA_KEYS` 循环中 `elif key == "items" and isinstance(sub, list)` 的不可达分支。`_check_keywords`／`_resolve_ref`／`_type_ok`／`_validate` 其余逻辑、`validate()`／`contract_errors()` 签名与语义零改动；`_validate` 中「只实现对象形式的 items」防御性报错保留不动。
-  - `scripts/pm_check.py`：删除 `validate_artifact()` 中批次 0140 的顶层三键局部预检（注释三行＋循环四行，原 L200–L207），原位留一行注释指向内核预扫描。顶部「工件顶层必须是对象」→ `InputInvalid`、`except (TypeError, AttributeError)` → `RuntimeBroken`、`main()` 的 `except SchemaError` → 4 三条出口均保留。
-  - `scripts/test_pm_runtime.py`：新增 **9 条**断言——内核级 5（对象容器 8 键、数组容器 5 键、`additionalProperties`、嵌套子 schema、合法容器对照），CLI 级 4（嵌套三键 `:[]` → 4 三条＋嵌套容器坏时工件顶层非对象仍 → 2 对照）。既有 146 条一条不删、不改期望，总数 **146 → 155**。
-- **事实基线**：本内核实际消费的 schema 共 **12 份**（`runtime/artifacts/` 7 份＋`contracts/schema/` 中 5 份不含 `x-prose-fields` 的），改动前后按范围表全量只读扫描均为「扫描 12 份，SchemaError 0」，零误伤。另 4 份含 `x-prose-fields` 的 `contracts/schema/*.json` 由 `check_no_raw_material.py` 用 `jsonschema` 校验，不经本内核，不纳入扫描（合计 16 份）。
-- **登记**：三对象均属钉扎面且改动无复核，`checker-pins.json` 重写三项 `sha256` 与 `basis`（固定字面量），diff 恰 6 行（3 处 `sha256`＋3 处 `basis`），其余 26 项逐字节不变；`no-review-declarations.json` 的 `checker` 组逐对象登记 3 条（五字段齐备，`due` 均为「批次 0159 复核完成前」，`todo` 均指向 T-219），`spec`／`date_unverified` 保持 `{}`。`TODO.md` 新建 **T-219**（`open`），**T-206** 追记实施进展并保持 `open`。
-- **术语基线**：`TODO.md` 新增一行导致行号后移，`check_glossary_usage.py --write` 同批重生成 `knowledge/glossary-usage.json`（仅行号平移，`GLOSSARY.md` 未变）。
-- **钩子绕过**：`Hook-Bypass: pin-review-debt`；`Hook-Bypass-Items: T-219`。原因：三个受钉扎脚本内容变更后尚未取得非同源复核，两个 pins 检查器按 `AGENTS.md` 3.5.3 必然 rc≠0。
-- **检查器实测**：`test_pm_runtime` 155/155；`check_checker_pins` rc=1（登记 29／工作区 29，错误恰 3 条，仅三对象声明）；`check_spec_pins` rc=0（区段 21，问题 0）；`check_ledger_invariant` rc=0；`test_checker_pins` 25/25；`test_spec_pins` 56/56；`test_state` 6/6；`check_state` rc=0；`check_glossary_usage` rc=0。
-- **关联**：T-206（open，本批实施）、T-219（open，待批次 0159）。
-- **状态**：提交（`--no-verify`，`pin-review-debt`，Items T-219）
-
----
-
-### 批次 0159 — 2026-11-22 — 落 T-206 三条复核 basis，清账并关闭 T-206 / T-219（全量钩子）
-
-- **性质**：复核结果落盘与欠账清偿（无代码改动）。
-- **涉及文件**：`scripts/checker-pins.json`、`scripts/no-review-declarations.json`、`TODO.md`、`CHANGELOG.md`。术语基线未触发（TODO 为行内追记、行数未变，`check_glossary_usage` rc=0）。
-- **复核产物**（仓库外 `2026-11-22/review-b29/`，复核基线均为 `4cfbb51597ac545b93437eee0b5fd0ef55fad726`，末行均为「结论：认可」，实算哈希与收尾单给定值逐一相符）：
-  - `pm-schema-container-shapes.md`（`6b1a9ba92c16d01cedeefc075b390f37e007ad0d4d21eb84c547549916bec933`）→ `scripts/pm_schema.py`
-  - `pm-check-precheck-removed.md`（`df755bcbe786d6723921e684dd68e6f924c9947e36da090c0c54499a2fd29d9b`）→ `scripts/pm_check.py`
-  - `test-pm-runtime-shape-assertions.md`（`8f2bfcefc3a2c7d0d17846bfed55838c7a7f8073be56e6e8e8bc8fa3372ec80f`）→ `scripts/test_pm_runtime.py`
-- **变更摘要**：
-  - 三条 basis 落盘：落盘前逐条经 `check_checker_pins.valid_basis()` 回灌验证，**三条均 True**；`--write` 输出「已登记 29 个受保护对象（basis 升级 3 个）；快照已同步」。`checker-pins.json` diff 恰 `3/3`，**只动三对象的 `basis`**，`sha256` 全表逐项未动，其余 26 项零变动。
-  - `no-review-declarations.json` 的 `checker` 组由 3 条清空为 `{}`；`spec`／`date_unverified` 保持 `{}`，`version`／`note` 未动。
-  - `TODO.md`：**T-206** 与 **T-219** 同批改为 `done`，各追记关闭证据（T-206 记复核六项单位探针旧版假绿／新版 `SchemaError`、CLI 嵌套 `config_ref.properties:[]` 由 rc=2 转 rc=4；T-219 记 `check_checker_pins` 由 rc=1 转 rc=0、台账清空）。
-  - **TODO 口径更正（16 → 12）**：T-206 行内追加更正段，不改 0158 原句——0158 追记中「现有 16 份 schema 全量扫描 0 处不合规」应为「内核实际消费的 12 份（`runtime/artifacts/` 7 份 + `contracts/schema/` 5 份不含 `x-prose-fields` 的）扫描 0 处不合规」；另 4 份含 `x-prose-fields` 的 contracts schema 由 `check_no_raw_material.py` 用 `jsonschema` 校验，不经本内核，新规则下扫描会报「未实现的 schema 关键字」，不纳入。批次 0158 的 CHANGELOG 条目本身已写对 12 份口径，未改写。
-- **检查器实测**：`check_checker_pins` rc=0（登记 29／工作区 29，快照一致，问题 0）；`check_spec_pins` rc=0（区段 21，问题 0）；`check_ledger_invariant` rc=0（0 个无复核对象 == 空表）；`test_pm_runtime` 155/155；`test_checker_pins` 25/25；`test_spec_pins` 56/56；`test_state` 6/6；`check_glossary_usage` rc=0；`check_state` rc=0。
-- **提交**：正常提交，**未使用 `--no-verify`**，全量钩子完整跑完；本批提交不带任何 `Hook-Bypass` trailer。
-- **关联**：T-206（done）、T-219（done）。
-- **状态**：提交（全量钩子）
-
----
+> 批次 < 0160 已归档至 CHANGELOG-archive.md（逐字保留，不再追加）。
 
 ### 批次 0160 — 2026-11-22 — ADR-0028 登记缺口台账冻结与运行期缺口例外（proposed）
 
@@ -1904,3 +1746,32 @@ STATE 对账：378 个跟踪文件，16 条目录默认值，5 条例外，状�
 - **非宣称口径（逐条）**：D6 未验收（D6-v3 机械面失败按预注册终止，不构成达标）；C1 未达标声明不撤销；M6 未 closed；v1.0.0 不可发布，T-154 保持 open；T-256 保持 open；T-254 保持 open 挂起不动；T-209 保持 open（pm_contract_version 仍 "0.1"）；T-147/T-148/T-149/T-150/T-155/T-158～T-165/T-168～T-183 等全部保持 open；v1/v2/v3 数据不得拼接（T-150）；第 133–141 轮封存证据与 v1 目录不改动；dist/ 不入库。
 - **S3 停点与更正**：初稿追加 9332B 触 RM-SIZE（HEAD 517441B+追加须≤524288B）停 S3/S7；更正函 pm-erratum-r142.md（sha256=dd596cb1ec9503e0d9d1a288271e53f82c9b3c31147528c55146e35f1f922970）裁定仅压文辞、要素保留，完整输出移至证据与报告。
 - **关联**：执行单 task-briefs/round142-release-cleanup-v0100.md；执行报告 round142-exec-report.md 与 round142-artifacts/（含 release-evidence.txt）；先例批次 0206/0207。
+## 批次 0255 — 2026-12-19（D6-v4 口径裁定与运行期语义窄改；第一百四十三轮；L1 非同源复核待出）
+
+- **授权与依据**：人类责任方 2026-12-19 裁定记录 round143-artifacts/pm-ruling-d6v4.md（sha256=f67cbfb010a4bab77f9d3bb5fdb90b2a59f1b340b5ef5e4119e96ed6d71fd303，63 行）：R1 方案 A 修测量、保门槛（预注册为 D6-v4，阈值数值、聚合计数分子分母框架、失败即终止不降级）；R2 输出协议骨架填槽；R3 自报通道 limitations/unsupported 分流与 H1 聚合窄改；另含裁定人未否决的两条默认设计（模型侧输出为「槽位 id → 值」JSON 映射、由执行器合并进骨架后再交 pm_check 判定，模型不接触 expected、检查项清单与判分元数据；聚合只窄改 artifact.unsupported 一条，PRECEDENCE 常量本身不改）。执行单 task-briefs/round143-d6v4-l1-runtime-semantics.md（sha256=cb611d36d54ced4ef69f7f54d48280852353955facded774d593659caa683fc5）；更正函 r143 round143-artifacts/pm-erratum-r143.md（sha256=e0178fb8bf179e5196f0e689bb3c00a127a5145d9347a2a52f4c3c900e2de54f，批内滚动归档）；更正函 r143-b round143-artifacts/pm-erratum-r143b.md（sha256=bd024c3520e8528c6f03f3ea92b159461597ba20f63943c9fc899d23ea073ea7，归档核对脚本最小修复授权）；更正函 r143-c round143-artifacts/pm-erratum-r143c.md（sha256=bf6ff8ff782215e22c87b95fd10c848da9c399d1b42c381e7b477fad43fc28b4，验证①夹具更正为 0173）。S-A2、S-B1 两次停点均按单停止并书面报告，人类责任方裁定「批准最小修复并续跑」，按更正函续跑。
+- **变更项**：① 7 个工件 schema（dependency-graph、cost-budget、risk-register、status-snapshot、evm-record、audit-trail、deviation-report）properties 中 unsupported 同级之后新增可选 limitations 字段（array、maxItems 40、items 为 string 1..200，description「数据与素材局限的显式披露：不改判定、不产生 finding、不参与聚合」），未加入 required，additionalProperties、required、x-checks、x-provenance、data 结构零改动；unsupported 的 description 改写为「技能能力未覆盖、无法机械判定的项；数据/素材局限请写 limitations（不参与判定）」。② scripts/pm_check.py H1 窄改：存在 violation finding（含 config 类）时，模型自报的 artifact.unsupported（cannot_evaluate）不参与聚合；被排除 finding 保留在输出 findings 中并加 "aggregation": "excluded_violation_present"；PRECEDENCE、aggregate()、其余 finding 优先级 4>2>3>1>0 与 config.* 的参与方式不变。③ scripts/test_pm_runtime.py 新增 7 条用例 D6-v4①..⑦（174→181），既有 174 条零改动、零删除。④ 文档登记：runtime/artifacts/CONTRACTS.md 新增「limitations 与 unsupported 的分工」一节（注明本节解释语义，不替代 schema 与检查器）；validation/d6/BASELINE.md 追加 §8「D6-v4 口径（裁定 r143；未预注册、未执行）」（§1–§7 零改动）；validation/d6/acceptance.json 顶层新增 ruling_d6v4（status=method_implemented_pending_l1_review）、顶层 status 改为 d6v4_method_implemented_pending_l1_review，未写 preregistration_d6v4，thresholds/config/task_set/preregistration_d6v2/d6v3/evaluation_d6v3 不动；validation/d6/README.md 模型双臂行追加一句；TODO.md 新增 T-257~T-261 五行。⑤ 批内滚动归档（见归档登记）。⑥ scripts/check_changelog_archive.py 最小修复（见脚本修复登记）。
+- **归档登记（更正函 r143 §2.1/§2.3）**：截止批次 0160（不含），搬走批次 0150–0159 共 10 条、24398 B（sha256=e083daf22f41306ea2af6c103031db04077055cd741d3ede35723b71c724f034），按原顺序逐字追加至 CHANGELOG-archive.md 末尾（归档末字节已为换行，无需补行）；归档前 CHANGELOG.md 523957 B / CHANGELOG-archive.md 473321 B，搬移后（本条追加前）CHANGELOG.md 499559 B / CHANGELOG-archive.md 497719 B，最终字节见提交前 wc -c 记录与执行报告；归档文件头一律未动（含「截止批次：0149（含）」与「本归档文件不再新增条目」行，其与本次截止的状态差异在执行报告如实注记）；CHANGELOG.md 文件头仅指针行「> 批次 < 0150 已归档至 CHANGELOG-archive.md（逐字保留，不再追加）。」中 0150 改为 0160（仅此一处），其余行零改动；保留段（0160 起全部条目，含 ## 层级）逐字保留。依据 AGENTS.md §3.1 滚动归档条款与更正函 r143（路径与 sha256 见授权与依据项）。
+- **脚本修复登记（更正函 r143-b §2.2/§3.2、r143-c §2/§3.2）**：scripts/check_changelog_archive.py 最小修复——在 stripped 计算后新增对基线文件头指针行的对称剔除（head_stripped），第 1 项比较改用剔除后的基线头，注释注明依据 r143-b；检查项名称文案、其余四项逻辑、ENTRY/POINTER 常量、用法与退出码约定一律未动。该脚本不在受钉面内（checker-pins.json 清单无此文件，亦不在 spec-pin 区段），修复不新增钉扎债务、不新增 Hook-Bypass-Items。验证结果：0173 夹具原版/修复版均五项全过 rc=0；0170 夹具两版输出逐字相同（历史状态，任何版本必败，非回归）；第二次归档彩排重跑 958d06d 160 五项全过 rc=0。依据更正函 r143-b、r143-c（路径与 sha256 见授权与依据项）；夹具方法与四组完整输出见 round143-artifacts/evidence/ 与执行报告。
+- **涉及文件**：runtime/artifacts/dependency-graph.schema.json、cost-budget.schema.json、risk-register.schema.json、status-snapshot.schema.json、evm-record.schema.json、audit-trail.schema.json、deviation-report.schema.json、runtime/artifacts/CONTRACTS.md、scripts/pm_check.py、scripts/test_pm_runtime.py、scripts/check_changelog_archive.py、scripts/checker-pins.json、scripts/spec-pins.json、scripts/no-review-declarations.json、validation/d6/BASELINE.md、validation/d6/acceptance.json、validation/d6/README.md、CHANGELOG.md、CHANGELOG-archive.md、TODO.md（无新增/删除文件，git ls-files 仍 378）。
+- **验证**：python3 scripts/test_pm_runtime.py → 通过 181 项；失败 0 项（既有 174 条零改动 + 新增 D6-v4①..⑦ 全过）；34 题参照输入回归改动前/后均 34/34 与 expected.exit_code 逐题一致（H1 对参照输入影响 0 题；参照输入 unsupported 出现 0 次、limitations 字段 0 处已复核）；门禁实测 test_pm_runtime rc=0 / check_no_raw_material rc=0 / check_checker_pins rc=1（预期报错 2 项：pm_check.py、test_pm_runtime.py basis 不合格·无复核声明；哈希已经 --write 同步）/ check_spec_pins rc=1（预期报错 1 项：deviation-report 无复核声明；提交前实测 3 条声明态错误行均属该区段——basis 不合格、无复核声明下内容已变更、同提交缺合格复核记录，按批次 0234/0235 先例口径「同提交缺合格复核记录」随提交入库消解，提交后复测见执行报告）/ check_ledger_invariant rc=0。归档核对与 RM 核对完整输出逐字如下。
+- **归档核对输出（python3 scripts/check_changelog_archive.py 958d06d 160，rc=0）**：
+
+```
+[通过] 文件头（标题与登记规则）留在现文件，除指针行外未改
+[通过] 旧段（截止批次之前）逐字在归档内
+[通过] 保留段是现文件条目区的前缀
+[通过] 归档不含截止批次及之后的条目
+[通过] 现文件不含截止批次之前的条目
+```
+
+- **RM 核对输出（python3 scripts/check_no_raw_material.py，rc=0）**：
+
+```
+原始资料入库检查：378 个跟踪文件（D 30 / O 30 / P 145 / C 173 / 未归类 0）；0 个错误，阈值（体积 524288B / 单行 8192 字符 / base64 256 字符 / 单条引用 400 字符 / 引用块 800 字符 / 单条散文按 schema 的 x-prose-fields 逐路径计量 / 单文件散文字段 32768 / 本体定义字面量 2000 / 其他字面量 400 / 本体注释 800）
+[通过] 已登记的结构条件成立；未命中不等于合规（见 13.3 第 5 项）。
+```
+
+- **钩子绕过**：同一提交 --no-verify；Hook-Bypass: pin-review-debt；Hook-Bypass-Reason: 本批改 2 个受钉检查器与 1 个 spec-pin 区段，复核单另出（第 143 轮 L1）；Hook-Bypass-Items: T-259,T-260,T-261。no-review-declarations.json 登记 3 项（checker：scripts/pm_check.py→T-259、scripts/test_pm_runtime.py→T-260；spec：runtime/artifacts/deviation-report.schema.json→T-261；due 统一「第 143 轮 L1 复核签收批」、owner「PM 会话（出复核单）」、missing_review「第 143 轮 L1 非同源复核」）。
+- **非宣称口径（原样）**：**D6 未验收**；**C1 未达标声明**；**M6 未 closed**；**v1.0.0 不可发布**（T-154）；T-256 保持 open；T-254 保持 open 挂起；v1/v2/v3/v4 数据不得拼接、不得合并计分（T-150）。本批不构成 D6 预注册、不构成 D6 达标、不产生任何通过率结论；未写预注册、未跑模型臂、未改任务集/配置/期望/阈值、未改 ROADMAP.md、不打 tag、不 push、不动 manifest.json。本批改动在 L1 复核签收前属「已实施未复核」，不得表述为「已通过复核」。归档余量耗尽后的阈值/拆分治理仍属遗留，不在本批处置。
+- **关联**：执行单 task-briefs/round143-d6v4-l1-runtime-semantics.md；裁定记录 round143-artifacts/pm-ruling-d6v4.md；更正函 round143-artifacts/pm-erratum-r143.md、pm-erratum-r143b.md、pm-erratum-r143c.md；执行报告 round143-exec-report.md 与 round143-artifacts/evidence/；T-257~T-261（open）；T-256/T-254/T-150/T-154；第 143 轮 L1 非同源复核单由 PM 另出。
+- **状态**：提交（--no-verify，pin-review-debt，Items T-259,T-260,T-261）

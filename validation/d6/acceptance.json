@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v3_mechanical_failed_terminated",
+  "status": "d6v4_method_implemented_pending_l1_review",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -410,5 +410,20 @@
     },
     "human_ruling_ref": "round140-artifacts/pm-acceptance-and-ruling-r140.md sha256:e51c623c81d77f27b6cc3c262bbcdf2f21843435413e9cc58c10e053d4665a9f",
     "not_claim": "D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；不派发 H5；T-256 保持 open；T-154 未关闭；v1/v2/v3 数据不得拼接（T-150）。"
+  },
+  "ruling_d6v4": {
+    "status": "method_implemented_pending_l1_review",
+    "decided_on": "2026-12-19",
+    "authority_ref": "round143-artifacts/pm-ruling-d6v4.md sha256:f67cbfb010a4bab77f9d3bb5fdb90b2a59f1b340b5ef5e4119e96ed6d71fd303",
+    "decisions": {
+      "R1": "方案 A：修测量、保门槛——预注册为 D6-v4；阈值数值、聚合计数分子分母框架、失败即终止原则不降级",
+      "R2": "输出协议（A1）骨架填槽：技能侧生成工件骨架并预填机械字段，模型只回填判断题槽位，不再自由生成整工件",
+      "R3": "自报通道（A2）契约语义与聚合都改：limitations（数据/素材局限）与 unsupported（技能能力未覆盖）分流；聚合按 H1 窄改——存在 violation finding 时，模型自报的 artifact.unsupported 不得把已判出的 violation 抬成 cannot_evaluate",
+      "default_design_slot_mapping": "模型侧输出形态为「槽位 id → 值」的 JSON 映射，由执行器合并进骨架后再交 pm_check 判定；模型不接触 expected、检查项清单与判分元数据",
+      "default_design_h1_scope": "聚合只窄改 artifact.unsupported 一条；config.* 与缺配置/缺输入/缺人签产生的 cannot_evaluate 维持原优先级 4 > 2 > 3 > 1 > 0；PRECEDENCE 常量本身不改"
+    },
+    "unchanged": "阈值数值与成功判据（合取）；34 题任务集数据、期望、config_digest、V-CFG09-GBP 变体摘要、任务集版本 0.2.0-d6v2-preregistered；失败即终止原则；模型档位事前规则（不因 v3 结果反选）；v1/v2/v3 与 v4 不拼接（T-150）；本批未写 preregistration_d6v4、未跑模型臂",
+    "not_claimed": "D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布（T-154）；T-256 保持 open；T-254 保持 open 挂起；本批不构成预注册、不构成达标、不产生通过率结论；L1 复核签收前属已实施未复核",
+    "next": "第 143 轮 L1 非同源复核（复核单由 PM 另出）→ 第 144 轮骨架/槽位工具与 34 题槽位清单（T-258）→ 第 145 轮 D6-v4 单次预注册冻结 → 第 146 轮整轮重跑（机械面过线才派发 H5，否则终止登记）"
   }
 }

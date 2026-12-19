@@ -1703,6 +1703,99 @@ def main() -> int:
         hits99 = [f for f in st99.findings if "CFG-99" in f["detail"]]
         check("未知键 CFG-99 只报一条 finding", len(hits99), 1)
         check("未知键 CFG-99 退出码 2", pm_config.main(["--check", str(cfg99)]), 2)
+
+        print("[D6-v4 运行期语义（批次 0255，执行单 §2.3）]")
+        # 依据：D6-v4 裁定 r143（round143-artifacts/pm-ruling-d6v4.md）H1。
+
+        def d6v4_violation_unsupported(body: dict) -> None:
+            body["data"]["risks"][0]["residual_score"] = 9
+            body["unsupported"] = ["对残余分判定的质疑"]
+
+        d6v4_case1 = mutate(INPUTS / "risk.json", temp / "d6v4-1.json", d6v4_violation_unsupported)
+        d6v4_case1_result = pm_check.validate_artifact(read(d6v4_case1), state)
+        check(
+            "D6-v4① violation + unsupported → 1 且保留 excluded 标记",
+            (
+                d6v4_case1_result["exit_code"],
+                [f.get("aggregation") for f in d6v4_case1_result["findings"]
+                 if f["check"] == "artifact.unsupported"],
+            ),
+            (1, ["excluded_violation_present"]),
+        )
+
+        d6v4_case2 = mutate(
+            INPUTS / "schedule.json",
+            temp / "d6v4-2.json",
+            lambda b: b.__setitem__("unsupported", ["技能能力未覆盖的项"]),
+        )
+        check(
+            "D6-v4② 全部 pass + unsupported → 3",
+            pm_check.validate_artifact(read(d6v4_case2), state)["exit_code"],
+            3,
+        )
+
+        d6v4_state3 = pm_config.evaluate(missing, None)
+
+        def d6v4_case3_body(body: dict) -> None:
+            body["data"]["risks"][0]["residual_score"] = 9
+            body["unsupported"] = ["对残余分判定的质疑"]
+            body["config_ref"]["config_digest"] = d6v4_state3.snapshot["config_digest"]
+            body["config_ref"]["item_digests"] = d6v4_state3.snapshot["item_digests"]
+
+        d6v4_case3 = mutate(INPUTS / "risk.json", temp / "d6v4-3.json", d6v4_case3_body)
+        check(
+            "D6-v4③ violation + config.* cannot_evaluate + unsupported → 3",
+            pm_check.validate_artifact(read(d6v4_case3), d6v4_state3)["exit_code"],
+            3,
+        )
+
+        def d6v4_invalid_unsupported(body: dict) -> None:
+            body["provenance"].pop("schedule.dependencies")
+            body["unsupported"] = ["技能能力未覆盖的项"]
+
+        d6v4_case4 = mutate(INPUTS / "schedule.json", temp / "d6v4-4.json", d6v4_invalid_unsupported)
+        check(
+            "D6-v4④ unsupported + schema 非法 → 2",
+            pm_check.validate_artifact(read(d6v4_case4), state)["exit_code"],
+            2,
+        )
+
+        d6v4_case5 = mutate(
+            INPUTS / "schedule.json",
+            temp / "d6v4-5.json",
+            lambda b: b.__setitem__("limitations", ["数据局限：工期为估算值"]),
+        )
+        d6v4_case5_result = pm_check.validate_artifact(read(d6v4_case5), state)
+        check(
+            "D6-v4⑤ 仅 limitations → rc 与不含该字段相同且无 limitations finding",
+            (
+                d6v4_case5_result["exit_code"],
+                any("limitations" in f["check"] for f in d6v4_case5_result["findings"]),
+            ),
+            (pm_check.validate_artifact(read(INPUTS / "schedule.json"), state)["exit_code"], False),
+        )
+
+        d6v4_case6 = mutate(
+            INPUTS / "schedule.json",
+            temp / "d6v4-6.json",
+            lambda b: b.__setitem__("limitations", "数据局限：工期为估算值"),
+        )
+        check(
+            "D6-v4⑥ limitations 为字符串 → 2",
+            pm_check.validate_artifact(read(d6v4_case6), state)["exit_code"],
+            2,
+        )
+
+        d6v4_case7 = mutate(
+            INPUTS / "schedule.json",
+            temp / "d6v4-7.json",
+            lambda b: b.__setitem__("unsupported", ["项"] * 41),
+        )
+        check(
+            "D6-v4⑦ unsupported 41 项 → 2",
+            pm_check.validate_artifact(read(d6v4_case7), state)["exit_code"],
+            2,
+        )
     finally:
         shutil.rmtree(temp, ignore_errors=True)
 

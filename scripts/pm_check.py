@@ -335,15 +335,24 @@ def validate_artifact(instance: object, config_state: pm_config.ConfigState | No
     findings.extend(results)
     unsupported = instance.get("unsupported", [])
     if unsupported:
-        findings.append(
-            {
-                "check": "artifact.unsupported",
-                "status": "cannot_evaluate",
-                "detail": f"工件自报无法机械判定项：{unsupported}",
-            }
-        )
+        unsupported_finding = {
+            "check": "artifact.unsupported",
+            "status": "cannot_evaluate",
+            "detail": f"工件自报无法机械判定项：{unsupported}",
+        }
+        # 依据：D6-v4 裁定 r143（round143-artifacts/pm-ruling-d6v4.md）H1：
+        # 存在 violation finding（含 config.drift、config.item_digests 等 config 类
+        # violation）时，artifact.unsupported 不参与聚合；被排除 finding 保留并加
+        # 排除标记，供事后留痕。其余情形与其余 finding 的优先级不变。
+        if any(item["status"] == "violation" for item in findings + config_results):
+            unsupported_finding["aggregation"] = "excluded_violation_present"
+        findings.append(unsupported_finding)
     findings.extend(config_results)
-    codes = [status_code(item["status"]) for item in findings]
+    codes = [
+        status_code(item["status"])
+        for item in findings
+        if item.get("aggregation") != "excluded_violation_present"
+    ]
     codes.append(config_state.exit_code)
     return {
         "exit_code": aggregate(codes),

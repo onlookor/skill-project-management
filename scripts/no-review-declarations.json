@@ -1,7 +1,1 @@
-{
-  "version": 1,
-  "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身不纳入内容钉扎（ADR-0026：派生物钉状态，不钉内容）：键集合不变量由 scripts/check_ledger_invariant.py 校验（登记键集合==两个 pins 中仍无复核声明的对象集合），改表仍须与对应 pins 改动同批提交。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
-  "checker": {},
-  "spec": {},
-  "date_unverified": {}
-}
+{"checker": {"scripts/pm_check.py": {"reason": "D6-v4 裁定 r143 H1 聚合窄改：存在 violation finding 时模型自报 artifact.unsupported 不参与聚合，被排除 finding 留痕 aggregation=excluded_violation_present（批次 0255）", "missing_review": "第 143 轮 L1 非同源复核", "due": "第 143 轮 L1 复核签收批", "owner": "PM 会话（出复核单）", "todo": "T-259"}, "scripts/test_pm_runtime.py": {"reason": "D6-v4 新增 7 条用例 D6-v4①..⑦（174→181），既有 174 条零改动零删除（批次 0255）", "missing_review": "第 143 轮 L1 非同源复核", "due": "第 143 轮 L1 复核签收批", "owner": "PM 会话（出复核单）", "todo": "T-260"}}, "spec": {"runtime/artifacts/deviation-report.schema.json": {"reason": "D6-v4 裁定 r143：deviation-report 契约新增可选 limitations 字段、unsupported description 改写（另有 6 个工件 schema 同步，不在 spec-pin 面内）（批次 0255）", "missing_review": "第 143 轮 L1 非同源复核", "due": "第 143 轮 L1 复核签收批", "owner": "PM 会话（出复核单）", "todo": "T-261"}}}

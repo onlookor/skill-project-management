@@ -26,3 +26,10 @@
 ### 契约严格度（CFG-19）
 
 `dependency-graph` 的 `data.wbs_node_ids` 与 `dependencies[].lag` 在契约里**保持可选**，必填性由项目配置 `CFG-19 artifact_strictness` 决定：`strict`（缺失等价此档）下缺任一字段即入口拒绝（退出码 2，finding `artifact.strict_required` 列出全部缺失路径）；`lenient` 下不拒绝，由 `dep.wbs_mapping` / `schedule.critical_path` 判 `cannot_evaluate`（3）。依据：`spec/PREDICATION_RULINGS.md` §5、§7（R4 / G-029）。
+
+## `limitations` 与 `unsupported` 的分工
+
+- **`unsupported`**（7 个工件 schema 共有）：技能能力未覆盖、无法机械判定的项。模型自报后产生 `artifact.unsupported` finding（`cannot_evaluate`），按既有优先级参与聚合。
+- **`limitations`**（7 个工件 schema 共有，可选数组）：数据与素材局限的显式披露。**不改判定、不产生 finding、不参与聚合**；填写与否不改变任何退出码。
+- **H1 聚合窄改（D6-v4 裁定 r143）**：存在 `violation` finding 时，模型自报的 `artifact.unsupported` 不参与聚合（被排除的 finding 仍保留在输出 `findings` 中，带 `aggregation: excluded_violation_present` 留痕）。H1 **仅覆盖 `artifact.unsupported` 一条**；`config.*` 与缺配置/缺输入/缺人签产生的 `cannot_evaluate` 维持原优先级 `4 > 2 > 3 > 1 > 0`，`PRECEDENCE` 常量本身不改。
+- 本节解释语义，不替代 schema 与检查器。

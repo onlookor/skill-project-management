@@ -47,12 +47,16 @@ def main() -> int:
         print("[失败] 现文件没有批次条目")
         return 1
     cur_head = cur[: first_cur.start()]
-    # 文件头允许且仅允许多出指向归档的指针行
+    # 文件头允许且仅允许多出指向归档的指针行；基线与现文件两侧对称剔除指针行；
+    # 依据 r143-b 更正函（round143-artifacts/pm-erratum-r143b.md）
     stripped = b"".join(
         line for line in cur_head.splitlines(keepends=True) if POINTER not in line
     )
+    head_stripped = b"".join(
+        line for line in head.splitlines(keepends=True) if POINTER not in line
+    )
     checks = {
-        "文件头（标题与登记规则）留在现文件，除指针行外未改": stripped in (head, head + b"\n"),
+        "文件头（标题与登记规则）留在现文件，除指针行外未改": stripped in (head_stripped, head_stripped + b"\n"),
         "旧段（截止批次之前）逐字在归档内": old in arch,
         "保留段是现文件条目区的前缀": cur[first_cur.start() :].startswith(kept),
         "归档不含截止批次及之后的条目": not any(n >= cutoff for n in batch_numbers(arch)),
