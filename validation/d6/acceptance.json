@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v4_skeleton_l1_approved_pending_preregistration",
+  "status": "d6v4_preregistered_pending_l1_review",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -412,8 +412,9 @@
     "not_claim": "D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；不派发 H5；T-256 保持 open；T-154 未关闭；v1/v2/v3 数据不得拼接（T-150）。"
   },
   "ruling_d6v4": {
-    "status": "method_implemented_pending_l1_review",
+    "status": "implemented_l1_approved_preregistered",
     "decided_on": "2026-12-19",
+    "disclosure_3_ruling_ref": "/home/wgz/projects/skills/2026-12-10/round145-artifacts/pm-ruling-d6v4-disclosure3.md sha256:dc6e0bb5ff05ae5a5606b8987acf169ff3261fe974a05c7ec15adc3ab977e696",
     "authority_ref": "round143-artifacts/pm-ruling-d6v4.md sha256:f67cbfb010a4bab77f9d3bb5fdb90b2a59f1b340b5ef5e4119e96ed6d71fd303",
     "decisions": {
       "R1": "方案 A：修测量、保门槛——预注册为 D6-v4；阈值数值、聚合计数分子分母框架、失败即终止原则不降级",
@@ -427,8 +428,10 @@
     "next": "第 143 轮 L1 非同源复核（复核单由 PM 另出）→ 第 144 轮骨架/槽位工具与 34 题槽位清单（T-258）→ 第 145 轮 D6-v4 单次预注册冻结 → 第 146 轮整轮重跑（机械面过线才派发 H5，否则终止登记）"
   },
   "skeleton_d6v4": {
-    "status": "l1_approved_pending_preregistration",
+    "status": "l1_approved_preregistered",
     "batch": "0257",
+    "preregistration_ref": "acceptance.json#/preregistration_d6v4",
+    "preregistration_batch": "0259",
     "registered_on": "2026-12-20",
     "tool": "validation/d6/v4/d6_v4_slots.py",
     "derived": [
@@ -441,7 +444,185 @@
     "reserved_output_keys": ["_limitations", "_unsupported"],
     "selftest": "通过（确定性 / 结构 / 泄漏守卫 / 依据绑定 / 参照回填 34/34 / 输出契约正负例；rc=0，末行 selftest: PASS tasks=34 slots=78 roundtrip=34/34）",
     "not_claim": "未预注册、未跑模型臂、不派发 H5；任务集/期望/config_digest/V-CFG09-GBP 变体/任务集版本 0.2.0-d6v2-preregistered 不改；D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布（T-154）；T-256 保持 open；T-254 保持 open 挂起；v1/v2/v3/v4 不拼接（T-150）；预注册冻结与 binding 规则留第 145 轮；L1 非同源复核已认可（批次 0258 签收）；仍不构成预注册",
-    "next": "第 145 轮 D6-v4 单次预注册冻结（含披露项③ schema description 携带检查 id 的净化裁决）→ 第 146 轮整轮重跑（机械面过线才派发 H5，否则终止登记）",
+    "next": "第 146 轮整轮重跑（三臂 × 3 轮 × 34 题；机械面达标才委派 H5，否则终止登记）",
     "l1_review": {"review_level": "L1", "reviewed_on": "2026-12-20", "review_baseline": "78ef0c359ca5b24d05d38d854ed575c893c8269d", "verdict": "认可", "blocking_findings": 0, "observations": 7, "report": "2026-12-10/round144-batch0257-l1-review.md", "report_sha256": "2c42c6a7b19a2a286edfcea427b23509f52fb077716b207acb73c91fff30b10a", "note": "无受钉对象改动，不做 basis 转写；非阻塞观察 7 项详见复核产物；披露项③（risk.category_registered 随 schema description 深拷贝进入模型输入）留第 145 轮预注册前显式裁决"}
+  },
+  "preregistration_d6v4": {
+    "version": "d6-v4",
+    "status": "frozen_awaiting_full_rerun",
+    "registered_at": "2026-12-20T12:10:12+08:00",
+    "authority": "人类责任方 2026-12-19 裁定（R1–R3＋两项默认设计：槽位映射输出形态、H1 聚合窄改范围）；本批为单次预注册冻结，不是执行",
+    "authority_ref": "/home/wgz/projects/skills/2026-12-10/round143-artifacts/pm-ruling-d6v4.md sha256:f67cbfb010a4bab77f9d3bb5fdb90b2a59f1b340b5ef5e4119e96ed6d71fd303",
+    "model_authorization_ref": "acceptance.json#/preregistration_d6v3/authority_quote（沿用既有人类授权，本批未另行征求同意；探针授权另见 preregistration_d6v2.rulings.api_probe_authorized=true）",
+    "measurement_target": "约束式槽位填充（R2）：骨架由工具确定性预填，模型只回填判断题槽位；不是自由生成、不是「同一张卷换个模型」。全机械档 26% 不由本 run 测量；判断档 31% 由 H5 承担（裁定单决策清单 2）",
+    "rulings": {
+      "aggregation": "三轮多数票：每臂每题 3 轮独立运行，按退出码与 expected.exit_code 一致计题次通过，取三码多数；三码互异取主跑轮码。不得跨配置或跨版本拼接题次；v1–v4 不拼接（T-150）。",
+      "success_criteria": {
+        "mechanical_pass_rate_min": 0.9,
+        "mechanical_pass_min_cases": 31,
+        "formal_denominator": 34,
+        "output_invalid_counts_as": "failed",
+        "treat_cannot_evaluate_as": "not_passed",
+        "require_error_list": true,
+        "control_arm_delta_pp_min": 20,
+        "control_arm_delta_definition": "S1＝弱档挂技能 − 弱档无技能，同一任务集同一配置快照（BASELINE.md §2）",
+        "human_review_pass_rate_min": 0.7,
+        "human_review_denominator": "有合法输出题次（H5 全量盲评）",
+        "conjunction": true,
+        "failure_stop": "任一门槛未达即终止登记，不改门槛、不换题、不重跑至通过（BASELINE.md §8）"
+      }
+    },
+    "runtime_semantics_ref": "H1 窄改（批次 0255；L1 认可批次 0256，复核报告 r143-batch0255-l1-review.md sha256:95be6237bb0148f1e8929e3bcf472ab42a3cfdb78e5d3d330f63f3c9f0632bda）：存在 violation finding 时模型自报 artifact.unsupported 不参与聚合；limitations（数据/素材局限）与 unsupported（技能能力未覆盖）拆分（runtime/CONTRACTS.md，批次 0255）；PRECEDENCE 未改（4>2>3>1>0）；runtime 行为为测量口径，不设双轨",
+    "output_protocol": {
+      "merge_tool": "validation/d6/v4/d6_v4_slots.py",
+      "merge_tool_sha256": "sha256:7453f38fefaba008e35faaaa276218bf9e26614a5133bbe0024099775ed282d4",
+      "merge_command": "merge",
+      "contract": "以工具 OUTPUT_CONTRACT 为准：单一 JSON 对象，键＝本题全部槽位 id＋保留键 _limitations/_unsupported；缺槽位/未登记键/保留键形态不合法/非单一对象 → output_invalid 计失败",
+      "null_and_required_semantics": "以工具 merge 实现为准"
+    },
+    "frozen_artifacts": {
+      "task_set": {
+        "path": "validation/d6/tasks/task-set.json",
+        "set_version": "0.2.0-d6v2-preregistered",
+        "sha256": "sha256:9153eb33bb38a81011ee477975b91cb089b8b00a0c9ca37501e40217c529ca46",
+        "tasks": 34,
+        "public_case": 24,
+        "synthetic": 10
+      },
+      "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+      "config": {
+        "path": "validation/d6/acceptance-config.json",
+        "sha256": "sha256:afaea2fbc77ea30841eef2e5847eb029af341d635d268697fa194e6868382440"
+      },
+      "config_lock": {
+        "path": "validation/d6/acceptance-config.lock.json",
+        "sha256": "sha256:c1df7e9c466b953930a466686d6410bd0e30b3e701c2ae878e44c9fef7ce5f99"
+      },
+      "variant": {
+        "variant_id": "V-CFG09-GBP",
+        "variant_config_digest": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
+        "config_path": "validation/d6/configs/V-CFG09-GBP.json",
+        "config_sha256": "sha256:b26d297d052f02a7766c88ef07ccca482d6dc63967ff30c49f9c0e3b93bebb5d",
+        "lock_path": "validation/d6/configs/V-CFG09-GBP.lock.json",
+        "lock_sha256": "sha256:b0ea0e64fda1348a80afba283e1e25cb292693a308368c456aa627cf27e76eb5"
+      },
+      "slots_tool": {
+        "path": "validation/d6/v4/d6_v4_slots.py",
+        "sha256": "sha256:7453f38fefaba008e35faaaa276218bf9e26614a5133bbe0024099775ed282d4",
+        "bytes": 24311
+      },
+      "derived": {
+        "skeletons.json": {
+          "sha256": "sha256:9f933ce66fb38f257d4bfccb1864682ffd682de8f9934a7e48e5df7e1e9c07f7",
+          "bytes": 69467
+        },
+        "slot-manifests.json": {
+          "sha256": "sha256:c2caf79a264bc20dc5b694023885fb08af1d3ecc054450bfc956ca146279134e",
+          "bytes": 140697
+        },
+        "model-inputs.json": {
+          "sha256": "sha256:602ca2a39d8bda7a4d9006ecf1d1e18967ebc4f7fd427876e925c9d4df06a365",
+          "bytes": 245556
+        }
+      },
+      "counts": {
+        "tasks": 34,
+        "slots": 78
+      },
+      "generated_from": "以 validation/d6/v4/skeletons.json meta.generated_from 的 12 文件 digest 为准（引用，不重列）"
+    },
+    "disclosure_ruling": {
+      "decision": "retain_and_register_exemption",
+      "string": "risk.category_registered",
+      "occurrences": {
+        "slot-manifests.json": 6,
+        "model-inputs.json": 6,
+        "skeletons.json": 0
+      },
+      "source": "runtime/artifacts/risk-register.schema.json 的 properties.data.properties.risks.items.properties.category.description",
+      "source_schema_sha256": "sha256:2a49dd8324652f2a4c098bed530a21c9c5c233b72feebe99e4f87d2fd558e0d2",
+      "ruling_ref": "/home/wgz/projects/skills/2026-12-10/round145-artifacts/pm-ruling-d6v4-disclosure3.md sha256:dc6e0bb5ff05ae5a5606b8987acf169ff3261fe974a05c7ec15adc3ab977e696",
+      "rationale": "公开契约语义：类别须在核心 ∪ 扩展注册表内的约束已由 config_constraints（CFG-14/18＋x-core-categories）完整传达，description 只是契约说明；该串不在 35 串泄漏守卫集、不揭示任何题期望答案或检查项集合；退出码语义属公开检查器语义；L1 独立复核认定契约语义、非判分泄露、不阻塞；保留使预注册冻结面与 L1 认可对象逐字节一致",
+      "guard_set_unchanged": true,
+      "campaign_scan_note": "第 146 轮泄漏扫描按原守卫集执行，该串 6+6 处出现记为已裁决契约语义出现，不计违规"
+    },
+    "model_binding_policy": {
+      "inherits": "acceptance.json#/preregistration_d6v3/model_binding_policy（全部规则沿用）",
+      "summary": "一个 campaign 一个 binding；binding-manifest 发题前生成即冻结（含 binding_id、三臂映射、请求参数锁、任务集/配置快照摘要、/models 快照摘要、探针证据引用）；发题前核对 /models；model_version 漂移整 campaign 作废、如实记录、按新绑定整轮重跑；禁止试多模型挑结果或按任务结果反选/替换模型；更换即升版本整轮重跑，不得拼接（T-150）",
+      "binding_id_convention": "d6v4-b1",
+      "initial_expected_binding": {
+        "weak": "sensenova-6.8-flash-lite",
+        "control": "glm-5.3",
+        "no_skill_arm": "sensenova-6.8-flash-lite",
+        "status": "initial_expected_not_executed"
+      },
+      "availability_probe": {
+        "status": "executed_this_round",
+        "executed_on": "2026-12-20",
+        "evidence": "/home/wgz/projects/skills/2026-12-10/round145-artifacts/probes/probe-listed-models.jsonl",
+        "evidence_sha256": "sha256:d18dd68431c2df35044b5eefbb6ef93b15ec0684b29ded420736560385547319",
+        "models_snapshot_sha256": "sha256:75b07c5579c0e32b90030f14fd23f3c02f92f056a4164cb30f46bbd7791e94d1",
+        "selection_rule_ref": "task-briefs/round136-listed-models-fixed-param-probe.md §1.3 sha256:c8363cb3ce7bd94129dfe31dc14f9d14d0a82e3c11c721fe38a346652ffd9793",
+        "selection_note": "机械适用（round136 §1.3）：弱档/无技能臂固定 sensenova-6.8-flash-lite，2/2 可用；对照档按优先序 glm-5.3→kimi-k3→sensenova-6.9-flash→deepseek-flash→sensenova-6.8-flash 取首个 2/2＝glm-5.3（2/2）。kimi-k3 0/2（HTTP 400 temperature 仅允许 1）；deepseek-flash 0/2（HTTP 429 resource pool tpm exhausted）；sensenova-u1.6-lite 0/2（HTTP 503 NO_AVAILABLE_POOL，仅事实登记不作选型依据）；sensenova-6.8-flash 与 sensenova-6.9-flash 均 2/2（优先序在前者已定，不凭表现挑选）"
+      },
+      "final_binding_ref": "第 146 轮 campaign 开跑前生成 binding-manifest 时登记（本批不生成）"
+    },
+    "request_params_locked": {
+      "ref": "BASELINE.md §1.2（不变）",
+      "temperature": 0,
+      "top_p": 1,
+      "max_tokens": 32768,
+      "stop": [],
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "seed": "unsupported_not_sent",
+      "other_sampling_params": "provider_default_not_overridden"
+    },
+    "inherited": {
+      "from": "preregistration_d6v2 / preregistration_d6v3",
+      "items": "门槛数值与成功判据（合取）、三轮多数票聚合、H5 全量盲评协议、S1 定义（弱档挂技能 − 弱档无技能 ≥20pp）",
+      "saturation_warning": "v1 无技能臂 34/34 invalid（A=0），控制臂差值条件存在区分度饱和风险；无技能臂若饱和，20pp 平凡满足不可单独当技能价值证据（沿用 preregistration_d6v2 口径）",
+      "s2_variant": {
+        "counted_in_main_run": false
+      },
+      "comparability": "v1–v4 不拼接、跨配置不可比（T-150）"
+    },
+    "h5_review": {
+      "trigger": "仅机械面达标后委派",
+      "reviewer": "非同源独立评审代理（全量盲评；不接触匿名映射与机械判定；独立留痕）",
+      "delegation_timing": "待人类责任方裁定（裁定单 §5 未决③）；协议本批冻结",
+      "pass_rate_min": 0.7,
+      "denominator": "有合法输出题次"
+    },
+    "frozen_change_set": {
+      "changed_paths": [
+        "validation/d6/acceptance.json",
+        "validation/d6/BASELINE.md",
+        "validation/d6/README.md",
+        "TODO.md",
+        "CHANGELOG.md"
+      ],
+      "unchanged_refs": {
+        "validation/d6/tasks/task-set.json": "sha256:9153eb33bb38a81011ee477975b91cb089b8b00a0c9ca37501e40217c529ca46",
+        "validation/d6/acceptance-config.json": "sha256:afaea2fbc77ea30841eef2e5847eb029af341d635d268697fa194e6868382440",
+        "validation/d6/acceptance-config.lock.json": "sha256:c1df7e9c466b953930a466686d6410bd0e30b3e701c2ae878e44c9fef7ce5f99",
+        "validation/d6/configs/V-CFG09-GBP.json": "sha256:b26d297d052f02a7766c88ef07ccca482d6dc63967ff30c49f9c0e3b93bebb5d",
+        "validation/d6/configs/V-CFG09-GBP.lock.json": "sha256:b0ea0e64fda1348a80afba283e1e25cb292693a308368c456aa627cf27e76eb5",
+        "validation/d6/v4/d6_v4_slots.py": "sha256:7453f38fefaba008e35faaaa276218bf9e26614a5133bbe0024099775ed282d4",
+        "validation/d6/v4/skeletons.json": "sha256:9f933ce66fb38f257d4bfccb1864682ffd682de8f9934a7e48e5df7e1e9c07f7",
+        "validation/d6/v4/slot-manifests.json": "sha256:c2caf79a264bc20dc5b694023885fb08af1d3ecc054450bfc956ca146279134e",
+        "validation/d6/v4/model-inputs.json": "sha256:602ca2a39d8bda7a4d9006ecf1d1e18967ebc4f7fd427876e925c9d4df06a365",
+        "runtime/artifacts/risk-register.schema.json": "sha256:2a49dd8324652f2a4c098bed530a21c9c5c233b72feebe99e4f87d2fd558e0d2"
+      }
+    },
+    "reopen_guards": [
+      "单次预注册：冻结后不得改门槛、聚合口径、任务集或配置；改动即升版本，旧版归档",
+      "失败即终止：任一门槛未达即终止并如实记录，不得重调到过线",
+      "T-150：v1–v4 不拼接、跨配置不可比；换模型或换任一配置项须整体重跑",
+      "T-154：未满足 D6 验收不得宣称 v1.0.0 可发布；预注册不等于达标"
+    ],
+    "not_claim": "不构成「D6 通过」；D6 未验收、C1 未达标声明、M6 未 closed、v1.0.0 不可发布（T-154）；本批未执行任何正式测量（探针为可用性前置门，非正式测量）；预注册状态不是验收结论。"
   }
 }
