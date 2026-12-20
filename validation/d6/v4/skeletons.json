@@ -1,0 +1,1175 @@
+{
+  "meta": {
+    "generated_from": {
+      "runtime/artifacts/audit-trail.schema.json": "sha256:0b1d8b2a81d5df1f184567b9353f764cd11d25369141e15c24be7a5ed85271ac",
+      "runtime/artifacts/cost-budget.schema.json": "sha256:2fbc94d92b91106e84ef2c00f1df21555627bd2b1fe3d37a1c35d6ac9f211974",
+      "runtime/artifacts/dependency-graph.schema.json": "sha256:9e9c5a4993a8007b9a5993ba2132bb1da4ba0fe6aebe2f20a6d4bf6f3c289506",
+      "runtime/artifacts/deviation-report.schema.json": "sha256:99062de4d269c457b23bdb32f18c5fc95970f09e33f135532324a3d7b6d97416",
+      "runtime/artifacts/evm-record.schema.json": "sha256:5f3eae02403ba8883d122344c6a27d77681828396244b428b2bb2899b33ae772",
+      "runtime/artifacts/risk-register.schema.json": "sha256:2a49dd8324652f2a4c098bed530a21c9c5c233b72feebe99e4f87d2fd558e0d2",
+      "runtime/artifacts/status-snapshot.schema.json": "sha256:29b6ff4962790024801826847f96aa87769ef5cc40a706fd8c5bc4c2daf432e0",
+      "validation/d6/acceptance-config.json": "sha256:afaea2fbc77ea30841eef2e5847eb029af341d635d268697fa194e6868382440",
+      "validation/d6/acceptance-config.lock.json": "sha256:c1df7e9c466b953930a466686d6410bd0e30b3e701c2ae878e44c9fef7ce5f99",
+      "validation/d6/configs/V-CFG09-GBP.json": "sha256:b26d297d052f02a7766c88ef07ccca482d6dc63967ff30c49f9c0e3b93bebb5d",
+      "validation/d6/configs/V-CFG09-GBP.lock.json": "sha256:b0ea0e64fda1348a80afba283e1e25cb292693a308368c456aa627cf27e76eb5",
+      "validation/d6/tasks/task-set.json": "sha256:9153eb33bb38a81011ee477975b91cb089b8b00a0c9ca37501e40217c529ca46"
+    },
+    "tool_version": "d6v4-slots/1"
+  },
+  "skeletons": {
+    "D6-PUB-01": {
+      "artifact_type": "dependency-graph",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-PUB-01",
+      "provenance": {
+        "schedule.activities": "case:NAO-CROSSRAIL#D6-PUB-01/schedule.activities",
+        "schedule.dependencies": "case:NAO-CROSSRAIL#D6-PUB-01/schedule.dependencies"
+      }
+    },
+    "D6-PUB-02": {
+      "artifact_type": "dependency-graph",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-PUB-02",
+      "provenance": {
+        "schedule.activities": "case:NAO-CROSSRAIL#D6-PUB-02/schedule.activities",
+        "schedule.dependencies": "case:NAO-CROSSRAIL#D6-PUB-02/schedule.dependencies"
+      }
+    },
+    "D6-PUB-03": {
+      "artifact_type": "cost-budget",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "a52650c911dfea5f62e9ff6655f7172b9dca1053891f1c58547bc6f5a5365788",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "GBP"
+      },
+      "project_id": "D6-PUB-03",
+      "provenance": {
+        "budget.periods": "case:NAO-CROSSRAIL#D6-PUB-03/budget.periods",
+        "budget.work_packages": "case:NAO-CROSSRAIL#D6-PUB-03/budget.work_packages"
+      }
+    },
+    "D6-PUB-04": {
+      "artifact_type": "status-snapshot",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "CNY"
+      },
+      "project_id": "D6-PUB-04",
+      "provenance": {
+        "status.dictionary": "case:NAO-CROSSRAIL#D6-PUB-04/status.dictionary",
+        "status.sources": "case:NAO-CROSSRAIL#D6-PUB-04/status.sources"
+      }
+    },
+    "D6-PUB-05": {
+      "artifact_type": "evm-record",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "a52650c911dfea5f62e9ff6655f7172b9dca1053891f1c58547bc6f5a5365788",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "GBP"
+      },
+      "project_id": "D6-PUB-05",
+      "provenance": {
+        "evm.actuals": "case:NAO-CROSSRAIL#D6-PUB-05/evm.actuals",
+        "evm.baseline": "case:NAO-CROSSRAIL#D6-PUB-05/evm.baseline"
+      }
+    },
+    "D6-PUB-06": {
+      "artifact_type": "evm-record",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "a52650c911dfea5f62e9ff6655f7172b9dca1053891f1c58547bc6f5a5365788",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "GBP"
+      },
+      "project_id": "D6-PUB-06",
+      "provenance": {
+        "evm.actuals": "case:NAO-CROSSRAIL#D6-PUB-06/evm.actuals",
+        "evm.baseline": "case:NAO-CROSSRAIL#D6-PUB-06/evm.baseline"
+      }
+    },
+    "D6-PUB-07": {
+      "artifact_type": "dependency-graph",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-PUB-07",
+      "provenance": {
+        "schedule.activities": "case:NAO-UNIVERSAL-CREDIT#D6-PUB-07/schedule.activities",
+        "schedule.dependencies": "case:NAO-UNIVERSAL-CREDIT#D6-PUB-07/schedule.dependencies"
+      }
+    },
+    "D6-PUB-08": {
+      "artifact_type": "dependency-graph",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-PUB-08",
+      "provenance": {
+        "schedule.activities": "case:NAO-UNIVERSAL-CREDIT#D6-PUB-08/schedule.activities",
+        "schedule.dependencies": "case:NAO-UNIVERSAL-CREDIT#D6-PUB-08/schedule.dependencies"
+      }
+    },
+    "D6-PUB-09": {
+      "artifact_type": "cost-budget",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "a52650c911dfea5f62e9ff6655f7172b9dca1053891f1c58547bc6f5a5365788",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "GBP"
+      },
+      "project_id": "D6-PUB-09",
+      "provenance": {
+        "budget.periods": "case:NAO-UNIVERSAL-CREDIT#D6-PUB-09/budget.periods",
+        "budget.work_packages": "case:NAO-UNIVERSAL-CREDIT#D6-PUB-09/budget.work_packages"
+      }
+    },
+    "D6-PUB-10": {
+      "artifact_type": "risk-register",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-PUB-10",
+      "provenance": {
+        "risk.assessment": "case:NAO-UNIVERSAL-CREDIT#D6-PUB-10/risk.assessment",
+        "risk.identified": "case:NAO-UNIVERSAL-CREDIT#D6-PUB-10/risk.identified"
+      }
+    },
+    "D6-PUB-11": {
+      "artifact_type": "status-snapshot",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "CNY"
+      },
+      "project_id": "D6-PUB-11",
+      "provenance": {
+        "status.dictionary": "case:NAO-UNIVERSAL-CREDIT#D6-PUB-11/status.dictionary",
+        "status.sources": "case:NAO-UNIVERSAL-CREDIT#D6-PUB-11/status.sources"
+      }
+    },
+    "D6-PUB-12": {
+      "artifact_type": "dependency-graph",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-PUB-12",
+      "provenance": {
+        "schedule.activities": "case:NAO-HS2#D6-PUB-12/schedule.activities",
+        "schedule.dependencies": "case:NAO-HS2#D6-PUB-12/schedule.dependencies"
+      }
+    },
+    "D6-PUB-13": {
+      "artifact_type": "dependency-graph",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-PUB-13",
+      "provenance": {
+        "schedule.activities": "case:NAO-HS2#D6-PUB-13/schedule.activities",
+        "schedule.dependencies": "case:NAO-HS2#D6-PUB-13/schedule.dependencies"
+      }
+    },
+    "D6-PUB-14": {
+      "artifact_type": "cost-budget",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "a52650c911dfea5f62e9ff6655f7172b9dca1053891f1c58547bc6f5a5365788",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "GBP"
+      },
+      "project_id": "D6-PUB-14",
+      "provenance": {
+        "budget.periods": "case:NAO-HS2#D6-PUB-14/budget.periods",
+        "budget.work_packages": "case:NAO-HS2#D6-PUB-14/budget.work_packages"
+      }
+    },
+    "D6-PUB-15": {
+      "artifact_type": "cost-budget",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "a52650c911dfea5f62e9ff6655f7172b9dca1053891f1c58547bc6f5a5365788",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "GBP"
+      },
+      "project_id": "D6-PUB-15",
+      "provenance": {
+        "budget.periods": "case:NAO-HS2#D6-PUB-15/budget.periods",
+        "budget.work_packages": "case:NAO-HS2#D6-PUB-15/budget.work_packages"
+      }
+    },
+    "D6-PUB-16": {
+      "artifact_type": "risk-register",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-PUB-16",
+      "provenance": {
+        "risk.assessment": "case:NAO-HS2#D6-PUB-16/risk.assessment",
+        "risk.identified": "case:NAO-HS2#D6-PUB-16/risk.identified"
+      }
+    },
+    "D6-PUB-17": {
+      "artifact_type": "status-snapshot",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "a52650c911dfea5f62e9ff6655f7172b9dca1053891f1c58547bc6f5a5365788",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "GBP"
+      },
+      "project_id": "D6-PUB-17",
+      "provenance": {
+        "status.dictionary": "case:NAO-HS2#D6-PUB-17/status.dictionary",
+        "status.sources": "case:NAO-HS2#D6-PUB-17/status.sources"
+      }
+    },
+    "D6-PUB-18": {
+      "artifact_type": "cost-budget",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "a52650c911dfea5f62e9ff6655f7172b9dca1053891f1c58547bc6f5a5365788",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "GBP"
+      },
+      "project_id": "D6-PUB-18",
+      "provenance": {
+        "budget.periods": "case:NAO-NPFIT#D6-PUB-18/budget.periods",
+        "budget.work_packages": "case:NAO-NPFIT#D6-PUB-18/budget.work_packages"
+      }
+    },
+    "D6-PUB-19": {
+      "artifact_type": "status-snapshot",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "a52650c911dfea5f62e9ff6655f7172b9dca1053891f1c58547bc6f5a5365788",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "GBP"
+      },
+      "project_id": "D6-PUB-19",
+      "provenance": {
+        "status.dictionary": "case:NAO-NPFIT#D6-PUB-19/status.dictionary",
+        "status.sources": "case:NAO-NPFIT#D6-PUB-19/status.sources"
+      }
+    },
+    "D6-PUB-20": {
+      "artifact_type": "audit-trail",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-PUB-20",
+      "provenance": {
+        "audit.artifacts": "case:NAO-NPFIT#D6-PUB-20/audit.artifacts",
+        "audit.runs": "case:NAO-NPFIT#D6-PUB-20/audit.runs"
+      }
+    },
+    "D6-PUB-21": {
+      "artifact_type": "audit-trail",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-PUB-21",
+      "provenance": {
+        "audit.artifacts": "case:NAO-NPFIT#D6-PUB-21/audit.artifacts",
+        "audit.runs": "case:NAO-NPFIT#D6-PUB-21/audit.runs"
+      }
+    },
+    "D6-PUB-22": {
+      "artifact_type": "risk-register",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-PUB-22",
+      "provenance": {
+        "risk.assessment": "case:NAO-NPFIT#D6-PUB-22/risk.assessment",
+        "risk.identified": "case:NAO-NPFIT#D6-PUB-22/risk.identified"
+      }
+    },
+    "D6-PUB-23": {
+      "artifact_type": "deviation-report",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "metric": "SPI"
+      },
+      "project_id": "D6-PUB-23",
+      "provenance": {
+        "deviation.measurements": "case:NAO-UNIVERSAL-CREDIT#D6-PUB-23/deviation.measurements",
+        "deviation.work_packages": "case:NAO-UNIVERSAL-CREDIT#D6-PUB-23/deviation.work_packages"
+      }
+    },
+    "D6-PUB-24": {
+      "artifact_type": "risk-register",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-PUB-24",
+      "provenance": {
+        "risk.assessment": "case:NAO-HS2#D6-PUB-24/risk.assessment",
+        "risk.identified": "case:NAO-HS2#D6-PUB-24/risk.identified"
+      }
+    },
+    "D6-SYN-01": {
+      "artifact_type": "dependency-graph",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-SYN-DEP-POS",
+      "provenance": {
+        "schedule.activities": "input:dependency-graph.json#schedule.activities",
+        "schedule.dependencies": "input:dependency-graph.json#schedule.dependencies"
+      }
+    },
+    "D6-SYN-02": {
+      "artifact_type": "dependency-graph",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-SYN-DEP-CYCLE",
+      "provenance": {
+        "schedule.activities": "input:dependency-graph.json#schedule.activities",
+        "schedule.dependencies": "input:dependency-graph.json#schedule.dependencies"
+      }
+    },
+    "D6-SYN-03": {
+      "artifact_type": "dependency-graph",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-SYN-DEP-NOWBS",
+      "provenance": {
+        "schedule.activities": "input:dependency-graph.json#schedule.activities",
+        "schedule.dependencies": "input:dependency-graph.json#schedule.dependencies"
+      }
+    },
+    "D6-SYN-04": {
+      "artifact_type": "cost-budget",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "CNY"
+      },
+      "project_id": "D6-SYN-BUD-POS",
+      "provenance": {
+        "budget.periods": "input:cost-budget.json#budget.periods",
+        "budget.work_packages": "input:cost-budget.json#budget.work_packages"
+      }
+    },
+    "D6-SYN-05": {
+      "artifact_type": "cost-budget",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "CNY"
+      },
+      "project_id": "D6-SYN-BUD-TIMESUM",
+      "provenance": {
+        "budget.periods": "input:cost-budget.json#budget.periods",
+        "budget.work_packages": "input:cost-budget.json#budget.work_packages"
+      }
+    },
+    "D6-SYN-06": {
+      "artifact_type": "risk-register",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-SYN-RISK-POS",
+      "provenance": {
+        "risk.assessment": "input:risk-register.json#risk.assessment",
+        "risk.identified": "input:risk-register.json#risk.identified"
+      }
+    },
+    "D6-SYN-07": {
+      "artifact_type": "risk-register",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-SYN-RISK-RESIDUAL",
+      "provenance": {
+        "risk.assessment": "input:risk-register.json#risk.assessment",
+        "risk.identified": "input:risk-register.json#risk.identified"
+      }
+    },
+    "D6-SYN-08": {
+      "artifact_type": "status-snapshot",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "CNY"
+      },
+      "project_id": "D6-SYN-STATUS-POS",
+      "provenance": {
+        "status.dictionary": "input:status-snapshot.json#status.dictionary",
+        "status.sources": "input:status-snapshot.json#status.sources"
+      }
+    },
+    "D6-SYN-09": {
+      "artifact_type": "evm-record",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {
+        "currency": "CNY"
+      },
+      "project_id": "D6-SYN-EVM-BUDGET",
+      "provenance": {
+        "evm.actuals": "input:evm-record.json#evm.actuals",
+        "evm.baseline": "input:evm-record.json#evm.baseline"
+      }
+    },
+    "D6-SYN-10": {
+      "artifact_type": "audit-trail",
+      "artifact_version": "1.0.0",
+      "config_ref": {
+        "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+        "defaulted": [],
+        "item_digests": {
+          "CFG-01": "a43268cfab6b05bf9f12a9026013f49b1db587e7e60e527ad043dfe9758cfe4a",
+          "CFG-02": "02244f77b2e46d30d97e5058fae685f9a4cf8cadb123e9ca84e2c3a64499737c",
+          "CFG-03": "d9060adef7299e011a69c0f82685fb37b23921319451dac94d29f517cfa8b02b",
+          "CFG-04": "6534f24738d4ccd6755e22c7e1209deec895a5007e41086bb2cef6a4ece4d98c",
+          "CFG-05": "8dfcd18738d2f8ffdf2a01803e54a4b96e863de26035dbe4d396befb9b7bae0d",
+          "CFG-06": "ee208552d9b0d3a72b62eaa8795c104043c4c82e4772965e6bcab3439bf37a8f",
+          "CFG-08": "8eda1362bd8b232eb452b18d3cfa974f7e68636d758862a5e5f919c4216106db",
+          "CFG-09": "8e06735c89d493d78ff5f12b2e47a5f055f1334b7a540bd6c58345195ee9c153",
+          "CFG-10": "88d262f272255cbaabbef3eb4ce3d0333b28380e379acb164fb361587ce38885",
+          "CFG-11": "bd8032c1e74620935cf561da140b664664b34592a2c3d5cf39bc5412e3cdba0a",
+          "CFG-12": "82da498b44fde96a83c2a4695b1545fdcc20b3e734ddf2e2b82feb9e9addbe2e",
+          "CFG-13": "ff85c36abbcd1ad9af70a3987bd1ea3f7a6c07fafbcf34c015d05e8be4960a61",
+          "CFG-14": "323310ff32ff3e64c3343571052daddd56449a309c696b2c3eb85d8f3f5c986c",
+          "CFG-15": "c3463e409fa1532f5ac068b1afc87f89ffc0162ada1a38361450a4e5f8ba11ce",
+          "CFG-16": "0e77fa2733ea0c3c47ab9f09cd5394a07d26df67a354d5b5f3d00f9ef060f625",
+          "CFG-17": "943e72214d8b004b3cd70b7788c294f281c4485098b051a28277e70e72523f66"
+        },
+        "schema_version": "config.schema/1"
+      },
+      "data": {},
+      "project_id": "D6-SYN-AUDIT-SEQ",
+      "provenance": {
+        "audit.artifacts": "input:audit-trail.json#audit.artifacts",
+        "audit.runs": "input:audit-trail.json#audit.runs"
+      }
+    }
+  }
+}

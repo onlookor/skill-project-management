@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v4_method_implemented_pending_l1_review",
+  "status": "d6v4_skeleton_implemented_pending_l1_review",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -425,5 +425,22 @@
     "unchanged": "阈值数值与成功判据（合取）；34 题任务集数据、期望、config_digest、V-CFG09-GBP 变体摘要、任务集版本 0.2.0-d6v2-preregistered；失败即终止原则；模型档位事前规则（不因 v3 结果反选）；v1/v2/v3 与 v4 不拼接（T-150）；本批未写 preregistration_d6v4、未跑模型臂",
     "not_claimed": "D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布（T-154）；T-256 保持 open；T-254 保持 open 挂起；本批不构成预注册、不构成达标、不产生通过率结论；L1 复核签收前属已实施未复核",
     "next": "第 143 轮 L1 非同源复核（复核单由 PM 另出）→ 第 144 轮骨架/槽位工具与 34 题槽位清单（T-258）→ 第 145 轮 D6-v4 单次预注册冻结 → 第 146 轮整轮重跑（机械面过线才派发 H5，否则终止登记）"
+  },
+  "skeleton_d6v4": {
+    "status": "implemented_pending_l1_review",
+    "batch": "0257",
+    "registered_on": "2026-12-20",
+    "tool": "validation/d6/v4/d6_v4_slots.py",
+    "derived": [
+      {"path": "validation/d6/v4/skeletons.json", "sha256": "9f933ce66fb38f257d4bfccb1864682ffd682de8f9934a7e48e5df7e1e9c07f7"},
+      {"path": "validation/d6/v4/slot-manifests.json", "sha256": "c2caf79a264bc20dc5b694023885fb08af1d3ecc054450bfc956ca146279134e"},
+      {"path": "validation/d6/v4/model-inputs.json", "sha256": "602ca2a39d8bda7a4d9006ecf1d1e18967ebc4f7fd427876e925c9d4df06a365"}
+    ],
+    "counts": {"tasks": 34, "skeletons": 34, "slots": 78},
+    "prefilled_fields": ["artifact_type", "artifact_version", "project_id", "config_ref", "provenance", "data.currency", "data.metric"],
+    "reserved_output_keys": ["_limitations", "_unsupported"],
+    "selftest": "通过（确定性 / 结构 / 泄漏守卫 / 依据绑定 / 参照回填 34/34 / 输出契约正负例；rc=0，末行 selftest: PASS tasks=34 slots=78 roundtrip=34/34）",
+    "not_claim": "未预注册、未跑模型臂、不派发 H5；任务集/期望/config_digest/V-CFG09-GBP 变体/任务集版本 0.2.0-d6v2-preregistered 不改；D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布（T-154）；T-256 保持 open；T-254 保持 open 挂起；v1/v2/v3/v4 不拼接（T-150）；预注册冻结与 binding 规则留第 145 轮；L1 复核签收前属已实施未复核",
+    "next": "第 144 轮 L1 非同源复核（复核单由 PM 另出）→ 第 145 轮 D6-v4 单次预注册冻结 → 第 146 轮整轮重跑（机械面过线才派发 H5，否则终止登记）"
   }
 }

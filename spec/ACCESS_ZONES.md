@@ -62,6 +62,7 @@
 | `validation/d6/results/phase5-public-npfit/run.json` | C | — | D6 批次 5 机器可读运行记录 |
 | `validation/d6/results/phase6-contract-gaps/run.json` | C | — | D6 批次 6 机器可读运行记录 |
 | `validation/d6/variants/` | C | — | S2 变体工件副本（仅同步 config_ref，不含新素材） |
+| `validation/d6/v4/` | C | — | D6-v4 骨架/槽位工具与派生清单（生成，非权威） |
 | `validation/d6/results/s2-v-cfg03/run.json` | C | — | S2 变体 V-CFG03 运行记录 |
 | `validation/d6/results/s2-v-cfg05/run.json` | C | — | S2 变体 V-CFG05 运行记录 |
 | `validation/d6/results/s2-v-cfg14/run.json` | C | — | S2 变体 V-CFG14 运行记录 |

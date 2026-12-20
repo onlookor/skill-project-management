@@ -2737,3 +2737,114 @@
 
 ---
 
+### 批次 0160 — 2026-11-22 — ADR-0028 登记缺口台账冻结与运行期缺口例外（proposed）
+
+- **性质**：治理裁定提案（ADR `proposed`），**无行为变更**。
+- **涉及文件**：`adr/0028-gap-ledger-freeze-and-runtime-exception.md`（新建）、`TODO.md`、`CHANGELOG.md`、`knowledge/glossary-usage.json`（术语基线实测 rc=0，无需重生成，未入库）。
+- **变更摘要**：
+  - 新增 **ADR-0028**，状态 `proposed`，决策者为**待人类责任方（用户）裁定**。背景六项带出处：机制自 `033528f` 引入、`git tag --contains 033528f` 为 0、三个 tag 归档中两文件均不存在（**机制存在以来发布点数为 0**）；§3.6.5 三项撤除条件前件物理上不可能成立；当前 29 条（open 8 / closed 21）、矩阵 0/17，`rc=0` 不等于条件满足（检查器无撤除判据，矩阵比例不参与退出码）；8 条 open 均登记 M1、`LEVEL_MAX={L1:1,L2:2,L3:2}` 故到期均 M3，锚 M1 与 `ROADMAP.md` 的 M7 不一致，更正即 8 条全部逾期且 3.5.1 两个合法 `--no-verify` 通道均不覆盖；7.7 例外已存在；T-151 仍 `open`，运行期对象清单未产出。
+  - 正面回答四问：**冻结含义**（移出钩子与 `check_state.py`、台账转只读、检查器保留为手工工具、逾期判据停止）；**8 条逾期处置**（按原等级裁定不得降级；G-023/024/027/028/029 涉运行期判定转 `v0.9.0` 发布门槛，G-017/025/026 转维护期待办但级别不变；关闭须仓库外非同源产物，G-027/028 已实现但明写待复核不得据实现关闭）；**锚处置**（不得改锚或改 `LEVEL_MAX` 换绿；冻结后锚不再参与判定、改为冻结标注并保留 M1 历史事实，同时显式记录冻结时 8 条按真实里程碑已全部逾期）；**撤除条件去向**（改写为「冻结即终态、撤除仅保留历史意义」，原条款保留并标注已判定不可达，改写只能由本 ADR 授权且采纳后另行落执行层）。
+  - 备选方案 **4 个**（甲建议／乙回填真实锚／丙只声明冻结／丁借维护期降级），逐项写后果与拒绝理由；推荐甲。
+  - 含「采纳后的待改清单」**7 项**（涉 8 个文件路径，其中 `.githooks/pre-commit`、`scripts/check_state.py`、`scripts/check_gap_ledger.py` 受钉扎，须另走两拍）与「未决项」3 条（T-151 未完成不虚构清单、8 条逐条处置留待采纳后执行单、T-132 保持 `open` 且本 ADR 不构成其关闭依据）。
+  - `TODO.md`：**T-153** 与 **T-132** 状态均保持 `open`，各追加一句批次 0160 追记；不新增任务、不改其他行。
+- **本批未做**：未改任何检查器、`GAP_LEDGER.md`、里程碑锚、`LEVEL_MAX`、钩子、pins 或任何钉扎区段；未实施冻结；未标 `accepted`。
+- **检查器实测**：`check_gap_ledger` 首行与批次前完全一致（29／8／21／到期 0／0/17，锚未改）；`check_state` rc=0；`check_checker_pins` rc=0（29/29）；`check_spec_pins` rc=0（21 区段）；`check_anchors` rc=0；`check_glossary_usage` rc=0。
+- **提交**：正常提交，**未使用 `--no-verify`**，全量钩子完整跑完；本批无待 ADR 的生效变更，**不加 `pending-adr`**，不带任何 `Hook-Bypass` trailer。
+- **关联**：T-153、T-132。
+- **状态**：提交（全量钩子）
+
+---
+
+### 批次 0161 — 2026-11-22 — 执行 ADR-0028：冻结缺口台账机制（accepted）
+
+- **性质**：治理裁定的执行层落地（ADR-0028 由 `proposed` 转 `accepted`，人类责任方裁定）。
+- **涉及文件**：`adr/0028-gap-ledger-freeze-and-runtime-exception.md`、`scripts/check_state.py`、`.githooks/pre-commit`、`scripts/README.md`、`spec/GAP_LEDGER_MECHANISM.md`、`AGENTS.md`、`ROADMAP.md`、`GAP_LEDGER.md`、`TODO.md`、`CHANGELOG.md`、`scripts/checker-pins.json`、`scripts/no-review-declarations.json`、`knowledge/glossary-usage.json`。
+- **变更摘要**：
+  - **ADR-0028 转 `accepted`**，决策者改为「人类责任方（用户）」；`affected_files` 区分登记批 0160 与执行批 0161；「决定」段的生效前置改为已采纳；「采纳后的待改清单」标注为已执行；效力声明同步更新。**未自行标记**——采纳由人类责任方作出。
+  - **`scripts/check_state.py`**：删除 `check_gap_ledger()` 整个函数（23 行）与 `errors.extend(check_gap_ledger(root))` 调用行，共 `-25` 行、`+0` 行。其余检查器调用、STATE 对账、发布点校验、trailer 核对与退出码语义**一字未动**。
+  - **`.githooks/pre-commit`**：删除 `run_check "scripts/check_gap_ledger.py --staged" …` 一行，`-1/+0`。其余检查器顺序与 `set -e` 语义未动。
+  - **`spec/GAP_LEDGER_MECHANISM.md` §3.6.5**：撤除条件标注「已判定不可达，ADR-0028」并附不可达理由与判定依据（原文保留供审计）；撤除动作标注「不执行」；**新增「冻结（终态，ADR-0028）」条**，写明移出调用链、台账只读、到期判据停止、7.7 例外仍为硬约束。
+  - **`AGENTS.md` 3.6**：依据段补冻结依据与「已转只读／已冻结」口径，删去「接线不变」表述；末段改为「机制终态为冻结」。7bis 第 4 条的手工等价清单同步删去 `check_gap_ledger.py --staged`。**钉扎区段 `#3.5` 与 `#1bis` 未触碰**（`check_spec_pins` rc=0 佐证）。
+  - **`ROADMAP.md` 7.7**：追加冻结事实与「到期未裁定即阻断只对档案层缺口适用」，运行期缺口转 `v0.9.0` 发布门槛并保留阻断效力。
+  - **`scripts/README.md`**：`check_gap_ledger.py` 行追加「已冻结（ADR-0028）」并把状态列改为「已实现（已冻结）」；退出码段的 `--staged` 说明改为「原用于 pre-commit，冻结后不再接入钩子」；手工等价命令清单删去该行。
+  - **`GAP_LEDGER.md`**：头部新增**冻结声明**（含「冻结时 8 条 open 按真实里程碑 M7 计已全部逾期」与「此前到期 0 系锚停留 M1 所致」）；「当前里程碑」改为 `M1（机制冻结于批次 0161，本字段不再参与判定；真实推进见 ROADMAP.md）`——**保留 M1 历史事实，不回填 M7**；8 条 `open` 在**说明列**追加冻结处置标注（G-023/024/027/028/029 运行期→发布门槛；G-017/025/026 非运行期→维护期待办），**状态、等级、处置出口、关闭依据四列逐条未动**；文末撤除段标注终态为冻结。
+  - **`TODO.md`**：T-153 转 `in-progress`（冻结已落地，余 T-151 清单与钉扎复核）；T-132 保持 `open` 并追记「实转为评估并冻结」；**新建 T-220**（`open`）承接本轮 `--no-verify` 到期项。
+  - **钉扎登记**：`checker-pins.json` 重冻，diff `4/4`，**仅 `scripts/check_state.py` 与 `.githooks/pre-commit` 两对象的 `sha256` 与 `basis`**，其余 27 项逐字节不变，登记数仍 29；两条 basis 均为固定字面量「无复核声明（不构成认可，不放行）」。`no-review-declarations.json` 的 `checker` 组新增两条，五字段齐备，`due` 均为「批次 0162 复核完成前」，`todo` 均指 T-220。
+- **未做**：`scripts/check_gap_ledger.py` **未改一字**（含 `LEVEL_MAX`），仍可手工运行；未删除台账或检查器；未关闭任何 `G-NNN`；未改任何缺口的状态与等级。
+- **检查器实测**：`check_gap_ledger` rc=0（29／8／21／到期 0／0/17，与冻结前首行一致）；`--self-test` 与改动前一致；`test_state` 6/6；`check_state` rc=0；`check_spec_pins` rc=0（21 区段，问题 0）；`check_ledger_invariant` rc=0；`check_anchors` rc=0；`check_glossary_usage` rc=0（`--write` 重生成后）；`check_checker_pins` **rc=1，恰 2 条**，均为两对象的「basis 不合格：无复核声明」——**预期结果**。
+- **钩子绕过**：本批以 `git commit --no-verify` 提交。原因：两个受钉扎对象内容变更后尚无非同源复核，`check_checker_pins` 按 3.5.3 必然 rc≠0。trailer：`Hook-Bypass: pin-review-debt`、`Hook-Bypass-Reason:`、`Hook-Bypass-Items: T-220`。到期项 T-220 与台账两条登记同批建立。
+- **关联**：ADR-0028、T-153、T-132、T-220。
+- **状态**：提交（`--no-verify`，钉扎面未复核例外）
+
+---
+
+### 批次 0163 — 2026-11-22 — 更正台账冻结表述并清偿 0161 钉扎复核债（收尾批，全量钩子）
+
+- **性质**：0161 的文档更正与复核清偿（收尾批）。原计划批次 0162 作废未使用。
+- **涉及文件**：`spec/GAP_LEDGER_MECHANISM.md`、`GAP_LEDGER.md`、`AGENTS.md`、`scripts/checker-pins.json`、`scripts/no-review-declarations.json`、`TODO.md`、`CHANGELOG.md`。术语基线实测 rc=0，无需重生成，未入库。
+- **变更摘要**：
+  - **文档更正（六 + 三 + 一）**：`spec` §3.6.5 检查器段、撤除条件证据路径（绝对路径→相对标签＋sha256）、硬约束段（将来时→已发生）、维护期例外段（T-153 界定→冻结口径）；§3.6.3 到期后果与 §3.6.1 机械保证改为「不再阻断、降为手工核查」；`GAP_LEDGER.md` 到期图例、锚行自注、入口机械保证同步；`AGENTS.md` 5bis 删去“缺口台账由 check_state 调用”的旧表述。
+  - **落 basis（T-220 清偿）**：第三十三轮非同源复核产物（基线 `c93a442`，sha256 `d6f62c84…`，末行「认可」）按对象拆为两条写入 `checker-pins.json`（`sha256` 未动，仅换 `basis`）；`no-review-declarations.json` 的 `checker` 组清空；`check_ledger_invariant` rc=0。
+  - **关任务**：T-220 `done`；T-132 `done`（评估完成、判定不可撤除、机制冻结）；T-153 **保持 `in-progress`**（钉扎面缩减与发布门槛清单未实施）。
+  - **记录更正**：0161 条目中「`set -e` 语义未动」表述有误——钩子实际使用 `set -u` + `run_check` 失败即退；按登记规则不回改历史条目，在此注明。
+- **检查器实测**：`check_checker_pins` **rc=0（登记 29，问题 0）**；`check_ledger_invariant` rc=0；`check_gap_ledger` 首行与冻结前一致；`check_state` rc=0；`test_state` 6/6；`check_spec_pins` rc=0；`check_anchors` rc=0；`check_glossary_usage` rc=0；**`bash .githooks/pre-commit` rc=0**（0161 以来的首次全绿）。
+- **关联**：ADR-0028、T-132、T-153、T-220。
+- **状态**：生效（全量钩子，未绕过）。
+
+### 批次 0164 — 2026-11-23 — T-151 第一阶段：产出运行期对象清单（只读盘点，--no-verify 例外）
+
+- **性质**：T-151 第一阶段（运行期对象清单），只读盘点，不改运行期行为。
+- **涉及文件**：新增 `runtime/runtime-objects.json`、`scripts/check_runtime_objects.py`；修改 `scripts/checker-pins.json`（仅新增 1 条登记）、`scripts/no-review-declarations.json`（checker 组增 1 条）、`TODO.md`（新建 T-221、T-151 追记）、`CHANGELOG.md`。术语基线实测 rc=0，无需重生成，未入库。
+- **变更摘要**：
+  - **清单规模**：tasks 7 / procedures 5 / artifacts 7 / checks 38（引用 34，未引用 4）/ methods 7 / gates 5 / config 19。清单以现有文件与注册表为唯一事实源，可再生成、逐字节可校验；字段级路径不内联，按工件名回查对应 schema。
+  - **校验器**：`scripts/check_runtime_objects.py` 仅标准库，E01–E08 结构校验（缺工序、未登记工件、未实现检查/方法引用、counts 漂移、字节漂移）与 W01–W03 告警；`--write` / `--check` / `--self-test` / `--root` 四通道，自测在临时目录构造最小夹具、不读真实仓库文件。
+  - **告警事实（W01 恰 4 条，不在本批接入）**：`evm.currency_match`、`risk.category_registered`、`schedule.duration_limit`、`status.currency_match` 已实现但未被任何任务或工序引用，指向 G-023/G-024/G-025 的关闭工作，属另一批；本批如实记录，不改源文件凑数。
+  - **钉扎**：新增脚本以固定字面量「无复核声明（不构成认可，不放行）」登记（`check_checker_pins --write --basis`，30 对象、basis 升级 0），`no-review-declarations.json` checker 组增 T-221 条；未改任何既有钉扎对象，`validation/pinned/checker.py` 零 diff。按 AGENTS.md 3.5.3 以 `--no-verify` 提交（Hook-Bypass-Reason: pin-review-debt；Hook-Bypass-Items: T-221），复核债 T-221 到期「批次 0165 复核完成前」。
+  - **TODO**：新建 T-221（`open`，结果登记（非同源复核），依赖「批次 0164 提交落地」）；T-151 追记清单产出、保持不关闭（R1/R2/R3 未完成）；T-153 未动。
+- **检查器实测**：`check_runtime_objects --check` rc=0（汇总行与执行单 §2.5 逐字一致，W01 恰 4 条逐条列出）；`--self-test` 6/6；`check_checker_pins` rc=1（恰 1 条：新脚本无复核声明）；`check_ledger_invariant` rc=0；`check_state` rc=0；`test_state` 6/6；`check_anchors` rc=0；`check_spec_pins` rc=0（21 区段）；`check_glossary_usage` rc=0；`check_gap_ledger` rc=0（首行「缺口台账核查：29 条（open 8 / closed 21）；L1 12 / L2 11 / L3 6；到期 0；核查矩阵 0/17 consistent。」）。
+- **关联**：T-151、T-153、T-221、ADR-0028。
+- **状态**：生效（--no-verify 例外，复核债 T-221 未清偿）。
+
+### 批次 0165 — 2026-11-23 — 第三十四轮收尾：落复核 basis 并关闭 T-221（全量钩子）
+
+- **性质**：第三十四轮收尾，只落 basis 与状态，不改脚本、清单或运行期数据。
+- **涉及文件**：`scripts/checker-pins.json`（仅 1 个对象的 `basis` 一行）、`scripts/no-review-declarations.json`（`checker` 组清空）、`TODO.md`（T-221 `done`、T-151 `in-progress`）、`CHANGELOG.md`。
+- **变更摘要**：
+  - **落 basis**：对象 `scripts/check_runtime_objects.py`，复核基线 `eca77cb`，产物 `/home/wgz/projects/skills/2026-11-23/review-b31/REPORT_eca77cb.md`（244 行，sha256 `586bdb575c5123f9c77c72e7d4c8ee89eb007473a4c576f68b4bc0d61ca1b64f`，末行「认可」），结论认可。`--write --basis` 报「basis 升级 1 个」，`checker-pins.json` 仅该对象 `basis` 一行变化（`sha256` 未动），`validation/pinned/checker.py` 零 diff。
+  - **台账**：`no-review-declarations.json` 的 `checker` 组清空；`check_ledger_invariant` rc=0；`check_checker_pins` rc=0（30/30），由 0164 的 rc=1 恢复全绿。
+  - **任务**：T-221 `done`；T-151 `open` → `in-progress`（R1/R2/R3 未完成）；T-153 未动。
+  - **复核附注**：篡改磁盘 `counts` 时先由 E08（字节不一致）拦截；E07 只在再生成结果自身不自洽时触发，二者不重复，属设计内分工。
+- **检查器实测**：pins rc=0、invariant rc=0、check_state rc=0、test_state 6/6、anchors rc=0、spec_pins rc=0、glossary rc=0、`check_runtime_objects --check` rc=0、`--self-test` 6/6。
+- **关联**：T-151、T-153、T-221、ADR-0028。
+- **状态**：生效（全量钩子，未绕过）。
+
+### 批次 0166 — 2026-11-23 — T-153 第二批：定稿 v0.9.0 运行期缺口发布门槛（纯文档，全量钩子）
+
+- **性质**：T-153 第二批，纯文档定稿；不改缺口状态、不改钉扎、不关闭任何缺口。
+- **涉及文件**：`ROADMAP.md`、`spec/GAP_LEDGER_MECHANISM.md`、`TODO.md`、`CHANGELOG.md`、`knowledge/glossary-usage.json`。
+- **变更摘要**：
+  - `ROADMAP.md` 新增「v0.9.0 运行期缺口发布门槛」小节（第 1 节，发布口径 7.9 与 v1.0.0 段之后、里程碑之前）：5 条运行期缺口（G-023/G-024/G-027/G-028/G-029）进门槛，3 条（G-017/G-025/G-026）维持原等级转维护期。
+  - 分组取证：依据 `runtime/runtime-objects.json` 逐条落对象——G-023 命中 `status-snapshot`/`evm-record`、`status.*`/`evm.*`、`budget.currency_match`、`CFG-09`；G-024 命中 `dependency-graph`、`schedule.critical_path`；G-027 命中 `CFG-03`、`deviation.thresholds_configured`/`deviation.dimensions`/`deviation.custom_metric`、`deviation.map`；G-028 命中 `CFG-14`、`risk.scale_in_range`/`risk.band_consistent`、`risk.ranking`；G-029 命中 `dependency-graph`、`dep.wbs_mapping`/`schedule.critical_path`。G-017 对象 `scripts/check_three_table.py` 不在清单（检查器能力边界）；G-025 对象 `risk-register`/`risk.*` 在清单内但属已接受的表示层限制（台账：「登记即可，不扩枚举」）；G-026 的 32 题模型臂与 `validation/d6/acceptance.json` 不在清单（本地线已移交 T-179）。
+  - `spec/GAP_LEDGER_MECHANISM.md` §3.6.5 段末追加一句指针；`TODO.md` T-153 追加批次 0166 追记（状态保持 in-progress，T-151 未动）。
+  - 处置出口：G-023 `check-change`；G-027/G-028 `check-change`（修法已实现，待复核，仅凭非同源复核产物关闭）；G-024/G-029 待人类裁定（三选一 / 二选一）。
+- **附加**：`check_glossary_usage.py --write` 重生成 `knowledge/glossary-usage.json`（ROADMAP 行号位移：删 12 处、增 12 处，均为 +34 行位移），`GLOSSARY.md` 生成块无变化（该块只列文件、不列行号），`spec-pins` 不进入改动面。
+- **依据**：ADR-0028 决定二 + 批次 0164 清单（`runtime/runtime-objects.json`，sha256 `5a9191a3…`）+ 批次 0165 复核（基线 `eca77cb`，结论认可）。
+- **未动**：`GAP_LEDGER.md` 一字未改，8 条 open 的状态/等级/处置出口列均未改；`GLOSSARY.md`、`runtime/runtime-objects.json`、两个 pins、ADR-0028、钩子、contracts、validation 均未动。
+- **检查器实测**：check_glossary_usage rc=0、check_spec_pins rc=0（区段 21/21，问题 0）、anchors rc=0、runtime_objects --check rc=0、checker_pins rc=0（30/30）、invariant rc=0、check_state rc=0、全量钩子 rc=0。
+- **关联**：T-153、T-151、ADR-0028。
+- **状态**：生效（全量钩子，未绕过）。
+
+### 批次 0167 — 2026-11-23 — T-153 第三批：登记钉扎缩减与发布路径 ADR（proposed）+ 30/21/29 只读盘点（纯文档，全量钩子）
+
+- **性质**：T-153 第三批，纯文档（ADR proposed + 只读盘点）；不改 pins、钩子、检查器，不关闭任何缺口。
+- **涉及文件**：`adr/0029-pin-shrink-and-release-path.md`（新建）、`TODO.md`、`CHANGELOG.md`。
+- **变更摘要**：
+  - 新增 **ADR-0029**，状态 `proposed`，决策者为**待人类责任方裁定**。含 checker-pins 30 / spec-pins 21 / pre-commit 29 三张逐项盘点表（每行带可核对判定依据）；汇总 checker-pins 30→11、spec-pins 21→3、pre-commit 29→≤5；给出 5 个候选发布路径检查器（运行期自测 + 3 trust root + 运行期清单校验器）与理由；替代方案 4 个（甲建议／乙仅 4 条／丙保留 check_state／丁不缩减）逐项写后果与拒绝理由；含采纳后待改清单 6 项、与 T-149/T-159 的关系、「本批不做的事」与「效力声明」。
+  - 盘点口径：以「对象漂移是否改变 pm_check 对运行期工件的退出码与 findings」为判据，依据运行期调用链（pm_check import config_codes/pm_caps/pm_config/pm_schema，读 runtime/ 工件与工序；pm_config/config_codes 读两份配置 schema；test_pm_runtime import 五模块）与 `runtime/runtime-objects.json`（批次 0164，sha256 `5a9191a3…`）。记「是」者：checker 6 项运行期执行器/自测、spec 3 个运行期 schema；trust root 4 项与运行期清单校验器保留。
+  - `TODO.md` T-153 追加批次 0167 追记（状态保持 in-progress，T-151 未动）。
+- **本批未做**：未改任何 pins、钩子、检查器、`scripts/check_state.py`、scripts/、contracts/、validation/、runtime/；未标 accepted；未补 STATE 行；未改 GLOSSARY 生成块；未关闭任何缺口。
+- **检查器实测**：check_glossary_usage rc=0、check_spec_pins rc=0（21/21）、check_anchors rc=0、check_ledger_invariant rc=0、checker_pins rc=0（30/30）、check_state rc=0、全量钩子 rc=0。
+- **依据**：ADR-0028 决定二 + 批次 0164 运行期对象清单 + 批次 0166 发布门槛定稿。
+- **关联**：T-153、T-151、ADR-0028、ADR-0029。
+- **状态**：生效（全量钩子，未绕过）。
+

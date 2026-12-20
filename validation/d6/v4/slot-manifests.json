@@ -1,0 +1,4535 @@
+{
+  "meta": {
+    "generated_from": {
+      "runtime/artifacts/audit-trail.schema.json": "sha256:0b1d8b2a81d5df1f184567b9353f764cd11d25369141e15c24be7a5ed85271ac",
+      "runtime/artifacts/cost-budget.schema.json": "sha256:2fbc94d92b91106e84ef2c00f1df21555627bd2b1fe3d37a1c35d6ac9f211974",
+      "runtime/artifacts/dependency-graph.schema.json": "sha256:9e9c5a4993a8007b9a5993ba2132bb1da4ba0fe6aebe2f20a6d4bf6f3c289506",
+      "runtime/artifacts/deviation-report.schema.json": "sha256:99062de4d269c457b23bdb32f18c5fc95970f09e33f135532324a3d7b6d97416",
+      "runtime/artifacts/evm-record.schema.json": "sha256:5f3eae02403ba8883d122344c6a27d77681828396244b428b2bb2899b33ae772",
+      "runtime/artifacts/risk-register.schema.json": "sha256:2a49dd8324652f2a4c098bed530a21c9c5c233b72feebe99e4f87d2fd558e0d2",
+      "runtime/artifacts/status-snapshot.schema.json": "sha256:29b6ff4962790024801826847f96aa87769ef5cc40a706fd8c5bc4c2daf432e0",
+      "validation/d6/acceptance-config.json": "sha256:afaea2fbc77ea30841eef2e5847eb029af341d635d268697fa194e6868382440",
+      "validation/d6/acceptance-config.lock.json": "sha256:c1df7e9c466b953930a466686d6410bd0e30b3e701c2ae878e44c9fef7ce5f99",
+      "validation/d6/configs/V-CFG09-GBP.json": "sha256:b26d297d052f02a7766c88ef07ccca482d6dc63967ff30c49f9c0e3b93bebb5d",
+      "validation/d6/configs/V-CFG09-GBP.lock.json": "sha256:b0ea0e64fda1348a80afba283e1e25cb292693a308368c456aa627cf27e76eb5",
+      "validation/d6/tasks/task-set.json": "sha256:9153eb33bb38a81011ee477975b91cb089b8b00a0c9ca37501e40217c529ca46"
+    },
+    "tool_version": "d6v4-slots/1"
+  },
+  "tasks": {
+    "D6-PUB-01": {
+      "artifact_type": "dependency-graph",
+      "config_constraints": {
+        "CFG-17": 36500
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.activities",
+          "path": "/data/activities",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "due_day": {
+                  "description": "期限，整数天，从项目开始日计；上限由 CFG-17 在运行时比较（G-024 裁定）。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "duration_days": {
+                  "description": "工期，整数天；0 表示里程碑。上限由 CFG-17 在运行时比较（G-024 裁定），契约不再写死。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "milestone": {
+                  "type": "boolean"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "duration_days"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.dependencies",
+          "path": "/data/dependencies",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "lag": {
+                  "maximum": 365,
+                  "minimum": -365,
+                  "type": "number"
+                },
+                "to": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "FS",
+                    "SS",
+                    "FF",
+                    "SF"
+                  ],
+                  "maxLength": 2,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "type"
+              ],
+              "type": "object"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.wbs_node_ids",
+          "path": "/data/wbs_node_ids",
+          "required": false,
+          "schema": {
+            "items": {
+              "maxLength": 32,
+              "type": "string"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-02": {
+      "artifact_type": "dependency-graph",
+      "config_constraints": {
+        "CFG-17": 36500
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.activities",
+          "path": "/data/activities",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "due_day": {
+                  "description": "期限，整数天，从项目开始日计；上限由 CFG-17 在运行时比较（G-024 裁定）。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "duration_days": {
+                  "description": "工期，整数天；0 表示里程碑。上限由 CFG-17 在运行时比较（G-024 裁定），契约不再写死。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "milestone": {
+                  "type": "boolean"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "duration_days"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.dependencies",
+          "path": "/data/dependencies",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "lag": {
+                  "maximum": 365,
+                  "minimum": -365,
+                  "type": "number"
+                },
+                "to": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "FS",
+                    "SS",
+                    "FF",
+                    "SF"
+                  ],
+                  "maxLength": 2,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "type"
+              ],
+              "type": "object"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.wbs_node_ids",
+          "path": "/data/wbs_node_ids",
+          "required": false,
+          "schema": {
+            "items": {
+              "maxLength": 32,
+              "type": "string"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-03": {
+      "artifact_type": "cost-budget",
+      "config_constraints": {
+        "CFG-10": {
+          "decimals": 2,
+          "intermediate": "none",
+          "rounding": "half_even"
+        },
+        "CFG-15": {
+          "accounts": [
+            {
+              "code": "1000",
+              "name": "项目总预算"
+            },
+            {
+              "code": "1100",
+              "name": "人工",
+              "parent_code": "1000"
+            },
+            {
+              "code": "2100",
+              "name": "采购",
+              "parent_code": "1000"
+            }
+          ],
+          "source": "validation/d6/acceptance-config.json（验收配置的演示科目表）"
+        }
+      },
+      "config_variant": "V-CFG09-GBP",
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.work_packages",
+          "path": "/data/work_packages",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "account_code": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Z0-9][A-Z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "amount": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "periods": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "amount": {
+                        "maximum": 1000000000000,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "period": {
+                        "maxLength": 7,
+                        "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "period",
+                      "amount"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 240,
+                  "type": "array"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "account_code",
+                "amount"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-04": {
+      "artifact_type": "status-snapshot",
+      "config_constraints": {
+        "CFG-04": "milestone_fraction",
+        "CFG-06": "workday",
+        "CFG-08": {
+          "holidays": [
+            {
+              "from": "2026-01-01",
+              "to": "2026-01-02"
+            }
+          ],
+          "timezone": "Asia/Shanghai",
+          "workdays": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ]
+        },
+        "CFG-15": {
+          "accounts": [
+            {
+              "code": "1000",
+              "name": "项目总预算"
+            },
+            {
+              "code": "1100",
+              "name": "人工",
+              "parent_code": "1000"
+            },
+            {
+              "code": "2100",
+              "name": "采购",
+              "parent_code": "1000"
+            }
+          ],
+          "source": "validation/d6/acceptance-config.json（验收配置的演示科目表）"
+        }
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.period",
+          "path": "/data/period",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "end": {
+                "maxLength": 10,
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              "start": {
+                "maxLength": 10,
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "id": "data.dictionary",
+          "path": "/data/dictionary",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "collected_at": {
+                  "maxLength": 32,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[0-9:+-]{5,20}$",
+                  "type": "string"
+                },
+                "metric": {
+                  "maxLength": 32,
+                  "pattern": "^(PV|EV|AC|percent_complete|actual_hours|earned_hours|planned_hours)$",
+                  "type": "string"
+                },
+                "source": {
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "unit": {
+                  "enum": [
+                    "currency",
+                    "hour",
+                    "percent",
+                    "count"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "metric",
+                "unit",
+                "source",
+                "collected_at"
+              ],
+              "type": "object"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.samples",
+          "path": "/data/samples",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "maxLength": 32,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[0-9:+-]{5,20}$",
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^S-[A-Za-z0-9._-]{1,30}$",
+                  "type": "string"
+                },
+                "measurements": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "account_code": {
+                        "maxLength": 32,
+                        "pattern": "^[A-Z0-9][A-Z0-9._-]{0,31}$",
+                        "type": "string"
+                      },
+                      "metric": {
+                        "maxLength": 32,
+                        "type": "string"
+                      },
+                      "unavailable_reason": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "account_code",
+                      "metric"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 500,
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "at",
+                "measurements"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-05": {
+      "artifact_type": "evm-record",
+      "config_constraints": {
+        "CFG-10": {
+          "decimals": 2,
+          "intermediate": "none",
+          "rounding": "half_even"
+        },
+        "CFG-13": {
+          "rule": "0/100"
+        }
+      },
+      "config_variant": "V-CFG09-GBP",
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.bac",
+          "path": "/data/bac",
+          "required": true,
+          "schema": {
+            "maximum": 1000000000000,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        {
+          "id": "data.eac_method",
+          "path": "/data/eac_method",
+          "required": true,
+          "schema": {
+            "enum": [
+              "cpi",
+              "cpi_spi",
+              "atypical"
+            ],
+            "maxLength": 16,
+            "type": "string"
+          }
+        },
+        {
+          "id": "data.measurements",
+          "path": "/data/measurements",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "ac": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "ev": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "period": {
+                  "maxLength": 7,
+                  "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+                  "type": "string"
+                },
+                "pv": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "period",
+                "pv",
+                "ev",
+                "ac"
+              ],
+              "type": "object"
+            },
+            "maxItems": 240,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.work_packages",
+          "path": "/data/work_packages",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "budget": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "percent_complete": {
+                  "maximum": 100,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "status": {
+                  "enum": [
+                    "not_started",
+                    "in_progress",
+                    "complete"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "budget",
+                "status",
+                "percent_complete"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-06": {
+      "artifact_type": "evm-record",
+      "config_constraints": {
+        "CFG-10": {
+          "decimals": 2,
+          "intermediate": "none",
+          "rounding": "half_even"
+        },
+        "CFG-13": {
+          "rule": "0/100"
+        }
+      },
+      "config_variant": "V-CFG09-GBP",
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.bac",
+          "path": "/data/bac",
+          "required": true,
+          "schema": {
+            "maximum": 1000000000000,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        {
+          "id": "data.eac_method",
+          "path": "/data/eac_method",
+          "required": true,
+          "schema": {
+            "enum": [
+              "cpi",
+              "cpi_spi",
+              "atypical"
+            ],
+            "maxLength": 16,
+            "type": "string"
+          }
+        },
+        {
+          "id": "data.measurements",
+          "path": "/data/measurements",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "ac": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "ev": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "period": {
+                  "maxLength": 7,
+                  "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+                  "type": "string"
+                },
+                "pv": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "period",
+                "pv",
+                "ev",
+                "ac"
+              ],
+              "type": "object"
+            },
+            "maxItems": 240,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.work_packages",
+          "path": "/data/work_packages",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "budget": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "percent_complete": {
+                  "maximum": 100,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "status": {
+                  "enum": [
+                    "not_started",
+                    "in_progress",
+                    "complete"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "budget",
+                "status",
+                "percent_complete"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-07": {
+      "artifact_type": "dependency-graph",
+      "config_constraints": {
+        "CFG-17": 36500
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.activities",
+          "path": "/data/activities",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "due_day": {
+                  "description": "期限，整数天，从项目开始日计；上限由 CFG-17 在运行时比较（G-024 裁定）。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "duration_days": {
+                  "description": "工期，整数天；0 表示里程碑。上限由 CFG-17 在运行时比较（G-024 裁定），契约不再写死。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "milestone": {
+                  "type": "boolean"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "duration_days"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.dependencies",
+          "path": "/data/dependencies",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "lag": {
+                  "maximum": 365,
+                  "minimum": -365,
+                  "type": "number"
+                },
+                "to": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "FS",
+                    "SS",
+                    "FF",
+                    "SF"
+                  ],
+                  "maxLength": 2,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "type"
+              ],
+              "type": "object"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.wbs_node_ids",
+          "path": "/data/wbs_node_ids",
+          "required": false,
+          "schema": {
+            "items": {
+              "maxLength": 32,
+              "type": "string"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-08": {
+      "artifact_type": "dependency-graph",
+      "config_constraints": {
+        "CFG-17": 36500
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.activities",
+          "path": "/data/activities",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "due_day": {
+                  "description": "期限，整数天，从项目开始日计；上限由 CFG-17 在运行时比较（G-024 裁定）。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "duration_days": {
+                  "description": "工期，整数天；0 表示里程碑。上限由 CFG-17 在运行时比较（G-024 裁定），契约不再写死。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "milestone": {
+                  "type": "boolean"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "duration_days"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.dependencies",
+          "path": "/data/dependencies",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "lag": {
+                  "maximum": 365,
+                  "minimum": -365,
+                  "type": "number"
+                },
+                "to": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "FS",
+                    "SS",
+                    "FF",
+                    "SF"
+                  ],
+                  "maxLength": 2,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "type"
+              ],
+              "type": "object"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.wbs_node_ids",
+          "path": "/data/wbs_node_ids",
+          "required": false,
+          "schema": {
+            "items": {
+              "maxLength": 32,
+              "type": "string"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-09": {
+      "artifact_type": "cost-budget",
+      "config_constraints": {
+        "CFG-10": {
+          "decimals": 2,
+          "intermediate": "none",
+          "rounding": "half_even"
+        },
+        "CFG-15": {
+          "accounts": [
+            {
+              "code": "1000",
+              "name": "项目总预算"
+            },
+            {
+              "code": "1100",
+              "name": "人工",
+              "parent_code": "1000"
+            },
+            {
+              "code": "2100",
+              "name": "采购",
+              "parent_code": "1000"
+            }
+          ],
+          "source": "validation/d6/acceptance-config.json（验收配置的演示科目表）"
+        }
+      },
+      "config_variant": "V-CFG09-GBP",
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.work_packages",
+          "path": "/data/work_packages",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "account_code": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Z0-9][A-Z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "amount": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "periods": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "amount": {
+                        "maximum": 1000000000000,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "period": {
+                        "maxLength": 7,
+                        "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "period",
+                      "amount"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 240,
+                  "type": "array"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "account_code",
+                "amount"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-10": {
+      "artifact_type": "risk-register",
+      "config_constraints": {
+        "CFG-14": {
+          "bands": [
+            {
+              "label": "green",
+              "lower": 1,
+              "order": 1,
+              "upper": 2
+            },
+            {
+              "label": "yellow",
+              "lower": 3,
+              "order": 2,
+              "upper": 4
+            },
+            {
+              "label": "red",
+              "lower": 5,
+              "order": 3,
+              "upper": 9
+            }
+          ],
+          "impact_labels": [
+            "轻",
+            "中",
+            "重"
+          ],
+          "probability_labels": [
+            "低",
+            "中",
+            "高"
+          ],
+          "scale": "3x3",
+          "score_rule": "product"
+        },
+        "core_categories": [
+          "technical",
+          "resource",
+          "external",
+          "organizational",
+          "scope",
+          "governance"
+        ]
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.roles",
+          "path": "/data/roles",
+          "required": true,
+          "schema": {
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.risks",
+          "path": "/data/risks",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "category": {
+                  "description": "核心六类见 x-core-categories；项目扩展只走 CFG-18，且每条必须带归并理由。不在核心 ∪ 扩展内由 risk.category_registered 判违规（越界是已判出的事实，退出码 1）；缺 category 字段判 cannot_evaluate（3）。三档通则见 PREDICATION_RULINGS §11（2026-11-21 裁定，G-025/R3）。",
+                  "maxLength": 20,
+                  "pattern": "^[a-z][a-z0-9_]{0,19}$",
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^R-[A-Za-z0-9._-]{1,28}$",
+                  "type": "string"
+                },
+                "impact": {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "objective_refs": {
+                  "items": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 20,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "owner_role": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "probability": {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "residual_score": {
+                  "maximum": 25,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "response_strategy": {
+                  "enum": [
+                    "avoid",
+                    "transfer",
+                    "mitigate",
+                    "accept"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "identified",
+                    "analyzed",
+                    "responding",
+                    "closed"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                "trigger": {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "category",
+                "probability",
+                "impact",
+                "trigger",
+                "response_strategy",
+                "owner_role",
+                "status",
+                "residual_score",
+                "objective_refs"
+              ],
+              "type": "object"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-11": {
+      "artifact_type": "status-snapshot",
+      "config_constraints": {
+        "CFG-04": "milestone_fraction",
+        "CFG-06": "workday",
+        "CFG-08": {
+          "holidays": [
+            {
+              "from": "2026-01-01",
+              "to": "2026-01-02"
+            }
+          ],
+          "timezone": "Asia/Shanghai",
+          "workdays": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ]
+        },
+        "CFG-15": {
+          "accounts": [
+            {
+              "code": "1000",
+              "name": "项目总预算"
+            },
+            {
+              "code": "1100",
+              "name": "人工",
+              "parent_code": "1000"
+            },
+            {
+              "code": "2100",
+              "name": "采购",
+              "parent_code": "1000"
+            }
+          ],
+          "source": "validation/d6/acceptance-config.json（验收配置的演示科目表）"
+        }
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.period",
+          "path": "/data/period",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "end": {
+                "maxLength": 10,
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              "start": {
+                "maxLength": 10,
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "id": "data.dictionary",
+          "path": "/data/dictionary",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "collected_at": {
+                  "maxLength": 32,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[0-9:+-]{5,20}$",
+                  "type": "string"
+                },
+                "metric": {
+                  "maxLength": 32,
+                  "pattern": "^(PV|EV|AC|percent_complete|actual_hours|earned_hours|planned_hours)$",
+                  "type": "string"
+                },
+                "source": {
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "unit": {
+                  "enum": [
+                    "currency",
+                    "hour",
+                    "percent",
+                    "count"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "metric",
+                "unit",
+                "source",
+                "collected_at"
+              ],
+              "type": "object"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.samples",
+          "path": "/data/samples",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "maxLength": 32,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[0-9:+-]{5,20}$",
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^S-[A-Za-z0-9._-]{1,30}$",
+                  "type": "string"
+                },
+                "measurements": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "account_code": {
+                        "maxLength": 32,
+                        "pattern": "^[A-Z0-9][A-Z0-9._-]{0,31}$",
+                        "type": "string"
+                      },
+                      "metric": {
+                        "maxLength": 32,
+                        "type": "string"
+                      },
+                      "unavailable_reason": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "account_code",
+                      "metric"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 500,
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "at",
+                "measurements"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-12": {
+      "artifact_type": "dependency-graph",
+      "config_constraints": {
+        "CFG-17": 36500
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.activities",
+          "path": "/data/activities",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "due_day": {
+                  "description": "期限，整数天，从项目开始日计；上限由 CFG-17 在运行时比较（G-024 裁定）。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "duration_days": {
+                  "description": "工期，整数天；0 表示里程碑。上限由 CFG-17 在运行时比较（G-024 裁定），契约不再写死。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "milestone": {
+                  "type": "boolean"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "duration_days"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.dependencies",
+          "path": "/data/dependencies",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "lag": {
+                  "maximum": 365,
+                  "minimum": -365,
+                  "type": "number"
+                },
+                "to": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "FS",
+                    "SS",
+                    "FF",
+                    "SF"
+                  ],
+                  "maxLength": 2,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "type"
+              ],
+              "type": "object"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.wbs_node_ids",
+          "path": "/data/wbs_node_ids",
+          "required": false,
+          "schema": {
+            "items": {
+              "maxLength": 32,
+              "type": "string"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-13": {
+      "artifact_type": "dependency-graph",
+      "config_constraints": {
+        "CFG-17": 36500
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.activities",
+          "path": "/data/activities",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "due_day": {
+                  "description": "期限，整数天，从项目开始日计；上限由 CFG-17 在运行时比较（G-024 裁定）。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "duration_days": {
+                  "description": "工期，整数天；0 表示里程碑。上限由 CFG-17 在运行时比较（G-024 裁定），契约不再写死。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "milestone": {
+                  "type": "boolean"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "duration_days"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.dependencies",
+          "path": "/data/dependencies",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "lag": {
+                  "maximum": 365,
+                  "minimum": -365,
+                  "type": "number"
+                },
+                "to": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "FS",
+                    "SS",
+                    "FF",
+                    "SF"
+                  ],
+                  "maxLength": 2,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "type"
+              ],
+              "type": "object"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.wbs_node_ids",
+          "path": "/data/wbs_node_ids",
+          "required": false,
+          "schema": {
+            "items": {
+              "maxLength": 32,
+              "type": "string"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-14": {
+      "artifact_type": "cost-budget",
+      "config_constraints": {
+        "CFG-10": {
+          "decimals": 2,
+          "intermediate": "none",
+          "rounding": "half_even"
+        },
+        "CFG-15": {
+          "accounts": [
+            {
+              "code": "1000",
+              "name": "项目总预算"
+            },
+            {
+              "code": "1100",
+              "name": "人工",
+              "parent_code": "1000"
+            },
+            {
+              "code": "2100",
+              "name": "采购",
+              "parent_code": "1000"
+            }
+          ],
+          "source": "validation/d6/acceptance-config.json（验收配置的演示科目表）"
+        }
+      },
+      "config_variant": "V-CFG09-GBP",
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.work_packages",
+          "path": "/data/work_packages",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "account_code": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Z0-9][A-Z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "amount": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "periods": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "amount": {
+                        "maximum": 1000000000000,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "period": {
+                        "maxLength": 7,
+                        "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "period",
+                      "amount"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 240,
+                  "type": "array"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "account_code",
+                "amount"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-15": {
+      "artifact_type": "cost-budget",
+      "config_constraints": {
+        "CFG-10": {
+          "decimals": 2,
+          "intermediate": "none",
+          "rounding": "half_even"
+        },
+        "CFG-15": {
+          "accounts": [
+            {
+              "code": "1000",
+              "name": "项目总预算"
+            },
+            {
+              "code": "1100",
+              "name": "人工",
+              "parent_code": "1000"
+            },
+            {
+              "code": "2100",
+              "name": "采购",
+              "parent_code": "1000"
+            }
+          ],
+          "source": "validation/d6/acceptance-config.json（验收配置的演示科目表）"
+        }
+      },
+      "config_variant": "V-CFG09-GBP",
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.work_packages",
+          "path": "/data/work_packages",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "account_code": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Z0-9][A-Z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "amount": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "periods": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "amount": {
+                        "maximum": 1000000000000,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "period": {
+                        "maxLength": 7,
+                        "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "period",
+                      "amount"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 240,
+                  "type": "array"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "account_code",
+                "amount"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-16": {
+      "artifact_type": "risk-register",
+      "config_constraints": {
+        "CFG-14": {
+          "bands": [
+            {
+              "label": "green",
+              "lower": 1,
+              "order": 1,
+              "upper": 2
+            },
+            {
+              "label": "yellow",
+              "lower": 3,
+              "order": 2,
+              "upper": 4
+            },
+            {
+              "label": "red",
+              "lower": 5,
+              "order": 3,
+              "upper": 9
+            }
+          ],
+          "impact_labels": [
+            "轻",
+            "中",
+            "重"
+          ],
+          "probability_labels": [
+            "低",
+            "中",
+            "高"
+          ],
+          "scale": "3x3",
+          "score_rule": "product"
+        },
+        "core_categories": [
+          "technical",
+          "resource",
+          "external",
+          "organizational",
+          "scope",
+          "governance"
+        ]
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.roles",
+          "path": "/data/roles",
+          "required": true,
+          "schema": {
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.risks",
+          "path": "/data/risks",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "category": {
+                  "description": "核心六类见 x-core-categories；项目扩展只走 CFG-18，且每条必须带归并理由。不在核心 ∪ 扩展内由 risk.category_registered 判违规（越界是已判出的事实，退出码 1）；缺 category 字段判 cannot_evaluate（3）。三档通则见 PREDICATION_RULINGS §11（2026-11-21 裁定，G-025/R3）。",
+                  "maxLength": 20,
+                  "pattern": "^[a-z][a-z0-9_]{0,19}$",
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^R-[A-Za-z0-9._-]{1,28}$",
+                  "type": "string"
+                },
+                "impact": {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "objective_refs": {
+                  "items": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 20,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "owner_role": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "probability": {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "residual_score": {
+                  "maximum": 25,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "response_strategy": {
+                  "enum": [
+                    "avoid",
+                    "transfer",
+                    "mitigate",
+                    "accept"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "identified",
+                    "analyzed",
+                    "responding",
+                    "closed"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                "trigger": {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "category",
+                "probability",
+                "impact",
+                "trigger",
+                "response_strategy",
+                "owner_role",
+                "status",
+                "residual_score",
+                "objective_refs"
+              ],
+              "type": "object"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-17": {
+      "artifact_type": "status-snapshot",
+      "config_constraints": {
+        "CFG-04": "milestone_fraction",
+        "CFG-06": "workday",
+        "CFG-08": {
+          "holidays": [
+            {
+              "from": "2026-01-01",
+              "to": "2026-01-02"
+            }
+          ],
+          "timezone": "Asia/Shanghai",
+          "workdays": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ]
+        },
+        "CFG-15": {
+          "accounts": [
+            {
+              "code": "1000",
+              "name": "项目总预算"
+            },
+            {
+              "code": "1100",
+              "name": "人工",
+              "parent_code": "1000"
+            },
+            {
+              "code": "2100",
+              "name": "采购",
+              "parent_code": "1000"
+            }
+          ],
+          "source": "validation/d6/acceptance-config.json（验收配置的演示科目表）"
+        }
+      },
+      "config_variant": "V-CFG09-GBP",
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.period",
+          "path": "/data/period",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "end": {
+                "maxLength": 10,
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              "start": {
+                "maxLength": 10,
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "id": "data.dictionary",
+          "path": "/data/dictionary",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "collected_at": {
+                  "maxLength": 32,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[0-9:+-]{5,20}$",
+                  "type": "string"
+                },
+                "metric": {
+                  "maxLength": 32,
+                  "pattern": "^(PV|EV|AC|percent_complete|actual_hours|earned_hours|planned_hours)$",
+                  "type": "string"
+                },
+                "source": {
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "unit": {
+                  "enum": [
+                    "currency",
+                    "hour",
+                    "percent",
+                    "count"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "metric",
+                "unit",
+                "source",
+                "collected_at"
+              ],
+              "type": "object"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.samples",
+          "path": "/data/samples",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "maxLength": 32,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[0-9:+-]{5,20}$",
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^S-[A-Za-z0-9._-]{1,30}$",
+                  "type": "string"
+                },
+                "measurements": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "account_code": {
+                        "maxLength": 32,
+                        "pattern": "^[A-Z0-9][A-Z0-9._-]{0,31}$",
+                        "type": "string"
+                      },
+                      "metric": {
+                        "maxLength": 32,
+                        "type": "string"
+                      },
+                      "unavailable_reason": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "account_code",
+                      "metric"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 500,
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "at",
+                "measurements"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-18": {
+      "artifact_type": "cost-budget",
+      "config_constraints": {
+        "CFG-10": {
+          "decimals": 2,
+          "intermediate": "none",
+          "rounding": "half_even"
+        },
+        "CFG-15": {
+          "accounts": [
+            {
+              "code": "1000",
+              "name": "项目总预算"
+            },
+            {
+              "code": "1100",
+              "name": "人工",
+              "parent_code": "1000"
+            },
+            {
+              "code": "2100",
+              "name": "采购",
+              "parent_code": "1000"
+            }
+          ],
+          "source": "validation/d6/acceptance-config.json（验收配置的演示科目表）"
+        }
+      },
+      "config_variant": "V-CFG09-GBP",
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.work_packages",
+          "path": "/data/work_packages",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "account_code": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Z0-9][A-Z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "amount": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "periods": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "amount": {
+                        "maximum": 1000000000000,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "period": {
+                        "maxLength": 7,
+                        "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "period",
+                      "amount"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 240,
+                  "type": "array"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "account_code",
+                "amount"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-19": {
+      "artifact_type": "status-snapshot",
+      "config_constraints": {
+        "CFG-04": "milestone_fraction",
+        "CFG-06": "workday",
+        "CFG-08": {
+          "holidays": [
+            {
+              "from": "2026-01-01",
+              "to": "2026-01-02"
+            }
+          ],
+          "timezone": "Asia/Shanghai",
+          "workdays": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ]
+        },
+        "CFG-15": {
+          "accounts": [
+            {
+              "code": "1000",
+              "name": "项目总预算"
+            },
+            {
+              "code": "1100",
+              "name": "人工",
+              "parent_code": "1000"
+            },
+            {
+              "code": "2100",
+              "name": "采购",
+              "parent_code": "1000"
+            }
+          ],
+          "source": "validation/d6/acceptance-config.json（验收配置的演示科目表）"
+        }
+      },
+      "config_variant": "V-CFG09-GBP",
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.period",
+          "path": "/data/period",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "end": {
+                "maxLength": 10,
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              "start": {
+                "maxLength": 10,
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "id": "data.dictionary",
+          "path": "/data/dictionary",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "collected_at": {
+                  "maxLength": 32,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[0-9:+-]{5,20}$",
+                  "type": "string"
+                },
+                "metric": {
+                  "maxLength": 32,
+                  "pattern": "^(PV|EV|AC|percent_complete|actual_hours|earned_hours|planned_hours)$",
+                  "type": "string"
+                },
+                "source": {
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "unit": {
+                  "enum": [
+                    "currency",
+                    "hour",
+                    "percent",
+                    "count"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "metric",
+                "unit",
+                "source",
+                "collected_at"
+              ],
+              "type": "object"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.samples",
+          "path": "/data/samples",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "maxLength": 32,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[0-9:+-]{5,20}$",
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^S-[A-Za-z0-9._-]{1,30}$",
+                  "type": "string"
+                },
+                "measurements": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "account_code": {
+                        "maxLength": 32,
+                        "pattern": "^[A-Z0-9][A-Z0-9._-]{0,31}$",
+                        "type": "string"
+                      },
+                      "metric": {
+                        "maxLength": 32,
+                        "type": "string"
+                      },
+                      "unavailable_reason": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "account_code",
+                      "metric"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 500,
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "at",
+                "measurements"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-20": {
+      "artifact_type": "audit-trail",
+      "config_constraints": {},
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.records",
+          "path": "/data/records",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "actor": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "artifact_digest": {
+                  "maxLength": 72,
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "artifact_type": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "checks_run": {
+                  "items": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "config_digest": {
+                  "maxLength": 72,
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "evidence_paths": {
+                  "items": {
+                    "maxLength": 240,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 40,
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "exit_code": {
+                  "maximum": 4,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "prev_digest": {
+                  "maxLength": 72,
+                  "pattern": "^(genesis|sha256:[0-9a-f]{64})$",
+                  "type": "string"
+                },
+                "rule_version": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "run_id": {
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+                  "type": "string"
+                },
+                "seq": {
+                  "maximum": 1000000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "ts": {
+                  "maxLength": 32,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[0-9:+-]{5,24}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "seq",
+                "run_id",
+                "ts",
+                "actor",
+                "artifact_type",
+                "artifact_digest",
+                "config_digest",
+                "rule_version",
+                "checks_run",
+                "exit_code",
+                "evidence_paths",
+                "prev_digest"
+              ],
+              "type": "object"
+            },
+            "maxItems": 5000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-21": {
+      "artifact_type": "audit-trail",
+      "config_constraints": {},
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.records",
+          "path": "/data/records",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "actor": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "artifact_digest": {
+                  "maxLength": 72,
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "artifact_type": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "checks_run": {
+                  "items": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "config_digest": {
+                  "maxLength": 72,
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "evidence_paths": {
+                  "items": {
+                    "maxLength": 240,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 40,
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "exit_code": {
+                  "maximum": 4,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "prev_digest": {
+                  "maxLength": 72,
+                  "pattern": "^(genesis|sha256:[0-9a-f]{64})$",
+                  "type": "string"
+                },
+                "rule_version": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "run_id": {
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+                  "type": "string"
+                },
+                "seq": {
+                  "maximum": 1000000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "ts": {
+                  "maxLength": 32,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[0-9:+-]{5,24}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "seq",
+                "run_id",
+                "ts",
+                "actor",
+                "artifact_type",
+                "artifact_digest",
+                "config_digest",
+                "rule_version",
+                "checks_run",
+                "exit_code",
+                "evidence_paths",
+                "prev_digest"
+              ],
+              "type": "object"
+            },
+            "maxItems": 5000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-22": {
+      "artifact_type": "risk-register",
+      "config_constraints": {
+        "CFG-14": {
+          "bands": [
+            {
+              "label": "green",
+              "lower": 1,
+              "order": 1,
+              "upper": 2
+            },
+            {
+              "label": "yellow",
+              "lower": 3,
+              "order": 2,
+              "upper": 4
+            },
+            {
+              "label": "red",
+              "lower": 5,
+              "order": 3,
+              "upper": 9
+            }
+          ],
+          "impact_labels": [
+            "轻",
+            "中",
+            "重"
+          ],
+          "probability_labels": [
+            "低",
+            "中",
+            "高"
+          ],
+          "scale": "3x3",
+          "score_rule": "product"
+        },
+        "core_categories": [
+          "technical",
+          "resource",
+          "external",
+          "organizational",
+          "scope",
+          "governance"
+        ]
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.roles",
+          "path": "/data/roles",
+          "required": true,
+          "schema": {
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.risks",
+          "path": "/data/risks",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "category": {
+                  "description": "核心六类见 x-core-categories；项目扩展只走 CFG-18，且每条必须带归并理由。不在核心 ∪ 扩展内由 risk.category_registered 判违规（越界是已判出的事实，退出码 1）；缺 category 字段判 cannot_evaluate（3）。三档通则见 PREDICATION_RULINGS §11（2026-11-21 裁定，G-025/R3）。",
+                  "maxLength": 20,
+                  "pattern": "^[a-z][a-z0-9_]{0,19}$",
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^R-[A-Za-z0-9._-]{1,28}$",
+                  "type": "string"
+                },
+                "impact": {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "objective_refs": {
+                  "items": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 20,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "owner_role": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "probability": {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "residual_score": {
+                  "maximum": 25,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "response_strategy": {
+                  "enum": [
+                    "avoid",
+                    "transfer",
+                    "mitigate",
+                    "accept"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "identified",
+                    "analyzed",
+                    "responding",
+                    "closed"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                "trigger": {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "category",
+                "probability",
+                "impact",
+                "trigger",
+                "response_strategy",
+                "owner_role",
+                "status",
+                "residual_score",
+                "objective_refs"
+              ],
+              "type": "object"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-23": {
+      "artifact_type": "deviation-report",
+      "config_constraints": {
+        "CFG-01": [
+          "cost_account",
+          "wbs_node"
+        ],
+        "CFG-02": {
+          "labels": [
+            "red",
+            "amber",
+            "yellow",
+            "green",
+            "blue"
+          ],
+          "levels": 5
+        },
+        "CFG-03": {
+          "boundaries": [
+            {
+              "label": "red",
+              "lower": -1,
+              "order": 1,
+              "upper": 0.8
+            },
+            {
+              "label": "amber",
+              "lower": 0.8,
+              "order": 2,
+              "upper": 0.95
+            },
+            {
+              "label": "yellow",
+              "lower": 0.95,
+              "order": 3,
+              "upper": 1.0
+            },
+            {
+              "label": "green",
+              "lower": 1.0,
+              "order": 4,
+              "upper": 1.1
+            },
+            {
+              "label": "blue",
+              "lower": 1.1,
+              "order": 5,
+              "upper": 2
+            }
+          ],
+          "metric": "SPI"
+        },
+        "CFG-10": {
+          "decimals": 2,
+          "intermediate": "none",
+          "rounding": "half_even"
+        },
+        "CFG-15": {
+          "accounts": [
+            {
+              "code": "1000",
+              "name": "项目总预算"
+            },
+            {
+              "code": "1100",
+              "name": "人工",
+              "parent_code": "1000"
+            },
+            {
+              "code": "2100",
+              "name": "采购",
+              "parent_code": "1000"
+            }
+          ],
+          "source": "validation/d6/acceptance-config.json（验收配置的演示科目表）"
+        }
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.points",
+          "path": "/data/points",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "ac": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "band": {
+                  "maxLength": 20,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "ev": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "period": {
+                  "maxLength": 7,
+                  "pattern": "^[0-9]{4}-[0-9]{2}$",
+                  "type": "string"
+                },
+                "pv": {
+                  "minimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "period",
+                "pv",
+                "ev",
+                "ac",
+                "band"
+              ],
+              "type": "object"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.work_packages",
+          "path": "/data/work_packages",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "account_code": {
+                  "maxLength": 4,
+                  "pattern": "^[0-9]{4}$",
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "wbs_ref": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "account_code"
+              ],
+              "type": "object"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-PUB-24": {
+      "artifact_type": "risk-register",
+      "config_constraints": {
+        "CFG-14": {
+          "bands": [
+            {
+              "label": "green",
+              "lower": 1,
+              "order": 1,
+              "upper": 2
+            },
+            {
+              "label": "yellow",
+              "lower": 3,
+              "order": 2,
+              "upper": 4
+            },
+            {
+              "label": "red",
+              "lower": 5,
+              "order": 3,
+              "upper": 9
+            }
+          ],
+          "impact_labels": [
+            "轻",
+            "中",
+            "重"
+          ],
+          "probability_labels": [
+            "低",
+            "中",
+            "高"
+          ],
+          "scale": "3x3",
+          "score_rule": "product"
+        },
+        "core_categories": [
+          "technical",
+          "resource",
+          "external",
+          "organizational",
+          "scope",
+          "governance"
+        ]
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.roles",
+          "path": "/data/roles",
+          "required": true,
+          "schema": {
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.risks",
+          "path": "/data/risks",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "category": {
+                  "description": "核心六类见 x-core-categories；项目扩展只走 CFG-18，且每条必须带归并理由。不在核心 ∪ 扩展内由 risk.category_registered 判违规（越界是已判出的事实，退出码 1）；缺 category 字段判 cannot_evaluate（3）。三档通则见 PREDICATION_RULINGS §11（2026-11-21 裁定，G-025/R3）。",
+                  "maxLength": 20,
+                  "pattern": "^[a-z][a-z0-9_]{0,19}$",
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^R-[A-Za-z0-9._-]{1,28}$",
+                  "type": "string"
+                },
+                "impact": {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "objective_refs": {
+                  "items": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 20,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "owner_role": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "probability": {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "residual_score": {
+                  "maximum": 25,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "response_strategy": {
+                  "enum": [
+                    "avoid",
+                    "transfer",
+                    "mitigate",
+                    "accept"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "identified",
+                    "analyzed",
+                    "responding",
+                    "closed"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                "trigger": {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "category",
+                "probability",
+                "impact",
+                "trigger",
+                "response_strategy",
+                "owner_role",
+                "status",
+                "residual_score",
+                "objective_refs"
+              ],
+              "type": "object"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-SYN-01": {
+      "artifact_type": "dependency-graph",
+      "config_constraints": {
+        "CFG-17": 36500
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.activities",
+          "path": "/data/activities",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "due_day": {
+                  "description": "期限，整数天，从项目开始日计；上限由 CFG-17 在运行时比较（G-024 裁定）。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "duration_days": {
+                  "description": "工期，整数天；0 表示里程碑。上限由 CFG-17 在运行时比较（G-024 裁定），契约不再写死。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "milestone": {
+                  "type": "boolean"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "duration_days"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.dependencies",
+          "path": "/data/dependencies",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "lag": {
+                  "maximum": 365,
+                  "minimum": -365,
+                  "type": "number"
+                },
+                "to": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "FS",
+                    "SS",
+                    "FF",
+                    "SF"
+                  ],
+                  "maxLength": 2,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "type"
+              ],
+              "type": "object"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.wbs_node_ids",
+          "path": "/data/wbs_node_ids",
+          "required": false,
+          "schema": {
+            "items": {
+              "maxLength": 32,
+              "type": "string"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-SYN-02": {
+      "artifact_type": "dependency-graph",
+      "config_constraints": {
+        "CFG-17": 36500
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.activities",
+          "path": "/data/activities",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "due_day": {
+                  "description": "期限，整数天，从项目开始日计；上限由 CFG-17 在运行时比较（G-024 裁定）。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "duration_days": {
+                  "description": "工期，整数天；0 表示里程碑。上限由 CFG-17 在运行时比较（G-024 裁定），契约不再写死。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "milestone": {
+                  "type": "boolean"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "duration_days"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.dependencies",
+          "path": "/data/dependencies",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "lag": {
+                  "maximum": 365,
+                  "minimum": -365,
+                  "type": "number"
+                },
+                "to": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "FS",
+                    "SS",
+                    "FF",
+                    "SF"
+                  ],
+                  "maxLength": 2,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "type"
+              ],
+              "type": "object"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.wbs_node_ids",
+          "path": "/data/wbs_node_ids",
+          "required": false,
+          "schema": {
+            "items": {
+              "maxLength": 32,
+              "type": "string"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-SYN-03": {
+      "artifact_type": "dependency-graph",
+      "config_constraints": {
+        "CFG-17": 36500
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.activities",
+          "path": "/data/activities",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "due_day": {
+                  "description": "期限，整数天，从项目开始日计；上限由 CFG-17 在运行时比较（G-024 裁定）。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "duration_days": {
+                  "description": "工期，整数天；0 表示里程碑。上限由 CFG-17 在运行时比较（G-024 裁定），契约不再写死。",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "milestone": {
+                  "type": "boolean"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "duration_days"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.dependencies",
+          "path": "/data/dependencies",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "lag": {
+                  "maximum": 365,
+                  "minimum": -365,
+                  "type": "number"
+                },
+                "to": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "FS",
+                    "SS",
+                    "FF",
+                    "SF"
+                  ],
+                  "maxLength": 2,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "type"
+              ],
+              "type": "object"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.wbs_node_ids",
+          "path": "/data/wbs_node_ids",
+          "required": false,
+          "schema": {
+            "items": {
+              "maxLength": 32,
+              "type": "string"
+            },
+            "maxItems": 5000,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-SYN-04": {
+      "artifact_type": "cost-budget",
+      "config_constraints": {
+        "CFG-10": {
+          "decimals": 2,
+          "intermediate": "none",
+          "rounding": "half_even"
+        },
+        "CFG-15": {
+          "accounts": [
+            {
+              "code": "1000",
+              "name": "项目总预算"
+            },
+            {
+              "code": "1100",
+              "name": "人工",
+              "parent_code": "1000"
+            },
+            {
+              "code": "2100",
+              "name": "采购",
+              "parent_code": "1000"
+            }
+          ],
+          "source": "validation/d6/acceptance-config.json（验收配置的演示科目表）"
+        }
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.work_packages",
+          "path": "/data/work_packages",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "account_code": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Z0-9][A-Z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "amount": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "periods": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "amount": {
+                        "maximum": 1000000000000,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "period": {
+                        "maxLength": 7,
+                        "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "period",
+                      "amount"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 240,
+                  "type": "array"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "account_code",
+                "amount"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-SYN-05": {
+      "artifact_type": "cost-budget",
+      "config_constraints": {
+        "CFG-10": {
+          "decimals": 2,
+          "intermediate": "none",
+          "rounding": "half_even"
+        },
+        "CFG-15": {
+          "accounts": [
+            {
+              "code": "1000",
+              "name": "项目总预算"
+            },
+            {
+              "code": "1100",
+              "name": "人工",
+              "parent_code": "1000"
+            },
+            {
+              "code": "2100",
+              "name": "采购",
+              "parent_code": "1000"
+            }
+          ],
+          "source": "validation/d6/acceptance-config.json（验收配置的演示科目表）"
+        }
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.work_packages",
+          "path": "/data/work_packages",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "account_code": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Z0-9][A-Z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "amount": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "periods": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "amount": {
+                        "maximum": 1000000000000,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "period": {
+                        "maxLength": 7,
+                        "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "period",
+                      "amount"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 240,
+                  "type": "array"
+                },
+                "wbs_ref": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "wbs_ref",
+                "account_code",
+                "amount"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-SYN-06": {
+      "artifact_type": "risk-register",
+      "config_constraints": {
+        "CFG-14": {
+          "bands": [
+            {
+              "label": "green",
+              "lower": 1,
+              "order": 1,
+              "upper": 2
+            },
+            {
+              "label": "yellow",
+              "lower": 3,
+              "order": 2,
+              "upper": 4
+            },
+            {
+              "label": "red",
+              "lower": 5,
+              "order": 3,
+              "upper": 9
+            }
+          ],
+          "impact_labels": [
+            "轻",
+            "中",
+            "重"
+          ],
+          "probability_labels": [
+            "低",
+            "中",
+            "高"
+          ],
+          "scale": "3x3",
+          "score_rule": "product"
+        },
+        "core_categories": [
+          "technical",
+          "resource",
+          "external",
+          "organizational",
+          "scope",
+          "governance"
+        ]
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.roles",
+          "path": "/data/roles",
+          "required": true,
+          "schema": {
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.risks",
+          "path": "/data/risks",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "category": {
+                  "description": "核心六类见 x-core-categories；项目扩展只走 CFG-18，且每条必须带归并理由。不在核心 ∪ 扩展内由 risk.category_registered 判违规（越界是已判出的事实，退出码 1）；缺 category 字段判 cannot_evaluate（3）。三档通则见 PREDICATION_RULINGS §11（2026-11-21 裁定，G-025/R3）。",
+                  "maxLength": 20,
+                  "pattern": "^[a-z][a-z0-9_]{0,19}$",
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^R-[A-Za-z0-9._-]{1,28}$",
+                  "type": "string"
+                },
+                "impact": {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "objective_refs": {
+                  "items": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 20,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "owner_role": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "probability": {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "residual_score": {
+                  "maximum": 25,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "response_strategy": {
+                  "enum": [
+                    "avoid",
+                    "transfer",
+                    "mitigate",
+                    "accept"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "identified",
+                    "analyzed",
+                    "responding",
+                    "closed"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                "trigger": {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "category",
+                "probability",
+                "impact",
+                "trigger",
+                "response_strategy",
+                "owner_role",
+                "status",
+                "residual_score",
+                "objective_refs"
+              ],
+              "type": "object"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-SYN-07": {
+      "artifact_type": "risk-register",
+      "config_constraints": {
+        "CFG-14": {
+          "bands": [
+            {
+              "label": "green",
+              "lower": 1,
+              "order": 1,
+              "upper": 2
+            },
+            {
+              "label": "yellow",
+              "lower": 3,
+              "order": 2,
+              "upper": 4
+            },
+            {
+              "label": "red",
+              "lower": 5,
+              "order": 3,
+              "upper": 9
+            }
+          ],
+          "impact_labels": [
+            "轻",
+            "中",
+            "重"
+          ],
+          "probability_labels": [
+            "低",
+            "中",
+            "高"
+          ],
+          "scale": "3x3",
+          "score_rule": "product"
+        },
+        "core_categories": [
+          "technical",
+          "resource",
+          "external",
+          "organizational",
+          "scope",
+          "governance"
+        ]
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.roles",
+          "path": "/data/roles",
+          "required": true,
+          "schema": {
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.risks",
+          "path": "/data/risks",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "category": {
+                  "description": "核心六类见 x-core-categories；项目扩展只走 CFG-18，且每条必须带归并理由。不在核心 ∪ 扩展内由 risk.category_registered 判违规（越界是已判出的事实，退出码 1）；缺 category 字段判 cannot_evaluate（3）。三档通则见 PREDICATION_RULINGS §11（2026-11-21 裁定，G-025/R3）。",
+                  "maxLength": 20,
+                  "pattern": "^[a-z][a-z0-9_]{0,19}$",
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^R-[A-Za-z0-9._-]{1,28}$",
+                  "type": "string"
+                },
+                "impact": {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "objective_refs": {
+                  "items": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 20,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "owner_role": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "probability": {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "residual_score": {
+                  "maximum": 25,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "response_strategy": {
+                  "enum": [
+                    "avoid",
+                    "transfer",
+                    "mitigate",
+                    "accept"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "identified",
+                    "analyzed",
+                    "responding",
+                    "closed"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                "trigger": {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "category",
+                "probability",
+                "impact",
+                "trigger",
+                "response_strategy",
+                "owner_role",
+                "status",
+                "residual_score",
+                "objective_refs"
+              ],
+              "type": "object"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-SYN-08": {
+      "artifact_type": "status-snapshot",
+      "config_constraints": {
+        "CFG-04": "milestone_fraction",
+        "CFG-06": "workday",
+        "CFG-08": {
+          "holidays": [
+            {
+              "from": "2026-01-01",
+              "to": "2026-01-02"
+            }
+          ],
+          "timezone": "Asia/Shanghai",
+          "workdays": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ]
+        },
+        "CFG-15": {
+          "accounts": [
+            {
+              "code": "1000",
+              "name": "项目总预算"
+            },
+            {
+              "code": "1100",
+              "name": "人工",
+              "parent_code": "1000"
+            },
+            {
+              "code": "2100",
+              "name": "采购",
+              "parent_code": "1000"
+            }
+          ],
+          "source": "validation/d6/acceptance-config.json（验收配置的演示科目表）"
+        }
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.period",
+          "path": "/data/period",
+          "required": true,
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "end": {
+                "maxLength": 10,
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              "start": {
+                "maxLength": 10,
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "id": "data.dictionary",
+          "path": "/data/dictionary",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "collected_at": {
+                  "maxLength": 32,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[0-9:+-]{5,20}$",
+                  "type": "string"
+                },
+                "metric": {
+                  "maxLength": 32,
+                  "pattern": "^(PV|EV|AC|percent_complete|actual_hours|earned_hours|planned_hours)$",
+                  "type": "string"
+                },
+                "source": {
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "unit": {
+                  "enum": [
+                    "currency",
+                    "hour",
+                    "percent",
+                    "count"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "metric",
+                "unit",
+                "source",
+                "collected_at"
+              ],
+              "type": "object"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.samples",
+          "path": "/data/samples",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "maxLength": 32,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[0-9:+-]{5,20}$",
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^S-[A-Za-z0-9._-]{1,30}$",
+                  "type": "string"
+                },
+                "measurements": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "account_code": {
+                        "maxLength": 32,
+                        "pattern": "^[A-Z0-9][A-Z0-9._-]{0,31}$",
+                        "type": "string"
+                      },
+                      "metric": {
+                        "maxLength": 32,
+                        "type": "string"
+                      },
+                      "unavailable_reason": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "account_code",
+                      "metric"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 500,
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "at",
+                "measurements"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-SYN-09": {
+      "artifact_type": "evm-record",
+      "config_constraints": {
+        "CFG-10": {
+          "decimals": 2,
+          "intermediate": "none",
+          "rounding": "half_even"
+        },
+        "CFG-13": {
+          "rule": "0/100"
+        }
+      },
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.bac",
+          "path": "/data/bac",
+          "required": true,
+          "schema": {
+            "maximum": 1000000000000,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        {
+          "id": "data.eac_method",
+          "path": "/data/eac_method",
+          "required": true,
+          "schema": {
+            "enum": [
+              "cpi",
+              "cpi_spi",
+              "atypical"
+            ],
+            "maxLength": 16,
+            "type": "string"
+          }
+        },
+        {
+          "id": "data.measurements",
+          "path": "/data/measurements",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "ac": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "ev": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "period": {
+                  "maxLength": 7,
+                  "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+                  "type": "string"
+                },
+                "pv": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "period",
+                "pv",
+                "ev",
+                "ac"
+              ],
+              "type": "object"
+            },
+            "maxItems": 240,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        {
+          "id": "data.work_packages",
+          "path": "/data/work_packages",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "budget": {
+                  "maximum": 1000000000000,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "id": {
+                  "maxLength": 32,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                  "type": "string"
+                },
+                "percent_complete": {
+                  "maximum": 100,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "status": {
+                  "enum": [
+                    "not_started",
+                    "in_progress",
+                    "complete"
+                  ],
+                  "maxLength": 16,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "budget",
+                "status",
+                "percent_complete"
+              ],
+              "type": "object"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    },
+    "D6-SYN-10": {
+      "artifact_type": "audit-trail",
+      "config_constraints": {},
+      "reserved_keys": {
+        "_limitations": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 limitations，用于披露数据与素材局限（不参与机械判定）",
+        "_unsupported": "可选保留键：字符串数组，≤40 项、每项 1–200 字符；合并写入工件顶层 unsupported，用于自报无法机械判定的项"
+      },
+      "slots": [
+        {
+          "id": "data.records",
+          "path": "/data/records",
+          "required": true,
+          "schema": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "actor": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "artifact_digest": {
+                  "maxLength": 72,
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "artifact_type": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "checks_run": {
+                  "items": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "config_digest": {
+                  "maxLength": 72,
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "evidence_paths": {
+                  "items": {
+                    "maxLength": 240,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 40,
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "exit_code": {
+                  "maximum": 4,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "prev_digest": {
+                  "maxLength": 72,
+                  "pattern": "^(genesis|sha256:[0-9a-f]{64})$",
+                  "type": "string"
+                },
+                "rule_version": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "run_id": {
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+                  "type": "string"
+                },
+                "seq": {
+                  "maximum": 1000000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "ts": {
+                  "maxLength": 32,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T[0-9:+-]{5,24}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "seq",
+                "run_id",
+                "ts",
+                "actor",
+                "artifact_type",
+                "artifact_digest",
+                "config_digest",
+                "rule_version",
+                "checks_run",
+                "exit_code",
+                "evidence_paths",
+                "prev_digest"
+              ],
+              "type": "object"
+            },
+            "maxItems": 5000,
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      ]
+    }
+  }
+}
