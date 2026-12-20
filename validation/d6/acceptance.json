@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v4_skeleton_implemented_pending_l1_review",
+  "status": "d6v4_skeleton_l1_approved_pending_preregistration",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -427,7 +427,7 @@
     "next": "第 143 轮 L1 非同源复核（复核单由 PM 另出）→ 第 144 轮骨架/槽位工具与 34 题槽位清单（T-258）→ 第 145 轮 D6-v4 单次预注册冻结 → 第 146 轮整轮重跑（机械面过线才派发 H5，否则终止登记）"
   },
   "skeleton_d6v4": {
-    "status": "implemented_pending_l1_review",
+    "status": "l1_approved_pending_preregistration",
     "batch": "0257",
     "registered_on": "2026-12-20",
     "tool": "validation/d6/v4/d6_v4_slots.py",
@@ -440,7 +440,8 @@
     "prefilled_fields": ["artifact_type", "artifact_version", "project_id", "config_ref", "provenance", "data.currency", "data.metric"],
     "reserved_output_keys": ["_limitations", "_unsupported"],
     "selftest": "通过（确定性 / 结构 / 泄漏守卫 / 依据绑定 / 参照回填 34/34 / 输出契约正负例；rc=0，末行 selftest: PASS tasks=34 slots=78 roundtrip=34/34）",
-    "not_claim": "未预注册、未跑模型臂、不派发 H5；任务集/期望/config_digest/V-CFG09-GBP 变体/任务集版本 0.2.0-d6v2-preregistered 不改；D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布（T-154）；T-256 保持 open；T-254 保持 open 挂起；v1/v2/v3/v4 不拼接（T-150）；预注册冻结与 binding 规则留第 145 轮；L1 复核签收前属已实施未复核",
-    "next": "第 144 轮 L1 非同源复核（复核单由 PM 另出）→ 第 145 轮 D6-v4 单次预注册冻结 → 第 146 轮整轮重跑（机械面过线才派发 H5，否则终止登记）"
+    "not_claim": "未预注册、未跑模型臂、不派发 H5；任务集/期望/config_digest/V-CFG09-GBP 变体/任务集版本 0.2.0-d6v2-preregistered 不改；D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布（T-154）；T-256 保持 open；T-254 保持 open 挂起；v1/v2/v3/v4 不拼接（T-150）；预注册冻结与 binding 规则留第 145 轮；L1 非同源复核已认可（批次 0258 签收）；仍不构成预注册",
+    "next": "第 145 轮 D6-v4 单次预注册冻结（含披露项③ schema description 携带检查 id 的净化裁决）→ 第 146 轮整轮重跑（机械面过线才派发 H5，否则终止登记）",
+    "l1_review": {"review_level": "L1", "reviewed_on": "2026-12-20", "review_baseline": "78ef0c359ca5b24d05d38d854ed575c893c8269d", "verdict": "认可", "blocking_findings": 0, "observations": 7, "report": "2026-12-10/round144-batch0257-l1-review.md", "report_sha256": "2c42c6a7b19a2a286edfcea427b23509f52fb077716b207acb73c91fff30b10a", "note": "无受钉对象改动，不做 basis 转写；非阻塞观察 7 项详见复核产物；披露项③（risk.category_registered 随 schema description 深拷贝进入模型输入）留第 145 轮预注册前显式裁决"}
   }
 }
