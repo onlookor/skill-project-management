@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """CHANGELOG 滚动归档的字节守恒核对。
+归档按卷序拼接核对：卷1 CHANGELOG-archive.md 在前，续卷 CHANGELOG-archive-NNN.md 按序号升序拼接。
 
 用法：python3 scripts/check_changelog_archive.py <归档批的父提交> <截止批次（不含）>
 示例：python3 scripts/check_changelog_archive.py 281f402 150
 退出码：0 全部通过；1 任一项失败；2 参数错误或文件不可读。
 """
+import glob
 import re
 import subprocess
 import sys
 
-ENTRY = re.compile("^### 批次 ([0-9]{4})".encode("utf-8"), re.M)
+ENTRY = re.compile("^#{2,3} 批次 ([0-9]{4})".encode("utf-8"), re.M)
 POINTER = "CHANGELOG-archive.md".encode("utf-8")
 
 
@@ -31,6 +33,8 @@ def main() -> int:
     base = shown.stdout
     try:
         arch = open("CHANGELOG-archive.md", "rb").read()
+        for vol in sorted(glob.glob("CHANGELOG-archive-[0-9][0-9][0-9].md")):
+            arch += open(vol, "rb").read()
         cur = open("CHANGELOG.md", "rb").read()
     except OSError as exc:
         print(f"[失败] 文件不可读：{exc}")

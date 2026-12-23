@@ -56,7 +56,7 @@
 - **不登记**：错别字修正、排版调整、`README.md` 与 `AGENTS.md` 自身的措辞微调（除非改变其约束范围）。
 - **格式**：按批次追加。每批包含：`{批次号, 日期, 涉及文件, 变更摘要, 关联 ADR 编号（若有）}`。
 - **纪律**：**禁止改写已登记批次**。发现登记错误时，追加一条更正条目并引用原批次，不改原批次。批次号一经发布永不复用。批次号由发布里程碑统一分配；已占用但未形成条目的编号不复用（批次 0017 为既有先例）。
-- **滚动归档（ADR-0029 跟进，批次 0170 首次执行、0173 成文）**：`CHANGELOG.md` 体积使下一批次条目无法满足 `RM-SIZE`（512 KiB，以 `scripts/check_no_raw_material.py` 现行阈值为准）时，把**早于截止批次**的条目按原顺序逐字搬入 `CHANGELOG-archive.md`；**不调阈值、不改写、不重排、不修正**。文件头（标题与登记规则行）与指针行留在 `CHANGELOG.md`，`CHANGELOG.md` 仍是唯一追加区，归档文件不得手改。截止批次由执行该归档的批次决定并记入 CHANGELOG，原则是现文件保留不少于最近 20 个批次。每次归档后必须运行 `python3 scripts/check_changelog_archive.py <归档批的父提交> <截止批次>`（五项全过、rc=0）与 `python3 scripts/check_no_raw_material.py`，并在当批 CHANGELOG 条目贴出输出。
+- **滚动归档（ADR-0029 跟进，批次 0170 首次执行、0173 成文）**：`CHANGELOG.md` 体积使下一批次条目无法满足 `RM-SIZE`（512 KiB，以 `scripts/check_no_raw_material.py` 现行阈值为准）时，把**早于截止批次**的条目按原顺序逐字搬入 `CHANGELOG-archive.md`；**不调阈值、不改写、不重排、不修正**。文件头（标题与登记规则行）与指针行留在 `CHANGELOG.md`，`CHANGELOG.md` 仍是唯一追加区，归档文件不得手改。截止批次由执行该归档的批次决定并记入 CHANGELOG，原则是现文件保留不少于最近 20 个批次。每次归档后必须运行 `python3 scripts/check_changelog_archive.py <归档批的父提交> <截止批次>`（五项全过、rc=0）与 `python3 scripts/check_no_raw_material.py`，并在当批 CHANGELOG 条目贴出输出。**分卷（2026-12-23 人类责任方裁定，批次 0261 成文）**：现归档卷在 `RM-SIZE` 阈值下的剩余容量不足以容纳本次旧段时，新建续卷 CHANGELOG-archive-NNN.md（NNN 为三位序号，自 002 起递增），旧卷冻结不得再改，旧段按原顺序逐字搬入续卷；指针行列明各卷及其批次区间；核对脚本按卷序（卷1 在前、续卷按序号升序）拼接后做五项核对，守恒语义不变。新卷须同批登记入 `scripts/check_anchors.py` 的历史文件集合，并经 `scripts/check_glossary_usage.py` --write 重生成使用基线与 GLOSSARY.md 生成块。
 - **版本载体**：文件不写版本号、不携带版本头；包版本只有一个，以 annotated tag 声明发布点（ADR-0003）。外部引用读根目录 `manifest.json`。
 - **与 ADR 的分工**：ADR 记录的是“为什么这样治理”；CHANGELOG 记录的是“什么时候、哪些文件、以什么批次被修改了”。一条实质性变更通常同时产生一条 ADR 和一个 CHANGELOG 批次；CHANGELOG 批次引用 ADR 编号，ADR 不引用 CHANGELOG 批次号（避免双向维护）。
 

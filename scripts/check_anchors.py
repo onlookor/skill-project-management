@@ -27,7 +27,7 @@ from pathlib import Path
 
 DEFAULT_ROOT = Path(__file__).resolve().parent.parent
 BASELINE_REL = Path("scripts") / "anchor_baseline.json"
-HISTORICAL_FILES = {"CHANGELOG.md", "CHANGELOG-archive.md", "ERRATA.md"}
+HISTORICAL_FILES = {"CHANGELOG.md", "CHANGELOG-archive.md", "CHANGELOG-archive-002.md", "ERRATA.md"}
 # 规范自身含禁止形态的示例，只作 sandbox，不参与行号 locator 判定
 SANDBOX_FILES = {"spec/ANCHOR_SPEC.md"}
 # 引用的是宿主技能的入口文件，不在本仓库内

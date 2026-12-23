@@ -51,6 +51,7 @@ ROOT_FILES = (
     "manifest.json",
     "CHANGELOG.md",
     "CHANGELOG-archive.md",
+    "CHANGELOG-archive-002.md",
     "TODO.md",
     "ROADMAP.md",
     "ERRATA.md",
