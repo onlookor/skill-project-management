@@ -351,3 +351,25 @@ sha256：侧车 r143-batch0255-l1-review.md.sha256 = 95be6237bb0148f1e8929e3bcf4
 
 - **门禁与维护期实测（追加本条后末次实测）**：门禁 5 条固定序（test_pm_runtime / check_no_raw_material / check_checker_pins / check_spec_pins / check_ledger_invariant）全 rc=0（自测 181 项通过 0 失败；原始资料 383 文件 0 错误；检查器绑定 14 对象快照一致问题 0；规格区段 3 登记 3 问题 0；台账键集合不变量成立）；维护期清单 16 条（scripts/README.md）全 rc=0——check_state 领先警告属预期（STATE 对账 383 个跟踪文件，开发态 HEAD 领先 v0.10.0 属预期）；check_anchors 0 错/8 警/396 提示（I-AS-OF 随搬移变化属预期，警告相对基线 8 不增）；check_glossary_usage rc=0（106 术语、1277 个使用位置；0 错误、25 警告，警告均为「无使用位置」类且集合与基线相同）；build_dist 重建＋--check rc=0。
 - **非宣称**：D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；T-256 保持 open；D6-v4 终止登记留批次 0263；本批不动 TODO/ROADMAP/acceptance.json/validation/d6/ 各文件/pins/台账/.githooks/manifest/STATE；不用 --no-verify、无 trailer、不打 tag、不 push。本批不改 check_anchors/glossary 的判定语义，仅登记新卷与重生成基线。
+## 批次 0262 — 2026-12-23（第 146 轮 L1 复核结论转录与签收：批次 0261 认可，第 146 轮签收批）
+
+- **性质**：L1（非同源）复核结论转录＋观察项登记（本批 L3：对象内容零改动，仅 `CHANGELOG.md`；不落 basis（本批不涉钉扎面）；不改 TODO/pins/台账/复核产物）。先例 0239/0256/0258/0260。
+- **依据**：执行单 round146-batch0262-signoff.md（sha256 实测 f53285709d3ff398a27129bd670417185f0207fbf7bdcd9f0d42dcf69826160e，相符）；复核产物 round146-batch0261-l1-review.md（结论通过，复核基线 1e6809af1adf43023d8844c73e44252ffe4d4c7e）；批次 0261（被复核对象，提交 1e6809af…）；执行单 round146-governance-batch0261.md、补单 round146-governance-batch0261-supplement.md、停点报告 round146-batch0261-stop-report.md、执行报告 round146-batch0261-exec-report.md、PM 裁定 pm-ruling-archive-volumes.md、核收单 pm-acceptance-r146-batch0261.md（sha256 实测 340cb117b6bed8becf6a60722e8c146d6bec82bb03c287d79424427d6e889adf，相符）。转录前实测：侧车 -c 成功（值 5e6c53f0c47e3d0195d4c3425ac0823d02088fa3178ade32de4f4e0e2032eb99＝产物实算 sha256＝侧车登记值）、六要素行齐全、「结论：通过。」全文计数=1、区段行计数=1；开工 HEAD=1e6809af…/porcelain 空/ls-files=383/hooksPath=.githooks 实测。
+- **六要素逐字转录**（sha256 行按先例 0239 以侧车实测值回填，其余五行逐字取产物原文）：
+
+```
+非同源复核：独立复核会话，未参与批次 0261 的执行（含首跑停点与补单重跑）、执行单/补单/停点报告/执行报告撰写，亦未参与 PM 裁定与核收；仓库全程只读，验证与探针仅在 /tmp 副本进行，未修改任何追踪文件、pins、basis、TODO 或 CHANGELOG，未运行任何 --write/--write-baseline，未 commit/tag/push。
+复核产物：/home/wgz/projects/skills/2026-12-10/round146-batch0261-l1-review.md
+sha256：侧车 round146-batch0261-l1-review.md.sha256 = 5e6c53f0c47e3d0195d4c3425ac0823d02088fa3178ade32de4f4e0e2032eb99，sha256sum -c 实测「成功」（正文不内嵌自身哈希）。
+复核基线：1e6809af1adf43023d8844c73e44252ffe4d4c7e
+区段：批次 0261（CHANGELOG.md@1e6809af1adf43023d8844c73e44252ffe4d4c7e）
+结论：通过。
+```
+
+- **复核摘要（R1–R6 全通过，阻塞 0）**：R1 提交卫生——恰 8 文件（7 M＋1 A）1637+/1601−、禁改面程序化核对 0 命中、无 trailer/tag/push；amend 513939eb→1e6809af 父不变（20e2982…），差异恰 `CHANGELOG.md` 3+/3− 全部落在本批新条目（无历史改写）。R2 检查器最小 diff 恰 5+/1− 与规格逐项相符，五项判定式/名称/输出/rc 语义/指针剔除逻辑逐字零改动；0213b 捕获数值 213 无影响；负例探针 6/6 捕获（篡改卷2/删卷2/混入 0100/混入 0250/参数非数字/删卷1），无「修复即放行」。R3 独立复算——普查 93（###36＋##57）/<0241 共 73/≥0241 恰 20 批；区间头 203 B、旧段 382660 B、保留段 140934 B；卷2 卷头 483＋382660=383143 B（sha256 61ec4c4433f27fe11ce7e2fb69a8b46bb2a7693429b05fa5d17e77359d291d36）；卷1 冻结（f81c6db6…，与 HEAD^ blob 逐字节相等）；末态 147018 B/21 条；五项核对 rc=0 输出与条目内嵌块逐字节相同。R4 集成面——anchors 0 错/8 警/396 提示与基线一致；glossary 位置 CHANGELOG.md 53→0、卷2 0→53、卷1 131→131、总数 1277 不变（纯搬移）；GLOSSARY 恰 14+/14− 全在生成块内且与影子差异件逐字节一致；O3 证实 14 行全 −CHANGELOG.md、其中 7 行仍保留卷1；anchor_baseline 零改动；dist --check 383 文件一致（source_commit=1e6809af…）；AGENTS 变化恰 L59 同行追加、与补单 §2.1 文本逐字相等、550 行不变。R5 门禁 5＋维护期 16 独立复跑全 rc=0。R6 披露一致——53 vs 73 口径更正证实、amend 对象级核对一致、0261 条目覆盖补单全部要素、停点证据 9 侧车 -c 全 OK、secret-scan hits=0、非宣称齐全。
+- **观察项登记（O1–O3，非阻塞）＋处置**：O1 复核单 §0 停点件路径少写 round146-artifacts/ 前缀——哈希相符无影响，单据笔误登记，不改原件；O2 六要素 sha256 行自指不可构造——复核产物按先例 0239 源产物原式写「见同名侧车」，本批转录时以侧车实测值回填（上方六要素块即回填后文本）；O3 收敛轮数/钩子重跑属过程自报——由末态复跑全 rc=0 与 amend 差异恰 3 行本批新条目佐证，采信为披露一致。另 PM 核收观察 O3（停点报告「3 术语」括注不完整）经复核 R4 证实，停点证据原文保留不改。
+- **口径声明**：本批仅转录 L1 复核结论与观察项；批次 0261 的 L1 非同源复核已完成且结论为通过；**不宣称 D6 验收、C1 达标、M6 closed、v1.0.0 可发布**；T-256 保持 open；D6-v4 终止登记留批次 0263；不落 basis、不动 pins/声明/台账；复核产物与侧车一字未动（转录前后 sha256 核对一致）。
+- **门禁与维护期实测（追加本条后末次实测）**：门禁 5 条固定序（test_pm_runtime / check_no_raw_material / check_checker_pins / check_spec_pins / check_ledger_invariant）全 rc=0（自测 181 项通过 0 失败；原始资料 383 文件 0 错误；检查器绑定 14 对象快照一致问题 0；规格区段 3 登记 3 问题 0；台账键集合不变量成立）；维护期清单 16 条全 rc=0——check_state 领先警告属预期（STATE 对账 383 个跟踪文件，HEAD 领先 v0.10.0 8 个提交）；check_anchors 0 错/8 警/396 提示（不增警）；check_glossary_usage rc=0（106 术语、1277 个使用位置；0 错误、25 警告，警告均为「无使用位置」类且集合与基线相同）；build_dist 重建＋--check rc=0（383 文件一致）。glossary 处置：首跑 rc=0（本批新增文本实测新增 0 个使用位置，1277→1277），未触发 --write，knowledge/glossary-usage.json 与 GLOSSARY.md 零改动，执行单 §2 条件例外未触发。
+- **发布口径**：不用 --no-verify、无 trailer；单提交、父 1e6809af1adf43023d8844c73e44252ffe4d4c7e、信息以「批次 0262：」开头；不打 tag、不 push。
+- **涉及文件**：`CHANGELOG.md`（仅末尾追加本条，历史前缀逐字节不变、指针行不动、归档两卷不动）——恰 1；glossary 条件例外未触发。
+- **关联**：执行单 round146-batch0262-signoff.md；复核产物 round146-batch0261-l1-review.md；批次 0261 链条（执行单/补单/PM 裁定/停点报告/执行报告/核收单）；观察项 O1–O3；执行报告 round146-batch0262-exec-report.md。
