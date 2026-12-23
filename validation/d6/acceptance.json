@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v5_preregistered_pending_l1_review",
+  "status": "d6v5_preregistered_l1_approved_pending_full_rerun",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -970,6 +970,7 @@
       "T-154：未满足 D6 验收不得宣称 v1.0.0 可发布；预注册不等于达标"
     ],
     "not_claim": "不构成「D6 通过」；D6 未验收、C1 未达标声明、M6 未 closed、v1.0.0 不可发布（T-154）；本批未执行任何正式测量（探针为可用性前置门，非正式测量）；预注册状态不是验收结论。",
+    "l1_review": {"review_level": "L1", "reviewed_on": "2026-12-23", "review_baseline": "ed116530982cf3227720000d11003082c1cbe298", "verdict": "通过", "blocking_findings": 0, "observations": 3, "report": "2026-12-10/round147-batch0264-l1-review.md", "report_sha256": "88967bcec5e22fe60c294bce1ec5d7afb5f2338b7710c89f469d909aa7f36667", "note": "非阻塞观察 3 项：O1 六要素 sha256 行自指沿先例 0261 消解（侧车载实算全值，-c 成功）；O2 复核单『零外呼』措辞与 R1 明示要求的 git ls-remote 只读远端解引用存在口径张力——PM 裁量：ls-remote 属 R1 必查项的只读 git 操作，非禁止的 API 外呼，留痕不改原件，后续复核单措辞收紧；O3 降级裁定记录无独立侧车（哈希经 evidence-manifest.sha256 可验，-c OK），不改原件。均为仓库外单据质量观察，不影响冻结面、绑定与门槛。预注册状态不是验收结论，待第 148 轮单臂整轮重跑。"},
     "next": "第 148 轮 D6-v5 单臂整轮重跑（1 臂 × 3 轮 × 34 题＝102 题次；开跑前生成 binding-manifest（d6v5-b1）冻结最终 binding；机械面达标才委派 H5，否则终止登记）"
   }
 }
