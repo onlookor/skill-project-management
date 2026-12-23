@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v4_preregistered_l1_approved_pending_full_rerun",
+  "status": "d6v4_mechanical_failed_terminated",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -410,6 +410,149 @@
     },
     "human_ruling_ref": "round140-artifacts/pm-acceptance-and-ruling-r140.md sha256:e51c623c81d77f27b6cc3c262bbcdf2f21843435413e9cc58c10e053d4665a9f",
     "not_claim": "D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；不派发 H5；T-256 保持 open；T-154 未关闭；v1/v2/v3 数据不得拼接（T-150）。"
+  },
+  "evaluation_d6v4": {
+    "version": "d6-v4",
+    "status": "mechanical_failed_terminated_no_h5",
+    "executed_on": "2026-12-22/2026-12-23",
+    "round": 146,
+    "registry_batch": "0263",
+    "authority": "人类责任方 2026-12-23 裁定「终止登记批」：S1 未达 20pp 且机械门槛未达，按预注册「单次预注册、固定变更集、失败即终止」终止；不派发 H5 盲评，盲评包未构建；数值 provisional（S4 停点下登记）；不构成 D6 达标、不宣称 C1 达标、不宣称 M6 closed、v1.0.0 不可发布；是否重开新版本由人类另行裁定（T-256 保持 open）",
+    "execution_note": "cont1 续跑驱动 2026-12-22T18:42:25 → 2026-12-23T06:17:10；rep1 三臂与 rep2-weak 为 2026-12-20/21 既有冻结 run，未重跑",
+    "binding": {
+      "binding_id": "d6v4-b1",
+      "status": "bound_ready",
+      "rebound_during_run": false,
+      "provider": "sensenova",
+      "endpoint": "https://token.sensenova.cn/v1/chat/completions",
+      "key_env_name": "HERMES_CUSTOM_TOKEN_SENSENOVA_CN_API_KEY",
+      "arms": {
+        "weak": "sensenova-6.8-flash-lite",
+        "control": "glm-5.3",
+        "no_skill_arm": "sensenova-6.8-flash-lite"
+      },
+      "manifest_ref": "round146-artifacts/binding-manifest.json sha256:e15d6dbdd86739e04bef10067c01adb2a767b1c1f5e9e838a8656dd58d368845"
+    },
+    "runs": {
+      "arms": 3,
+      "reps": 3,
+      "tasks_per_arm": 34,
+      "instances_total": 306,
+      "call_failed": 0,
+      "consistency_ref": "round146-artifacts/cont1-c2-run-verification.json sha256:693ddcb345268a69546ad718d5976f1f94cab9644f052ade9052d6100bbbd9e1（model_id/response_model/request_params 逐条核对通过）"
+    },
+    "mechanical": {
+      "aggregation": "三轮多数票（三码互异取主跑轮码）",
+      "weak": {
+        "passed": 7,
+        "total": 34,
+        "rate": 0.2059
+      },
+      "control": {
+        "passed": 14,
+        "total": 34,
+        "rate": 0.4118
+      },
+      "no_skill_arm": {
+        "passed": 2,
+        "total": 34,
+        "rate": 0.0588
+      },
+      "s1_pp": 14.71,
+      "s0_pp": -20.59,
+      "control_delta_pp_diagnostic": 35.29,
+      "threshold": {
+        "mechanical_min": 0.9,
+        "mechanical_min_tasks": 31,
+        "s1_min_pp": 20
+      },
+      "passed": false,
+      "s1_met": false,
+      "conjunction": false,
+      "cannot_evaluate_instances": {
+        "weak": 10,
+        "control": 38,
+        "no_skill_arm": 0
+      },
+      "output_invalid_instances": 62,
+      "output_invalid_by_arm": {
+        "weak": 54,
+        "control": 3,
+        "no_skill_arm": 5
+      },
+      "output_invalid_all_finish_reason_length": true,
+      "legal_instances": 244,
+      "excluded_instances": 62,
+      "reps_unanimous_tasks": {
+        "weak": 9,
+        "control": 25,
+        "no_skill_arm": 30
+      },
+      "tie_break": {
+        "weak": [
+          "D6-PUB-03",
+          "D6-PUB-16",
+          "D6-SYN-10"
+        ],
+        "control": [],
+        "no_skill_arm": []
+      },
+      "aggregation_checks": {
+        "a": "PASS",
+        "b": "PASS",
+        "c": "FAIL_57",
+        "d": "PASS",
+        "e": "PASS"
+      },
+      "provisional_note": "S4 停点下登记，数值 provisional；c 项口径未修订（即使修订亦不改计分）",
+      "note": "S1=弱档挂技能−弱档无技能=14.71pp<20pp 未达；S0=弱档挂技能−对照档=−20.59pp 仅观测；control−noskill=35.29pp 仅诊断不构成 S1；机械 ≥90% 且 ≥31/34 三臂均未达；成功判据为合取，false；tie_break 自 mechanical-summary.json 的 tie_break_reps 实测转录"
+    },
+    "s4_stop": {
+      "c_violations": 57,
+      "root_cause": "冻结 run_arm.py 对 finish_reason=length 截断件不执行 merge（merge=null），与冻结 aggregate_v4.py 要求 merge.rc∈{0,2} 的口径不兼容；57 条截断件 output_invalid 计失败不剔除分母",
+      "stop_files": {
+        "STOP-aggregation-check-cont1.json": "round146-artifacts/STOP-aggregation-check-cont1.json sha256:7cc5fd578612b9f84a296b0bbd49806e69b7f679978049fda9dd099bc23f46c4",
+        "STOP-t4t5-script-need-change-cont1.json": "round146-artifacts/STOP-t4t5-script-need-change-cont1.json sha256:1e8134cf16372785ecb99ca4cd9bd1d03e9a075614360c6cdc60158cd86393ac"
+      },
+      "t5_not_executed": true
+    },
+    "h5": {
+      "status": "not_dispatched_preregistered_termination",
+      "blind_package_items": 0,
+      "scoring_sheet_rows_filled": 0,
+      "sealed": false,
+      "seed": null,
+      "note": "盲评包未构建（区别于 D6-v3 的 263 件封存）；seed 未生成"
+    },
+    "evidence": {
+      "cont1_exec_report": "round146-exec-report-cont1.md sha256:b4ea4093873acb662d3b930ea5dff59915a8f8c064bb8a4d1cc2b80d92dab39c",
+      "cont1_evidence_addendum": "round146-artifacts/cont1-evidence-addendum-1.md sha256:3d4775c0f9db641e8edbc47b344387a1851b806fcd326db3a16256de755be6b3",
+      "rev2_snapshot": "round146-artifacts/cont1-final-snapshot-rev2.sha256 sha256:969b72b137a0630f624b7c73e3abfd2e64337e24c5aac44d6bce605a54c3756a",
+      "snapshot_drift_check": "round146-artifacts/cont1-snapshot-drift-check.txt sha256:0a273e19433977d7f22da738cea51e5f0d17da90c4cabd06df28a2c051f6a9b5",
+      "addendum_secret_scan": "round146-artifacts/secret-scan-after-addendum-cont1.txt sha256:8b24e71074776b21d6bf512127b1664e49bae85d5f335b66317e70b959c3ea54",
+      "pm_acceptance": "round146-artifacts/pm-acceptance-r146-cont1.md sha256:fb1184a1bc37df3f407a24bf71d44843bbaf25b268069cf577742c4faafd8ef9",
+      "pm_ruling": "round146-artifacts/pm-ruling-s4-termination.md sha256:f9c0c77c568f599442d43021a60da78053cebc09f5242c12c0d351899a245205",
+      "binding_manifest": "round146-artifacts/binding-manifest.json sha256:e15d6dbdd86739e04bef10067c01adb2a767b1c1f5e9e838a8656dd58d368845",
+      "mechanical_summary": "round146-artifacts/aggregate/mechanical-summary.json sha256:5e3b89ef2752baf950cbd20b0f49ce5c095443f3a8956dfc9d3121fdc711bcdd（D3 后现值）",
+      "aggregation_checks": "round146-artifacts/aggregate/aggregation-checks.txt sha256:ccb4c59d84c4c1d02dcd879c913b2622d22f323f6b2ff58abaab718b4a158341（D3 后现值）",
+      "run_verification": "round146-artifacts/cont1-c2-run-verification.json sha256:693ddcb345268a69546ad718d5976f1f94cab9644f052ade9052d6100bbbd9e1",
+      "runs": {
+        "rep1/model-weak.jsonl": "round146-artifacts/d6v4-model-arms/runs/rep1/model-weak.jsonl sha256:3c2f474cc0d509ae5f51d0d78cadf92dc2a16d778f0d5d2060b9c89efb1359ab",
+        "rep1/model-control.jsonl": "round146-artifacts/d6v4-model-arms/runs/rep1/model-control.jsonl sha256:c4a83409d8e9c9ac0ec1bdf5c7616cee2b3c66d71cec1b7ed8c3b980b9ffaebf",
+        "rep1/model-noskill.jsonl": "round146-artifacts/d6v4-model-arms/runs/rep1/model-noskill.jsonl sha256:55ddce3bd5e9bbff1cefa8d67ee95287f0f0bfa4f4a1e09501500aaf047e171f",
+        "rep2/model-weak.jsonl": "round146-artifacts/d6v4-model-arms/runs/rep2/model-weak.jsonl sha256:802503927e06491dd6eed72f2de117a6908195c64b12996045ccc249563c77d3",
+        "rep2/model-control.jsonl": "round146-artifacts/d6v4-model-arms/runs/rep2/model-control.jsonl sha256:64611d32dbef420f8b52acf47f84ac06ea712bfd10c4bd54a5d8aba9d499be86",
+        "rep2/model-noskill.jsonl": "round146-artifacts/d6v4-model-arms/runs/rep2/model-noskill.jsonl sha256:c1b000f3770f53e84e6e59e7d362a5925df2105db8c19b63193ebb77890d24b5",
+        "rep3/model-weak.jsonl": "round146-artifacts/d6v4-model-arms/runs/rep3/model-weak.jsonl sha256:b346c08e09fb566860cc110cc84b111ff77307033dc1ca0b6d040966aab43528",
+        "rep3/model-control.jsonl": "round146-artifacts/d6v4-model-arms/runs/rep3/model-control.jsonl sha256:a883b06cf8e65136e1580b60cf2ad338387abd295f7a8a97a49c4318bfaca64b",
+        "rep3/model-noskill.jsonl": "round146-artifacts/d6v4-model-arms/runs/rep3/model-noskill.jsonl sha256:cd5c1f1891a37a2df3bdcbbd063f7a96567a84d7eb05f7c0f72db2e3eb0c029a"
+      },
+      "callfailed_archive": "round146-artifacts/d6v4-model-arms/runs/rep2/model-control.callfailed-archive.jsonl sha256:111859435b9c545b49f26f8a69975ba0379e6966d83276ad21cb4fb1a7d43b14（18 行，只追加）",
+      "note": "证据路径均相对仓库外 2026-12-10/；私有映射路径不写入；聚合产物哈希以 D3 后现值为准"
+    },
+    "d3_disclosure_ref": "round146-artifacts/cont1-evidence-addendum-1.md §3：PM 独立复算重写 aggregate/ 5 件＋STOP-aggregation-check.json 共 6 件，仅时间戳变、数值不变；引用聚合产物哈希一律以现值为准",
+    "human_ruling_ref": "round146-artifacts/pm-ruling-s4-termination.md sha256:f9c0c77c568f599442d43021a60da78053cebc09f5242c12c0d351899a245205",
+    "not_claim": "D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；不派发 H5；T-256 保持 open；T-154 未关闭；v1/v2/v3/v4 数据不得拼接（T-150）；数值 provisional，登记完成不等于达标。"
   },
   "ruling_d6v4": {
     "status": "implemented_l1_approved_preregistered",
