@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v5_preregistered_l1_approved_pending_full_rerun",
+  "status": "d6v5_mechanical_failed_terminated",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -972,5 +972,114 @@
     "not_claim": "不构成「D6 通过」；D6 未验收、C1 未达标声明、M6 未 closed、v1.0.0 不可发布（T-154）；本批未执行任何正式测量（探针为可用性前置门，非正式测量）；预注册状态不是验收结论。",
     "l1_review": {"review_level": "L1", "reviewed_on": "2026-12-23", "review_baseline": "ed116530982cf3227720000d11003082c1cbe298", "verdict": "通过", "blocking_findings": 0, "observations": 3, "report": "2026-12-10/round147-batch0264-l1-review.md", "report_sha256": "88967bcec5e22fe60c294bce1ec5d7afb5f2338b7710c89f469d909aa7f36667", "note": "非阻塞观察 3 项：O1 六要素 sha256 行自指沿先例 0261 消解（侧车载实算全值，-c 成功）；O2 复核单『零外呼』措辞与 R1 明示要求的 git ls-remote 只读远端解引用存在口径张力——PM 裁量：ls-remote 属 R1 必查项的只读 git 操作，非禁止的 API 外呼，留痕不改原件，后续复核单措辞收紧；O3 降级裁定记录无独立侧车（哈希经 evidence-manifest.sha256 可验，-c OK），不改原件。均为仓库外单据质量观察，不影响冻结面、绑定与门槛。预注册状态不是验收结论，待第 148 轮单臂整轮重跑。"},
     "next": "第 148 轮 D6-v5 单臂整轮重跑（1 臂 × 3 轮 × 34 题＝102 题次；开跑前生成 binding-manifest（d6v5-b1）冻结最终 binding；机械面达标才委派 H5，否则终止登记）"
+  },
+  "evaluation_d6v5": {
+    "version": "d6-v5",
+    "status": "mechanical_failed_terminated_no_h5",
+    "executed_on": "2026-12-23",
+    "round": 148,
+    "registry_batch": "0266",
+    "authority": "人类责任方 2026-12-23 降级裁定 §3「任一未达即终止登记，不改门槛、不换题、不重跑至通过」「未达标则按 BASELINE §8 终止登记」＋ preregistration_d6v5/rulings/success_criteria（机械 ≥0.9 且 ≥31/34，失败即终止）；PM 核收单 V1–V8 全 PASS，机械面 FAIL 确认",
+    "execution_note": "T3 驱动 2026-12-23T22:26:00 → 2026-12-23T23:04:01（38 分 01 秒）；单臂 skill × 3 rep × 34 题＝102 题次，零补跑",
+    "binding": {
+      "binding_id": "d6v5-b1",
+      "status": "bound_ready",
+      "rebound_during_run": false,
+      "provider": "deepseek",
+      "endpoint": "https://api.deepseek.com/v1/chat/completions",
+      "model_id": "deepseek-flash",
+      "key_env_name": "TEMP_KEY_DS",
+      "manifest_ref": "round148-artifacts/binding-manifest.json sha256:999e303fc2f9724cc2b26a3e2448aff53e1f9fce53a469711919cfa547a03e21",
+      "models_snapshots": "每 rep 前 /models 快照 4 件 sha 全等 sha256:aa21491a7ec7b7a3276451dcd581b15404bb00370999ed5f2805c67b3912a9a1（round148-artifacts/probes/models-list.json 与 models-list-rep1/2/3.json）"
+    },
+    "runs": {
+      "arms": 1,
+      "arm": "skill",
+      "reps": 3,
+      "tasks_per_rep": 34,
+      "instances_total": 102,
+      "call_failed": 0,
+      "reruns": 0,
+      "finish_reason_length": 0,
+      "model_consistency": "model_id/response_model 102/102 deepseek-flash",
+      "request_params_locked": "七参数锁定（temperature=0、top_p=1、max_tokens=32768、stop=[]、stream=false、response_format=json_object、seed 不发送）",
+      "config_digest_instances": {
+        "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9": 75,
+        "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84": 27
+      },
+      "config_note": "基线配置 75 题次/V-CFG09-GBP 变体 27 题次，与 run jsonl 逐行 config_digest 对应"
+    },
+    "mechanical": {
+      "aggregation": "三轮多数票（三码互异取主跑轮码）",
+      "majority_passed": 16,
+      "formal_denominator": 34,
+      "mechanical_pass_rate": 0.4706,
+      "threshold": {
+        "mechanical_pass_rate_min": 0.9,
+        "mechanical_pass_min_cases": 31,
+        "formal_denominator": 34,
+        "output_invalid_counts_as": "failed",
+        "treat_cannot_evaluate_as": "not_passed"
+      },
+      "passed": false,
+      "cannot_evaluate_instances": 37,
+      "cannot_evaluate_note": "题次级码 3；含期望本身为 3 的 D6-SYN-02 按码一致计通过",
+      "output_invalid_instances": 1,
+      "output_invalid_breakdown": {"finish_reason_length": 0, "json_extract_fail": 0, "merge_rc_2": 1},
+      "output_invalid_detail": "D6-SYN-03 rep3 merge_rc_2（unknown_key: _unsupported）",
+      "five_value_instances": 101,
+      "legal_instances": 101,
+      "excluded_instances": 1,
+      "reps_unanimous_tasks": 24,
+      "tie_break_tasks": 0,
+      "instance_code_distribution": {"0": 12, "1": 46, "2": 6, "3": 37, "output_invalid": 1},
+      "per_rep_pass_rate_diagnostic": {"rep1": 0.4706, "rep2": 0.4412, "rep3": 0.4706},
+      "per_rep_note": "rep1 16/34、rep2 15/34、rep3 16/34，仅诊断不作计分",
+      "error_list_tasks": 18,
+      "error_list_ref": "round148-artifacts/aggregate/error-list.json sha256:7d92f31ece0f76c9ab9912d56c7c3846c8e4304b5db4e6bd107b7f5f5e82b21e（全量 18 题：D6-PUB-01/03/04/05/07/09/10/11/12/14/15/16/17/18/19/20/22、D6-SYN-08）",
+      "aggregation_checks": {"a": "PASS", "b": "PASS", "c": "PASS", "d": "PASS", "e": "PASS", "f": "PASS", "g": "PASS", "h": "PASS"},
+      "aggregation_checks_note": "aggregation-checks.txt 22 项全 PASS、异常数 0；抽核 3 题一致（spot-check.json）",
+      "final_values_note": "预检 a–h 全 PASS，数值为终值（非 provisional），与 v4 S4 停点 provisional 口径明确区分；v4 S4 根因已按 preregistration_d6v5/length_truncation_semantics 在 v5 修复"
+    },
+    "stop": {
+      "stop_files": {
+        "STOP-mechanical-failed-v5.json": "round148-artifacts/STOP-mechanical-failed-v5.json sha256:d274e78ce7dcec6ea0c84f765f1fc36a223969f6713b72c8cb54408de1d5a890"
+      },
+      "embedded_summary_sha_consistent": true,
+      "t5_not_executed": true,
+      "s1_s5_events": "无"
+    },
+    "h5": {
+      "status": "not_dispatched_preregistered_termination",
+      "blind_package_items": 0,
+      "scoring_sheet_rows_filled": 0,
+      "sealed": false,
+      "seed": null,
+      "denominator_note": "按 preregistration_d6v5 H5 分母＝有合法输出题次（本轮 101，output_invalid 1 题次不进分母）；本轮未启用",
+      "note": "盲评包未构建；seed 未生成"
+    },
+    "evidence": {
+      "exec_report": "round148-exec-report.md sha256:380f828731fbc2766ca85a3db2e26606150b4cedb5eee205d78bca871379d709",
+      "pm_acceptance": "round148-artifacts/pm-acceptance-r148.md sha256:68c9b5c4bce78e2830333b28ce672f644ce44637ff635c83ea0a3ec745681cfa",
+      "mechanical_summary": "round148-artifacts/aggregate/mechanical-summary.json sha256:2b4020bf78f325dc863d320e1315f15c0206b2e737c5e7516b56e016fa518529",
+      "aggregation_checks": "round148-artifacts/aggregate/aggregation-checks.txt sha256:78ecee2720c68304a14b27b089fbcff6c654e79d11cc4e75894cdb02db86ecfb",
+      "legal_instances": "round148-artifacts/aggregate/legal-instances.json sha256:0c1e600d950dc1fcc8f5c8ca5efbc0179a944087c78a2a6364031d3044d603d0",
+      "error_list": "round148-artifacts/aggregate/error-list.json sha256:7d92f31ece0f76c9ab9912d56c7c3846c8e4304b5db4e6bd107b7f5f5e82b21e",
+      "spot_check": "round148-artifacts/aggregate/spot-check.json sha256:3af4d013a8afd45e604a4862204ba50beb211c2fa30a32c724851b78acc3c7fb",
+      "preflight": "round148-artifacts/preflight.json sha256:46f37cfc7bab48ea67022538c91a991df4ca138d0cd9505a96a6626a1ec016b5",
+      "binding_probe": "round148-artifacts/probes/binding-probe.jsonl sha256:f78234d0b681bac6d41d315d9e1e02bd6b2fe0af1e0d542beb78ffd34c22fe58",
+      "runs": {
+        "rep1/model-skill.jsonl": "round148-artifacts/d6v5-model-arms/runs/rep1/model-skill.jsonl sha256:b011b62659b7de2f3936d36c22e70c4d1713a368e89273fee6fc41efb20829f3",
+        "rep2/model-skill.jsonl": "round148-artifacts/d6v5-model-arms/runs/rep2/model-skill.jsonl sha256:8415e3dd926f9cc3fcc5e4b325c0c41a2e35e41c76dfde364bd3e5016190ff30",
+        "rep3/model-skill.jsonl": "round148-artifacts/d6v5-model-arms/runs/rep3/model-skill.jsonl sha256:ea7d4d081a96c02f817c8fa1f9c5d363c916eeb36478a64bc8e75a84685c1140"
+      },
+      "evidence_manifest": "round148-artifacts/evidence-manifest.sha256 sha256:e2d51de72fc1b9d54aaaf20c512f68a5e02b2ab6ee9f3731fcfc72eaec121952（348 条 sha256sum -c 全 OK）",
+      "human_ruling": "round147-artifacts/pm-ruling-d6v5-downgrade.md sha256:4ca6497829d2779a5b8a5cbf7c68da33920c2481ca017a2dd556742a89f42616",
+      "note": "证据路径均相对仓库外 /home/wgz/projects/skills/2026-12-10/"
+    },
+    "human_ruling_ref": "round147-artifacts/pm-ruling-d6v5-downgrade.md sha256:4ca6497829d2779a5b8a5cbf7c68da33920c2481ca017a2dd556742a89f42616",
+    "pm_acceptance_ref": "round148-artifacts/pm-acceptance-r148.md sha256:68c9b5c4bce78e2830333b28ce672f644ce44637ff635c83ea0a3ec745681cfa",
+    "l1_note": "第 148 轮证据 L1 非同源复核另出单；本批数值以 PM 核收实测为准（预检 a–h 全 PASS，终值）；若日后 L1 发现出入另出更正批，不回改本批",
+    "not_claim": "D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；不派发 H5；T-256 保持 open；T-154 未关闭；v1–v4 数据不得拼接（T-150），v4 已终止其数值不使用；登记完成不等于达标。"
   }
 }
