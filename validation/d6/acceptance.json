@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v6_preregistered_pending_l1_review",
+  "status": "d6v6_preregistered_l1_approved_pending_full_rerun",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -1438,6 +1438,7 @@
     },
     "reopen_guards": "单次预注册：冻结后不得改门槛、口径、提示文本、派生职责、任务集或配置；改动即升版本，旧版归档；失败即终止；v1–v5 不拼接（T-150）；未验收不得宣称 v1.0.0 可发布（T-154）。",
     "not_claim": "不构成「D6 通过」；D6 未验收、C1 未达标声明、M6 未 closed、v1.0.0 不可发布（T-154）；本批零外呼、无正式测量；预注册不是验收结论。",
+    "l1_review": {"review_level": "L1", "reviewed_on": "2026-12-24", "review_baseline": "7a2ff3132319d750aae0abbd6dcb39953608cf66", "verdict": "通过", "blocking_findings": 0, "observations": 6, "report": "2026-12-10/round150-batch0267-l1-review.md", "report_sha256": "a3006a61237a05278e985d3663804b1113b4657c21356fc6160bb681b2ab77d1", "note": "非阻塞观察 6 项：O1 六要素 sha256 行自指沿先例消解（侧车载实算全值，-c 成功）；O2 执行单正文 seed=\"not_sent\" 与冻结值 \"unsupported_not_sent\" 差异系 PM 执行单正文笔误，以程序化相等判据为准，产物正确；O3 0267 条目 8999 B 贴近 9000 B 上限，符合要求；O4 探索数值隔离表述合规（仅作设计输入、非验收证据）；O5 零外呼为采信报告＋无外呼产物之取证边界；O6 authority_refs 绝对路径与执行单相对路径写法差异，无实质问题。均不影响判定；预注册状态不是验收结论，待第 151 轮执行轮。"},
     "next": "第 151 轮 D6-v6 执行轮：实现 prompt_contract_v6、PUB-12 注入、5 题派生后处理、分层闸门聚合；开跑前生成 binding-manifest 并核对 /models；1 臂 × 3 rep × 34 题＝102 题次；机械面达标才委派 H5，否则终止登记。"
   }
 }
