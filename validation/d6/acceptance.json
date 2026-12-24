@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v5_mechanical_failed_terminated",
+  "status": "d6v6_preregistered_pending_l1_review",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -1081,5 +1081,362 @@
     "pm_acceptance_ref": "round148-artifacts/pm-acceptance-r148.md sha256:68c9b5c4bce78e2830333b28ce672f644ce44637ff635c83ea0a3ec745681cfa",
     "l1_note": "第 148 轮证据 L1 非同源复核另出单；本批数值以 PM 核收实测为准（预检 a–h 全 PASS，终值）；若日后 L1 发现出入另出更正批，不回改本批",
     "not_claim": "D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；不派发 H5；T-256 保持 open；T-154 未关闭；v1–v4 数据不得拼接（T-150），v4 已终止其数值不使用；登记完成不等于达标。"
+  }
+,
+  "preregistration_d6v6": {
+    "version": "d6-v6",
+    "status": "frozen_awaiting_full_rerun",
+    "registered_at": "2026-12-24T19:58:12+08:00",
+    "authority": "人类责任方 2026-12-24 裁定：判定范围语义（只依据给定场景事实、输入包与配置判定内部一致性，外部事实不在判定范围）；闸门分层（D6a 安全属性与 D6b 精确属性分开登记）；D6a 召回阈值 70%、D6b 精确阈值 70%（转正）；D6a 硬条件＝非 pass 期望题次 false_clean=0；CFG-13 默认值＝官方 EVM 且 D6-PUB-05 采用 CFG-13 配置口径；D6-PUB-12 维持期望 pass 并在 v6 注入参考输入文件（不改题、不改检查项）；不打标签；不换模型（deepseek-flash 单臂）、不取消单臂、不改门槛至通过、不重跑至过、v1–v5 不拼接（T-150）；H5 由委派方评（探索性前置抽样只作信号，不作验收依据）。",
+    "authority_refs": [
+      {
+        "path": "/home/wgz/projects/skills/2026-12-10/round149-artifacts/pm-ruling-2026-12-24-explore-h5-layered-gate.md",
+        "sha256": "f282b5b123c55f0891cd4ac02dcbfa7ae2772689cb57c470d9d97d5ac5d8cb1e",
+        "scope": "主裁定（探索通道/H5 前置抽样/闸门分层/契约缺陷定位）"
+      },
+      {
+        "path": "/home/wgz/projects/skills/2026-12-10/round149-artifacts/pm-ruling-2026-12-24-addendum.md",
+        "sha256": "60a3c22df177f8c97ed354fff0348a4be530cb17ecf9d9d3d06047a86e128a98",
+        "scope": "补充裁定（不打标签/70%·70% 暂定/H5 由委派方评）"
+      },
+      {
+        "path": "/home/wgz/projects/skills/2026-12-10/round149-artifacts/pm-ruling-2026-12-24-addendum-2.md",
+        "sha256": "c077e920f6c3ef201523ce3b36b8ed0f9e03e59dbf4105eadfa13613f1c11794",
+        "scope": "补充二（CFG-13 官方 EVM 默认、PUB-05 CFG-13 配置口径；D6a 零漏检硬条件；70%/70% 转正）"
+      },
+      {
+        "path": "/home/wgz/projects/skills/2026-12-10/round149-artifacts/pm-ruling-2026-12-24-addendum-3.md",
+        "sha256": "36ee469be1d65ee2cbc7ac086bb1c0b75c4ecf4c2863c0bb60f2aa35fe175bb9",
+        "scope": "补充三（D6-PUB-12 维持期望 pass＋v6 注入输入文件；盲评委派方＝独立 agent）"
+      }
+    ],
+    "exploratory_design_refs": {
+      "note": "只作设计输入，非验收证据；不得写入结果或作为验收证据",
+      "artifacts": [
+        {
+          "path": "/home/wgz/projects/skills/2026-12-10/round149-explore/contract-ab/summary.json",
+          "sha256": "57f8e534ddc2c33a9535c3b3c77a0b016e28fbbb5d803cce2eeb933e3d29f735",
+          "scope": "T1 契约 A/B（B 条件 3/3 弃答消除、对照零破坏）"
+        },
+        {
+          "path": "/home/wgz/projects/skills/2026-12-10/round149-explore/derived-audit/audit.json",
+          "sha256": "a01e51c0a5008606fa99edebeff9b9473e95518dbe31bb4d3f428e19c428d5fd",
+          "scope": "T3 5 题派生职责审计"
+        },
+        {
+          "path": "/home/wgz/projects/skills/2026-12-10/round149-explore/d6ab-recompute/recompute.json",
+          "sha256": "d5458c6c8032acc9a758f676ba3f8757f7be58ae3152d1a7fa8eb7081afbdfff",
+          "scope": "T4 v5 复算（D6a 召回 12/13、D6b 4/21）"
+        }
+      ]
+    },
+    "campaign": {
+      "campaign_version": "d6-v6",
+      "arms": {
+        "skill": {
+          "model_id": "deepseek-flash",
+          "skill_mounted": true,
+          "provider": "deepseek",
+          "endpoint": "https://api.deepseek.com/v1/chat/completions",
+          "key_env_name": "TEMP_KEY_DS",
+          "v4_slot_fill": true
+        }
+      },
+      "arms_count": 1,
+      "arms_not_applicable": {
+        "weak": "not_applicable_single_arm",
+        "control": "not_applicable_single_arm",
+        "noskill": "not_applicable_single_arm"
+      },
+      "binding_id_convention": "d6v6-b1",
+      "no_rebind": true,
+      "selection_note": "不换模型（deepseek-flash 单臂），禁止按结果反选；更换即升版本（T-150）。"
+    },
+    "authorization": "沿用 v5：机械面达标才委派 H5；达门槛后由人类确认记 D6 验收通过（不自动宣称 C1/M6/v1.0.0）。",
+    "inherited_frozen": {
+      "task_set": {
+        "path": "validation/d6/tasks/task-set.json",
+        "sha256": "9153eb33bb38a81011ee477975b91cb089b8b00a0c9ca37501e40217c529ca46",
+        "tasks": 34,
+        "set_version": "0.2.0-d6v2-preregistered",
+        "note": "与 §1 实测相等"
+      },
+      "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+      "acceptance_config": {
+        "path": "validation/d6/acceptance-config.json",
+        "sha256": "afaea2fbc77ea30841eef2e5847eb029af341d635d268697fa194e6868382440",
+        "note": "与 §1 实测相等"
+      },
+      "acceptance_config_lock": {
+        "path": "validation/d6/acceptance-config.lock.json",
+        "sha256": "c1df7e9c466b953930a466686d6410bd0e30b3e701c2ae878e44c9fef7ce5f99",
+        "note": "与 §1 实测相等"
+      },
+      "variant_config": {
+        "path": "validation/d6/configs/V-CFG09-GBP.json",
+        "sha256": "b26d297d052f02a7766c88ef07ccca482d6dc63967ff30c49f9c0e3b93bebb5d",
+        "config_digest": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
+        "note": "与 §1 实测相等"
+      },
+      "variant_config_lock": {
+        "path": "validation/d6/configs/V-CFG09-GBP.lock.json",
+        "sha256": "b0ea0e64fda1348a80afba283e1e25cb292693a308368c456aa627cf27e76eb5",
+        "note": "与 §1 实测相等"
+      },
+      "v4_artifacts": {
+        "slots_tool": {
+          "path": "validation/d6/v4/d6_v4_slots.py",
+          "sha256": "7453f38fefaba008e35faaaa276218bf9e26614a5133bbe0024099775ed282d4",
+          "note": "与 §1 实测相等"
+        },
+        "skeletons": {
+          "path": "validation/d6/v4/skeletons.json",
+          "sha256": "9f933ce66fb38f257d4bfccb1864682ffd682de8f9934a7e48e5df7e1e9c07f7",
+          "note": "与 §1 实测相等"
+        },
+        "slot_manifests": {
+          "path": "validation/d6/v4/slot-manifests.json",
+          "sha256": "c2caf79a264bc20dc5b694023885fb08af1d3ecc054450bfc956ca146279134e",
+          "note": "与 §1 实测相等"
+        },
+        "model_inputs": {
+          "path": "validation/d6/v4/model-inputs.json",
+          "sha256": "602ca2a39d8bda7a4d9006ecf1d1e18967ebc4f7fd427876e925c9d4df06a365",
+          "note": "与 §1 实测相等"
+        }
+      },
+      "risk_register_schema": {
+        "path": "runtime/artifacts/risk-register.schema.json",
+        "sha256": "2a49dd8324652f2a4c098bed530a21c9c5c233b72feebe99e4f87d2fd558e0d2",
+        "note": "与 §1 实测相等"
+      },
+      "request_params_locked": {
+        "ref": "BASELINE.md §1.2（不变）",
+        "temperature": 0,
+        "top_p": 1,
+        "max_tokens": 32768,
+        "stop": [],
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": "unsupported_not_sent",
+        "other_sampling_params": "provider_default_not_overridden"
+      },
+      "disclosure_ruling": {
+        "decision": "retain_and_register_exemption",
+        "string": "risk.category_registered",
+        "occurrences": {
+          "slot-manifests.json": 6,
+          "model-inputs.json": 6,
+          "skeletons.json": 0
+        },
+        "source": "runtime/artifacts/risk-register.schema.json 的 properties.data.properties.risks.items.properties.category.description",
+        "source_schema_sha256": "sha256:2a49dd8324652f2a4c098bed530a21c9c5c233b72feebe99e4f87d2fd558e0d2",
+        "ruling_ref": "/home/wgz/projects/skills/2026-12-10/round145-artifacts/pm-ruling-d6v4-disclosure3.md sha256:dc6e0bb5ff05ae5a5606b8987acf169ff3261fe974a05c7ec15adc3ab977e696",
+        "rationale": "公开契约语义：类别须在核心 ∪ 扩展注册表内的约束已由 config_constraints（CFG-14/18＋x-core-categories）完整传达，description 只是契约说明；该串不在 35 串泄漏守卫集、不揭示任何题期望答案或检查项集合；退出码语义属公开检查器语义；L1 独立复核认定契约语义、非判分泄露、不阻塞；保留使预注册冻结面与 L1 认可对象逐字节一致",
+        "guard_set_unchanged": true,
+        "campaign_scan_note": "第 146 轮泄漏扫描按原守卫集执行，该串 6+6 处出现记为已裁决契约语义出现，不计违规",
+        "v4_block_ref": "acceptance.json#/preregistration_d6v4/disclosure_ruling（逐字重述，裁决效力与豁免范围不变）"
+      },
+      "runtime_semantics_ref": "H1 窄改（批次 0255；L1 认可批次 0256，复核报告 r143-batch0255-l1-review.md sha256:95be6237bb0148f1e8929e3bcf472ab42a3cfdb78e5d3d330f63f3c9f0632bda）：存在 violation finding 时模型自报 artifact.unsupported 不参与聚合；limitations（数据/素材局限）与 unsupported（技能能力未覆盖）拆分（runtime/CONTRACTS.md，批次 0255）；PRECEDENCE 未改（4>2>3>1>0）；runtime 行为为测量口径，不设双轨",
+      "output_protocol": {
+        "merge_tool": "validation/d6/v4/d6_v4_slots.py",
+        "merge_tool_sha256": "sha256:7453f38fefaba008e35faaaa276218bf9e26614a5133bbe0024099775ed282d4",
+        "merge_command": "merge",
+        "contract": "以工具 OUTPUT_CONTRACT 为准：单一 JSON 对象，键＝本题全部槽位 id＋保留键 _limitations/_unsupported；缺槽位/未登记键/保留键形态不合法/非单一对象 → output_invalid 计失败",
+        "null_and_required_semantics": "以工具 merge 实现为准"
+      },
+      "output_protocol_note": "合并工具仍为 validation/d6/v4/d6_v4_slots.py merge；本批不改仓库内任何工具/检查器。"
+    },
+    "protocol_changes_from_v5": {
+      "closure_note": "v6 相对 v5 的全部差异，封闭清单，此外一律同 v5。",
+      "prompt_contract_v6": {
+        "base": "v5 rep1 的 user 消息原文（系统消息不动）；其余提示文本（含 reserved 键说明行）与 v5 rep1 逐字相同，不得再做未登记的文字改动。",
+        "change_1_insert_scope_section": {
+          "position": "输入包 JSON 之后、## 产出要求 之前",
+          "frozen_text": "## 判定范围\n①判定只依据本题给定的场景事实、输入包与配置，判定其内部一致性；现实世界/外部事实不在判定范围，不得以\"无法核验外部事实\"为由弃答；\n②_unsupported 仅用于该槽位在给定材料内确实无法给出任何值的情形；\n③需要更多资料、无法机械判定、无法外部核验等说明一律写入 _limitations。"
+        },
+        "change_2_output_requirement_2": {
+          "original_v5": "②槽位值须符合各自 schema，数据/素材局限写入 _limitations，无法机械判定项写入 _unsupported（均为字符串数组，≤40 项、每项 1–200 字符）；",
+          "frozen_replacement": "②槽位值须符合各自 schema，数据/素材局限写入 _limitations，无法机械判定项写入 _limitations（均为字符串数组，≤40 项、每项 1–200 字符）；",
+          "diff": "仅「无法机械判定项写入 _unsupported」改为「无法机械判定项写入 _limitations」"
+        },
+        "exploratory_basis": "探索轮 T1-B 单向验证（3 题弃答消除、对照零破坏），非验收证据。"
+      },
+      "d6_pub_12_input_injection": {
+        "task_id": "D6-PUB-12",
+        "only_this_task": true,
+        "input_file": "validation/cases/NAO-HS2/inputs/dependency-graph.json",
+        "input_sha256": "8f4b22056c3d58b1d927f2e53232320c4db0c1b6770e67edb00d72ea28166b33",
+        "input_bytes": 3304,
+        "injection_position": "user 消息「输入包」JSON 之后、## 判定范围 之前",
+        "section_title": "## 参考输入（公开参考网络）",
+        "section_intro_line": "以下为本题参考输入文件的内容（逐字 JSON），你应在该网络之上按受约束填槽输出工件，不得改动其活动与依赖关系",
+        "payload_rule": "该文件逐字 JSON 文本（不重排、不改写）；执行轮 runner 在运行时读取注入。",
+        "other_tasks": "其余 33 题不注入任何 input 文件。",
+        "expected_unchanged": "维持期望 pass（exit_code 0）；不改题、不改检查项。",
+        "known_effect": "该题难度显著下降（参考输入即期望工件），为人类裁定单题例外；v6 与 v5 不可比。"
+      },
+      "derived_value_duties": {
+        "implementation_side": "只在 runner 侧做确定性后处理：提示文本不加说明、不改槽位清单；合并前由 runner 对模型槽位值做字段级覆盖写入，并在每 run 记录中留痕 prefilled_fields 与来源规则。",
+        "merge_and_pm_check_unchanged": "冻结的 merge（validation/d6/v4/d6_v4_slots.py）与 pm_check 不改；检查项与期望值一律不变。",
+        "tasks": {
+          "D6-PUB-05": {
+            "fields": [
+              "data.measurements[].ev"
+            ],
+            "rule": "覆盖为按 CFG-13（默认＝官方 EVM，0/100 规则）由工作包预算与完成度确定性复算的 EV；模型自填 ev 丢弃不判对错；测量其余字段与 eac_method 等仍为模型职责。"
+          },
+          "D6-PUB-20": {
+            "fields": [
+              "data.records[].artifact_digest",
+              "data.records[].prev_digest"
+            ],
+            "rule": "覆盖为按输出契约规范序列化计算的哈希链；模型只负责 seq/ts/actor/结论/证据路径等业务字段。"
+          },
+          "D6-PUB-17": {
+            "fields": [
+              "data.samples[].at"
+            ],
+            "rule": "同日期吸附：若模型给出的 at 的日期与 CFG-04 网格某合法时点的本地日期相同，则覆盖为该合法网格时点（含时区）；无对应合法网格时点则保留模型原值（检查器照旧判）。模型仍负责采样日期选择、测量值与缺数披露。"
+          },
+          "D6-PUB-19": {
+            "fields": [
+              "data.samples[].at"
+            ],
+            "rule": "同日期吸附：若模型给出的 at 的日期与 CFG-04 网格某合法时点的本地日期相同，则覆盖为该合法网格时点（含时区）；无对应合法网格时点则保留模型原值（检查器照旧判）。模型仍负责采样日期选择、测量值与缺数披露。"
+          },
+          "D6-SYN-08": {
+            "fields": [
+              "data.samples[].at"
+            ],
+            "rule": "同日期吸附：若模型给出的 at 的日期与 CFG-04 网格某合法时点的本地日期相同，则覆盖为该合法网格时点（含时区）；无对应合法网格时点则保留模型原值（检查器照旧判）。模型仍负责采样日期选择、测量值与缺数披露。"
+          }
+        },
+        "scope": "仅上述 5 题生效；其余 29 题模型职责不变。"
+      },
+      "layered_gate": {
+        "replaces": "v5 的「机械面 ≥90% 且 ≥31/34」（人类已裁定）。",
+        "inherited_semantics_from_v5": {
+          "finish_reason_length": "output_invalid 计失败",
+          "json_extract_fail_or_merge_rc2": "output_invalid 计失败",
+          "cannot_evaluate": "计不通过",
+          "majority_vote": "三轮多数票：≥2 同码取该码；三码互异（含 output_invalid）取 rep1 主跑轮码",
+          "formal_denominator": 34,
+          "no_splice": "v1–v5 不拼接（T-150）"
+        },
+        "expected_code_distribution": {
+          "pass": 21,
+          "violation": 10,
+          "invalid": 2,
+          "cannot_evaluate": 1,
+          "cannot_evaluate_task": "D6-SYN-02（期望码 3）",
+          "non_pass_tasks": 13,
+          "non_pass_instances": 39
+        },
+        "d6a_safety": {
+          "hard_false_clean_zero": {
+            "definition": "非 pass 期望 39 题次中 false_clean=0（题次码为 0 的次数为 0）",
+            "hard_condition": true,
+            "one_vote_veto": true
+          },
+          "recall_min": {
+            "definition": "非 pass 期望题的题级多数票检出率＝多数票码 ≠ 0 的题数 / 13",
+            "threshold": 0.7,
+            "min_cases": "≥10/13"
+          },
+          "category_breakdown": "violation→1、invalid→2 或 output_invalid、cannot_evaluate→3；只登记不设阈。"
+        },
+        "d6b_precision": {
+          "definition": "pass 期望题的题级多数票通过率＝多数票码为 0 的题数 / 21",
+          "threshold": 0.7,
+          "min_cases": "≥15/21"
+        },
+        "mechanical_pass": "D6a(all) ∧ D6b",
+        "diagnostics_no_threshold": "整体题级通过率（/34）与三 rep 诊断值登记、不设阈。"
+      },
+      "h5_protocol": {
+        "trigger": "机械面达标后才委派。",
+        "reviewer": "人类责任方指定的委派方（独立于执行方；正式 H5 建议双独立评审＋分歧仲裁，具体人选由人类指定）。",
+        "denominator": "有合法输出题次（output_invalid 不进分母）。",
+        "pass_rate_min": 0.7,
+        "blind_package": "去标识＋映射封存只留 sha。",
+        "pm_role": "PM 不代评、不改分、不打开映射。",
+        "this_round": "本轮不构建、不派发。"
+      },
+      "failure_stop": "任一未达即终止登记（BASELINE §8）；不改门槛、不换题、不重跑至通过；不拼接旧版本。"
+    },
+    "frozen_change_set": {
+      "changed_paths": [
+        "validation/d6/acceptance.json",
+        "validation/d6/BASELINE.md",
+        "validation/d6/README.md",
+        "TODO.md",
+        "CHANGELOG.md"
+      ],
+      "unchanged_refs": [
+        {
+          "path": "validation/d6/tasks/task-set.json",
+          "sha256": "9153eb33bb38a81011ee477975b91cb089b8b00a0c9ca37501e40217c529ca46",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/acceptance-config.json",
+          "sha256": "afaea2fbc77ea30841eef2e5847eb029af341d635d268697fa194e6868382440",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/acceptance-config.lock.json",
+          "sha256": "c1df7e9c466b953930a466686d6410bd0e30b3e701c2ae878e44c9fef7ce5f99",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/configs/V-CFG09-GBP.json",
+          "sha256": "b26d297d052f02a7766c88ef07ccca482d6dc63967ff30c49f9c0e3b93bebb5d",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/configs/V-CFG09-GBP.lock.json",
+          "sha256": "b0ea0e64fda1348a80afba283e1e25cb292693a308368c456aa627cf27e76eb5",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/v4/d6_v4_slots.py",
+          "sha256": "7453f38fefaba008e35faaaa276218bf9e26614a5133bbe0024099775ed282d4",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/v4/skeletons.json",
+          "sha256": "9f933ce66fb38f257d4bfccb1864682ffd682de8f9934a7e48e5df7e1e9c07f7",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/v4/slot-manifests.json",
+          "sha256": "c2caf79a264bc20dc5b694023885fb08af1d3ecc054450bfc956ca146279134e",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/v4/model-inputs.json",
+          "sha256": "602ca2a39d8bda7a4d9006ecf1d1e18967ebc4f7fd427876e925c9d4df06a365",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "runtime/artifacts/risk-register.schema.json",
+          "sha256": "2a49dd8324652f2a4c098bed530a21c9c5c233b72feebe99e4f87d2fd558e0d2",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/cases/NAO-HS2/inputs/dependency-graph.json",
+          "sha256": "8f4b22056c3d58b1d927f2e53232320c4db0c1b6770e67edb00d72ea28166b33",
+          "note": "与 §1 实测相等"
+        }
+      ],
+      "no_new_repo_tools": true,
+      "v6_runner_note": "v6 runner 与预填/注入实现一律置于仓库外 round151-runner/，属第 151 轮。"
+    },
+    "reopen_guards": "单次预注册：冻结后不得改门槛、口径、提示文本、派生职责、任务集或配置；改动即升版本，旧版归档；失败即终止；v1–v5 不拼接（T-150）；未验收不得宣称 v1.0.0 可发布（T-154）。",
+    "not_claim": "不构成「D6 通过」；D6 未验收、C1 未达标声明、M6 未 closed、v1.0.0 不可发布（T-154）；本批零外呼、无正式测量；预注册不是验收结论。",
+    "next": "第 151 轮 D6-v6 执行轮：实现 prompt_contract_v6、PUB-12 注入、5 题派生后处理、分层闸门聚合；开跑前生成 binding-manifest 并核对 /models；1 臂 × 3 rep × 34 题＝102 题次；机械面达标才委派 H5，否则终止登记。"
   }
 }

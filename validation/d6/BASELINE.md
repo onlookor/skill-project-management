@@ -379,3 +379,38 @@
 - **T5/H5**：T5 未执行；盲评包未构建（blind_package_items=0）；H5 不派发。H5 分母口径登记：按 preregistration_d6v5 分母＝有合法输出题次（本轮 101，output_invalid 1 题次不进分母），本轮未启用。
 - **裁定与核收**：人类责任方 2026-12-23 降级裁定 §3「任一未达即终止登记，不改门槛、不换题、不重跑至通过」「未达标则按 BASELINE §8 终止登记」（仓库外 round147-artifacts/pm-ruling-d6v5-downgrade.md，sha256 `4ca6497829d2779a5b8a5cbf7c68da33920c2481ca017a2dd556742a89f42616`）；第 148 轮执行报告 round148-exec-report.md（sha256 `380f828731fbc2766ca85a3db2e26606150b4cedb5eee205d78bca871379d709`）；PM 核收单 round148-artifacts/pm-acceptance-r148.md（sha256 `68c9b5c4bce78e2830333b28ce672f644ce44637ff635c83ea0a3ec745681cfa`，V1–V8 全 PASS，机械面 FAIL 确认）；登记载体 `acceptance.json#/evaluation_d6v5`。上述路径均相对仓库外 /home/wgz/projects/skills/2026-12-10/。
 - **非宣称**：**D6 未验收**；**C1 未达标声明**；**M6 未 closed**；**`v1.0.0` 不可发布**（T-154）；T-256 保持 `open`（是否重开新版本待人类另行裁定）；v1–v4 数据不得拼接（T-150），v4 已终止（§11）其数值不使用。§12 为冻结历史，其「待执行」状态由本节取代说明，不回改。
+
+## 14. D6-v6 单次预注册（批次 0267；冻结，未执行）
+
+- **人类裁定与授权（2026-12-24，均为已定原则）**：判定范围语义（只依据给定场景事实、输入包与配置判定内部一致性，外部事实不在判定范围）；闸门分层（D6a 安全属性与 D6b 精确属性分开登记；D6a 召回阈值 70%、D6b 精确阈值 70%，已转正；D6a 硬条件＝非 pass 期望题次 `false_clean=0`）；CFG-13 默认值＝官方 EVM，且 D6-PUB-05 采用 CFG-13 配置口径；D6-PUB-12 维持期望 `pass`，不改题、不改检查项，v6 注入参考输入文件；不换模型（`deepseek-flash` 单臂）、不取消单臂、不改门槛至通过、不重跑至过、v1–v5 不拼接（T-150）、不打标签；H5 由委派方评，探索性前置抽样只作信号、不作验收依据。四份裁定记录（仓库外，相对 /home/wgz/projects/skills/2026-12-10/）：
+  - round149-artifacts/pm-ruling-2026-12-24-explore-h5-layered-gate.md（sha256 `f282b5b123c55f0891cd4ac02dcbfa7ae2772689cb57c470d9d97d5ac5d8cb1e`）；
+  - round149-artifacts/pm-ruling-2026-12-24-addendum.md（sha256 `60a3c22df177f8c97ed354fff0348a4be530cb17ecf9d9d3d06047a86e128a98`）；
+  - round149-artifacts/pm-ruling-2026-12-24-addendum-2.md（sha256 `c077e920f6c3ef201523ce3b36b8ed0f9e03e59dbf4105eadfa13613f1c11794`）；
+  - round149-artifacts/pm-ruling-2026-12-24-addendum-3.md（sha256 `36ee469be1d65ee2cbc7ac086bb1c0b75c4ecf4c2863c0bb60f2aa35fe175bb9`）。
+- **登记载体**：`acceptance.json#/preregistration_d6v6`（`version=d6-v6`、`status=frozen_awaiting_full_rerun`、`registered_at=2026-12-24T19:58:12+08:00`）；顶层 `status`→`d6v6_preregistered_pending_l1_review`。本批是预注册冻结不是执行：零 API 外呼、不发任何正式题、不生成 binding-manifest、不构建盲评包；L1 非同源复核认可前本批产物一律「已实施未复核」。
+- **相对 v5 的六项变更（封闭清单，此外一律同 v5；全值见 `preregistration_d6v6.protocol_changes_from_v5`）**：
+  1. **prompt_contract_v6**：在 v5 rep1 的 user 消息原文上做且仅做两处改动（系统消息不动）——① 在输入包 JSON 之后、`## 产出要求` 之前插入 `## 判定范围` 小节（逐字冻结文本见下）；② `## 产出要求` ②中「无法机械判定项写入 `_unsupported`」改为「无法机械判定项写入 `_limitations`」。其余提示文本（含 reserved 键说明行）与 v5 rep1 逐字相同，不得再做未登记的文字改动。登记为「探索轮 T1-B 单向验证（3 题弃答消除、对照零破坏），非验收证据」。
+  2. **d6_pub_12_input_injection**：仅 D6-PUB-12 一题。执行轮 runner 在运行时读取 `validation/cases/NAO-HS2/inputs/dependency-graph.json`（sha256 `8f4b22056c3d58b1d927f2e53232320c4db0c1b6770e67edb00d72ea28166b33`，3304 B），在 user 消息「输入包」JSON 之后、`## 判定范围` 之前插入小节 `## 参考输入（公开参考网络）`：一行说明句（「以下为本题参考输入文件的内容（逐字 JSON），你应在该网络之上按受约束填槽输出工件，不得改动其活动与依赖关系」）＋该文件逐字 JSON 文本（不重排、不改写）。其余 33 题不注入任何 `input` 文件。维持期望 `pass`，不改题、不改检查项；known_effect：该题难度显著下降（参考输入即期望工件），为人类裁定单题例外；v6 与 v5 不可比。
+  3. **derived_value_duties**：只在 runner 侧对 5 题派生字段做确定性后处理（提示文本不加说明、不改槽位清单；合并前由 runner 对模型槽位值做字段级覆盖写入，并在每 run 记录中留痕 `prefilled_fields` 与来源规则）；冻结的 merge 与 `pm_check` 不改，检查项与期望值一律不变。D6-PUB-05 `data.measurements[].ev`：覆盖为按 CFG-13（默认＝官方 EVM，0/100 规则）由工作包预算与完成度确定性复算的 EV，模型自填 ev 丢弃不判对错，测量其余字段与 `eac_method` 等仍为模型职责；D6-PUB-20 `data.records[].artifact_digest` 与 `data.records[].prev_digest`：覆盖为按输出契约规范序列化计算的哈希链，模型只负责 seq/ts/actor/结论/证据路径等业务字段；D6-PUB-17、D6-PUB-19、D6-SYN-08 `data.samples[].at`：同日期吸附——若模型给出的 `at` 的日期与 CFG-04 网格某合法时点的本地日期相同，则覆盖为该合法网格时点（含时区），无对应合法网格时点则保留模型原值（检查器照旧判），模型仍负责采样日期选择、测量值与缺数披露。仅上述 5 题生效，其余 29 题模型职责不变。
+  4. **layered_gate**（取代 v5 的「机械面 ≥90% 且 ≥31/34」，人类已裁定）：口径承自 v5——`finish_reason=length → output_invalid` 计失败；JSON 抽取失败/merge rc=2 → `output_invalid` 计失败；`cannot_evaluate` 计不通过；三轮多数票（≥2 同码取该码；三码互异，含 `output_invalid`，取 rep1 主跑轮码）；正式分母固定 34；v1–v5 不拼接（T-150）。题级码分布（冻结任务集）：pass 21 / violation 10 / invalid 2 / cannot_evaluate 1（D6-SYN-02 期望码 3）；非 pass 期望 13 题、对应 39 题次。**D6a 安全属性**：硬条件 `false_clean=0`（非 pass 期望 39 题次中题次码为 0 的次数为 0，一票否决）；召回＝多数票码 ≠ 0 的题数 / 13 **≥ 0.70**（≥10/13）；类别细分（violation→1、invalid→2 或 output_invalid、cannot_evaluate→3）只登记不设阈。**D6b 精确属性**：pass 期望题的题级多数票通过率＝多数票码为 0 的题数 / 21 **≥ 0.70**（≥15/21）。`mechanical_pass = D6a(all) ∧ D6b`；整体题级通过率（/34）与三 rep 诊断值登记、不设阈。
+  5. **h5_protocol**：机械面达标后才委派；评审方＝人类责任方指定的委派方（独立于执行方；正式 H5 建议双独立评审＋分歧仲裁，具体人选由人类指定）；分母＝有合法输出题次（`output_invalid` 不进分母）；通过阈值 0.7；盲评包去标识＋映射封存只留 sha；PM 不代评、不改分、不打开映射；本轮不构建、不派发。
+  6. **failure_stop**：任一未达即终止登记（§8）；不改门槛、不换题、不重跑至通过；不拼接旧版本。
+- **冻结文本（`## 判定范围` 块，逐字，插入于输入包 JSON 之后、`## 产出要求` 之前）**：
+
+```
+## 判定范围
+①判定只依据本题给定的场景事实、输入包与配置，判定其内部一致性；现实世界/外部事实不在判定范围，不得以"无法核验外部事实"为由弃答；
+②_unsupported 仅用于该槽位在给定材料内确实无法给出任何值的情形；
+③需要更多资料、无法机械判定、无法外部核验等说明一律写入 _limitations。
+```
+
+  并 `## 产出要求` ② 逐字替换为：
+
+```
+②槽位值须符合各自 schema，数据/素材局限写入 _limitations，无法机械判定项写入 _limitations（均为字符串数组，≤40 项、每项 1–200 字符）；
+```
+
+- **冻结面（逐字节不动，哈希与第 150 轮执行单 §1 实测相等，即 §10/§12 冻结值）**：任务集 `tasks/task-set.json` sha256 `9153eb33bb38a81011ee477975b91cb089b8b00a0c9ca37501e40217c529ca46`（34 题 78 槽位，`set_version=0.2.0-d6v2-preregistered`）；`config_digest=sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9`；acceptance-config sha256 `afaea2fbc77ea30841eef2e5847eb029af341d635d268697fa194e6868382440` 与 lock `c1df7e9c466b953930a466686d6410bd0e30b3e701c2ae878e44c9fef7ce5f99`；V-CFG09-GBP 变体 digest `sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84`（config sha256 `b26d297d052f02a7766c88ef07ccca482d6dc63967ff30c49f9c0e3b93bebb5d`、lock `b0ea0e64fda1348a80afba283e1e25cb292693a308368c456aa627cf27e76eb5`）；v4 四件 `d6_v4_slots.py` `7453f38fefaba008e35faaaa276218bf9e26614a5133bbe0024099775ed282d4`、`skeletons.json` `9f933ce66fb38f257d4bfccb1864682ffd682de8f9934a7e48e5df7e1e9c07f7`、`slot-manifests.json` `c2caf79a264bc20dc5b694023885fb08af1d3ecc054450bfc956ca146279134e`、`model-inputs.json` `602ca2a39d8bda7a4d9006ecf1d1e18967ebc4f7fd427876e925c9d4df06a365`；risk schema `2a49dd8324652f2a4c098bed530a21c9c5c233b72feebe99e4f87d2fd558e0d2`；NAO-HS2 参考输入 `8f4b22056c3d58b1d927f2e53232320c4db0c1b6770e67edb00d72ea28166b33`。全值另见 `preregistration_d6v6.inherited_frozen` 与 `frozen_change_set.unchanged_refs`。七项请求参数锁自 `preregistration_d6v5.request_params_locked` 程序化深复制（temperature=0、top_p=1、max_tokens=32768、stop=[]、stream=false、response_format=json_object、seed 不发送）；披露项③豁免逐字重述（§10）；合并工具仍为 `validation/d6/v4/d6_v4_slots.py merge`。本批不改仓库内任何工具/检查器、不新建 `validation/d6/v6/`；v6 runner 与预填/注入实现一律置于仓库外 round151-runner/（属第 151 轮）。
+- **绑定与版本隔离**：单臂 skill=`deepseek-flash`（provider deepseek、端点 https://api.deepseek.com/v1/chat/completions、密钥变量名 `TEMP_KEY_DS` 只记名，本轮未使用）；binding 约定 `d6v6-b1`、no_rebind、禁止按结果反选；更换模型即升版本。v1–v5 不拼接（T-150）；v5 已终止（§13），其数值不用于 v6。
+- **探索性设计输入隔离**：第 149 轮探索产物（round149-explore/contract-ab/summary.json、derived-audit/audit.json、d6ab-recompute/recompute.json，路径与 sha 见 `preregistration_d6v6.exploratory_design_refs`）只作 v6 设计输入，非验收证据，不得写入结果。
+- **非宣称**：**D6 未验收**；**C1 未达标声明**；**M6 未 closed**；**`v1.0.0` 不可发布**（T-154）；T-256 保持 `open`（待 L1 签收＋第 151 轮单臂整轮重跑＋H5 达标后才可关闭）；预注册状态不是验收结论；本批零外呼、无正式测量。
