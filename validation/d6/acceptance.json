@@ -1080,7 +1080,8 @@
     "human_ruling_ref": "round147-artifacts/pm-ruling-d6v5-downgrade.md sha256:4ca6497829d2779a5b8a5cbf7c68da33920c2481ca017a2dd556742a89f42616",
     "pm_acceptance_ref": "round148-artifacts/pm-acceptance-r148.md sha256:68c9b5c4bce78e2830333b28ce672f644ce44637ff635c83ea0a3ec745681cfa",
     "l1_note": "第 148 轮证据 L1 非同源复核另出单；本批数值以 PM 核收实测为准（预检 a–h 全 PASS，终值）；若日后 L1 发现出入另出更正批，不回改本批",
-    "not_claim": "D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；不派发 H5；T-256 保持 open；T-154 未关闭；v1–v4 数据不得拼接（T-150），v4 已终止其数值不使用；登记完成不等于达标。"
+    "not_claim": "D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；不派发 H5；T-256 保持 open；T-154 未关闭；v1–v4 数据不得拼接（T-150），v4 已终止其数值不使用；登记完成不等于达标。",
+    "l1_review": {"review_level": "L1", "reviewed_on": "2026-12-24", "review_baseline": "a54997047a604492d6441a1b534028d52bdc4aa5", "verdict": "通过", "blocking_findings": 0, "observations": 5, "report": "2026-12-10/round148-batch0266-l1-review.md", "report_sha256": "aef64fe2950f2fe5749d551abb56a4bae5578745b4cf1d33a1e45bde3bade04b", "note": "非阻塞观察 5 项：O1 六要素 sha256 行自指沿先例消解（侧车载实算全值，-c 成功）；O2 ls-remote 与零外呼硬禁令冲突——PM 裁量：接受本地 remote-tracking 与 reflog 替代取证，后续复核单不再要求 ls-remote；O3 preflight 94 项 checks/96 个 ok 标志口径沿 PM 核收单 D2 登记；O4 复核单 R6 父提交更正表述互换系 PM 单据笔误（登记报告更正的是 d111dbe4^ 父提交误写值 ed1165309395…→ed116530982c…，执行基线 HEAD 为 d111dbe4…），勘误见 PM 核收单，非执行缺陷；O5 复核后段工作区被第 150 轮批次 0267 并行执行改写（未提交，非复核方所为）。均不影响判定；终止登记不是验收结论。"}
   }
 ,
   "preregistration_d6v6": {

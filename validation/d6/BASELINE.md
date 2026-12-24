@@ -370,7 +370,7 @@
 - **非宣称**：**D6 未验收**；**C1 未达标声明**；**M6 未 closed**；**`v1.0.0` 不可发布**（T-154）；T-256 保持 `open`（待 L1 签收＋第 148 轮单臂重跑＋H5 达标后才可关闭）；预注册状态不是验收结论；L1 非同源复核认可前本批产物一律「已实施未复核」。
 - **L1 非同源复核（批次 0265 签收）**：复核产物 round147-batch0264-l1-review.md（仓库外），sha256 `88967bcec5e22fe60c294bce1ec5d7afb5f2338b7710c89f469d909aa7f36667`，复核基线 `ed116530982cf3227720000d11003082c1cbe298`，结论『通过』，阻塞 0、非阻塞观察 3（O1 六要素 sha256 行自指沿先例消解；O2 ls-remote 只读解引用口径经 PM 裁量属 R1 必查项；O3 降级裁定记录哈希经 evidence-manifest 可验）。预注册状态不是验收结论，待第 148 轮单臂整轮重跑。
 
-## 13. D6-v5 单臂整轮重跑终止登记（批次 0266；L3 免复核）
+## 13. D6-v5 单臂整轮重跑终止登记（批次 0266；终止登记 L3 免复核；L1 非同源复核经批次 0268 签收）
 
 - **执行与终止**：第 148 轮 D6-v5 单臂整轮重跑（2026-12-23，T3 驱动 22:26:00–23:04:01，38 分 01 秒）102 题次（1 臂 skill/deepseek-flash × 3 rep × 34 题）call_failed=0、零补跑、finish_reason=length 0；三轮多数票机械通过率 16/34=47.06%，未达门槛 ≥90% 且 ≥31/34（分母 34；output_invalid 计失败、cannot_evaluate 计不通过），passed=false。按预注册「失败即终止」终止登记，不改门槛、不换题、不重跑至通过。
 - **机械面明细**：cannot_evaluate 题次级 37（码 3；含期望本身为 3 的 D6-SYN-02 按码一致计通过）；output_invalid 1（D6-SYN-03 rep3 merge_rc_2，`unknown_key: _unsupported`；breakdown length 0/json_extract_fail 0/merge_rc_2 1）；five_value 题次 101、legal 101/excluded 1；三 rep 同码题 24、三码互异 tie-break 0；题次码分布 0×12、1×46、2×6、3×37、output_invalid×1；逐 rep 诊断通过率 rep1 16/34=47.06%、rep2 15/34=44.12%、rep3 16/34=47.06%（仅诊断，不作计分）；error_list 全量 18 题（见仓库外 round148-artifacts/aggregate/error-list.json，sha256 `7d92f31ece0f76c9ab9912d56c7c3846c8e4304b5db4e6bd107b7f5f5e82b21e`）。config_digest 基线 `sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9` 75 题次/变体 V-CFG09-GBP `sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84` 27 题次逐行对应；model_id/response_model 102/102 deepseek-flash；七参数锁定（seed 不发送）。
@@ -379,6 +379,7 @@
 - **T5/H5**：T5 未执行；盲评包未构建（blind_package_items=0）；H5 不派发。H5 分母口径登记：按 preregistration_d6v5 分母＝有合法输出题次（本轮 101，output_invalid 1 题次不进分母），本轮未启用。
 - **裁定与核收**：人类责任方 2026-12-23 降级裁定 §3「任一未达即终止登记，不改门槛、不换题、不重跑至通过」「未达标则按 BASELINE §8 终止登记」（仓库外 round147-artifacts/pm-ruling-d6v5-downgrade.md，sha256 `4ca6497829d2779a5b8a5cbf7c68da33920c2481ca017a2dd556742a89f42616`）；第 148 轮执行报告 round148-exec-report.md（sha256 `380f828731fbc2766ca85a3db2e26606150b4cedb5eee205d78bca871379d709`）；PM 核收单 round148-artifacts/pm-acceptance-r148.md（sha256 `68c9b5c4bce78e2830333b28ce672f644ce44637ff635c83ea0a3ec745681cfa`，V1–V8 全 PASS，机械面 FAIL 确认）；登记载体 `acceptance.json#/evaluation_d6v5`。上述路径均相对仓库外 /home/wgz/projects/skills/2026-12-10/。
 - **非宣称**：**D6 未验收**；**C1 未达标声明**；**M6 未 closed**；**`v1.0.0` 不可发布**（T-154）；T-256 保持 `open`（是否重开新版本待人类另行裁定）；v1–v4 数据不得拼接（T-150），v4 已终止（§11）其数值不使用。§12 为冻结历史，其「待执行」状态由本节取代说明，不回改。
+- **L1 非同源复核（批次 0268 签收）**：复核产物 round148-batch0266-l1-review.md（仓库外），sha256 `aef64fe2950f2fe5749d551abb56a4bae5578745b4cf1d33a1e45bde3bade04b`，复核基线 `a54997047a604492d6441a1b534028d52bdc4aa5`，结论『通过』，阻塞 0、非阻塞观察 5（O1 六要素 sha256 行自指沿先例消解；O2 改以本地 remote-tracking 与 reflog 替代 ls-remote 取证；O3 preflight 94/96 口径沿登记；O4 复核单 R6 父提交更正表述互换系 PM 单据笔误，非执行缺陷；O5 复核后段工作区并行改写属第 150 轮批次 0267 在途产物，非复核方所为）。终止登记状态不是验收结论。
 
 ## 14. D6-v6 单次预注册（批次 0267；冻结，未执行）
 
