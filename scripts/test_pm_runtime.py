@@ -871,6 +871,40 @@ def main() -> int:
             "pass",
         )
 
+        # ---- 批次 0273：O3 回归（compute_evm EV=0 除零保护）----
+        print("[批次 0273：O3 EV=0 除零保护]")
+        o3_data = {"bac": 100, "measurements": [{"period": "P1", "pv": 50, "ev": 0, "ac": 40}]}
+        o3_cpi = pm_caps.compute_evm({**o3_data, "eac_method": "cpi"}, state.config)
+        check(
+            "O3① cpi 法 EV=0 → cannot_evaluate（不抛异常）",
+            (o3_cpi.get("status"), o3_cpi.get("detail")),
+            ("cannot_evaluate", "P1 的 CPI 为 0，EAC（cpi 法）无法计算"),
+        )
+        o3_cpi_spi = pm_caps.compute_evm({**o3_data, "eac_method": "cpi_spi"}, state.config)
+        check(
+            "O3② cpi_spi 法 EV=0 → cannot_evaluate（不抛异常）",
+            (o3_cpi_spi.get("status"), o3_cpi_spi.get("detail")),
+            ("cannot_evaluate", "P1 的 CPI 或 SPI 为 0，EAC（cpi_spi 法）无法计算"),
+        )
+        o3_atypical = pm_caps.compute_evm({**o3_data, "eac_method": "atypical"}, state.config)
+        check(
+            "O3③ atypical 法 EV=0 仍 pass 且 eac=140.0",
+            (o3_atypical["status"], o3_atypical["rows"][0]["eac"]),
+            ("pass", 140.0),
+        )
+        check(
+            "O3④ evm.formulas EV=0 cpi → cannot_evaluate 条目（detail 一致）",
+            [
+                (f["status"], f["detail"])
+                for f in pm_caps.run_checks(
+                    ["evm.formulas"],
+                    {**o3_data, "eac_method": "cpi"},
+                    {"config": state.config, "artifacts": {}},
+                )
+            ],
+            [("cannot_evaluate", "P1 的 CPI 为 0，EAC（cpi 法）无法计算")],
+        )
+
         # ---- 第八批复核修复（§2.2/2.3/2.4/2.5/2.7/3.1/3.2）----
         print("[第八批：锁的反向差集]")
         lock_extra = mutate(

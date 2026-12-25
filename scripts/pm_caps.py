@@ -1120,6 +1120,10 @@ def compute_evm(data: dict, config: dict) -> dict:
         cpi = ev / ac
         row["spi"] = _round(spi, config)
         row["cpi"] = _round(cpi, config)
+        if method == "cpi" and cpi == 0:
+            return {"status": CANNOT, "detail": f"{point['period']} 的 CPI 为 0，EAC（cpi 法）无法计算"}
+        if method == "cpi_spi" and (cpi == 0 or spi == 0):
+            return {"status": CANNOT, "detail": f"{point['period']} 的 CPI 或 SPI 为 0，EAC（cpi_spi 法）无法计算"}
         if method == "cpi":
             row["eac"] = _round(bac / cpi, config)
         elif method == "cpi_spi":
