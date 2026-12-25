@@ -31,7 +31,7 @@
     },
     "scripts/pm_caps.py": {
       "sha256": "5ca5ca92b82c891f86810d966fb36ec9a462d772ec4b5a17b75727f5ec0eaca4",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第 155 轮 L1 非同源复核（独立复核会话，未参与执行单/复核单撰写、批次 0273 执行与 PM 核收；只读取证，零外呼）；复核产物：/home/wgz/projects/skills/2026-12-10/round155-artifacts/o3-l1-review.md；sha256：05c33f45473d794afd476a44438a91d2192a6e11f4076fbd2ee0f4f5d1b96137；复核基线：43c690eda546f129e6ceba70f1cd9f2a54a6d36f；区段：scripts/pm_caps.py；结论：通过"
     },
     "scripts/pm_check.py": {
       "sha256": "5cbacef5b0bbc8d6531cb8f58dd4eb2c2c7a4bd4474f70dee469be109e844b30",
@@ -47,7 +47,7 @@
     },
     "scripts/test_pm_runtime.py": {
       "sha256": "f477fc26d87f15026495c8040d2ab70713cd168becf532ae4afa5269ca2b6abf",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：第 155 轮 L1 非同源复核（独立复核会话，未参与执行单/复核单撰写、批次 0273 执行与 PM 核收；只读取证，零外呼）；复核产物：/home/wgz/projects/skills/2026-12-10/round155-artifacts/o3-l1-review.md；sha256：05c33f45473d794afd476a44438a91d2192a6e11f4076fbd2ee0f4f5d1b96137；复核基线：43c690eda546f129e6ceba70f1cd9f2a54a6d36f；区段：scripts/test_pm_runtime.py；结论：通过"
     },
     "scripts/check_ledger_invariant.py": {
       "sha256": "106c028448573f2469c2645f2b1b98a5e832dcd33bbdbaa0bcc6b52f1e7bde7b",

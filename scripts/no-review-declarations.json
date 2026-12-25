@@ -1,22 +1,7 @@
 {
   "version": 1,
   "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身不纳入内容钉扎（ADR-0026：派生物钉状态，不钉内容）：键集合不变量由 scripts/check_ledger_invariant.py 校验（登记键集合==两个 pins 中仍无复核声明的对象集合），改表仍须与对应 pins 改动同批提交。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
-  "checker": {
-    "scripts/pm_caps.py": {
-      "reason": "O3 维护：compute_evm 在 EV=0（CPI=0）时 EAC 的 cpi/cpi_spi 分支除零未捕获，改为返回 cannot_evaluate（批次 0273）",
-      "missing_review": "第 155 轮 L1 非同源复核",
-      "due": "第 155 轮 L1 复核签收批",
-      "owner": "PM 会话（出复核单）",
-      "todo": "T-267"
-    },
-    "scripts/test_pm_runtime.py": {
-      "reason": "O3 维护：新增 EV=0 回归用例（既有 181 条零改动）（批次 0273）",
-      "missing_review": "第 155 轮 L1 非同源复核",
-      "due": "第 155 轮 L1 复核签收批",
-      "owner": "PM 会话（出复核单）",
-      "todo": "T-268"
-    }
-  },
+  "checker": {},
   "spec": {},
   "date_unverified": {}
 }
