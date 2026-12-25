@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v7_preregistered_pending_l1_review",
+  "status": "d6v7_preregistered_l1_approved_pending_full_rerun",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -2528,6 +2528,7 @@
     },
     "reopen_guards": "单次预注册（冻结后不得改门槛、口径、提示文本、注入规则、provenance binding、派生职责、任务集或配置；改动即升版本，旧版归档）；失败即终止；T-150；T-154；D6-v6 终止登记保留；v7 不拼接 v1–v6。",
     "not_claim": "不构成『D6 通过』；D6 未验收、C1 未达标声明、M6 未 closed、v1.0.0 不可发布（T-154）；本批零外呼、无正式测量；预注册不是验收结论；D6-v6 终止登记不变。",
+    "l1_review": {"review_level": "L1", "reviewed_on": "2026-12-25", "review_baseline": "a6bc386c4c64a4e8dff0150df6ef8b4873606f56", "verdict": "PASS-WITH-NOTES", "blocking_findings": 0, "observations": 4, "report": "2026-12-10/round156-artifacts/d6v7-prereg-l1-review.md", "report_sha256": "df42b010b7f311b26796817f1b585ae0841737199e452ae333d37fb93e3b94d7", "note": "非阻塞观察 4 项：R-01 O1 冻结文本悬空指针经批次 0276 登记消除操作歧义（第 157 轮 runner 以 preregistration_d6v7.protocol_changes_from_v6.input_binding_v7.files 为准，冻结文本不改）；R-02 check_clause_basis.py rc=1 属既有缺陷（父提交同现，批次 0254 人类裁定既有缺陷记录不修、不阻断发布）；R-03 test_check_table_mutations.py 变异 M09 锚点失效属既有缺陷（涉事文件两批未改，另立维护批由人类裁定）；R-04 failure_stop 带『逐字沿用 v6：』前缀、语义与 v6 一致。PASS-WITH-NOTES 认可批次 0275/0276，具备进入第 157 轮 D6-v7 执行轮条件；预注册状态不是验收结论。"},
     "next": "第 157 轮 D6-v7 执行轮（实现 prompt_contract_v7、全 34 题输入注入、prompt/postmerge provenance binding、v6 同款 5 题派生后处理、分层闸门聚合；开跑前生成 binding-manifest 并核对 /models；1 臂×3 rep×34 题＝102 题次；机械面达标才委派 H5，否则终止登记）。"
   }
 }
