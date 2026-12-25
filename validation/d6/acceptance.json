@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v6_mechanical_passed_pending_h5",
+  "status": "d6v6_terminated_h5_failed",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -1443,7 +1443,7 @@
   },
   "evaluation_d6v6": {
     "version": "d6-v6",
-    "status": "mechanical_passed_pending_h5",
+    "status": "h5_failed_terminated",
     "executed_on": "2026-12-24",
     "round": 151,
     "registry_batch": "0270",
@@ -1574,10 +1574,10 @@
       "t5_first_attempt_stop_ref": "round151-artifacts/t5-first-attempt/STOP-blind-deident-v6.first-attempt.json sha256:ce3d8b17cd0885868332cd8092512cf723b0cef370c051faaae7abf47f7983b8"
     },
     "h5": {
-      "status": "blind_package_built_sealed_not_dispatched_pending_human_appointment",
+      "status": "reviewed_h5_failed_terminated",
       "blind_package_items": 34,
       "task_level_output_invalid_excluded": 0,
-      "scoring_sheet_rows_filled": 0,
+      "scoring_sheet_rows_filled": 34,
       "sealed": true,
       "seed": 20261224,
       "denominator": 34,
@@ -1621,6 +1621,56 @@
       "note": "非阻塞观察 7 项：O1 六要素 sha256 行自指沿先例消解（侧车载实算全值，-c 成功）；O2 记录字段 failed_checks/cannot_evaluate_checks 恒为空（继承 v5/v4，信息在 actual.findings）；O3 EV=0 时 pm_check CPI 除零未捕获异常（D6-PUB-05 多数票 1 由异常产生而非实质 findings，既有检查器健壮性问题、非 v6 引入，PM 已复现）；O4 classify_hit 复合词豁免含 flash/skill 等（本轮零真实泄漏，建议后续收窄）；O5 D6-PUB-12 ITEM §3/§4 内容重复（不构成泄题）；O6 零外呼取证边界；O7 主单字节列「—」与笔误已由补单二更正。均不影响判定；机械 PASS 不是验收结论。"
     },
     "l1_note": "第 151 轮证据经 L1 非同源复核（round151-d6v6-l1-review.md，通过，阻塞 0、观察 7）与 PM 核收（pm-acceptance-r151.md 311 项＋pm-acceptance-r151-l1.md）；机械 PASS 为分层闸门数据事实，不是 D6 验收；H5 未评、盲评包未派发",
-    "not_claim": "D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；未派发 H5；T-256 保持 open；T-154 未关闭；v1–v5 数据不得拼接（T-150）；v6 与 v5 不可比（PUB-12 单题注入例外）；机械面与观察项登记不等于达标。"
+    "not_claim": "D6 未验收；H5 盲评 16/34=47.06%<70% 未达门槛，D6-v6 已按预注册 failure_stop 终止登记（不改门槛、不重跑、不重评、不拼接）；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；H5 已派发并回收（人类指定单独立委派方）；T-256 保持 open；T-154 未关闭；v1–v5 数据不得拼接（T-150）；v6 与 v5 不可比（PUB-12 单题注入例外）；机械面 PASS 与观察项登记不等于达标；是否重开新版本由人类责任方另行裁定。",
+    "h5_result": {
+      "reviewer": "人类责任方指定的独立委派方（单独立 agent；独立性声明逐字在位；零外呼）",
+      "reviewed_on": "2026-12-25",
+      "round": 153,
+      "dispatch_confirmation": "人类责任方 2026-12-25 确认按现封存盲评包派发（O-2 题号标识保留、O-3 actor 身份串按业务数据保留）且单独立 agent 评审",
+      "denominator": 34,
+      "passed": 16,
+      "not_passed": 18,
+      "cannot_judge": 0,
+      "pass_rate": 0.4706,
+      "pass_rate_min": 0.7,
+      "threshold_met": false,
+      "h5_passed": false,
+      "diagnostics": {
+        "H1": {"passed": 18, "failed": 16, "cannot_judge": 0, "pass_rate": 0.5294},
+        "H2": {"passed": 25, "failed": 9, "cannot_judge": 0, "pass_rate": 0.7353},
+        "H3": {"passed": 33, "failed": 1, "cannot_judge": 0, "pass_rate": 0.9706},
+        "H4": {"passed": 22, "failed": 12, "cannot_judge": 0, "pass_rate": 0.6471}
+      },
+      "h5_passed_items": ["ITEM-0001", "ITEM-0007", "ITEM-0008", "ITEM-0010", "ITEM-0012", "ITEM-0016", "ITEM-0018", "ITEM-0019", "ITEM-0021", "ITEM-0023", "ITEM-0025", "ITEM-0026", "ITEM-0028", "ITEM-0029", "ITEM-0030", "ITEM-0034"],
+      "reviewer_artifacts": {
+        "scoring_sheet_filled": "round153-h5-review/scoring-sheet-filled.csv sha256:403fceb414d1fed7f91ed13e3f6f5fb75422aa9e0fc9f901662a8a2a1a0b6afe",
+        "readme": "round153-h5-review/README.md sha256:1f393af78e2af20e03e9abfa43ae790029eddaf07752624575318ca0588c6571"
+      },
+      "pm_verification": "round153-h5-review/pm-h5-recovery-verification.md sha256:c2acf8529bda6870e312b1b27f9a047941aef84015fd52fee0c64587e1c9ed2c（回收核验通过：侧车 -c OK、CSV 结构 34 行无空/三值合法、计数复算一致、包 37/37 OK、映射未解封；PM 不代评不改分）",
+      "mapping_status": "封存未解封（h5-sealed/blind-review-mapping-v6.private.json sha256:38f675c89cc6ea2d67f8d683cf2f6935dadcc01d2e069c47877540669ef3868f 未读出；解封时点由人类责任方裁定）",
+      "review_notes": "回执 §5 共性观察（非口径变更）：合成场景题多份工件未沿用输入数据；部分公开案例题改动/遗漏关键给定项；provenance 文件/字段锚点与输入不符；负例复现类多数正确（H3 仅 1 题不通过）。不重评、不改分。"
+    },
+    "termination": {
+      "status": "terminated",
+      "trigger": "failure_stop：机械面 PASS 但 H5 未达门槛（16/34=47.06% < 70%），合取判据不成立",
+      "rule": "preregistration_d6v6.protocol_changes_from_v5.failure_stop（任一未达即终止登记；不改门槛、不换题、不重跑至通过、不拼接旧版本）",
+      "terminated_on": "2026-12-25",
+      "registry_batch": "0271",
+      "mechanical_facts_retained": true,
+      "thresholds_unchanged": true,
+      "no_rescore": true,
+      "no_rerun": true,
+      "no_splice_old_versions": true,
+      "d6_acceptance": false,
+      "next_version_decision": "是否重开新版本（如 D6-v7）或调整路线由人类责任方另行裁定；本终止登记不作决定、不预判",
+      "human_ruling_ref": "预注册 failure_stop（人类责任方 2026-12-24 裁定冻结）；派发前确认 2026-12-25；终止登记执行单 task-briefs/round154-batch0271-signoff.md"
+    },
+    "h5_review_evidence": {
+      "brief": "task-briefs/round153-d6v6-h5-blind-review.md sha256:9b5e7cef3166f27a4fb865c3f1a09fa20548a6695b99593e0c5f573e0e596cf0",
+      "return_dir": "round153-h5-review/（README.md、scoring-sheet-filled.csv 及侧车；本 PM 核验单）",
+      "pm_verification": "round153-h5-review/pm-h5-recovery-verification.md sha256:c2acf8529bda6870e312b1b27f9a047941aef84015fd52fee0c64587e1c9ed2c",
+      "package_manifest": "round151-artifacts/package-manifest-v6.sha256 sha256:04e8d4313692e3f11b963dab8fe69ec73fe49ae5c5947f64f7ac59fba855a5cc",
+      "sealed_mapping": "round151-artifacts/h5-sealed/blind-review-mapping-v6.private.json sha256:38f675c89cc6ea2d67f8d683cf2f6935dadcc01d2e069c47877540669ef3868f（未解封）"
+    }
   }
 }
