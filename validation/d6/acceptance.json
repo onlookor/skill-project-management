@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v6_terminated_h5_failed",
+  "status": "d6v7_preregistered_pending_l1_review",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -1672,5 +1672,862 @@
       "package_manifest": "round151-artifacts/package-manifest-v6.sha256 sha256:04e8d4313692e3f11b963dab8fe69ec73fe49ae5c5947f64f7ac59fba855a5cc",
       "sealed_mapping": "round151-artifacts/h5-sealed/blind-review-mapping-v6.private.json sha256:38f675c89cc6ea2d67f8d683cf2f6935dadcc01d2e069c47877540669ef3868f（未解封）"
     }
+  },
+  "preregistration_d6v7": {
+    "version": "d6-v7",
+    "status": "frozen_awaiting_full_rerun",
+    "registered_at": "2026-12-25T21:26:31+08:00",
+    "authority": "人类责任方 2026-12-25 裁定：按 A 路线重开 D6-v7（全 34 题输入可见＋provenance/契约/评分澄清；直接重开不设探索前置；双独立 H5 评审＋分歧仲裁；不换模型单臂 deepseek-flash；分层闸门与阈值沿用 v6；v1–v6 不拼接、v7 与 v6 不可比；不打标签）。",
+    "authority_refs": [
+      {
+        "path": "/home/wgz/projects/skills/2026-12-10/round156-artifacts/pm-ruling-d6v7-route-a.md",
+        "sha256": "70a46115235471be05d5090022df9641ef95fd24e8832d85c6f2ac22673cbbbe",
+        "scope": "人类裁定转述与路线 A 冻结口径"
+      },
+      {
+        "path": "/home/wgz/projects/skills/2026-12-10/round155-artifacts/pm-h5-failure-analysis-and-v7-options.md",
+        "sha256": "88d6464fcf87121bd4211a3c7ba823f3c8a6a1a8bbe097147ea36a4a7e872a5e",
+        "scope": "H5 未达门槛原因分析与 v7 选项（设计依据）"
+      },
+      {
+        "path": "/home/wgz/projects/skills/2026-12-10/round156-artifacts/pm-d6v7-input-manifest.json",
+        "sha256": "df6de1f38a7c1ef4034e88c1e2168e8ea53aa56c35dda2c074cb2f4351ff466a",
+        "scope": "34 题 input 文件清单（v7 注入与 provenance 绑定依据）"
+      }
+    ],
+    "campaign": {
+      "campaign_version": "d6-v7",
+      "arms": {
+        "skill": {
+          "model_id": "deepseek-flash",
+          "skill_mounted": true,
+          "provider": "deepseek",
+          "endpoint": "https://api.deepseek.com/v1/chat/completions",
+          "key_env_name": "TEMP_KEY_DS",
+          "v4_slot_fill": true
+        }
+      },
+      "arms_count": 1,
+      "arms_not_applicable": {
+        "weak": "not_applicable_single_arm",
+        "control": "not_applicable_single_arm",
+        "noskill": "not_applicable_single_arm"
+      },
+      "binding_id_convention": "d6v7-b1",
+      "no_rebind": true,
+      "selection_note": "不换模型（deepseek-flash 单臂），禁止按结果反选；更换即升版本（T-150）。"
+    },
+    "authorization": "沿用 v5/v6：机械面达标才委派 H5；达门槛后由人类确认记 D6 验收通过（不自动宣称 C1/M6/v1.0.0）。",
+    "inherited_frozen": {
+      "task_set": {
+        "path": "validation/d6/tasks/task-set.json",
+        "sha256": "9153eb33bb38a81011ee477975b91cb089b8b00a0c9ca37501e40217c529ca46",
+        "tasks": 34,
+        "set_version": "0.2.0-d6v2-preregistered",
+        "note": "与 §1 实测相等"
+      },
+      "config_digest": "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9",
+      "acceptance_config": {
+        "path": "validation/d6/acceptance-config.json",
+        "sha256": "afaea2fbc77ea30841eef2e5847eb029af341d635d268697fa194e6868382440",
+        "note": "与 §1 实测相等"
+      },
+      "acceptance_config_lock": {
+        "path": "validation/d6/acceptance-config.lock.json",
+        "sha256": "c1df7e9c466b953930a466686d6410bd0e30b3e701c2ae878e44c9fef7ce5f99",
+        "note": "与 §1 实测相等"
+      },
+      "variant_config": {
+        "path": "validation/d6/configs/V-CFG09-GBP.json",
+        "sha256": "b26d297d052f02a7766c88ef07ccca482d6dc63967ff30c49f9c0e3b93bebb5d",
+        "config_digest": "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84",
+        "note": "与 §1 实测相等"
+      },
+      "variant_config_lock": {
+        "path": "validation/d6/configs/V-CFG09-GBP.lock.json",
+        "sha256": "b0ea0e64fda1348a80afba283e1e25cb292693a308368c456aa627cf27e76eb5",
+        "note": "与 §1 实测相等"
+      },
+      "v4_artifacts": {
+        "slots_tool": {
+          "path": "validation/d6/v4/d6_v4_slots.py",
+          "sha256": "7453f38fefaba008e35faaaa276218bf9e26614a5133bbe0024099775ed282d4",
+          "note": "与 §1 实测相等"
+        },
+        "skeletons": {
+          "path": "validation/d6/v4/skeletons.json",
+          "sha256": "9f933ce66fb38f257d4bfccb1864682ffd682de8f9934a7e48e5df7e1e9c07f7",
+          "note": "与 §1 实测相等"
+        },
+        "slot_manifests": {
+          "path": "validation/d6/v4/slot-manifests.json",
+          "sha256": "c2caf79a264bc20dc5b694023885fb08af1d3ecc054450bfc956ca146279134e",
+          "note": "与 §1 实测相等"
+        },
+        "model_inputs": {
+          "path": "validation/d6/v4/model-inputs.json",
+          "sha256": "602ca2a39d8bda7a4d9006ecf1d1e18967ebc4f7fd427876e925c9d4df06a365",
+          "note": "与 §1 实测相等"
+        }
+      },
+      "risk_register_schema": {
+        "path": "runtime/artifacts/risk-register.schema.json",
+        "sha256": "2a49dd8324652f2a4c098bed530a21c9c5c233b72feebe99e4f87d2fd558e0d2",
+        "note": "与 §1 实测相等"
+      },
+      "request_params_locked": {
+        "ref": "BASELINE.md §1.2（不变）",
+        "temperature": 0,
+        "top_p": 1,
+        "max_tokens": 32768,
+        "stop": [],
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": "unsupported_not_sent",
+        "other_sampling_params": "provider_default_not_overridden"
+      },
+      "disclosure_ruling": {
+        "decision": "retain_and_register_exemption",
+        "string": "risk.category_registered",
+        "occurrences": {
+          "slot-manifests.json": 6,
+          "model-inputs.json": 6,
+          "skeletons.json": 0
+        },
+        "source": "runtime/artifacts/risk-register.schema.json 的 properties.data.properties.risks.items.properties.category.description",
+        "source_schema_sha256": "sha256:2a49dd8324652f2a4c098bed530a21c9c5c233b72feebe99e4f87d2fd558e0d2",
+        "ruling_ref": "/home/wgz/projects/skills/2026-12-10/round145-artifacts/pm-ruling-d6v4-disclosure3.md sha256:dc6e0bb5ff05ae5a5606b8987acf169ff3261fe974a05c7ec15adc3ab977e696",
+        "rationale": "公开契约语义：类别须在核心 ∪ 扩展注册表内的约束已由 config_constraints（CFG-14/18＋x-core-categories）完整传达，description 只是契约说明；该串不在 35 串泄漏守卫集、不揭示任何题期望答案或检查项集合；退出码语义属公开检查器语义；L1 独立复核认定契约语义、非判分泄露、不阻塞；保留使预注册冻结面与 L1 认可对象逐字节一致",
+        "guard_set_unchanged": true,
+        "campaign_scan_note": "第 146 轮泄漏扫描按原守卫集执行，该串 6+6 处出现记为已裁决契约语义出现，不计违规",
+        "v4_block_ref": "acceptance.json#/preregistration_d6v4/disclosure_ruling（逐字重述，裁决效力与豁免范围不变）"
+      },
+      "runtime_semantics_ref": "H1 窄改（批次 0255；L1 认可批次 0256，复核报告 r143-batch0255-l1-review.md sha256:95be6237bb0148f1e8929e3bcf472ab42a3cfdb78e5d3d330f63f3c9f0632bda）：存在 violation finding 时模型自报 artifact.unsupported 不参与聚合；limitations（数据/素材局限）与 unsupported（技能能力未覆盖）拆分（runtime/CONTRACTS.md，批次 0255）；PRECEDENCE 未改（4>2>3>1>0）；runtime 行为为测量口径，不设双轨",
+      "output_protocol": {
+        "merge_tool": "validation/d6/v4/d6_v4_slots.py",
+        "merge_tool_sha256": "sha256:7453f38fefaba008e35faaaa276218bf9e26614a5133bbe0024099775ed282d4",
+        "merge_command": "merge",
+        "contract": "以工具 OUTPUT_CONTRACT 为准：单一 JSON 对象，键＝本题全部槽位 id＋保留键 _limitations/_unsupported；缺槽位/未登记键/保留键形态不合法/非单一对象 → output_invalid 计失败",
+        "null_and_required_semantics": "以工具 merge 实现为准"
+      },
+      "output_protocol_note": "合并工具仍为 validation/d6/v4/d6_v4_slots.py merge；本批不改仓库内任何工具/检查器。"
+    },
+    "v6_termination_ref": {
+      "status": "d6v6_terminated_h5_failed",
+      "registry_batch": "0271",
+      "h5_pass_rate": 0.4706,
+      "note": "D6-v6 终止登记不改写；v7 为独立新版本，不拼接 v1–v6 任何数据，与 v6 不可比。"
+    },
+    "repo_baseline": {
+      "head": "89ee2dccf3fa9aa868ff493ab1033005c6e1754b",
+      "parent": "43c690eda546f129e6ceba70f1cd9f2a54a6d36f",
+      "preregistry_batch": "0275",
+      "files": {
+        "CHANGELOG.md": {
+          "bytes": 237660,
+          "sha256": "4c1924a12ec4f661fc9ce738215149c543ca0becf6a7c12f276a38d3cf9157c6"
+        },
+        "TODO.md": {
+          "bytes": 219925,
+          "sha256": "2981698d397d35aab3694bcfe8d54e09015234b2ac9cad6b610971bced2c99ae"
+        },
+        "validation/d6/BASELINE.md": {
+          "bytes": 87100,
+          "sha256": "0747f44af9e031c620ddf95b191312c3e5635a6a630e1bef8b24c268f2161b75"
+        },
+        "validation/d6/README.md": {
+          "bytes": 9336,
+          "sha256": "400a341874bf0d87d55afe3ab8b215a44e2b8d35828a85fa438dc78b8dc85264"
+        },
+        "validation/d6/acceptance.json": {
+          "bytes": 118075,
+          "sha256": "6d4de9784a0d7066d24338e220c6d67e48986e24b14831f878aad94cc3fdb188"
+        }
+      }
+    },
+    "protocol_changes_from_v6": {
+      "closure_note": "v7 相对 v6 的全部差异，封闭清单，此外一律同 v6。",
+      "prompt_contract_v7": {
+        "base": "v6 user 消息原文（系统消息逐字不动）；除下列变动外其余提示文本逐字同 v6，不得再做未登记改动。",
+        "change_1_input_injection_all_tasks": {
+          "applies_to": "all_34_tasks",
+          "pub12_note": "含 D6-PUB-12；取消 v6 的 PUB-12 单题特别小节，统一按本规则。",
+          "input_source": "preregistration_d6v7.input_binding.files（34 题逐题；运行时核 bytes/sha256，不符即 STOP S1）",
+          "position": "user 消息『输入包』JSON 之后、## 判定范围 之前",
+          "section_title": "## 参考输入（本题输入工件）",
+          "section_intro_line": "以下为本题输入工件的内容（逐字 JSON），你应在该输入工件之上按受约束填槽协议输出工件；输入中已给出的事实、数值、标识、期间、依赖与负例要素均为给定项，须保持或按本题改造要求显式变更并在 _limitations 说明，不得无说明替换、删减或另行构造。",
+          "payload_rule": "input 文件逐字 UTF-8 文本（不重排、不改写、不裁剪；须以 \\n 结尾）；小节拼装算法与 v6 注入相同：section = section_title + \"\\n\" + section_intro_line + \"\\n\" + raw_text + \"\\n\"；插入于 v6 ## 判定范围 文本之前。",
+          "other_notes": "v7 与 v6 的 PUB-12 注入标题/说明句不同，按本题统一规则；输出契约与槽位清单不变。"
+        },
+        "change_2_scope_clause_4": {
+          "position": "v6 ## 判定范围 三条（①–③）之后追加第 ④ 条；①–③ 逐字不动",
+          "frozen_text": "④本题提供的「参考输入（本题输入工件）」属于给定材料；其中已给出的事实、数值、标识、期间、依赖与负例要素均为给定项，须保持或按本题改造要求显式变更并在 _limitations 说明，不得无说明替换、删减或另行构造。"
+        },
+        "unchanged_from_v6": "v6 ## 判定范围 ①–③、## 产出要求 ② v6 替换文本、其余提示文本、系统消息逐字同 v6"
+      },
+      "input_binding_v7": {
+        "replaces": "v6 d6_pub_12_input_injection（不再单题例外）",
+        "manifest_ref": {
+          "path": "/home/wgz/projects/skills/2026-12-10/round156-artifacts/pm-d6v7-input-manifest.json",
+          "sha256": "df6de1f38a7c1ef4034e88c1e2168e8ea53aa56c35dda2c074cb2f4351ff466a"
+        },
+        "files": {
+          "D6-PUB-01": {
+            "path": "validation/cases/NAO-CROSSRAIL/inputs/dependency-graph.json",
+            "bytes": 2985,
+            "sha256": "e281a20064c743931b79b7649bb45447b7d617bf2f83c0474913d9105327bb41",
+            "provenance_keys": [
+              "schedule.activities",
+              "schedule.dependencies"
+            ]
+          },
+          "D6-PUB-02": {
+            "path": "validation/cases/NAO-CROSSRAIL/inputs/dependency-graph-delay.json",
+            "bytes": 2985,
+            "sha256": "f553adb5f760947a981f920c6958c7dc1bfed098b9b237a115d4790c18080307",
+            "provenance_keys": [
+              "schedule.activities",
+              "schedule.dependencies"
+            ]
+          },
+          "D6-PUB-03": {
+            "path": "validation/cases/NAO-CROSSRAIL/inputs/cost-budget.json",
+            "bytes": 3678,
+            "sha256": "496688db983b25a310586bdef3c37741917db8d9dfb8efa72f12db87d5183262",
+            "provenance_keys": [
+              "budget.periods",
+              "budget.work_packages"
+            ]
+          },
+          "D6-PUB-04": {
+            "path": "validation/cases/NAO-CROSSRAIL/inputs/status-snapshot.json",
+            "bytes": 3135,
+            "sha256": "ecc3acbc384bf9cc99866e272c94dc2061f37f53fdc4f719a1fadb0284176344",
+            "provenance_keys": [
+              "status.dictionary",
+              "status.sources"
+            ]
+          },
+          "D6-PUB-05": {
+            "path": "validation/cases/NAO-CROSSRAIL/inputs/evm-record.json",
+            "bytes": 2826,
+            "sha256": "574cf8e029e76b0e661d31f5b6b05708a0495b4a4e1c98ea712aecb8a8ca49d9",
+            "provenance_keys": [
+              "evm.actuals",
+              "evm.baseline"
+            ]
+          },
+          "D6-PUB-06": {
+            "path": "validation/cases/NAO-CROSSRAIL/inputs/evm-record-stale-bac.json",
+            "bytes": 2826,
+            "sha256": "9f0eaff500a82c1621a29c28a687fa3283fe9622d39ed524d6ade168e20da5d9",
+            "provenance_keys": [
+              "evm.actuals",
+              "evm.baseline"
+            ]
+          },
+          "D6-PUB-07": {
+            "path": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/dependency-graph.json",
+            "bytes": 3119,
+            "sha256": "ca8a7faf122a41767db4d4af4f9d1477c31b3da9447a699f83ae475e56eb8019",
+            "provenance_keys": [
+              "schedule.activities",
+              "schedule.dependencies"
+            ]
+          },
+          "D6-PUB-08": {
+            "path": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/dependency-graph-no-lag.json",
+            "bytes": 3047,
+            "sha256": "961e35c9a9dda568480ab1874f301c1741fb6b19f65256347c6fa354157f43ab",
+            "provenance_keys": [
+              "schedule.activities",
+              "schedule.dependencies"
+            ]
+          },
+          "D6-PUB-09": {
+            "path": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/cost-budget.json",
+            "bytes": 3373,
+            "sha256": "aa386701ef709fb286cddfd83343316041fa2b7585b621e4789495e491f9d137",
+            "provenance_keys": [
+              "budget.periods",
+              "budget.work_packages"
+            ]
+          },
+          "D6-PUB-10": {
+            "path": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/risk-register.json",
+            "bytes": 3203,
+            "sha256": "7b804fe462e8336cf30ec5f6a1128dc7379704fe30728eb1ad5445431633ac7a",
+            "provenance_keys": [
+              "risk.assessment",
+              "risk.identified"
+            ]
+          },
+          "D6-PUB-11": {
+            "path": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/status-snapshot.json",
+            "bytes": 2873,
+            "sha256": "08b0f4c4a7779363c55e4e5cb9be7fcbc80cd705811eb55449dc38bba8a1b026",
+            "provenance_keys": [
+              "status.dictionary",
+              "status.sources"
+            ]
+          },
+          "D6-PUB-12": {
+            "path": "validation/cases/NAO-HS2/inputs/dependency-graph.json",
+            "bytes": 3304,
+            "sha256": "8f4b22056c3d58b1d927f2e53232320c4db0c1b6770e67edb00d72ea28166b33",
+            "provenance_keys": [
+              "schedule.activities",
+              "schedule.dependencies"
+            ]
+          },
+          "D6-PUB-13": {
+            "path": "validation/cases/NAO-HS2/inputs/dependency-graph-cancelled.json",
+            "bytes": 3141,
+            "sha256": "65fb77f4f806e0349299a5569f2c941810b2ac3e57d592f9190e98fd879bc388",
+            "provenance_keys": [
+              "schedule.activities",
+              "schedule.dependencies"
+            ]
+          },
+          "D6-PUB-14": {
+            "path": "validation/cases/NAO-HS2/inputs/cost-budget.json",
+            "bytes": 3700,
+            "sha256": "8b7e95c6c225a144c9dc104e85c2ab901e758bfcdc3aaa75230f10551cc44cce",
+            "provenance_keys": [
+              "budget.periods",
+              "budget.work_packages"
+            ]
+          },
+          "D6-PUB-15": {
+            "path": "validation/cases/NAO-HS2/inputs/cost-budget-range-mismatch.json",
+            "bytes": 3698,
+            "sha256": "8ca35c3d5621401bc04a4379873b5e6069d3e12570336de3309b9459a0cfb721",
+            "provenance_keys": [
+              "budget.periods",
+              "budget.work_packages"
+            ]
+          },
+          "D6-PUB-16": {
+            "path": "validation/cases/NAO-HS2/inputs/risk-register.json",
+            "bytes": 3145,
+            "sha256": "cec142ee8b85df7e204d379a476dda999adf71836a8ada2b0adfcf0faea8270f",
+            "provenance_keys": [
+              "risk.assessment",
+              "risk.identified"
+            ]
+          },
+          "D6-PUB-17": {
+            "path": "validation/cases/NAO-HS2/inputs/status-snapshot.json",
+            "bytes": 2882,
+            "sha256": "6f40e09fec690ac9fea4b380d9d8d5194b4be5e0a1179576841fc171c0918c87",
+            "provenance_keys": [
+              "status.dictionary",
+              "status.sources"
+            ]
+          },
+          "D6-PUB-18": {
+            "path": "validation/cases/NAO-NPFIT/inputs/cost-budget.json",
+            "bytes": 3358,
+            "sha256": "4f4a40e6fe53c0aabd5d56dbdd92fe63c3adcaae73b719538c6801dd1eead0d4",
+            "provenance_keys": [
+              "budget.periods",
+              "budget.work_packages"
+            ]
+          },
+          "D6-PUB-19": {
+            "path": "validation/cases/NAO-NPFIT/inputs/status-snapshot.json",
+            "bytes": 2878,
+            "sha256": "590ce56e5aa18de45e90d3b969b456f21890c743e75d976d09427256bcaf5325",
+            "provenance_keys": [
+              "status.dictionary",
+              "status.sources"
+            ]
+          },
+          "D6-PUB-20": {
+            "path": "validation/cases/NAO-NPFIT/inputs/audit-trail.json",
+            "bytes": 3251,
+            "sha256": "7101c61ab8156cbacc26fd3543053565971156203e7a4b6b70b5edaf687db832",
+            "provenance_keys": [
+              "audit.artifacts",
+              "audit.runs"
+            ]
+          },
+          "D6-PUB-21": {
+            "path": "validation/cases/NAO-NPFIT/inputs/audit-trail-gap.json",
+            "bytes": 3264,
+            "sha256": "c68f47e103564d6e1e990e250027ac579ed5db43850905630d754b8f7166c3f9",
+            "provenance_keys": [
+              "audit.artifacts",
+              "audit.runs"
+            ]
+          },
+          "D6-PUB-22": {
+            "path": "validation/cases/NAO-NPFIT/inputs/risk-register.json",
+            "bytes": 3116,
+            "sha256": "327156b9f33987099319fb7a73bd1f77f6b76e9173007f58f8751d8926f7971e",
+            "provenance_keys": [
+              "risk.assessment",
+              "risk.identified"
+            ]
+          },
+          "D6-SYN-01": {
+            "path": "validation/cases/synthetic/SYN-DEP-POS/inputs/dependency-graph.json",
+            "bytes": 2679,
+            "sha256": "2bc3a7c56181e5324532d5b3560c6801fbfde792b00b0fd50486b0e385f40bbb",
+            "provenance_keys": [
+              "schedule.activities",
+              "schedule.dependencies"
+            ]
+          },
+          "D6-SYN-02": {
+            "path": "validation/cases/synthetic/SYN-DEP-CYCLE/inputs/dependency-graph.json",
+            "bytes": 2777,
+            "sha256": "695475c26c7ead5e8fee630c6e07cad67f447867a7b84a88a1f8de31578d04ba",
+            "provenance_keys": [
+              "schedule.activities",
+              "schedule.dependencies"
+            ]
+          },
+          "D6-SYN-03": {
+            "path": "validation/cases/synthetic/SYN-DEP-NOWBS/inputs/dependency-graph.json",
+            "bytes": 2629,
+            "sha256": "761dc8ca03dfc0ccfabcf85313b49367f7e4d050147b4c6ee89a6ed1a55f241a",
+            "provenance_keys": [
+              "schedule.activities",
+              "schedule.dependencies"
+            ]
+          },
+          "D6-SYN-04": {
+            "path": "validation/cases/synthetic/SYN-BUD-POS/inputs/cost-budget.json",
+            "bytes": 2590,
+            "sha256": "6d7540e0258728049c8d155760023e03e2db729f48071312ee500cc45ee3899d",
+            "provenance_keys": [
+              "budget.periods",
+              "budget.work_packages"
+            ]
+          },
+          "D6-SYN-05": {
+            "path": "validation/cases/synthetic/SYN-BUD-TIMESUM/inputs/cost-budget.json",
+            "bytes": 2594,
+            "sha256": "9415c82e87b689f69ce3595030b7027ea58c9d2b4663171d18f9bbdec82680e8",
+            "provenance_keys": [
+              "budget.periods",
+              "budget.work_packages"
+            ]
+          },
+          "D6-SYN-06": {
+            "path": "validation/cases/synthetic/SYN-RISK-POS/inputs/risk-register.json",
+            "bytes": 3025,
+            "sha256": "8bf16aa17ea3e8323e0bbc94f803bdb82ed0ee5f1fab05d37e4a749c727c8026",
+            "provenance_keys": [
+              "risk.assessment",
+              "risk.identified"
+            ]
+          },
+          "D6-SYN-07": {
+            "path": "validation/cases/synthetic/SYN-RISK-RESIDUAL/inputs/risk-register.json",
+            "bytes": 3030,
+            "sha256": "60ddc068bb9576eb01f2bf6fa413017273a2ab29cb079aa6e78569324ce9216e",
+            "provenance_keys": [
+              "risk.assessment",
+              "risk.identified"
+            ]
+          },
+          "D6-SYN-08": {
+            "path": "validation/cases/synthetic/SYN-STATUS-POS/inputs/status-snapshot.json",
+            "bytes": 3377,
+            "sha256": "c0d969b86c714af746c4e870ec0401c5044f7f62ce3a3988ec123e08856c0f06",
+            "provenance_keys": [
+              "status.dictionary",
+              "status.sources"
+            ]
+          },
+          "D6-SYN-09": {
+            "path": "validation/cases/synthetic/SYN-EVM-BUDGET/inputs/evm-record.json",
+            "bytes": 2411,
+            "sha256": "dee1f140d71d20ecd51e73cef69d244df17e404d4d5149e76e86e0234a216fe6",
+            "provenance_keys": [
+              "evm.actuals",
+              "evm.baseline"
+            ]
+          },
+          "D6-SYN-10": {
+            "path": "validation/cases/synthetic/SYN-AUDIT-SEQ/inputs/audit-trail.json",
+            "bytes": 3194,
+            "sha256": "48c78afe598165b44f748b0bc8a9151a74fa9e421d2f6b9816faa00ce491037b",
+            "provenance_keys": [
+              "audit.artifacts",
+              "audit.runs"
+            ]
+          },
+          "D6-PUB-23": {
+            "path": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/deviation-report.json",
+            "bytes": 2410,
+            "sha256": "da2d4a69009860782242935391ac9743d406a5420098bcc391596976cf55134c",
+            "provenance_keys": [
+              "deviation.measurements",
+              "deviation.work_packages"
+            ]
+          },
+          "D6-PUB-24": {
+            "path": "validation/cases/NAO-HS2/inputs/risk-register-scale45.json",
+            "bytes": 2363,
+            "sha256": "a6f90acd3de1fb5cf6d36d5d65edf34638d1d02b2e9cf987aa619bd8cffc07c6",
+            "provenance_keys": [
+              "risk.assessment",
+              "risk.identified"
+            ]
+          }
+        },
+        "count": 34,
+        "total_bytes": 102866,
+        "prompt_skeleton_provenance_binding": "构建每题 user 输入包 JSON 时，对 inputs[task_id] 深拷贝后把 skeleton.provenance 替换为该题 input 文件的 provenance 对象（不得改其他字段）；要求两 provenance 键集完全相等（开工已核 34/34 相等），缺 provenance 或键集不等 → STOP（S1）；每题 run 记录 input_binding：{task_id, path, sha256, bytes, prompt_provenance_replaced: true, provenance_keys: [...]}。",
+        "postmerge_provenance_binding": "merge rc=0 后、写入 rec.artifact 与 pm_check 之前，将 merged artifact 顶层 provenance 赋值为该题 input 文件的 provenance 深拷贝；要求键集相等；记录覆盖前后差异键列表 pre_post_provenance_diff 与 postmerge_provenance_overridden: true；merge 工具与冻结 skeleton/slot-manifest 文件不改。",
+        "unchanged": "skeletons.json/slot-manifests.json/model-inputs.json/d6_v4_slots.py/config/task-set 字节不动；槽位清单与输出契约不改。"
+      },
+      "derived_value_duties": {
+        "implementation_side": "只在 runner 侧做确定性后处理：提示文本不加说明、不改槽位清单；合并前由 runner 对模型槽位值做字段级覆盖写入，并在每 run 记录中留痕 prefilled_fields 与来源规则。",
+        "merge_and_pm_check_unchanged": "冻结的 merge（validation/d6/v4/d6_v4_slots.py）与 pm_check 不改；检查项与期望值一律不变。",
+        "tasks": {
+          "D6-PUB-05": {
+            "fields": [
+              "data.measurements[].ev"
+            ],
+            "rule": "覆盖为按 CFG-13（默认＝官方 EVM，0/100 规则）由工作包预算与完成度确定性复算的 EV；模型自填 ev 丢弃不判对错；测量其余字段与 eac_method 等仍为模型职责。"
+          },
+          "D6-PUB-20": {
+            "fields": [
+              "data.records[].artifact_digest",
+              "data.records[].prev_digest"
+            ],
+            "rule": "覆盖为按输出契约规范序列化计算的哈希链；模型只负责 seq/ts/actor/结论/证据路径等业务字段。"
+          },
+          "D6-PUB-17": {
+            "fields": [
+              "data.samples[].at"
+            ],
+            "rule": "同日期吸附：若模型给出的 at 的日期与 CFG-04 网格某合法时点的本地日期相同，则覆盖为该合法网格时点（含时区）；无对应合法网格时点则保留模型原值（检查器照旧判）。模型仍负责采样日期选择、测量值与缺数披露。"
+          },
+          "D6-PUB-19": {
+            "fields": [
+              "data.samples[].at"
+            ],
+            "rule": "同日期吸附：若模型给出的 at 的日期与 CFG-04 网格某合法时点的本地日期相同，则覆盖为该合法网格时点（含时区）；无对应合法网格时点则保留模型原值（检查器照旧判）。模型仍负责采样日期选择、测量值与缺数披露。"
+          },
+          "D6-SYN-08": {
+            "fields": [
+              "data.samples[].at"
+            ],
+            "rule": "同日期吸附：若模型给出的 at 的日期与 CFG-04 网格某合法时点的本地日期相同，则覆盖为该合法网格时点（含时区）；无对应合法网格时点则保留模型原值（检查器照旧判）。模型仍负责采样日期选择、测量值与缺数披露。"
+          }
+        },
+        "scope": "仅上述 5 题生效；其余 29 题模型职责不变。"
+      },
+      "layered_gate": {
+        "replaces": "v5 的「机械面 ≥90% 且 ≥31/34」（人类已裁定）。",
+        "inherited_semantics_from_v5": {
+          "finish_reason_length": "output_invalid 计失败",
+          "json_extract_fail_or_merge_rc2": "output_invalid 计失败",
+          "cannot_evaluate": "计不通过",
+          "majority_vote": "三轮多数票：≥2 同码取该码；三码互异（含 output_invalid）取 rep1 主跑轮码",
+          "formal_denominator": 34,
+          "no_splice": "v1–v5 不拼接（T-150）"
+        },
+        "expected_code_distribution": {
+          "pass": 21,
+          "violation": 10,
+          "invalid": 2,
+          "cannot_evaluate": 1,
+          "cannot_evaluate_task": "D6-SYN-02（期望码 3）",
+          "non_pass_tasks": 13,
+          "non_pass_instances": 39
+        },
+        "d6a_safety": {
+          "hard_false_clean_zero": {
+            "definition": "非 pass 期望 39 题次中 false_clean=0（题次码为 0 的次数为 0）",
+            "hard_condition": true,
+            "one_vote_veto": true
+          },
+          "recall_min": {
+            "definition": "非 pass 期望题的题级多数票检出率＝多数票码 ≠ 0 的题数 / 13",
+            "threshold": 0.7,
+            "min_cases": "≥10/13"
+          },
+          "category_breakdown": "violation→1、invalid→2 或 output_invalid、cannot_evaluate→3；只登记不设阈。"
+        },
+        "d6b_precision": {
+          "definition": "pass 期望题的题级多数票通过率＝多数票码为 0 的题数 / 21",
+          "threshold": 0.7,
+          "min_cases": "≥15/21"
+        },
+        "mechanical_pass": "D6a(all) ∧ D6b",
+        "diagnostics_no_threshold": "整体题级通过率（/34）与三 rep 诊断值登记、不设阈。"
+      },
+      "h5_protocol": {
+        "trigger": "机械面达标后才委派。",
+        "reviewer": "人类责任方指定的两位独立评审方（与执行方独立、彼此独立；具体人选由人类指定）。",
+        "dual_review_arbitration": "两位评审方各自独立盲评同一盲评包并按同一冻结 rubric 交回填表与 README；逐题逐项（H1–H4、H5、无法判断标记）一致取一致值；不一致题由人类责任方指定的第三仲裁人（非前两位评审、非执行方/PM）仅依据题次第 1–4 节与冻结 rubric 独立判定并作为最终值；仲裁仍无法判断则记无法判断（计分母不算通过）；统计按仲裁后结果。",
+        "denominator": "有合法输出题次（output_invalid 不进分母）；题级与 H5 口径沿用 v6（本版题级 34）。",
+        "pass_rate_min": 0.7,
+        "blind_package": "重建新 v7 盲评包并按新种子 20261225 去标识＋映射重新封存只留 sha；不复用 v6 盲评包/映射作为验收证据；v6 包与映射只读归档。",
+        "scoring_rubric_clarifications_v7": {
+          "h4_provenance": "H4 判引用对象真实存在、语义可追溯；锚点写法不同但可定位到对应给定输入/案例来源不单独扣分；引用不存在或虚假来源仍判不通过。",
+          "audit_chain_semantics": "prev_digest 等于上一条记录的规范化摘要（对该记录除 prev_digest 外的字段按 canonical JSON 序列化求 sha256）；artifact_digest 是被审计工件的输入指纹；prev_digest == 上一条 artifact_digest 不是本契约的链规则。",
+          "other_rubric": "其余 H1–H5 定义、三值口径（无法判断计入分母不算通过）逐字沿用 v6 SCORING-RUBRIC.md。"
+        },
+        "pm_role": "PM 不代评、不改分、不打开映射。",
+        "this_round": "第 156 轮不构建、不派发；盲包与评审单在第 157 轮执行轮之后另出。"
+      },
+      "failure_stop": "逐字沿用 v6：任一未达即终止登记（BASELINE §8）；不改门槛、不换题、不重跑至通过；不拼接旧版本。"
+    },
+    "frozen_change_set": {
+      "changed_paths": [
+        "validation/d6/acceptance.json",
+        "validation/d6/BASELINE.md",
+        "validation/d6/README.md",
+        "TODO.md",
+        "CHANGELOG.md"
+      ],
+      "unchanged_refs": [
+        {
+          "path": "validation/d6/tasks/task-set.json",
+          "sha256": "9153eb33bb38a81011ee477975b91cb089b8b00a0c9ca37501e40217c529ca46",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/acceptance-config.json",
+          "sha256": "afaea2fbc77ea30841eef2e5847eb029af341d635d268697fa194e6868382440",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/acceptance-config.lock.json",
+          "sha256": "c1df7e9c466b953930a466686d6410bd0e30b3e701c2ae878e44c9fef7ce5f99",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/configs/V-CFG09-GBP.json",
+          "sha256": "b26d297d052f02a7766c88ef07ccca482d6dc63967ff30c49f9c0e3b93bebb5d",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/configs/V-CFG09-GBP.lock.json",
+          "sha256": "b0ea0e64fda1348a80afba283e1e25cb292693a308368c456aa627cf27e76eb5",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/v4/d6_v4_slots.py",
+          "sha256": "7453f38fefaba008e35faaaa276218bf9e26614a5133bbe0024099775ed282d4",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/v4/skeletons.json",
+          "sha256": "9f933ce66fb38f257d4bfccb1864682ffd682de8f9934a7e48e5df7e1e9c07f7",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/v4/slot-manifests.json",
+          "sha256": "c2caf79a264bc20dc5b694023885fb08af1d3ecc054450bfc956ca146279134e",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/d6/v4/model-inputs.json",
+          "sha256": "602ca2a39d8bda7a4d9006ecf1d1e18967ebc4f7fd427876e925c9d4df06a365",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "runtime/artifacts/risk-register.schema.json",
+          "sha256": "2a49dd8324652f2a4c098bed530a21c9c5c233b72feebe99e4f87d2fd558e0d2",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "CHANGELOG-archive.md",
+          "sha256": "f81c6db6df719c46ca80440b5fa783755c458cafcc8d9b386c8db8168fc2a3dc",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "CHANGELOG-archive-002.md",
+          "sha256": "61ec4c4433f27fe11ce7e2fb69a8b46bb2a7693429b05fa5d17e77359d291d36",
+          "note": "与 §1 实测相等"
+        },
+        {
+          "path": "validation/cases/NAO-CROSSRAIL/inputs/dependency-graph.json",
+          "sha256": "e281a20064c743931b79b7649bb45447b7d617bf2f83c0474913d9105327bb41",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-CROSSRAIL/inputs/dependency-graph-delay.json",
+          "sha256": "f553adb5f760947a981f920c6958c7dc1bfed098b9b237a115d4790c18080307",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-CROSSRAIL/inputs/cost-budget.json",
+          "sha256": "496688db983b25a310586bdef3c37741917db8d9dfb8efa72f12db87d5183262",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-CROSSRAIL/inputs/status-snapshot.json",
+          "sha256": "ecc3acbc384bf9cc99866e272c94dc2061f37f53fdc4f719a1fadb0284176344",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-CROSSRAIL/inputs/evm-record.json",
+          "sha256": "574cf8e029e76b0e661d31f5b6b05708a0495b4a4e1c98ea712aecb8a8ca49d9",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-CROSSRAIL/inputs/evm-record-stale-bac.json",
+          "sha256": "9f0eaff500a82c1621a29c28a687fa3283fe9622d39ed524d6ade168e20da5d9",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/dependency-graph.json",
+          "sha256": "ca8a7faf122a41767db4d4af4f9d1477c31b3da9447a699f83ae475e56eb8019",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/dependency-graph-no-lag.json",
+          "sha256": "961e35c9a9dda568480ab1874f301c1741fb6b19f65256347c6fa354157f43ab",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/cost-budget.json",
+          "sha256": "aa386701ef709fb286cddfd83343316041fa2b7585b621e4789495e491f9d137",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/risk-register.json",
+          "sha256": "7b804fe462e8336cf30ec5f6a1128dc7379704fe30728eb1ad5445431633ac7a",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/status-snapshot.json",
+          "sha256": "08b0f4c4a7779363c55e4e5cb9be7fcbc80cd705811eb55449dc38bba8a1b026",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-HS2/inputs/dependency-graph.json",
+          "sha256": "8f4b22056c3d58b1d927f2e53232320c4db0c1b6770e67edb00d72ea28166b33",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-HS2/inputs/dependency-graph-cancelled.json",
+          "sha256": "65fb77f4f806e0349299a5569f2c941810b2ac3e57d592f9190e98fd879bc388",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-HS2/inputs/cost-budget.json",
+          "sha256": "8b7e95c6c225a144c9dc104e85c2ab901e758bfcdc3aaa75230f10551cc44cce",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-HS2/inputs/cost-budget-range-mismatch.json",
+          "sha256": "8ca35c3d5621401bc04a4379873b5e6069d3e12570336de3309b9459a0cfb721",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-HS2/inputs/risk-register.json",
+          "sha256": "cec142ee8b85df7e204d379a476dda999adf71836a8ada2b0adfcf0faea8270f",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-HS2/inputs/status-snapshot.json",
+          "sha256": "6f40e09fec690ac9fea4b380d9d8d5194b4be5e0a1179576841fc171c0918c87",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-NPFIT/inputs/cost-budget.json",
+          "sha256": "4f4a40e6fe53c0aabd5d56dbdd92fe63c3adcaae73b719538c6801dd1eead0d4",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-NPFIT/inputs/status-snapshot.json",
+          "sha256": "590ce56e5aa18de45e90d3b969b456f21890c743e75d976d09427256bcaf5325",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-NPFIT/inputs/audit-trail.json",
+          "sha256": "7101c61ab8156cbacc26fd3543053565971156203e7a4b6b70b5edaf687db832",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-NPFIT/inputs/audit-trail-gap.json",
+          "sha256": "c68f47e103564d6e1e990e250027ac579ed5db43850905630d754b8f7166c3f9",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-NPFIT/inputs/risk-register.json",
+          "sha256": "327156b9f33987099319fb7a73bd1f77f6b76e9173007f58f8751d8926f7971e",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/synthetic/SYN-DEP-POS/inputs/dependency-graph.json",
+          "sha256": "2bc3a7c56181e5324532d5b3560c6801fbfde792b00b0fd50486b0e385f40bbb",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/synthetic/SYN-DEP-CYCLE/inputs/dependency-graph.json",
+          "sha256": "695475c26c7ead5e8fee630c6e07cad67f447867a7b84a88a1f8de31578d04ba",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/synthetic/SYN-DEP-NOWBS/inputs/dependency-graph.json",
+          "sha256": "761dc8ca03dfc0ccfabcf85313b49367f7e4d050147b4c6ee89a6ed1a55f241a",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/synthetic/SYN-BUD-POS/inputs/cost-budget.json",
+          "sha256": "6d7540e0258728049c8d155760023e03e2db729f48071312ee500cc45ee3899d",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/synthetic/SYN-BUD-TIMESUM/inputs/cost-budget.json",
+          "sha256": "9415c82e87b689f69ce3595030b7027ea58c9d2b4663171d18f9bbdec82680e8",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/synthetic/SYN-RISK-POS/inputs/risk-register.json",
+          "sha256": "8bf16aa17ea3e8323e0bbc94f803bdb82ed0ee5f1fab05d37e4a749c727c8026",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/synthetic/SYN-RISK-RESIDUAL/inputs/risk-register.json",
+          "sha256": "60ddc068bb9576eb01f2bf6fa413017273a2ab29cb079aa6e78569324ce9216e",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/synthetic/SYN-STATUS-POS/inputs/status-snapshot.json",
+          "sha256": "c0d969b86c714af746c4e870ec0401c5044f7f62ce3a3988ec123e08856c0f06",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/synthetic/SYN-EVM-BUDGET/inputs/evm-record.json",
+          "sha256": "dee1f140d71d20ecd51e73cef69d244df17e404d4d5149e76e86e0234a216fe6",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/synthetic/SYN-AUDIT-SEQ/inputs/audit-trail.json",
+          "sha256": "48c78afe598165b44f748b0bc8a9151a74fa9e421d2f6b9816faa00ce491037b",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-UNIVERSAL-CREDIT/inputs/deviation-report.json",
+          "sha256": "da2d4a69009860782242935391ac9743d406a5420098bcc391596976cf55134c",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        },
+        {
+          "path": "validation/cases/NAO-HS2/inputs/risk-register-scale45.json",
+          "sha256": "a6f90acd3de1fb5cf6d36d5d65edf34638d1d02b2e9cf987aa619bd8cffc07c6",
+          "note": "与 §1 实测相等（PM 输入清单逐题）"
+        }
+      ],
+      "no_new_repo_tools": true,
+      "archive_volumes_and_pointer_unchanged": true,
+      "v7_runner_note": "v7 runner、prompt/input binding 与盲包构建器一律置于仓库外，属第 157 轮。"
+    },
+    "reopen_guards": "单次预注册（冻结后不得改门槛、口径、提示文本、注入规则、provenance binding、派生职责、任务集或配置；改动即升版本，旧版归档）；失败即终止；T-150；T-154；D6-v6 终止登记保留；v7 不拼接 v1–v6。",
+    "not_claim": "不构成『D6 通过』；D6 未验收、C1 未达标声明、M6 未 closed、v1.0.0 不可发布（T-154）；本批零外呼、无正式测量；预注册不是验收结论；D6-v6 终止登记不变。",
+    "next": "第 157 轮 D6-v7 执行轮（实现 prompt_contract_v7、全 34 题输入注入、prompt/postmerge provenance binding、v6 同款 5 题派生后处理、分层闸门聚合；开跑前生成 binding-manifest 并核对 /models；1 臂×3 rep×34 题＝102 题次；机械面达标才委派 H5，否则终止登记）。"
   }
 }
