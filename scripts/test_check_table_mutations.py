@@ -131,8 +131,8 @@ MUTATIONS: list[tuple[str, str, str, str, str, str]] = [
         "M09",
         "规则状态",
         "把 G-B1#2 的规则状态由 active 改为 assumption",
-        "| `G-B1#2` | G-B1 | 每个管理项有 `subject_group` 标签 | `missing_dimension` | `DUAL_DIMENSION_ANNOTATION` | `advisory` | checked | active |",
-        "| `G-B1#2` | G-B1 | 每个管理项有 `subject_group` 标签 | `missing_dimension` | `DUAL_DIMENSION_ANNOTATION` | `advisory` | checked | assumption |",
+        "| `G-B1#2` | G-B1 | 每个管理项有 `subject_group` 标签 | `missing_dimension / undefined_enum_value` | `DUAL_DIMENSION_ANNOTATION` | `advisory` | checked | active | mechanical | — |",
+        "| `G-B1#2` | G-B1 | 每个管理项有 `subject_group` 标签 | `missing_dimension / undefined_enum_value` | `DUAL_DIMENSION_ANNOTATION` | `advisory` | checked | assumption | mechanical | — |",
         "DUAL_DIMENSION_ANNOTATION 的子句指纹",
     ),
     (
