@@ -631,3 +631,14 @@ sha256：侧车 round151-d6v6-l1-review.md.sha256 = 24458a8cd8dbe91612989378e1d5
 - **口径声明**：D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布（T-154）；T-256 保持 open（待人类责任方指定两位独立 H5 评审方＋第三仲裁人、H5≥70% 达标与验收登记）；v1–v6 不拼接（T-150）；v7 与 v6 不可比；v6 终止登记（批次 0271）不变；机械 PASS 不是验收结论；H5 未派发未评；零 API 外呼、未打开封存映射。
 - **涉及文件**：`validation/d6/acceptance.json`、`validation/d6/BASELINE.md`、`validation/d6/README.md`、`TODO.md`、`CHANGELOG.md`——恰 5 个；禁改面（scripts/**、runtime/**、数据面、pins、台账、预注册冻结内容、§1–§17 全部字节、证据/报告/复核件/盲评包/映射）零改动。
 - **关联**：round157-batch0278-signoff.md；round157-batch0278-signoff-supplement-01.md；pm-ruling-batch0278-s4-anchors.md；STOP-batch0278-S4-anchors-baseline18.json；round157-batch0278-exec-report-v2.md；d6v7-run-l1-review.md；pm-acceptance-r157.md；pm-acceptance-r157-l1.md。
+
+## 批次 0279 — 2026-12-26（O-PM-1 勘误：批次 0278 条目字节自报多计 1 B；第 157 轮；追加式更正，不改批 0278 文本与提交）
+
+- **性质**：记录更正批（L3 免复核不免验收）；仅追加本条与 TODO T-271 行；不改批 0278 实质内容、不改提交消息（禁 amend）、不改写 0278 条目原文；零外呼。
+- **授权**：人类责任方 2026-12-26 裁量「O-PM-1 出更正」；核收单 round157-artifacts/pm-acceptance-batch0278.md（O-PM-1）；更正单 task-briefs/round157-batch0279-opm1-correction.md。
+- **勘误事实与更正**：批 0278 条目「字节预算实测」句自报「本条 8315 B」，实测本条恰 8314 B（259574 B→267888 B 差 8314；前 259574 B sha256 07f4645d341950fc6ca89af990b6f9643c03a6679b8aa057362b5df52a9acff1 逐字节不变）；批 0278 提交 aa3fe3ee8fbf6e4fac937f869057c40c89939440 消息亦写「8315 B」，两处历史留痕均不改写；以本条为准更正：0278 条目实测 8314 B；其余数字与口径（≤9000/≤268600/524088 预算内）经复核无误；不影响任何门禁/判定/口径。
+- **门禁与字节预算实测**：核心 5 条固定序全 rc=0；维护期按 scripts/README.md 实读：check_clause_basis rc=1 恰 2 既有 R-02（D6-5-MILESTONES 漂移＋test_pm_runtime.py:1742 缺条款标记）禁 --write；test_check_table_mutations rc=1 既有 R-03（M09 未抓 20/21）禁修（0280 另批）；check_anchors 0 错 8 警 405 提示；check_glossary_usage 只读 106/1277/0 错 25 警零漂移；check_changelog_archive.py 20e29828710728bb49deaa88cb1d40a81583f92b 241 五项全过；validation/d6/v4/d6_v4_slots.py selftest PASS；其余维护期脚本全 rc=0；build_dist 重建＋--check 383 一致（提交后重建 source_commit＝本批提交）。字节：CHANGELOG 267888 B→270887 B（本条新增 2999 B ≤3000 B；前 267888 B 逐字节不变），524088 B 硬预算内不归档；TODO 223375 B→224040 B（264→265 行）；ls-files 383 不变。
+- **发布口径**：正常钩子、无 --no-verify、无 trailer；单提交、父＝aa3fe3ee8fbf6e4fac937f869057c40c89939440、信息以「批次 0279：」开头（带空格逐字符核对）；不 tag、不 push（提交后 ahead 13）、不 amend；CHANGELOG 内不写本批 commit sha。
+- **口径声明**：D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布（T-154）；T-256 保持 open；v1–v6 不拼接（T-150）；v7 与 v6 不可比；机械 PASS 不是验收结论；H5 未派发未评；v6 终止登记不变；O-PM-2 不改（口径差异登记，非事实错误）；R-03 维护批另立。
+- **涉及文件**：`CHANGELOG.md`、`TODO.md`——恰 2 个；禁改面（validation/d6 三件、scripts/**、runtime/**、pins/台账/规格/证据/复核件/盲评包/映射）零改动。
+- **关联**：pm-acceptance-batch0278.md；round157-batch0278-exec-report-v2.md；pm-acceptance-r157-l1.md；T-271（本批新增 done）、T-256（open）。
