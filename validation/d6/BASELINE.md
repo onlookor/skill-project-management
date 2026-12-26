@@ -486,3 +486,12 @@
 - **回执与核收**：A 表 3c97ebc4…、A README de0d6dcf…；B 表 84ace6f7…、B README 0b08a050…（B README 侧车经 O-H5-1 重出后 -c OK，正文与判定未变）；PM 核收 pm-acceptance-h5-review-r157.md（0677676d…）、pm-acceptance-h5-arbitration-r157.md（a56fb4f5…）、pm-addendum-01-h5-status-and-oh5-1.md（7de9f025…）；盲评包 37/37 OK；封存映射 round157-artifacts/h5-sealed/blind-review-mapping-v7.private.json sha256 d1b1055f… 未解封（解封时点由人类责任方裁定）。
 - **登记载体**：`acceptance.json#/evaluation_d6v7`（status=h5_passed_pending_acceptance；h5.status=reviewed_h5_passed；h5_result；h5_review_evidence）；本批执行单 task-briefs/round157-batch0282-h5-registration.md。
 - **非宣称**：**D6 未验收**；H5 达标不等于 D6 验收（验收结论由人类责任方裁定并另行登记）；**C1 未达标声明**；**M6 未 closed**；**`v1.0.0` 不可发布**（T-154）；**T-256 保持 `open`**（待人类验收登记）；v1–v6 不拼接（T-150）；v7 与 v6 不可比；v6 终止登记不变；§18「待 H5」由本节说明，不改 §18 正文。
+
+## 20. D6-v7 验收裁定与 T-256/T-154 关闭（批次 0284；人类责任方 2026-12-26 批准；v1.0.0 发布另批 0285）
+
+- **授权原话**：「签收任务已反馈。若你确认条件已满足，我批准D6验收、关闭T-256、T-154。完善dist和文档后，可发布v1.0.0」。
+- **条件核对（PM 实测）**：机械面分层闸门 PASS（D6a 硬条件 false_clean=0、召回 13/13；D6b 21/21；mechanical_pass=true；批次 0278 登记）；H5 双评一致 34/34＝100.00% ≥ 70%（分母 34、output_invalid 0、无法判断 0；批次 0282 登记）；评审方 A/B 独立、第三仲裁未启用（无分歧）；第 157 轮 run L1 PASS-WITH-NOTES（1a9e9ed7…）、H5 登记 L1 PASS（69da10c8…）；0283 签收（5bf365e6…）。
+- **裁定**：D6-v7 **验收通过**（仅 v7 单次预注册；v1–v6 不拼接、v7 与 v6 不可比、v6 终止登记不变）。
+- **关闭**：T-256（D6 验收治理）关闭；T-154（v1.0.0 发布门槛）关闭，发布由批次 0285 执行并另行验收。
+- **不改变**：C1 未达标声明；M6 未 closed；`v1.0.0` 的发布执行与发布说明另批；D6-v6 终止登记。
+- **登记载体**：`acceptance.json#/evaluation_d6v7`（status=accepted；acceptance 块）＋本节；本批执行单 task-briefs/round157-batch0284-d6v7-acceptance.md。

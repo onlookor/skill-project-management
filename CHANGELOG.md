@@ -694,3 +694,17 @@ sha256：侧车 round151-d6v6-l1-review.md.sha256 = 24458a8cd8dbe91612989378e1d5
 - **口径声明**：D6 未验收；H5 达标≠D6 验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布（T-154）；T-256 保持 open；T-154 未关闭；v1–v6 不拼接（T-150）；v7 与 v6 不可比；v6 终止登记不变；签收转录不是验收结论。
 - **涉及文件**：`CHANGELOG.md`、`TODO.md`——恰 2 个；禁改面（scripts/**、spec/**、runtime/**、数据面、pins、台账、回执原件、盲评包、映射、验收三件、§1–§18）零改动。
 - **关联**：L1 报告 round157-artifacts/round157-batch0282-l1-review.md；L1 复核单 task-briefs/round157-batch0282-l1-review-assignment.md；PM L1 核收 round157-artifacts/pm-acceptance-batch0282-l1-review.md；0282 执行单 task-briefs/round157-batch0282-h5-registration.md、执行报告 round157-artifacts/round157-batch0282-exec-report.md、PM 核收 round157-artifacts/pm-acceptance-batch0282.md、批次提交 a975de213944d09b04ddef4ab3f53da9bdc2dfd8；T-273（本批新增 done）、T-256（open）。
+
+## 批次 0284 — 2026-12-26（第 157 轮 D6-v7 验收登记：机械面 PASS ∧ H5 34/34=100.00%≥70%，人类责任方批准；关闭 T-256/T-154；v1.0.0 发布另批 0285）
+
+- **性质**：验收登记批（L3 免复核不免验收）；人类责任方 2026-12-26 条件性批准并授权登记 D6-v7 验收、关闭 T-256/T-154；本批不发布、不打 tag、不 push（发布为批次 0285，另行执行与验收）；仅改验收三件与 TODO 两行 status 单元格，禁改面零改动。
+- **授权原话（逐字）**：「签收任务已反馈。若你确认条件已满足，我批准D6验收、关闭T-256、T-154。完善dist和文档后，可发布v1.0.0」。
+- **条件核对**：机械面分层闸门 PASS（D6a 硬条件 false_clean=0、召回 13/13；D6b 21/21；mechanical_pass=true；批次 0278 登记）；H5 双评一致 34/34＝100.00% ≥ 70%（分母 34、output_invalid 0、无法判断 0；第三仲裁未启用；批次 0282 登记）；第 157 轮 run L1 PASS-WITH-NOTES（1a9e9ed7…）、H5 登记 L1 PASS（69da10c8…）；0283 签收（5bf365e6…）；授权链 0283 → PM 0283 验收（68f3d7f6…）→ PM 条件确认 → 人类批准。
+- **裁定**：D6-v7 验收通过（仅 v7 单次预注册；v1–v6 不拼接、v7 与 v6 不可比、v6 终止登记不变）。
+- **关闭**：T-256（D6 验收治理）关闭；T-154（v1.0.0 发布门槛）关闭——T-154 关闭为发布门槛解除，发布执行与发布说明见批次 0285。
+- **登记载体**：validation/d6/acceptance.json#/evaluation_d6v7（status=accepted；acceptance 块；顶层 status=d6v7_accepted）；validation/d6/BASELINE.md §20；validation/d6/README.md D6-v7 行状态格；TODO.md T-154、T-256 两行 status 单元格。
+- **门禁与字节预算（提交前后各实测）**：核心 5 条固定序全 rc=0（test_pm_runtime 185/0；check_no_raw_material 383 文件 0 错；check_checker_pins 14 对象问题 0；check_spec_pins 3/3；check_ledger_invariant 一致）；test_check_table_mutations rc=0（21/21、19/19）；check_clause_basis rc=1 恰 2 项既有 R-02（未修、未 --write）；check_anchors 0 错 8 警 405 提示；check_glossary_usage 只读零漂移（未 --write）；check_changelog_archive.py 20e29828710728bb49deaa88cb1d40a81583f92b 241 五项全过；d6_v4_slots selftest PASS（tasks=34 slots=78 roundtrip=34/34）；build_dist 重建＋--check 383 文件逐字节一致（source_commit＝本批提交）；CHANGELOG 前缀 292581 B 逐字节不变、本条 ≤6000 B；acceptance.json 可逆重构实测撤销后回到 182386 B / 70500d89…。
+- **发布口径**：正常钩子（core.hooksPath=.githooks）提交、未绕过钩子、未用旁路参数，提交对象无任何 trailer 行；单提交、父＝a975de213944d09b04ddef4ab3f53da9bdc2dfd8、信息以「批次 0284：」开头；不 tag、不 push（提交后 ahead 18）、不 amend；不写本批 commit sha。
+- **口径声明**：D6-v7 已验收；C1 未达标声明；M6 未 closed；v1.0.0 发布另批（0285）；v1–v6 不拼接（T-150）；v7 与 v6 不可比；v6 终止登记不变；D6-v7 验收不改变 C1/M6 口径。
+- **涉及文件**：validation/d6/acceptance.json、validation/d6/BASELINE.md、validation/d6/README.md、TODO.md、CHANGELOG.md——恰 5 个；禁改面（scripts/**、spec/**、runtime/**、数据面、pins、台账、manifest.json、ROADMAP.md、dist/**、回执原件、盲评包、映射、§1–§19、C1/M6）零改动。
+- **关联**：本批执行单 task-briefs/round157-batch0284-d6v7-acceptance.md；执行报告与留痕 round157-artifacts/round157-batch0284-exec-report.md、round157-artifacts/acc0284-*；0282：a975de21…／54a78f67…／69da10c8…；0283：5bf365e6…／80681e9d…／68f3d7f6…；第 157 轮 run L1：1a9e9ed7…；H5 核收：0677676d…／a56fb4f5…／7de9f025…。

@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v7_h5_passed_pending_acceptance",
+  "status": "d6v7_accepted",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -2533,7 +2533,7 @@
   },
   "evaluation_d6v7": {
     "version": "d6-v7",
-    "status": "h5_passed_pending_acceptance",
+    "status": "accepted",
     "executed_on": "2026-12-25",
     "round": 157,
     "registry_batch": "0278",
@@ -2768,6 +2768,30 @@
       "note": "非阻塞发现 5 项：R-01 PM 留痕文档 HEAD 少写两位（38 位非法 sha；正确 40 位 1f723df1063e8479a8693bdf22056f413bce4628，已在 pm-acceptance-r157-l1.md 更正，原留痕不改）；R-02 执行报告 §4 称每行留痕 binding_id 不准确（102 行记录无 binding_id 字段；binding 经 binding-manifest、check_binding() 与 input_binding 留痕）；R-03 round157-runner 旧侧车 runner-manifest.json.sha256（4177d8e5…，9 文件旧版）残留，现 runner-manifest.sha256（d50d2c64…）与实际一致，登记 superseded 不改证据；R-04 evidence-manifest 含 4 个 __pycache__/*.pyc（哈希一致、504/504 OK；后续清单排除）；R-05 L1 报告所引『执行报告 §6/§8 披露 H4 provenance p95≤5s 尚未采集』在报告/执行单/冻结协议均检索不到（引文失准），实质（H5 未派发、无回收件）成立，冻结协议无 p95 指标不新增。PASS-WITH-NOTES 认可第 157 轮执行结果（T1–T4＋v7 盲评包封存件 T5）与可复现性；不评 H5，不构成 D6 验收。"
     },
     "l1_note": "第 157 轮证据经 L1 非同源复核（round157-artifacts/d6v7-run-l1-review.md，PASS-WITH-NOTES，阻塞 0、观察 5）与 PM 核收（pm-acceptance-r157.md＋pm-acceptance-r157-l1.md）；机械 PASS 为分层闸门数据事实，不是 D6 验收；H5 未派发未评",
-    "not_claim": "D6 未验收；H5 双评一致 34/34=100.00%≥70%（分母 34、output_invalid 0、无法判断 0；仲裁未启用）；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；H5 已派发并回收（人类指定两位独立评审＋第三仲裁人）；T-256 保持 open（待人类验收登记）；T-154 未关闭；v1–v6 数据不得拼接（T-150）；v7 与 v6 不可比；H5 达标不等于 D6 验收；v6 终止登记不变。"
+    "acceptance": {
+      "status": "accepted",
+      "accepted_on": "2026-12-26",
+      "authority": "人类责任方 2026-12-26 条件性批准：「若你确认条件已满足，我批准D6验收、关闭T-256、T-154。完善dist和文档后，可发布v1.0.0」；PM 核收确认条件满足后登记",
+      "decision": "D6-v7 验收通过（单次预注册版本 v7；机械面 PASS ∧ H5 34/34=100.00%≥70%）",
+      "conditions": {
+        "mechanical_pass": true,
+        "mechanical_registry_batch": "0278",
+        "h5_passed": true,
+        "h5_pass_rate": 1.0,
+        "h5_pass_rate_min": 0.7,
+        "h5_denominator": 34,
+        "h5_cannot_judge": 0,
+        "h5_registry_batch": "0282",
+        "l1_run_review": "PASS-WITH-NOTES（round157-artifacts/d6v7-run-l1-review.md sha256:1a9e9ed7bcdfd8594d5eaf45cb9fa17a0ba252355cbfd2d2c00247b72ecfdfea）",
+        "l1_h5_registration_review": "PASS（round157-artifacts/round157-batch0282-l1-review.md sha256:69da10c853743bc4cf4c48e977367d8d91b86ede693d17ad104fff1a431fe87f）",
+        "t256_closed": true,
+        "t154_closed": true
+      },
+      "pm_evidence": "round157-artifacts/pm-acceptance-h5-review-r157.md sha256:0677676d…；pm-acceptance-h5-arbitration-r157.md sha256:a56fb4f5…；pm-acceptance-batch0282.md sha256:54a78f67…；pm-acceptance-batch0282-l1-review.md sha256:57353409…；pm-acceptance-batch0283.md sha256:68f3d7f6…",
+      "registry_batch": "0284",
+      "scope": "仅 D6-v7（v7 单次预注册）；v1–v6 不拼接、v7 与 v6 不可比、v6 终止登记不变；C1 未达标声明与 M6 未 closed 不受影响",
+      "release": "v1.0.0 发布由批次 0285 执行（manifest 1.0.0/released、annotated tag v1.0.0、推送 origin；另行验收）"
+    },
+    "not_claim": "D6-v7 已验收（2026-12-26，人类责任方批准；机械面 PASS ∧ H5 34/34=100.00%≥70%；T-256/T-154 已关闭）；C1 未达标声明；M6 未 closed；v1.0.0 发布由批次 0285 执行；v1–v6 数据不得拼接（T-150）；v7 与 v6 不可比；v6 终止登记不变；D6-v7 验收不改变 C1/M6 口径。"
   }
 }
