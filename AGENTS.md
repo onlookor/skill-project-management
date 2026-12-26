@@ -243,6 +243,7 @@ project-management-grounding/
 │   ├── validation-testset.jsonl    # C1 验证集（18 条 paraphrase 查询；批次 0244 预注册冻结，只增不改）
 │   ├── concept-bridges.jsonl       # C1 概念桥接表（60 行冻结，批次 0245 预注册，只增不改；ADR-0042）
 │   ├── confirmation-testset.jsonl  # C1 确认集（18 条 paraphrase 查询；批次 0247 预注册冻结，只增不改；ADR-0043）
+│   ├── fresh-testset.jsonl       # C1 第 5 套验收集（72 条 paraphrase 查询；批次 0298 登记＋落盘，只增不改；ADR-0046）
 │   ├── methods/
 │       └── registry-skeleton.md    # 方法注册表（估算、WBS、风险、挣值、采购；首批 5 条）
 │
