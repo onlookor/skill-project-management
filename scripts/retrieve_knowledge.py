@@ -7,6 +7,7 @@
   knowledge/anchored-entries.jsonl        本体条目（16 行）
 
 纯标准库、确定性、无外部索引、不调用模型；精确/子串均无命中时使用确定性词面重叠（字符二元组覆盖率）降级匹配取前 3 候选（非语义模型匹配）。
+检索 v2（批次 0289，ADR-0045 冻结；--c1-v2 默认关闭）：降级改用 FS1 字段 IDF 加权字符 n-gram；与 --concept-bridges 同开时恒算词面、禁跨池；关闭时行为与输出与旧版逐字节一致。
 测试集三档：exact（链路可用性）/ derived（归一化健壮性，自证类）/ paraphrase（C1 主口径）。
 impasse 行（status="impasse"）计入报告、不计入分母。
 退出码：0 = 运行成功（召回率不作门禁）；2 = 数据错误或用法错误。
@@ -14,6 +15,7 @@ impasse 行（status="impasse"）计入报告、不计入分母。
 
 import argparse
 import json
+import math
 import re
 import sys
 import unicodedata
@@ -39,6 +41,57 @@ BRIDGE_WEIGHT = 40
 BRIDGE_TOP_K = 3
 RANK_RULE_BRIDGE = ("桥接模式：精确100/子串60/桥接40 加和降序，同分按 entry_id 升序取前 3；"
                     "无命中时沿用词面重叠降级")
+# 检索 v2（批次 0289，ADR-0045 冻结；--c1-v2 默认关闭，关闭时行为与输出与旧版逐字节一致）
+RANK_RULE_V2_FALLBACK = ("v2 降级：FS1 字段 IDF 加权字符 n-gram（二元1.0/单字0.5，"
+                         "idf=ln(1+N/df)）得分降序，同分按 entry_id 升序取前 3")
+RANK_RULE_V2_BRIDGE = ("v2 桥接模式：精确100/子串60/桥接40 加和＋FS1 IDF 词面得分"
+                       "（恒计算，禁跨池）降序，同分按 entry_id 升序取前 3")
+# A-1 FS1 降级字段集（拼接顺序冻结）
+FS1_ONTOLOGY_FIELDS = ("term", "definition", "label_zh", "relations")
+FS1_METHOD_FIELDS = ("method_name", "when_to_use", "steps", "inputs", "outputs")
+# A-2 权重（冻结）：二元组 1.0、单字 0.5
+V2_BIGRAM_WEIGHT = 1.0
+V2_UNIGRAM_WEIGHT = 0.5
+# 通用虚词表（ADR-0045 全文冻结，先验构造，不取自测试集高频字、无外部语料；变更须新 ADR）
+V2_STOPWORDS = (
+    # 助词/语气
+    "的", "了", "着", "过", "吗", "呢", "吧", "啊", "呀", "嘛", "啦", "哦", "哟", "呗",
+    "么", "哇", "地", "得", "之",
+    # 代词
+    "我", "我们", "你", "你们", "他", "她", "它", "他们", "她们", "它们", "咱", "咱们",
+    "自己", "别人", "人家", "大家", "大伙儿", "这", "那", "这个", "那个", "这些", "那些",
+    "这里", "那里", "这儿", "那儿", "这么", "那么", "这样", "那样", "此", "其", "该",
+    "本", "某", "各", "每",
+    # 疑问
+    "什么", "怎么", "怎样", "咋", "为什么", "为何", "哪个", "哪些", "哪里", "谁", "多少",
+    "几", "啥", "如何", "何时", "能不能", "可不可以", "行不行", "好不好", "有没有",
+    "是不是", "要不要", "该不该", "请问", "请教",
+    # 系词/存在/连词
+    "是", "在", "有", "和", "与", "及", "或", "并", "而", "但", "但是", "可是", "不过",
+    "虽然", "因为", "所以", "如果", "要是", "即使", "只要", "只有", "除非", "无论", "不管",
+    # 副词
+    "就", "才", "又", "也", "还", "都", "全", "总", "总是", "一直", "已经", "曾经",
+    "正在", "将", "将要", "很", "太", "挺", "蛮", "十分", "非常", "特别", "更", "最",
+    "越", "稍", "略", "几乎", "差不多", "大概", "大约", "左右", "上下",
+    # 助动词/意愿
+    "会", "能", "能够", "可以", "可能", "应该", "必须", "得", "要", "想", "想要",
+    # 介词
+    "把", "被", "让", "给", "对", "对于", "关于", "从", "自", "到", "向", "往", "朝",
+    "沿", "按", "按照", "根据", "通过", "经过", "以", "用", "拿",
+    # 否定
+    "不", "没", "没有", "别", "莫", "勿", "非", "无",
+    # 量词
+    "个", "只", "条", "件", "张", "份", "台", "套", "批", "家", "位", "名", "种", "类",
+    "样", "些", "点", "下", "次", "回", "遍", "趟", "番", "阵", "段", "块", "片", "面",
+    "根", "支", "笔", "项", "桩", "摊", "堆", "串", "排", "行", "层",
+    # 数词
+    "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "百", "千", "万", "亿",
+    "两", "半", "数", "若干", "多", "少",
+    # 口语框架
+    "麻烦", "帮忙", "一下", "一点", "有点", "有些", "说白了", "到底", "究竟",
+)
+# 剥离顺序（冻结）：词长降序、同长按码位升序
+V2_STOPWORD_ORDER = tuple(sorted(set(V2_STOPWORDS), key=lambda w: (-len(w), w)))
 REPORT_NOTE = ("本数值仅为 C1 召回率的实测候选值；C1 主口径 = paraphrase 档；"
                "阈值由 T-050 的 ADR 裁定，本通道不宣称 C1 达标。")
 
@@ -129,7 +182,9 @@ def load_ontology(path):
             raise DataError(f"本体数据源 {path} 第 {lineno} 行缺少 term 字段")
         entries.append({
             "entry_id": term,
-            "fields": {"term": term, "definition": obj.get("definition", "")},
+            "fields": {"term": term, "definition": obj.get("definition", ""),
+                       "label_zh": obj.get("label_zh", ""),
+                       "relations": obj.get("relations", {})},
             "text": raw,
         })
     if not entries:
@@ -181,7 +236,64 @@ def _fallback_search(key, value, entries):
     return [eid for _, eid in scored[:FALLBACK_TOP_K]], RANK_RULE_FALLBACK
 
 
-def search(key, value, methods, ontology):
+def _fs1_text(key, entry):
+    """A-1 FS1：按冻结字段序以单空格拼接；relations 为 dict 时逐条「键 空格 值」
+    按 key 升序再以单空格连接；缺省字段按空串。"""
+    names = FS1_ONTOLOGY_FIELDS if key == "term" else FS1_METHOD_FIELDS
+    parts = []
+    for name in names:
+        val = entry["fields"].get(name, "")
+        if isinstance(val, dict):
+            val = " ".join(f"{k} {val[k]}" for k in sorted(val))
+        parts.append(val)
+    return " ".join(parts)
+
+
+def _ngrams_from_normalized(s):
+    """对已归一化文本去标点/空白/符号/下划线后取单字与相邻二元组（空→空集，单字→{该字}）。"""
+    s = re.sub(r"[\W_]+", "", s)
+    if not s:
+        return set()
+    grams = set(s)
+    grams |= {s[i:i + 2] for i in range(len(s) - 1)}
+    return grams
+
+
+def _v2_query_ngrams(value):
+    """查询侧：归一化 → 按冻结虚词表（词长降序、同长码位升序）逐个 str.replace 剥离 → 取 n-gram。"""
+    v = normalize(value)
+    for w in V2_STOPWORD_ORDER:
+        v = v.replace(w, "")
+    return _ngrams_from_normalized(v)
+
+
+def _v2_lexical_scores(key, value, entries):
+    """A-2：FS1 IDF 加权字符 n-gram 词面得分。idf=ln(1+N/df)，N=池条目数，
+    df=池内 FS1 文本含该 n-gram 的条目数（按集合计一次）；
+    得分对该条目 FS1 集合含有的查询 n-gram 按字符串升序用 math.fsum 求和；score>0 入候选。"""
+    grams_by_eid = {e["entry_id"]: _ngrams_from_normalized(normalize(_fs1_text(key, e)))
+                    for e in entries}
+    n = len(entries)
+    df = {}
+    for grams in grams_by_eid.values():
+        for g in grams:
+            df[g] = df.get(g, 0) + 1
+    q = _v2_query_ngrams(value)
+    scores = {}
+    for e in entries:
+        eid = e["entry_id"]
+        hit = q & grams_by_eid[eid]
+        if not hit:
+            continue
+        terms = [(V2_BIGRAM_WEIGHT if len(g) == 2 else V2_UNIGRAM_WEIGHT)
+                 * math.log(1 + n / df[g]) for g in sorted(hit)]
+        score = math.fsum(terms)
+        if score > 0:
+            scores[eid] = score
+    return scores
+
+
+def search(key, value, methods, ontology, c1_v2=False):
     v = normalize(value)
     if not v:
         raise DataError(f"查询值为空（归一化后）: key={key}")
@@ -198,6 +310,10 @@ def search(key, value, methods, ontology):
         elif v in f:
             substr.append(e["entry_id"])
     if not exact and not substr:
+        if c1_v2:
+            scores = _v2_lexical_scores(key, value, entries)
+            ranked = sorted(scores, key=lambda eid: (-scores[eid], eid))
+            return ranked[:FALLBACK_TOP_K], RANK_RULE_V2_FALLBACK
         return _fallback_search(key, value, entries)
     if key == "scenario":
         return sorted(exact + substr), RANK_RULE_SUBSTR
@@ -278,6 +394,38 @@ def search_bridged(key, value, methods, ontology, bridges):
         return matched, rank_rule, []
     ranked = sorted(scores, key=lambda eid: (-scores[eid], eid))
     return ranked[:BRIDGE_TOP_K], RANK_RULE_BRIDGE, trace
+
+
+def search_bridged_v2(key, value, methods, ontology, bridges):
+    """A-3 v2 桥接模式：精确 100/子串 60/桥接 40（每条目计一次）加和＋FS1 IDF 词面得分
+    （恒计算，不因任一类命中而旁路降级）；禁跨池：桥接命中行 entry_id 不在查询键对应池内者
+    不计分、不入候选，但 trace 仍记录全部命中行（含跨池，供审计）。
+    合并排序 (-score, entry_id) 取前 3。返回 (matched, rank_rule, trace)。"""
+    v = normalize(value)
+    if not v:
+        raise DataError(f"查询值为空（归一化后）: key={key}")
+    entries = ontology if key == "term" else methods
+    pool_ids = {e["entry_id"] for e in entries}
+    field = KEY_FIELD[key]
+    scores = _v2_lexical_scores(key, value, entries)
+    for e in entries:
+        f = normalize(e["fields"][field])
+        if f == v:
+            scores[e["entry_id"]] = scores.get(e["entry_id"], 0) + EXACT_WEIGHT
+        elif v in f:
+            scores[e["entry_id"]] = scores.get(e["entry_id"], 0) + SUBSTR_WEIGHT
+    hit_surfaces = bridge_hit_surfaces(v, bridges)
+    trace = []
+    bridged_entries = set()
+    for row in sorted(bridges, key=lambda r: (r["surface"], r["entry_id"])):
+        if row["surface"] in hit_surfaces:
+            trace.append({"surface": row["surface"], "entry_id": row["entry_id"],
+                          "source": row["source"], "evidence": row["evidence"]})
+            if row["entry_id"] in pool_ids and row["entry_id"] not in bridged_entries:
+                bridged_entries.add(row["entry_id"])
+                scores[row["entry_id"]] = scores.get(row["entry_id"], 0) + BRIDGE_WEIGHT
+    ranked = sorted(scores, key=lambda eid: (-scores[eid], eid))
+    return ranked[:BRIDGE_TOP_K], RANK_RULE_V2_BRIDGE, trace
 
 
 def load_testset(path):
@@ -462,7 +610,15 @@ def main(argv=None):
             "  开启后额外读取冻结桥接表 knowledge/concept-bridges.jsonl（中文表面 → 条目映射，含证据回指）。\n"
             "  匹配: 归一化查询含桥接 surface 即命中；最长表面匹配（被更长命中区间严格包含的短区间丢弃，同长并列保留）。\n"
             "  计分: 精确 100 / 子串 60 / 桥接 40（每条目计一次）加和降序，同分按 entry_id 升序取前 3；无命中时沿用词面重叠降级。\n"
-            "  输出: 每结果附 bridges 追溯行（surface/entry_id/source/evidence）；默认模式行为与输出不变。"
+            "  输出: 每结果附 bridges 追溯行（surface/entry_id/source/evidence）；默认模式行为与输出不变。\n"
+            "\n"
+            "检索 v2（--c1-v2，默认关闭；批次 0289，ADR-0045 冻结参数，无待调项）:\n"
+            "  默认模式: 精确/子串语义与排序不变；仅当两者皆无命中时降级改用 FS1 字段 IDF 加权字符 n-gram 打分\n"
+            "    （本体字段序 term/definition/label_zh/relations，方法字段序 method_name/when_to_use/steps/inputs/outputs；\n"
+            "    二元1.0/单字0.5，idf=ln(1+N/df)，查询先按冻结虚词表剥离；math.fsum 按 n-gram 升序求和，取前 3）。\n"
+            "  与 --concept-bridges 同开: 精确100/子串60/桥接40 加和＋FS1 IDF 词面得分（恒计算，禁跨池）合并排序取前 3；\n"
+            "    trace 仍记录全部命中桥接行（含跨池行，供审计，不贡献得分）。\n"
+            "  关闭时行为与输出与旧版逐字节一致；v2 读数仅作开发/回归参考，不作达标依据。"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -473,6 +629,8 @@ def main(argv=None):
     parser.add_argument("--json", action="store_true", help="机读输出（JSON 行；与 --report 联用时为单个 JSON 对象）")
     parser.add_argument("--concept-bridges", action="store_true",
                         help="开启概念桥接模式（默认关闭；读取冻结桥接表，计分与追溯见 epilog；ADR-0042）")
+    parser.add_argument("--c1-v2", action="store_true",
+                        help="开启 C1 检索 v2（默认关闭；ADR-0045 冻结：FS1＋IDF 字符 n-gram 降级与桥接治理，见 epilog）")
     args = parser.parse_args(argv)
 
     if not args.query and not args.testset:
@@ -504,7 +662,8 @@ def main(argv=None):
             if row.get("status") == "impasse":
                 continue
             if bridges is None:
-                matched, rank_rule = search(row["key"], row["value"], methods, ontology)
+                matched, rank_rule = search(row["key"], row["value"], methods, ontology,
+                                            c1_v2=args.c1_v2)
                 res = {
                     "query_id": row["query_id"],
                     "key": row["key"],
@@ -513,8 +672,12 @@ def main(argv=None):
                     "rank_rule": rank_rule,
                 }
             else:
-                matched, rank_rule, trace = search_bridged(
-                    row["key"], row["value"], methods, ontology, bridges)
+                if args.c1_v2:
+                    matched, rank_rule, trace = search_bridged_v2(
+                        row["key"], row["value"], methods, ontology, bridges)
+                else:
+                    matched, rank_rule, trace = search_bridged(
+                        row["key"], row["value"], methods, ontology, bridges)
                 res = {
                     "query_id": row["query_id"],
                     "key": row["key"],
