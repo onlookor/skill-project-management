@@ -708,3 +708,17 @@ sha256：侧车 round151-d6v6-l1-review.md.sha256 = 24458a8cd8dbe91612989378e1d5
 - **口径声明**：D6-v7 已验收；C1 未达标声明；M6 未 closed；v1.0.0 发布另批（0285）；v1–v6 不拼接（T-150）；v7 与 v6 不可比；v6 终止登记不变；D6-v7 验收不改变 C1/M6 口径。
 - **涉及文件**：validation/d6/acceptance.json、validation/d6/BASELINE.md、validation/d6/README.md、TODO.md、CHANGELOG.md——恰 5 个；禁改面（scripts/**、spec/**、runtime/**、数据面、pins、台账、manifest.json、ROADMAP.md、dist/**、回执原件、盲评包、映射、§1–§19、C1/M6）零改动。
 - **关联**：本批执行单 task-briefs/round157-batch0284-d6v7-acceptance.md；执行报告与留痕 round157-artifacts/round157-batch0284-exec-report.md、round157-artifacts/acc0284-*；0282：a975de21…／54a78f67…／69da10c8…；0283：5bf365e6…／80681e9d…／68f3d7f6…；第 157 轮 run L1：1a9e9ed7…；H5 核收：0677676d…／a56fb4f5…／7de9f025…。
+
+## 批次 0285 — 2026-12-26（v1.0.0 发布：D6-v7 验收通过；manifest 1.0.0/released＋annotated tag v1.0.0＋推送 origin）
+
+- **性质**：发布批（L3 免复核不免验收）；人类责任方 2026-12-26 批准发布并选定推送范围（「推送 main＋annotated tag v1.0.0」）；本批执行发布并取证，不改变 D6 判定与已登记内容；恰 3 文件改动，禁改面零改动。
+- **授权链与授权原话（逐字）**：D6-v7 验收（提交 22c4fa2a6ef4763f93c420f10e0874fa940c1a68，批次 0284）→ 人类 2026-12-26「我批准D6验收、关闭T-256、T-154。完善dist和文档后，可发布v1.0.0」→ 人类选定「推送 main＋annotated tag」→ 本单。
+- **版本判定**：v1.0.0（不是 0.11.0）——T-154 门槛与 ROADMAP 发布点均以 v1.0.0 命名，D6-v7 验收为 1.0 里程碑；版本以 annotated tag 声明（ADR-0003），文件层不新增版本号字段。
+- **变更**：`manifest.json` 仅 3 字段值变化（`package_version` 0.10.0→1.0.0、`release_tag` v0.10.0→v1.0.0、`release_state` development→released，其余字段与格式逐字节不变）；`ROADMAP.md` 仅当前基线行（v0.10.0／2026-12-19→v1.0.0／2026-12-26），其余字节不动；`CHANGELOG.md` 本条（文末纯追加）。
+- **dist**：`scripts/build_dist.py` 重建；`dist/dist-manifest.json` 的 source_commit＝本批提交；`--check` 383 文件逐字节一致（dist 未跟踪、不入库）。
+- **发布动作**：单提交（父 22c4fa2a6ef4763f93c420f10e0874fa940c1a68，首行「批次 0285：…」）→ annotated tag `v1.0.0`（tag message 逐字，以仓库外文件传入，sha256 记入执行报告）→ `scripts/check_state.py` rc=0（发布点一致）→ push origin main → push origin v1.0.0 → 远程验证。
+- **验证**：本地 HEAD＝origin/main；远程 tag 对象 sha＝本地 tag 对象 sha；`origin/main..HEAD` 计数 0；check_state 复跑 rc=0；推送全程无 --force、无 --tags、无 --no-verify、无 amend/改写。
+- **门禁与字节预算（提交前后各实测）**：核心 5 条固定序全 rc=0（test_pm_runtime 185/0；check_no_raw_material 383 文件 0 错；check_checker_pins 14 对象问题 0；check_spec_pins 3/3；check_ledger_invariant 一致）；check_clause_basis rc=1 恰 2 项既有 R-02（未修、未 --write）；test_check_table_mutations rc=0（21/21、19/19）；check_anchors 0 错 8 警 405 提示；check_glossary_usage 只读零漂移（未 --write）；check_changelog_archive.py 20e29828710728bb49deaa88cb1d40a81583f92b 241 五项全过；d6_v4_slots selftest PASS（tasks=34 slots=78 roundtrip=34/34）；CHANGELOG 前缀 296459 B 逐字节不变（sha256 cbbb019faddd010ac45b79402a7c2b45bdfcebf2eb2dfa510e905b441a2b9f9a），本条 ≤9000 B。
+- **口径声明**：D6-v7 已验收（仅 v7）；C1 未达标声明；M6 未 closed；v1–v6 不拼接；v7 与 v6 不可比；v6 终止登记不变；T-256/T-154 已于批次 0284 关闭；发布不等于 C1/M6 口径变化；不写本批 commit sha。
+- **涉及文件**：`manifest.json`、`ROADMAP.md`、`CHANGELOG.md`——恰 3 个；禁改面（validation/d6/**、TODO.md、scripts/**、spec/**、runtime/**、pins、台账、回执原件、盲评包、映射、STATE.md）零改动。
+- **关联**：批次 0284 执行单 task-briefs/round157-batch0284-d6v7-acceptance.md、执行报告 round157-artifacts/round157-batch0284-exec-report.md、PM 验收 round157-artifacts/pm-acceptance-batch0284.md；D6 验收登记 validation/d6/acceptance.json（evaluation_d6v7，accepted）；ROADMAP §7 发布与定版（ADR-0003、ADR-0037）。
