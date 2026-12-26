@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v7_preregistered_l1_approved_pending_full_rerun",
+  "status": "d6v7_mechanical_passed_pending_h5",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -2530,5 +2530,204 @@
     "not_claim": "不构成『D6 通过』；D6 未验收、C1 未达标声明、M6 未 closed、v1.0.0 不可发布（T-154）；本批零外呼、无正式测量；预注册不是验收结论；D6-v6 终止登记不变。",
     "l1_review": {"review_level": "L1", "reviewed_on": "2026-12-25", "review_baseline": "a6bc386c4c64a4e8dff0150df6ef8b4873606f56", "verdict": "PASS-WITH-NOTES", "blocking_findings": 0, "observations": 4, "report": "2026-12-10/round156-artifacts/d6v7-prereg-l1-review.md", "report_sha256": "df42b010b7f311b26796817f1b585ae0841737199e452ae333d37fb93e3b94d7", "note": "非阻塞观察 4 项：R-01 O1 冻结文本悬空指针经批次 0276 登记消除操作歧义（第 157 轮 runner 以 preregistration_d6v7.protocol_changes_from_v6.input_binding_v7.files 为准，冻结文本不改）；R-02 check_clause_basis.py rc=1 属既有缺陷（父提交同现，批次 0254 人类裁定既有缺陷记录不修、不阻断发布）；R-03 test_check_table_mutations.py 变异 M09 锚点失效属既有缺陷（涉事文件两批未改，另立维护批由人类裁定）；R-04 failure_stop 带『逐字沿用 v6：』前缀、语义与 v6 一致。PASS-WITH-NOTES 认可批次 0275/0276，具备进入第 157 轮 D6-v7 执行轮条件；预注册状态不是验收结论。"},
     "next": "第 157 轮 D6-v7 执行轮（实现 prompt_contract_v7、全 34 题输入注入、prompt/postmerge provenance binding、v6 同款 5 题派生后处理、分层闸门聚合；开跑前生成 binding-manifest 并核对 /models；1 臂×3 rep×34 题＝102 题次；机械面达标才委派 H5，否则终止登记）。"
+  },
+  "evaluation_d6v7": {
+    "version": "d6-v7",
+    "status": "mechanical_passed_pending_h5",
+    "executed_on": "2026-12-25",
+    "round": 157,
+    "registry_batch": "0278",
+    "authority": "人类责任方 2026-12-25 裁定「按A路线重开v7」（round156-artifacts/pm-ruling-d6v7-route-a.md sha256:70a46115235471be05d5090022df9641ef95fd24e8832d85c6f2ac22673cbbbe）＋ preregistration_d6v7.protocol_changes_from_v6.layered_gate；第 157 轮执行＋PM 核收单 round157-artifacts/pm-acceptance-r157.md（V1–V10 全项相符）＋L1 非同源复核（round157-artifacts/d6v7-run-l1-review.md，PASS-WITH-NOTES，阻塞 0、观察 5）＋PM L1 核收单 round157-artifacts/pm-acceptance-r157-l1.md",
+    "execution_note": "T3 驱动 2026-12-25T22:57:17 → 2026-12-25T23:21:16（3 rep 顺序）；单臂 skill × 3 rep × 34 题＝102 题次，call_failed=0、零补跑、finish_reason=length 0；T5 v7 盲评包 37 文件构建并封存，未派发",
+    "binding": {
+      "binding_id": "d6v7-b1",
+      "status": "bound_ready",
+      "rebound_during_run": false,
+      "provider": "deepseek",
+      "endpoint": "https://api.deepseek.com/v1/chat/completions",
+      "model_id": "deepseek-flash",
+      "key_env_name": "TEMP_KEY_DS",
+      "manifest_ref": "round157-artifacts/binding-manifest.json sha256:534f1885297fc8a669799116bda55e10c4fa051f0f9d3bba06e5403413b62e26",
+      "models_snapshots": "4 件 sha 全等 sha256:aa21491a7ec7b7a3276451dcd581b15404bb00370999ed5f2805c67b3912a9a1（round157-artifacts/probes/models-list.json 与 models-list-rep1/2/3.json）",
+      "binding_probe_ref": "round157-artifacts/probes/binding-probe.jsonl sha256:e6b63ce55185f06ac087c0c4bf1669789bc4f47ac4efe70a294a8eb99077f7f5（2/2 可用）",
+      "authority_ref": "round156-artifacts/pm-ruling-d6v7-route-a.md sha256:70a46115235471be05d5090022df9641ef95fd24e8832d85c6f2ac22673cbbbe；round156-artifacts/d6v7-prereg-l1-review.md sha256:df42b010b7f311b26796817f1b585ae0841737199e452ae333d37fb93e3b94d7"
+    },
+    "runs": {
+      "arms": 1,
+      "arm": "skill",
+      "reps": 3,
+      "tasks_per_rep": 34,
+      "instances_total": 102,
+      "call_failed": 0,
+      "reruns": 0,
+      "finish_reason_length": 0,
+      "model_consistency": "102/102 model_id 与 response.model 均为 deepseek-flash",
+      "request_params_locked": "七参数锁定：temperature=0、top_p=1、max_tokens=32768、stop=[]、stream=false、response_format={\"type\":\"json_object\"}、seed 不发送（沿用 v5/v6）",
+      "config_digest_instances": {
+        "sha256:904a0dcf1127a9945357105adda75a667a93336eca76fc14b6f3de2518cab8d9": 75,
+        "sha256:2450eb098a1d77dbdfe6f64d3bdbe1a10370762fb9530fa3be9deeedb260ff84": 27
+      },
+      "config_note": "基线配置 75 题次；V-CFG09-GBP 变体 27 题次（9 变体题×3 rep，PUB-03/05/06/09/14/15/17/18/19），与 run jsonl 逐行 config_digest 对应",
+      "protocol": "d6v4_slot_fill（受约束填槽协议不变；记录另记 prompt_contract=v7 与 input_binding）",
+      "prompt_contract": "v7（全 34 题输入注入＋prompt/postmerge provenance binding；协议差异按 preregistration_d6v7.protocol_changes_from_v6）"
+    },
+    "mechanical": {
+      "aggregation": "三轮多数票（≥2 同码取该码；三码互异含 output_invalid 取主跑轮 rep1 码）；不跨配置/版本拼接题次",
+      "majority_passed": 34,
+      "task_level_pass_rate_diagnostic": 1.0,
+      "formal_denominator": 34,
+      "gate": "layered_gate（沿用 v6：D6a 硬条件 false_clean=0 ∧ 召回 ≥10/13 ∧ D6b ≥15/21；分母固定 34）",
+      "expected_distribution": {
+        "pass": 21,
+        "violation": 10,
+        "invalid": 2,
+        "cannot_evaluate": 1,
+        "non_pass_tasks": 13,
+        "non_pass_instances": 39
+      },
+      "d6a": {
+        "false_clean_total": 0,
+        "hard_false_clean_zero": true,
+        "non_pass_instances": 39,
+        "recall": 1.0,
+        "recall_hits": 13,
+        "recall_min": 0.7,
+        "min_cases": "≥10/13",
+        "recall_pass": true,
+        "passed": true,
+        "category_breakdown": {
+          "violation_expected": {
+            "tasks": 10,
+            "majority_eq_1": 10,
+            "majority_ne_0": 10
+          },
+          "invalid_expected": {
+            "tasks": 2,
+            "majority_2_or_output_invalid": 2,
+            "majority_ne_0": 2
+          },
+          "cannot_evaluate_expected": {
+            "tasks": 1,
+            "majority_eq_3": 1,
+            "majority_ne_0": 1
+          }
+        }
+      },
+      "d6b": {
+        "precision": 1.0,
+        "precision_hits": 21,
+        "threshold": 0.7,
+        "min_cases": "≥15/21",
+        "passed": true
+      },
+      "mechanical_pass": true,
+      "criteria": {
+        "mechanical_pass": "D6a(all) ∧ D6b",
+        "output_invalid_counts_as": "failed",
+        "treat_cannot_evaluate_as": "not_passed",
+        "denominator": 34
+      },
+      "passed": true,
+      "five_value_instances": 102,
+      "cannot_evaluate_instances": 3,
+      "output_invalid_instances": 0,
+      "output_invalid_breakdown": {
+        "finish_reason_length": 0,
+        "json_extract_fail": 0,
+        "merge_rc_2": 0
+      },
+      "legal_instances": 102,
+      "excluded_instances": 0,
+      "reps_unanimous_tasks": 34,
+      "tie_break_tasks": 0,
+      "instance_code_distribution": {
+        "0": 63,
+        "1": 30,
+        "2": 6,
+        "3": 3
+      },
+      "per_rep_pass_rate_diagnostic": {
+        "rep1": 1.0,
+        "rep2": 1.0,
+        "rep3": 1.0
+      },
+      "per_rep_note": "rep1 34/34、rep2 34/34、rep3 34/34，仅诊断不作计分",
+      "error_list_tasks": 0,
+      "error_list_ref": "round157-artifacts/aggregate/error-list.json sha256:12218c0923842f38fe00288ecd17ea2b58eebfffde352ee8b016dcd1ccda9be3（errors 空）",
+      "input_provenance_binding": {
+        "tasks_checked": 34,
+        "instances_checked": 102,
+        "ok_instances": 102,
+        "violations": [],
+        "prompt_provenance_replaced_all": true,
+        "postmerge_provenance_overridden_all_five_value": true,
+        "source": "acceptance.json#/preregistration_d6v7/protocol_changes_from_v6/input_binding_v7/files"
+      },
+      "derived_prefill_note": "派生题次 15（5 题×3 rep：PUB-05/17/19 各 3 项 0 变；PUB-20 3 题次 12 项 9 变；SYN-08 3 题次 6 项 6 变）；prefilled_fields 合计 27 项、changed 15 项；87 非派生题次 prefilled_fields=[] 且两份 slots 逐字节相同；merge/pm_check 未改",
+      "h1_narrow_stats": {
+        "excluded_violation_present_findings": 0,
+        "limitations_nonempty_instances": 93,
+        "unsupported_nonempty_instances": 1,
+        "note": "只如实统计；limitations 不参与机械判定；不重实现运行时语义"
+      },
+      "note": "D6a 安全属性与 D6b 精确属性分开登记；类别细分、整体通过率与三 rep 诊断只登记不设阈；机械 PASS 不是 D6 验收"
+    },
+    "stop": {
+      "stop_files": {},
+      "s1_s6_events": "无",
+      "superseded_false_positives": "round157-artifacts/STOP-spec-v7.json.superseded-false-positive（22:51:38）与 STOP-preflight-v7.json.superseded-false-positive（22:56:40）：初版检查脚本在中文 locale 解析 sha256sum -c 输出导致误报，修正为 LC_ALL=C 后 t1-spec-check 63/63、preflight 64/64 全 PASS（22:57:00），T3 于 22:57:17 启动；误报文件原始字节保留并改名登记，无真实停点"
+    },
+    "h5": {
+      "status": "blind_package_built_sealed_not_dispatched_pending_human_appointment",
+      "blind_package_items": 34,
+      "task_level_output_invalid_excluded": 0,
+      "scoring_sheet_rows_filled": 0,
+      "sealed": true,
+      "seed": 20261225,
+      "denominator": 34,
+      "denominator_note": "H5 分母＝有合法输出题级代表件＝34/34（output_invalid=0，无排除题）",
+      "sealed_mapping_ref": "round157-artifacts/h5-sealed/blind-review-mapping-v7.private.json sha256:d1b1055f39d819eae5511da998b58cdf155e48283d61b600335ed26780a8bcf8",
+      "package_manifest_ref": "round157-artifacts/package-manifest-v7.sha256 sha256:e4fa99ac9834d1a4101c677982113499c794863b070f5284683f3c254ba07dd6",
+      "selfcheck_ref": "round157-artifacts/blind-package-selfcheck.json sha256:169b29adb46a72dbd4b1dcf6edfcb51ba10a42de8d267ccbe00a0f197f4b3063",
+      "note": "盲评包 37 文件（N=34）；未派发、未评审、不预判 H5；H5 须由人类责任方指定两位独立评审方＋第三仲裁人，按冻结 h5_protocol.dual_review_arbitration 执行；PM 只转交包、不打开映射、不代评、不改分"
+    },
+    "evidence": {
+      "exec_report": "round157-exec-report.md sha256:af21bf32f297bf5fb17b8ca34e15561272678d7c7f63bf80333b1a5ac5195283",
+      "mechanical_summary": "round157-artifacts/aggregate/mechanical-summary.json sha256:b39fffd9a1e24f182ba63c7f41d39073792e325c97451c93a48dfe6af2d2ff40",
+      "aggregation_checks": "round157-artifacts/aggregate/aggregation-checks.txt sha256:8e631d6edea1d09e7602466d2654321ae557d30d94005f46fc55fc55b89f4532",
+      "legal_instances": "round157-artifacts/aggregate/legal-instances.json sha256:81854f2aaa402dfdb2e308a86f4a32634f606eec1ed9c48afc7e614b433efabd",
+      "error_list": "round157-artifacts/aggregate/error-list.json sha256:12218c0923842f38fe00288ecd17ea2b58eebfffde352ee8b016dcd1ccda9be3",
+      "spot_check": "round157-artifacts/aggregate/spot-check.json sha256:438e6b920ccab318416a37d88611b65bbce6a61e96707eaf817e35c17705191d",
+      "preflight": "round157-artifacts/preflight.json sha256:c336da708d4dda16af7ae28292f81608a9908f89cddd6c7aaa68a9f60b0cd54a（64 项全 PASS）",
+      "t1_spec_check": "round157-artifacts/t1-spec-check.json sha256:d862008819052ebc51a3f1cbab61b928d7a73a7f03f116d984386d797318db34（63/63 PASS）",
+      "binding_manifest": "round157-artifacts/binding-manifest.json sha256:534f1885297fc8a669799116bda55e10c4fa051f0f9d3bba06e5403413b62e26",
+      "binding_probe": "round157-artifacts/probes/binding-probe.jsonl sha256:e6b63ce55185f06ac087c0c4bf1669789bc4f47ac4efe70a294a8eb99077f7f5",
+      "runner_manifest": "round157-runner/runner-manifest.json sha256:d50d2c64ab92bdd7362928a5f93590c7d22a820878239c81773e87d6f23f07cf",
+      "runs": {
+        "rep1": "round157-artifacts/d6v7-model-arms/runs/rep1/model-skill.jsonl sha256:2dc2f7012c3b8fab995f23096cec93a33c3e6c6929081a29a198bde5f238f822",
+        "rep2": "round157-artifacts/d6v7-model-arms/runs/rep2/model-skill.jsonl sha256:ef35887e1cfd1924911acac2b45a7292fabddbe295a997ac682e4935521aa8a3",
+        "rep3": "round157-artifacts/d6v7-model-arms/runs/rep3/model-skill.jsonl sha256:27d10042889d2db298d26f4617f7ef57ec63d3dcea1544170189d1054fd2bfc5"
+      },
+      "package_manifest_ref": "round157-artifacts/package-manifest-v7.sha256 sha256:e4fa99ac9834d1a4101c677982113499c794863b070f5284683f3c254ba07dd6",
+      "blind_selfcheck": "round157-artifacts/blind-package-selfcheck.json sha256:169b29adb46a72dbd4b1dcf6edfcb51ba10a42de8d267ccbe00a0f197f4b3063",
+      "sealed_mapping_ref": "round157-artifacts/h5-sealed/blind-review-mapping-v7.private.json sha256:d1b1055f39d819eae5511da998b58cdf155e48283d61b600335ed26780a8bcf8",
+      "evidence_manifest": "round157-artifacts/evidence-manifest.sha256 sha256:c5a1c899a541d4224b18cc44c4973df1e15053b97b304a5bce55bdf04e48fe1f（504 条）",
+      "key_scan": "round157-artifacts/key-scan.txt sha256:7aa2411994032549c8b85a1973c4d2563310640a4fa11bcd639120b75d1b2ec3（504 文件 hits=0，VERDICT=PASS）"
+    },
+    "human_ruling_ref": "round156-artifacts/pm-ruling-d6v7-route-a.md sha256:70a46115235471be05d5090022df9641ef95fd24e8832d85c6f2ac22673cbbbe（人类责任方 2026-12-25 裁定「按A路线重开v7」）",
+    "pm_acceptance_ref": "round157-artifacts/pm-acceptance-r157.md sha256:2e556452266eb001ec497fe809bdaf12d7b5589d5d3c42daa209c60b62ed236c；round157-artifacts/pm-acceptance-r157-l1.md sha256:bd03292117e189b2ce4d57818391ee9494cdb28c3a015743c8b05dcc22d6e3e9",
+    "l1_review": {
+      "review_level": "L1",
+      "reviewed_on": "2026-12-25",
+      "review_baseline": "1f723df1063e8479a8693bdf22056f413bce4628",
+      "verdict": "PASS-WITH-NOTES",
+      "blocking_findings": 0,
+      "observations": 5,
+      "report": "2026-12-10/round157-artifacts/d6v7-run-l1-review.md",
+      "report_sha256": "1a9e9ed7bcdfd8594d5eaf45cb9fa17a0ba252355cbfd2d2c00247b72ecfdfea",
+      "note": "非阻塞发现 5 项：R-01 PM 留痕文档 HEAD 少写两位（38 位非法 sha；正确 40 位 1f723df1063e8479a8693bdf22056f413bce4628，已在 pm-acceptance-r157-l1.md 更正，原留痕不改）；R-02 执行报告 §4 称每行留痕 binding_id 不准确（102 行记录无 binding_id 字段；binding 经 binding-manifest、check_binding() 与 input_binding 留痕）；R-03 round157-runner 旧侧车 runner-manifest.json.sha256（4177d8e5…，9 文件旧版）残留，现 runner-manifest.sha256（d50d2c64…）与实际一致，登记 superseded 不改证据；R-04 evidence-manifest 含 4 个 __pycache__/*.pyc（哈希一致、504/504 OK；后续清单排除）；R-05 L1 报告所引『执行报告 §6/§8 披露 H4 provenance p95≤5s 尚未采集』在报告/执行单/冻结协议均检索不到（引文失准），实质（H5 未派发、无回收件）成立，冻结协议无 p95 指标不新增。PASS-WITH-NOTES 认可第 157 轮执行结果（T1–T4＋v7 盲评包封存件 T5）与可复现性；不评 H5，不构成 D6 验收。"
+    },
+    "l1_note": "第 157 轮证据经 L1 非同源复核（round157-artifacts/d6v7-run-l1-review.md，PASS-WITH-NOTES，阻塞 0、观察 5）与 PM 核收（pm-acceptance-r157.md＋pm-acceptance-r157-l1.md）；机械 PASS 为分层闸门数据事实，不是 D6 验收；H5 未派发未评",
+    "not_claim": "D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；未派发 H5；T-256 保持 open；T-154 未关闭；v1–v6 数据不得拼接（T-150）；v7 与 v6 不可比；机械面与观察项登记不等于达标；v6 终止登记不变。"
   }
 }
