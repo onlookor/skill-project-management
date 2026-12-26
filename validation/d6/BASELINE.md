@@ -477,3 +477,12 @@
 - **节律与偏差**：两份早期误报 STOP（`round157-artifacts/STOP-spec-v7.json.superseded-false-positive` 22:51:38、`STOP-preflight-v7.json.superseded-false-positive` 22:56:40；初版检查脚本在中文 locale 解析 `sha256sum -c` 输出误报）原始字节保留并改名登记作废，修正 `LC_ALL=C` 后 t1-spec-check 63/63、preflight 64/64 全 PASS（22:57:00），T3 于 22:57:17 启动，无真实停点；runner-manifest 9→11 文件后补登记（不影响 T3/T4 语义与 binding 冻结）。
 - **非宣称**：**D6 未验收**；**C1 未达标声明**；**M6 未 closed**；**`v1.0.0` 不可发布**（T-154）；**T-256 保持 `open`**（待人类责任方指定两位独立 H5 评审方＋第三仲裁人、H5≥70% 达标及验收登记后才可关闭）；v1–v6 不拼接（T-150）；v7 与 v6 不可比；机械 PASS 为分层闸门数据事实、不是验收结论；§17 为冻结历史，其「待执行」由本节说明，不改 §17 正文。
 - **登记载体**：`acceptance.json#/evaluation_d6v7`（`status=mechanical_passed_pending_h5`、`l1_review`、`h5` 封存待派发）；证据清单 `round157-artifacts/evidence-manifest.sha256`（sha256 `c5a1c899a541d4224b18cc44c4973df1e15053b97b304a5bce55bdf04e48fe1f`，504 条）；执行报告 round157-exec-report.md（sha256 `af21bf32f297bf5fb17b8ca34e15561272678d7c7f63bf80333b1a5ac5195283`）；本批执行单 round157-batch0278-signoff.md。
+
+## 19. D6-v7 H5 正式盲评登记（批次 0282；双评审一致 34/34=100.00%≥70%；第三仲裁未启用；待人类验收）
+
+- **执行与结果（第 157 轮，2026-12-26，仓库外证据轮、无提交）**：机械面达标后按冻结 h5_protocol 委派；人类责任方指定两位独立评审方（A＝契约—追溯向、B＝可用性—负例向；与执行方独立、彼此独立）＋第三仲裁人；同一 v7 盲评包（37 文件、N=34、seed 20261225；manifest e4fa99ac…、自检 169b29ad…）、同一冻结 rubric（22c313a5cd4b7a79149b1615080c8d1054db80e049eee6c76477e2788e9a1d08）、等权、三值口径；两评审各自独立盲评并回填同一空表 34 行。
+- **双评与仲裁**：逐题逐项（34 题×H1–H4、H5、无法判断标记）204/204 格一致、分歧 0 题；按冻结 dual_review_arbitration「一致取一致值」；第三仲裁人未启用（收到 PM 无分歧通知后仅记录未作判定、未生成仲裁表）。
+- **H5 结果**：H5 通过 34/34＝100.00% ≥ 70%（分母 34、output_invalid 0、无法判断 0）；诊断项 H1–H4 均 34/34；未达门槛题次 0。
+- **回执与核收**：A 表 3c97ebc4…、A README de0d6dcf…；B 表 84ace6f7…、B README 0b08a050…（B README 侧车经 O-H5-1 重出后 -c OK，正文与判定未变）；PM 核收 pm-acceptance-h5-review-r157.md（0677676d…）、pm-acceptance-h5-arbitration-r157.md（a56fb4f5…）、pm-addendum-01-h5-status-and-oh5-1.md（7de9f025…）；盲评包 37/37 OK；封存映射 round157-artifacts/h5-sealed/blind-review-mapping-v7.private.json sha256 d1b1055f… 未解封（解封时点由人类责任方裁定）。
+- **登记载体**：`acceptance.json#/evaluation_d6v7`（status=h5_passed_pending_acceptance；h5.status=reviewed_h5_passed；h5_result；h5_review_evidence）；本批执行单 task-briefs/round157-batch0282-h5-registration.md。
+- **非宣称**：**D6 未验收**；H5 达标不等于 D6 验收（验收结论由人类责任方裁定并另行登记）；**C1 未达标声明**；**M6 未 closed**；**`v1.0.0` 不可发布**（T-154）；**T-256 保持 `open`**（待人类验收登记）；v1–v6 不拼接（T-150）；v7 与 v6 不可比；v6 终止登记不变；§18「待 H5」由本节说明，不改 §18 正文。

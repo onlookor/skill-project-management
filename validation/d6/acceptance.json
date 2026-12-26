@@ -1,6 +1,6 @@
 {
   "acceptance_version": "0.1.0",
-  "status": "d6v7_mechanical_passed_pending_h5",
+  "status": "d6v7_h5_passed_pending_acceptance",
   "baseline_models": {
     "mode": "external_api",
     "definition_status": "executed_single_observation",
@@ -2533,7 +2533,7 @@
   },
   "evaluation_d6v7": {
     "version": "d6-v7",
-    "status": "mechanical_passed_pending_h5",
+    "status": "h5_passed_pending_acceptance",
     "executed_on": "2026-12-25",
     "round": 157,
     "registry_batch": "0278",
@@ -2678,10 +2678,10 @@
       "superseded_false_positives": "round157-artifacts/STOP-spec-v7.json.superseded-false-positive（22:51:38）与 STOP-preflight-v7.json.superseded-false-positive（22:56:40）：初版检查脚本在中文 locale 解析 sha256sum -c 输出导致误报，修正为 LC_ALL=C 后 t1-spec-check 63/63、preflight 64/64 全 PASS（22:57:00），T3 于 22:57:17 启动；误报文件原始字节保留并改名登记，无真实停点"
     },
     "h5": {
-      "status": "blind_package_built_sealed_not_dispatched_pending_human_appointment",
+      "status": "reviewed_h5_passed",
       "blind_package_items": 34,
       "task_level_output_invalid_excluded": 0,
-      "scoring_sheet_rows_filled": 0,
+      "scoring_sheet_rows_filled": 34,
       "sealed": true,
       "seed": 20261225,
       "denominator": 34,
@@ -2689,7 +2689,47 @@
       "sealed_mapping_ref": "round157-artifacts/h5-sealed/blind-review-mapping-v7.private.json sha256:d1b1055f39d819eae5511da998b58cdf155e48283d61b600335ed26780a8bcf8",
       "package_manifest_ref": "round157-artifacts/package-manifest-v7.sha256 sha256:e4fa99ac9834d1a4101c677982113499c794863b070f5284683f3c254ba07dd6",
       "selfcheck_ref": "round157-artifacts/blind-package-selfcheck.json sha256:169b29adb46a72dbd4b1dcf6edfcb51ba10a42de8d267ccbe00a0f197f4b3063",
-      "note": "盲评包 37 文件（N=34）；未派发、未评审、不预判 H5；H5 须由人类责任方指定两位独立评审方＋第三仲裁人，按冻结 h5_protocol.dual_review_arbitration 执行；PM 只转交包、不打开映射、不代评、不改分"
+      "note": "双评审各自独立盲评同一 v7 包并回填 34 行；判定列 204/204 格一致、分歧 0 题，按冻结 dual_review_arbitration 一致取一致值；第三仲裁人未启用（收到 PM 无分歧通知后仅记录未作判定、未生成仲裁表）；H5 结果见 h5_result；PM 不代评、不改分、不打开映射"
+    },
+    "h5_result": {
+      "reviewers": "人类责任方指定的两位独立评审方（A 契约—追溯向、B 可用性—负例向；与执行方独立、彼此独立、未通信、零外呼）＋第三仲裁人（无分歧，未作判定）",
+      "reviewed_on": "2026-12-26",
+      "round": 157,
+      "dispatch_confirmation": "人类责任方 2026-12-26 指定两位独立评审方与第三仲裁人并分别交单；两评审独立盲评同一 v7 盲评包（37 文件、seed 20261225）、同一冻结 rubric（22c313a5cd4b7a79149b1615080c8d1054db80e049eee6c76477e2788e9a1d08）、等权、三值口径",
+      "denominator": 34,
+      "passed": 34,
+      "not_passed": 0,
+      "cannot_judge": 0,
+      "pass_rate": 1.0,
+      "pass_rate_min": 0.7,
+      "threshold_met": true,
+      "h5_passed": true,
+      "diagnostics": {
+        "H1": {"passed": 34, "failed": 0, "cannot_judge": 0, "pass_rate": 1.0},
+        "H2": {"passed": 34, "failed": 0, "cannot_judge": 0, "pass_rate": 1.0},
+        "H3": {"passed": 34, "failed": 0, "cannot_judge": 0, "pass_rate": 1.0},
+        "H4": {"passed": 34, "failed": 0, "cannot_judge": 0, "pass_rate": 1.0}
+      },
+      "h5_passed_items": ["ITEM-0001", "ITEM-0002", "ITEM-0003", "ITEM-0004", "ITEM-0005", "ITEM-0006", "ITEM-0007", "ITEM-0008", "ITEM-0009", "ITEM-0010", "ITEM-0011", "ITEM-0012", "ITEM-0013", "ITEM-0014", "ITEM-0015", "ITEM-0016", "ITEM-0017", "ITEM-0018", "ITEM-0019", "ITEM-0020", "ITEM-0021", "ITEM-0022", "ITEM-0023", "ITEM-0024", "ITEM-0025", "ITEM-0026", "ITEM-0027", "ITEM-0028", "ITEM-0029", "ITEM-0030", "ITEM-0031", "ITEM-0032", "ITEM-0033", "ITEM-0034"],
+      "dual_review": {"agreement_cells": 204, "total_cells": 204, "disputed_items": 0, "note": "34 题×（H1–H4、H5、无法判断标记）逐题逐项一致；按冻结 dual_review_arbitration 一致取一致值"},
+      "arbitration": {"invoked": false, "reason": "无分歧题", "no_dispute_notice": "round157-h5-arbitration/no-dispute-notice.md sha256:e6e223c1b0549e5cbfb85581a6f6efc8a27912cc0a77be0e82b9d56b37fb2844", "arbitrator_record": "round157-h5-arbitration/README.md sha256:d34924fd7396d85644874c929e7a0ab5be57214053bc299a1f34231fb9da4bc1（未作判定、未生成仲裁表）"},
+      "reviewer_artifacts": {
+        "reviewer_a_sheet": "round157-h5-review-A/scoring-sheet-filled.csv sha256:3c97ebc4e8267f6c19f54962c2b840b5abd11a07c9f62a61f89a2ea8c0257412",
+        "reviewer_a_readme": "round157-h5-review-A/README.md sha256:de0d6dcf4e233c6abbd051b18d44d49a3580458502d7a04e0914859f1d077d13",
+        "reviewer_b_sheet": "round157-h5-review-B/scoring-sheet-filled.csv sha256:84ace6f7056378a1e951793ce6ad4d4ab2baf51e655f418187c2e3575e263433",
+        "reviewer_b_readme": "round157-h5-review-B/README.md sha256:0b08a050e263f1d5fbe4fe92cd338cb3e500357cb1be9e8bb5aeac892e32918b"
+      },
+      "pm_verification": "round157-artifacts/pm-acceptance-h5-review-r157.md sha256:0677676d00aa39fbfd235d47b09a139d70b2f11879540e0a217198f1e5007a6e；round157-artifacts/pm-acceptance-h5-arbitration-r157.md sha256:a56fb4f50603fcdd0606000cf1f20b25da01a3893e1c9ec8e2c66d7b97d47345；round157-artifacts/pm-addendum-01-h5-status-and-oh5-1.md sha256:7de9f0259b5de63df7d9314a79af8e2d986cf0b5ae8e3e531ad089bbdcff90e8（O-H5-1 关闭）",
+      "mapping_status": "封存未解封（round157-artifacts/h5-sealed/blind-review-mapping-v7.private.json sha256:d1b1055f39d819eae5511da998b58cdf155e48283d61b600335ed26780a8bcf8 未读出；解封时点由人类责任方裁定）",
+      "review_notes": "两评审独立判全部 34 题通过、无法判断 0；共同备注的文案级观察（ITEM-0004/0007/0009/0016/0018）非阻断，不重评、不改分；A/B 视角差异不改变判据。"
+    },
+    "h5_review_evidence": {
+      "briefs": "task-briefs/round157-d6v7-h5-reviewer-a.md sha256:af722130eb878bb3edaa57b944d74b05f0b295244e3664731b0df01651486645；task-briefs/round157-d6v7-h5-reviewer-b.md sha256:edeb44a7ff183c20643cba2ed84a95c6543b9f09056592f832216a89db92ba8d；task-briefs/round157-d6v7-h5-arbitrator.md sha256:88b7625b0778033742b294148d8a54ffcc2e853fb3bbcc3ebeeed7d912f63cd3",
+      "return_dirs": "round157-h5-review-A/、round157-h5-review-B/、round157-h5-arbitration/（含侧车；B README 侧车经 O-H5-1 重出后 -c OK）",
+      "pm_verification": "round157-artifacts/pm-acceptance-h5-review-r157.md sha256:0677676d…；round157-artifacts/pm-acceptance-h5-arbitration-r157.md sha256:a56fb4f5…；round157-artifacts/pm-addendum-01-h5-status-and-oh5-1.md sha256:7de9f025…",
+      "package_manifest": "round157-artifacts/package-manifest-v7.sha256 sha256:e4fa99ac9834d1a4101c677982113499c794863b070f5284683f3c254ba07dd6（37/37 OK）",
+      "selfcheck": "round157-artifacts/blind-package-selfcheck.json sha256:169b29adb46a72dbd4b1dcf6edfcb51ba10a42de8d267ccbe00a0f197f4b3063",
+      "sealed_mapping": "round157-artifacts/h5-sealed/blind-review-mapping-v7.private.json sha256:d1b1055f39d819eae5511da998b58cdf155e48283d61b600335ed26780a8bcf8（未解封）"
     },
     "evidence": {
       "exec_report": "round157-exec-report.md sha256:af21bf32f297bf5fb17b8ca34e15561272678d7c7f63bf80333b1a5ac5195283",
@@ -2728,6 +2768,6 @@
       "note": "非阻塞发现 5 项：R-01 PM 留痕文档 HEAD 少写两位（38 位非法 sha；正确 40 位 1f723df1063e8479a8693bdf22056f413bce4628，已在 pm-acceptance-r157-l1.md 更正，原留痕不改）；R-02 执行报告 §4 称每行留痕 binding_id 不准确（102 行记录无 binding_id 字段；binding 经 binding-manifest、check_binding() 与 input_binding 留痕）；R-03 round157-runner 旧侧车 runner-manifest.json.sha256（4177d8e5…，9 文件旧版）残留，现 runner-manifest.sha256（d50d2c64…）与实际一致，登记 superseded 不改证据；R-04 evidence-manifest 含 4 个 __pycache__/*.pyc（哈希一致、504/504 OK；后续清单排除）；R-05 L1 报告所引『执行报告 §6/§8 披露 H4 provenance p95≤5s 尚未采集』在报告/执行单/冻结协议均检索不到（引文失准），实质（H5 未派发、无回收件）成立，冻结协议无 p95 指标不新增。PASS-WITH-NOTES 认可第 157 轮执行结果（T1–T4＋v7 盲评包封存件 T5）与可复现性；不评 H5，不构成 D6 验收。"
     },
     "l1_note": "第 157 轮证据经 L1 非同源复核（round157-artifacts/d6v7-run-l1-review.md，PASS-WITH-NOTES，阻塞 0、观察 5）与 PM 核收（pm-acceptance-r157.md＋pm-acceptance-r157-l1.md）；机械 PASS 为分层闸门数据事实，不是 D6 验收；H5 未派发未评",
-    "not_claim": "D6 未验收；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；未派发 H5；T-256 保持 open；T-154 未关闭；v1–v6 数据不得拼接（T-150）；v7 与 v6 不可比；机械面与观察项登记不等于达标；v6 终止登记不变。"
+    "not_claim": "D6 未验收；H5 双评一致 34/34=100.00%≥70%（分母 34、output_invalid 0、无法判断 0；仲裁未启用）；C1 未达标声明；M6 未 closed；v1.0.0 不可发布；H5 已派发并回收（人类指定两位独立评审＋第三仲裁人）；T-256 保持 open（待人类验收登记）；T-154 未关闭；v1–v6 数据不得拼接（T-150）；v7 与 v6 不可比；H5 达标不等于 D6 验收；v6 终止登记不变。"
   }
 }
