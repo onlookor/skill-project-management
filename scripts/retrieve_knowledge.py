@@ -465,7 +465,7 @@ def load_testset(path):
 
 def classify_failure(row, methods_by_id, ontology_by_id):
     entry = methods_by_id.get(row["expected"]) or ontology_by_id.get(row["expected"])
-    raw_field = entry["fields"][KEY_FIELD[row["key"]]]
+    raw_field = entry["fields"].get(KEY_FIELD[row["key"]], "")
     v = normalize(row["value"])
     if row["value"] in raw_field and v not in normalize(raw_field):
         return "归一化问题"
