@@ -92,6 +92,34 @@ V2_STOPWORDS = (
 )
 # 剥离顺序（冻结）：词长降序、同长按码位升序
 V2_STOPWORD_ORDER = tuple(sorted(set(V2_STOPWORDS), key=lambda w: (-len(w), w)))
+# 检索 v3 开发候选（批次 0305，ADR-0047 阶段一；--c1-v3 默认关闭；开发阶段候选选择器、非冻结规格）
+# 公式/参数按 dev0305-predeclaration.md（仓库外封存件）与执行单 §3.1 冻结；不得新增候选或调参数。
+V3_BM25_B = 0.75
+V3_FIELD_WEIGHTS_ONTOLOGY = {"term": 3, "definition": 2, "label_zh": 1, "relations": 1}
+V3_FIELD_WEIGHTS_METHOD = {"method_name": 3, "when_to_use": 2, "steps": 1, "inputs": 1, "outputs": 1}
+V3_VARIANTS = {
+    "H1A": {"q": "union", "w1": 0.5, "field": False, "len_norm": False,
+            "summary": "H1 双集并集（q=剥离后∪未剥离 n-gram）"},
+    "H1B": {"q": "multi_strip", "w1": 0.5, "field": False, "len_norm": False,
+            "summary": "H1 仅剥离多字虚词（len≥2，单字虚词保留）"},
+    "H2A": {"q": "v2", "w1": 0.5, "field": True, "len_norm": False,
+            "summary": "H2 字段加权（本体 term3/definition2/label_zh1/relations1，"
+                       "方法 method_name3/when_to_use2/steps1/inputs1/outputs1）"},
+    "H2B": {"q": "v2", "w1": 0.5, "field": False, "len_norm": True,
+            "summary": "H2 长度归一（BM25 式 b=0.75，除以 1−b+b·len_e/avg_len）"},
+    "H3A": {"q": "v2", "w1": 0.25, "field": False, "len_norm": False,
+            "summary": "H3 单字权重下调（w1=0.25）"},
+    "H3B": {"q": "v2", "w1": 0.0, "field": False, "len_norm": False,
+            "summary": "H3 仅二元组（w1=0.0，单字贡献为 0）"},
+    "COMB1": {"q": "union", "w1": 0.5, "field": False, "len_norm": True,
+              "summary": "H1+H2 双集并集＋长度归一（b=0.75）"},
+    "COMB2": {"q": "multi_strip", "w1": 0.5, "field": False, "len_norm": True,
+              "summary": "H1+H2 仅多字虚词剥离＋长度归一（b=0.75）"},
+    "COMB3": {"q": "union", "w1": 0.25, "field": False, "len_norm": False,
+              "summary": "H1+H3 双集并集＋单字权重 0.25"},
+    "COMB4": {"q": "union", "w1": 0.5, "field": True, "len_norm": False,
+              "summary": "H1+H2 双集并集＋字段加权（w_f 同 H2A）"},
+}
 REPORT_NOTE = ("本数值仅为 C1 召回率的实测候选值；C1 主口径 = paraphrase 档；"
                "阈值由 T-050 的 ADR 裁定，本通道不宣称 C1 达标。")
 
@@ -293,7 +321,87 @@ def _v2_lexical_scores(key, value, entries):
     return scores
 
 
-def search(key, value, methods, ontology, c1_v2=False):
+def _v3_query_ngrams(value, q_mode):
+    """v3 查询侧 n-gram（批次 0305）：v2＝冻结剥离；union＝剥离后∪未剥离；
+    multi_strip＝仅对 len≥2 的冻结虚词项 str.replace（单字虚词保留）。"""
+    if q_mode == "union":
+        return _v2_query_ngrams(value) | _ngrams_from_normalized(normalize(value))
+    if q_mode == "multi_strip":
+        v = normalize(value)
+        for w in V2_STOPWORD_ORDER:
+            if len(w) >= 2:
+                v = v.replace(w, "")
+        return _ngrams_from_normalized(v)
+    return _v2_query_ngrams(value)
+
+
+def _v3_field_text(entry, name):
+    """v3 字段加权用单字段文本：字典字段序列化同 _fs1_text 规则；缺省空串。"""
+    val = entry["fields"].get(name, "")
+    if isinstance(val, dict):
+        val = " ".join(f"{k} {val[k]}" for k in sorted(val))
+    return val
+
+
+def _v3_lexical_scores(key, value, entries, variant):
+    """v3 开发候选得分（批次 0305；仅降级路径调用）。df/idf 恒按 v2 池级 FS1；
+    公式/参数按 dev0305-predeclaration.md 冻结：字段加权（H2A/COMB4）、
+    长度归一（H2B/COMB1/COMB2，b=0.75）、单字权重（H3A 0.25/H3B 0.0）；score>0 入候选。"""
+    spec = V3_VARIANTS[variant]
+    names = FS1_ONTOLOGY_FIELDS if key == "term" else FS1_METHOD_FIELDS
+    field_weights = V3_FIELD_WEIGHTS_ONTOLOGY if key == "term" else V3_FIELD_WEIGHTS_METHOD
+    grams_by_eid = {e["entry_id"]: _ngrams_from_normalized(normalize(_fs1_text(key, e)))
+                    for e in entries}
+    n = len(entries)
+    df = {}
+    for grams in grams_by_eid.values():
+        for g in grams:
+            df[g] = df.get(g, 0) + 1
+    q = _v3_query_ngrams(value, spec["q"])
+    w1 = spec["w1"]
+
+    def _weight(g):
+        return V2_BIGRAM_WEIGHT if len(g) == 2 else w1
+
+    scores = {}
+    if spec["field"]:
+        for e in entries:
+            terms = []
+            for name in names:
+                grams_f = _ngrams_from_normalized(normalize(_v3_field_text(e, name)))
+                hit = q & grams_f
+                if hit:
+                    terms.append(field_weights[name] * math.fsum(
+                        _weight(g) * math.log(1 + n / df[g]) for g in sorted(hit)))
+            score = math.fsum(terms)
+            if score > 0:
+                scores[e["entry_id"]] = score
+    else:
+        for e in entries:
+            eid = e["entry_id"]
+            hit = q & grams_by_eid[eid]
+            if not hit:
+                continue
+            score = math.fsum(_weight(g) * math.log(1 + n / df[g]) for g in sorted(hit))
+            if score > 0:
+                scores[eid] = score
+    if spec["len_norm"]:
+        lens = {e["entry_id"]: len(re.sub(r"[\W_]+", "", normalize(_fs1_text(key, e))))
+                for e in entries}
+        avg_len = sum(lens.values()) / len(entries)
+        scores = {eid: s / (1 - V3_BM25_B + V3_BM25_B * lens[eid] / avg_len)
+                  for eid, s in scores.items()}
+    return scores
+
+
+def _v3_rank_rule(variant):
+    spec = V3_VARIANTS[variant]
+    return (f"v3 开发候选 {variant}：{spec['summary']}；FS1 IDF 字符 n-gram"
+            f"（二元{V2_BIGRAM_WEIGHT}/单字{spec['w1']}，idf=ln(1+N/df)）得分降序，"
+            f"同分按 entry_id 升序取前 3；读数仅开发/回归参考、不宣称达标")
+
+
+def search(key, value, methods, ontology, c1_v2=False, c1_v3_variant=None):
     v = normalize(value)
     if not v:
         raise DataError(f"查询值为空（归一化后）: key={key}")
@@ -310,6 +418,10 @@ def search(key, value, methods, ontology, c1_v2=False):
         elif v in f:
             substr.append(e["entry_id"])
     if not exact and not substr:
+        if c1_v3_variant is not None:
+            scores = _v3_lexical_scores(key, value, entries, c1_v3_variant)
+            ranked = sorted(scores, key=lambda eid: (-scores[eid], eid))
+            return ranked[:FALLBACK_TOP_K], _v3_rank_rule(c1_v3_variant)
         if c1_v2:
             scores = _v2_lexical_scores(key, value, entries)
             ranked = sorted(scores, key=lambda eid: (-scores[eid], eid))
@@ -618,7 +730,16 @@ def main(argv=None):
             "    二元1.0/单字0.5，idf=ln(1+N/df)，查询先按冻结虚词表剥离；math.fsum 按 n-gram 升序求和，取前 3）。\n"
             "  与 --concept-bridges 同开: 精确100/子串60/桥接40 加和＋FS1 IDF 词面得分（恒计算，禁跨池）合并排序取前 3；\n"
             "    trace 仍记录全部命中桥接行（含跨池行，供审计，不贡献得分）。\n"
-            "  关闭时行为与输出与旧版逐字节一致；v2 读数仅作开发/回归参考，不作达标依据。"
+            "  关闭时行为与输出与旧版逐字节一致；v2 读数仅作开发/回归参考，不作达标依据。\n"
+            "\n"
+            "检索 v3 开发通道（--c1-v3，默认关闭；批次 0305，ADR-0047 阶段一开发批）:\n"
+            "  --c1-v3-variant NAME 为开发阶段候选选择器、非冻结规格；仅允许 10 个预声明候选：\n"
+            "    H1A/H1B（H1 虚词剥离策略）、H2A/H2B（H2 字段加权/长度归一）、H3A/H3B（H3 n-gram 权重）、\n"
+            "    COMB1–COMB4（上述机制组合）；公式/参数见批次 0305 预声明封存件与 ADR-0047。\n"
+            "  仅降级路径生效（精确/子串均无命中时）；精确/子串语义与默认/--c1-v2 行为输出逐字节不变。\n"
+            "  用法: --c1-v3 必须同时给 --c1-v3-variant；与 --c1-v2、--concept-bridges 互斥（用法错误 rc=2；\n"
+            "    组合规则由冻结阶段写死，开发阶段不支持）。\n"
+            "  读数仅开发/回归参考、不宣称达标；冻结形态由后继冻结批另定。"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -631,14 +752,29 @@ def main(argv=None):
                         help="开启概念桥接模式（默认关闭；读取冻结桥接表，计分与追溯见 epilog；ADR-0042）")
     parser.add_argument("--c1-v2", action="store_true",
                         help="开启 C1 检索 v2（默认关闭；ADR-0045 冻结：FS1＋IDF 字符 n-gram 降级与桥接治理，见 epilog）")
+    parser.add_argument("--c1-v3", action="store_true",
+                        help="开启 C1 检索 v3 开发通道（默认关闭；批次 0305，ADR-0047 阶段一；须同时给 --c1-v3-variant，见 epilog）")
+    parser.add_argument("--c1-v3-variant", metavar="NAME",
+                        help="v3 开发阶段候选选择器（非冻结规格）：H1A/H1B/H2A/H2B/H3A/H3B/COMB1–COMB4；读数仅开发/回归参考、不宣称达标")
     args = parser.parse_args(argv)
 
     if not args.query and not args.testset:
         parser.error("需要 --query 或 --testset 之一")
     if args.report and not args.testset:
         parser.error("--report 需与 --testset 联用")
+    if args.c1_v3 and not args.c1_v3_variant:
+        parser.error("--c1-v3 必须同时给 --c1-v3-variant NAME（开发阶段候选选择器）")
+    if args.c1_v3_variant and not args.c1_v3:
+        parser.error("--c1-v3-variant 需与 --c1-v3 联用")
+    if args.c1_v3 and args.c1_v2:
+        parser.error("--c1-v3 与 --c1-v2 互斥，不得同开")
+    if args.c1_v3 and args.concept_bridges:
+        parser.error("--c1-v3 与 --concept-bridges 开发阶段不支持同开（组合规则由冻结阶段写死）")
 
     try:
+        if args.c1_v3 and args.c1_v3_variant not in V3_VARIANTS:
+            raise DataError(f"未知 --c1-v3-variant: {args.c1_v3_variant!r}"
+                            f"（仅限 {'/'.join(sorted(V3_VARIANTS))}）")
         methods = load_methods(METHODS_PATH)
         ontology = load_ontology(ONTOLOGY_PATH)
         check_unique(methods, "方法数据源")
@@ -663,7 +799,9 @@ def main(argv=None):
                 continue
             if bridges is None:
                 matched, rank_rule = search(row["key"], row["value"], methods, ontology,
-                                            c1_v2=args.c1_v2)
+                                            c1_v2=args.c1_v2,
+                                            c1_v3_variant=(args.c1_v3_variant
+                                                           if args.c1_v3 else None))
                 res = {
                     "query_id": row["query_id"],
                     "key": row["key"],
