@@ -20,8 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # 冻结锁（ADR-0042，批次 0245）：表文件 sha256 与语义源锁哈希。
-TABLE_SHA256 = "1c5b184d3855537114f69afb5da50588ce453c47ac6339566556f92110573432"
-SOURCE_LOCK_SHA256 = "4cd6584cd5762e1e40fae7fe602845acbe0ef86d39b2a69475da8e1394a44098"
+TABLE_SHA256 = "16425ffc64d085479ad8a0dfacef9df4e28ed8d60bd7f86672b4c0050542b32d"
+SOURCE_LOCK_SHA256 = "dbafb271c4896b0126be2f5e00e5838eabd18c820b15b2ae77925009c7b9d538"
 
 FIELDS = ("surface", "concept", "entry_id", "source", "evidence", "lang", "note")
 SOURCES = ("derived:def-phrase", "derived:variant", "derived:term-split",

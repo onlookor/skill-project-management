@@ -6188,12 +6188,12 @@
         },
         {
           "file": "knowledge/concept-bridges.jsonl",
-          "line": 25,
+          "line": 27,
           "form": "term_id"
         },
         {
           "file": "knowledge/concept-bridges.jsonl",
-          "line": 26,
+          "line": 28,
           "form": "term_id"
         }
       ]
@@ -6208,12 +6208,12 @@
         },
         {
           "file": "knowledge/concept-bridges.jsonl",
-          "line": 29,
+          "line": 31,
           "form": "term_id"
         },
         {
           "file": "knowledge/concept-bridges.jsonl",
-          "line": 30,
+          "line": 32,
           "form": "term_id"
         }
       ]
@@ -6228,17 +6228,17 @@
         },
         {
           "file": "knowledge/concept-bridges.jsonl",
-          "line": 32,
-          "form": "term_id"
-        },
-        {
-          "file": "knowledge/concept-bridges.jsonl",
-          "line": 33,
-          "form": "term_id"
-        },
-        {
-          "file": "knowledge/concept-bridges.jsonl",
           "line": 34,
+          "form": "term_id"
+        },
+        {
+          "file": "knowledge/concept-bridges.jsonl",
+          "line": 35,
+          "form": "term_id"
+        },
+        {
+          "file": "knowledge/concept-bridges.jsonl",
+          "line": 36,
           "form": "term_id"
         }
       ]
@@ -6256,16 +6256,6 @@
     "T-E-009": {
       "term": "SOW / RFQ / RFP",
       "locations": [
-        {
-          "file": "knowledge/concept-bridges.jsonl",
-          "line": 36,
-          "form": "term_id"
-        },
-        {
-          "file": "knowledge/concept-bridges.jsonl",
-          "line": 37,
-          "form": "term_id"
-        },
         {
           "file": "knowledge/concept-bridges.jsonl",
           "line": 38,
@@ -6294,6 +6284,16 @@
         {
           "file": "knowledge/concept-bridges.jsonl",
           "line": 43,
+          "form": "term_id"
+        },
+        {
+          "file": "knowledge/concept-bridges.jsonl",
+          "line": 44,
+          "form": "term_id"
+        },
+        {
+          "file": "knowledge/concept-bridges.jsonl",
+          "line": 45,
           "form": "term_id"
         }
       ]

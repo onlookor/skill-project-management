@@ -82,6 +82,7 @@
 
 **T-A-005 Constraint**
 - 定义：作用于 `Outcome` 或 `Commitment` 的限制。通用分类为 `goal`（目标类）、`environment`（环境类）、`solution`（方案类）。领域子类由接口契约的 `constraint_domains` 槽位声明。
+- `label_zh`：约束
 - `anchored_entry`：`Constraint`
 - `grounding_ref`：`ProjectCO-2024`
 - `provenance_note`：Constraint 作为核心层基元来自 ProjectCO；三类通用分类为技能自身贡献，用于在宿主未启用任何领域本体插件时提供领域无关的约束分类（CHARTER.md 承诺 C4）。
@@ -99,6 +100,7 @@
 
 **T-A-007 Assertion**
 - 定义：关于实体（Particulars）与类型（Universals）的人类陈述，是本体中可验证性的最小单元。在本技能中是 `Deliverable` 可验证性的载体（G-C1），也是 `assumption` 与 `grounded` 分离的基础。
+- `label_zh`：断言
 - `anchored_entry`：`Assertion`
 - `grounding_ref`：`ThingFO-2021`
 - `provenance_note`：Assertion 的定义来自 ThingFO；'可验证性最小单元'的定位与在 G-C1 中的强制关联为技能自身贡献。
@@ -116,6 +118,7 @@
 
 **T-A-009 Responsible**
 - 定义：执行 `Commitment` 的角色。可以是 `HumanActor`、`LegalEntity` 或 `AIActor`。与 `Accountable` 可以重合，但重合时须携带 `role_merge_declaration`（G-E1）。
+- `label_zh`：执行者
 - `anchored_entry`：`Responsible`
 - `grounding_ref`：`PRINCE2-2023`
 - `provenance_note`：'执行责任'与'最终责任'的区分来自 PRINCE2；角色合并的声明要求为技能自身贡献（RACI 与 PRINCE2 实践允许小项目角色合并）。
@@ -132,6 +135,7 @@
 
 **T-A-011 HumanActor**
 - 定义：`Actor` 的子类，人类参与者。可承担 `Accountable` 与 `Responsible`。
+- `label_zh`：人类参与者
 - `anchored_entry`：`HumanActor`
 - `grounding_ref`：无（技能自身对 `Actor` 的子类化，依据 `CHARTER.md` 承诺 C5）
 - `provenance_note`：Actor 作为核心层基元来自 ProjectCO；人类参与者子类的划分与问责约束为技能自身对 AI 环境的治理性表达（依据 CHARTER.md 承诺 C5）。
@@ -140,6 +144,7 @@
 
 **T-A-012 LegalEntity**
 - 定义：`Actor` 的子类，法人实体。可承担 `Accountable` 与 `Responsible`。
+- `label_zh`：法人实体
 - `anchored_entry`：`LegalEntity`
 - `grounding_ref`：无（技能自身对 `Actor` 的子类化，依据 `CHARTER.md` 承诺 C5）
 - `provenance_note`：Actor 作为核心层基元来自 ProjectCO；法人实体子类的划分与问责约束为技能自身对 AI 环境的治理性表达（依据 CHARTER.md 承诺 C5）。
@@ -148,6 +153,7 @@
 
 **T-A-013 AIActor**
 - 定义：`Actor` 的子类，AI 参与者。只能承担 `Responsible` 或经显式委托链的 `delegated_to` 位置；不得承担 `Accountable`（G-E1、G-E2）。
+- `label_zh`：AI 参与者
 - `anchored_entry`：`AIActor`
 - `grounding_ref`：无（技能自身对 `Actor` 的子类化，依据 `CHARTER.md` 承诺 C5）
 - `provenance_note`：Actor 作为核心层基元来自 ProjectCO；AI 参与者子类的划分、委托链与不得承担 Accountable 的约束为技能自身对 AI 环境的治理性表达（依据 CHARTER.md 承诺 C5）。
