@@ -246,6 +246,7 @@ project-management-grounding/
 │   ├── fresh-testset.jsonl       # C1 第 5 套验收集（72 条 paraphrase 查询；批次 0298 登记＋落盘，只增不改；ADR-0046）
 │   ├── fresh8-testset.jsonl       # C1 第 8 套验收集（72 条 paraphrase 查询；批次 0317 登记＋落盘，只增不改；ADR-0052）
 │   ├── fresh9-testset.jsonl       # C1 第 9 套验收集（72 条 paraphrase 查询；批次 0325 登记＋落盘，只增不改；ADR-0055）
+│   ├── fresh10-testset.jsonl      # C1 第 10 套验收集（72 条 paraphrase 查询；批次 0329 登记＋落盘，只增不改；ADR-0056）
 │   ├── methods/
 │       └── registry-skeleton.md    # 方法注册表（估算、WBS、风险、挣值、采购；首批 5 条）
 │

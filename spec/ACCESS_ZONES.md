@@ -98,6 +98,7 @@
 | `knowledge/fresh-testset.jsonl` | jsonl | 结构化登记：C1 第 5 套验收集（独立撰写、批次 0292 撰写／0295 rev2 定稿、批次 0298 登记＋落盘，只增不改；ADR-0046）；消费方 `scripts/retrieve_knowledge.py` |
 | `knowledge/fresh8-testset.jsonl` | jsonl | 结构化登记：C1 第 8 套验收集（独立撰写、批次 0316 撰写、批次 0317 登记＋落盘，只增不改；ADR-0052）；消费方 `scripts/retrieve_knowledge.py` |
 | `knowledge/fresh9-testset.jsonl` | jsonl | 结构化登记：C1 第 9 套验收集（独立撰写、批次 0324 撰写、批次 0325 登记＋落盘，只增不改；ADR-0055）；消费方 `scripts/retrieve_knowledge.py` |
+| `knowledge/fresh10-testset.jsonl` | jsonl | 结构化登记：C1 第 10 套验收集（独立撰写、批次 0328 撰写、批次 0329 登记＋落盘，只增不改；ADR-0056）；消费方 `scripts/retrieve_knowledge.py` |
 | `manifest.json` | json-object | `contracts/schema/package-manifest.schema.json` |
 | `spec/pilot/pilot-entries.json` | json-array | `contracts/schema/knowledge-entry.schema.json` |
 | `spec/pilot/pilot-conflicts.jsonl` | jsonl | `contracts/schema/pilot-conflict.schema.json` |
