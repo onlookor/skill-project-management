@@ -3270,6 +3270,11 @@
           "form": "code"
         },
         {
+          "file": "CHANGELOG.md",
+          "line": 1111,
+          "form": "term_id"
+        },
+        {
           "file": "CONSTITUTION.md",
           "line": 29,
           "form": "code"
@@ -3716,12 +3721,17 @@
         },
         {
           "file": "knowledge/methods/registry-skeleton.md",
-          "line": 52,
+          "line": 51,
           "form": "code"
         },
         {
           "file": "knowledge/methods/registry-skeleton.md",
-          "line": 67,
+          "line": 66,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 81,
           "form": "code"
         },
         {
@@ -3731,12 +3741,12 @@
         },
         {
           "file": "knowledge/methods/registry-skeleton.md",
-          "line": 83,
+          "line": 96,
           "form": "code"
         },
         {
           "file": "knowledge/methods/registry-skeleton.md",
-          "line": 97,
+          "line": 111,
           "form": "code"
         },
         {
@@ -3746,7 +3756,7 @@
         },
         {
           "file": "knowledge/methods/registry-skeleton.md",
-          "line": 113,
+          "line": 126,
           "form": "code"
         },
         {
@@ -3756,17 +3766,12 @@
         },
         {
           "file": "knowledge/methods/registry-skeleton.md",
-          "line": 128,
+          "line": 141,
           "form": "code"
         },
         {
           "file": "knowledge/methods/registry-skeleton.md",
-          "line": 143,
-          "form": "code"
-        },
-        {
-          "file": "knowledge/methods/registry-skeleton.md",
-          "line": 144,
+          "line": 142,
           "form": "code"
         },
         {

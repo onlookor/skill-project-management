@@ -1,48 +1,93 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """维护期检查：unusable_at_small_scale 标记集合与 C1 阈值判定一致性（批次 0238 建立，ADR-0040；
-批次 0242 改为双测试集并集口径，ADR-0041，见 adr/0041-c1-holdout-union-marking.md）。
+批次 0242 改为双测试集并集口径，ADR-0041；批次 0331 改为分层口径＋第 10 套一次性冻结基准，
+ADR-0057，见 adr/0057-c1-marker-reeval-and-checker-stratified-switch.md）。
 
-并集规则：任一口径甲测试集低于阈值即标记。对主测试集
-（knowledge/retrieval-testset.jsonl）与留出集（knowledge/holdout-testset.jsonl）
-分别按 C1 口径甲（paraphrase 档、每查询取 top-3 候选、条目级召回）与阈值 0.9
-实算低于阈值条目集合，并集 flagged = 主测试集低于阈值集合 ∪ 留出集低于阈值集合；
-核对「知识条目中 unusable_at_small_scale 标记集合」恰等于该并集，并核对
-CHARTER.md C1 当前状态与判定一致（须含阈值、标记、并集各条目 ID 与两套实测合计）。
+分层口径：定义改写型档按阈值 0.9（口径甲 top-3、条目级召回）驱动标记；情境口语型档只披露、
+不设阈值、不作标记触发依据。判定基准＝第 10 套 C1 验收集主配置 --c1-v3 一次性实测的
+24 条目逐条目命中/总数冻结表（FROZEN_ENTRY_HITS，来源 0330 一次性主配置原始输出
+validate0330-primary.json，仓库外证据；sha256 见 ADR-0057）。第 10 套一次性已消耗、
+永久退出：本检查器不调用检索、不导入检索脚本、不起子进程、不重跑第 10 套，
+只读 knowledge/fresh10-testset.jsonl（核 sha256/行数/键序/ID 连续/track/判定档分布，
+不打印任何题面）、两条知识数据源与 CHARTER.md。
 
-检索结果复用 scripts/retrieve_knowledge.py（每个测试集分别子进程 --testset --json，
-按 query_id 与测试集连接取 track/expected；命中判定 expected in matched 与其报告
-一致），不另写匹配逻辑、不硬编码判定集合、不做条目特判。
-
+冻结基准及其来源 sha 的变更须另立 ADR、另批实现并走同号 L1；本脚本不得自行回写基准或绕过。
 纯标准库、确定性、只读、无网络/模型/第三方依赖、不写文件。
 非门禁、不进 pins、不接入 .githooks；维护期手工运行。
-退出码：0 = 通过；1 = 标记/判定/CHARTER 不一致；2 = 解析或调用失败。
+退出码：0 = 通过；1 = 读数/标记/CHARTER 不一致；2 = 解析或读取失败。
 """
 
 import argparse
+import hashlib
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TESTSETS = (
-    ("主测试集", ROOT / "knowledge" / "retrieval-testset.jsonl"),
-    ("留出集", ROOT / "knowledge" / "holdout-testset.jsonl"),
-)
+FRESH10_PATH = ROOT / "knowledge" / "fresh10-testset.jsonl"
 ONTOLOGY_PATH = ROOT / "knowledge" / "anchored-entries.jsonl"
 METHODS_PATH = ROOT / "knowledge" / "methods" / "registry-skeleton.md"
 CHARTER_PATH = ROOT / "CHARTER.md"
-RETRIEVE_PATH = ROOT / "scripts" / "retrieve_knowledge.py"
 
 THRESHOLD = 0.9
-MAIN_TRACK = "paraphrase"
 MARKER = "unusable_at_small_scale"
+PRIMARY_CONFIG = "--c1-v3"
+FRESH10_SHA256 = "7089db576fe2ffbeea5e4ef97e1ee4cf76dad59e18cfe2bc15d7b1ef6df514ea"
+FRESH10_ROWS = 72
+DEF_ROWS = 48
+PER_ENTRY = 2
+ROW_KEYS = ["query_id", "key", "value", "expected", "derivation", "track"]
+
+# 第 10 套主配置 --c1-v3 定义改写型档冻结基准（0330 一次性实测，24 条目各 2/2）。
+FROZEN_ENTRY_HITS = {
+    "Project": (2, 2),
+    "Actor": (2, 2),
+    "Commitment": (2, 2),
+    "Deliverable": (2, 2),
+    "Constraint": (2, 2),
+    "Outcome": (2, 2),
+    "Assertion": (2, 2),
+    "Accountable": (2, 2),
+    "Responsible": (2, 2),
+    "Subject": (2, 2),
+    "HumanActor": (2, 2),
+    "LegalEntity": (2, 2),
+    "AIActor": (2, 2),
+    "Contract": (2, 2),
+    "ProjectCharter": (2, 2),
+    "TailoringRecord": (2, 2),
+    "M-EST-01": (2, 2),
+    "M-DEC-01": (2, 2),
+    "M-RISK-01": (2, 2),
+    "M-EV-01": (2, 2),
+    "M-PROC-01": (2, 2),
+    "M-CHAR-01": (2, 2),
+    "M-QUAL-01": (2, 2),
+    "M-STATUS-01": (2, 2),
+}
+
+CHARTER_REQUIRED = [
+    "阈值定为 0.9",
+    "分层口径",
+    "第 10 套",
+    "48/48",
+    "24 条目均 2/2",
+    "低于阈值条目 0 条",
+    "不构成 C1 达标宣称",
+    "adr/0057-c1-marker-reeval-and-checker-stratified-switch.md",
+    "不重跑第 10 套",
+]
+CHARTER_FORBIDDEN = [
+    "待第 5 套验收集后统一复评",
+    "4 条已标记",
+    "维持不动",
+]
 
 
 def fail_parse(msg):
-    print(f"[解析/调用失败] {msg}")
+    print(f"[解析/读取失败] {msg}")
     print("失败")
     sys.exit(2)
 
@@ -69,78 +114,72 @@ def load_jsonl(path):
     return rows
 
 
-def retrieval_results(testset_path):
-    """子进程调用既有检索通道，返回 query_id -> matched。"""
-    proc = subprocess.run(
-        [sys.executable, str(RETRIEVE_PATH), "--testset", str(testset_path), "--json"],
-        cwd=ROOT, capture_output=True, text=True,
-    )
-    if proc.returncode != 0:
-        fail_parse(f"retrieve_knowledge.py 返回码 {proc.returncode}: {proc.stderr.strip()}")
-    results = {}
-    for lineno, raw in enumerate(proc.stdout.splitlines(), 1):
-        if not raw.strip():
-            continue
-        try:
-            res = json.loads(raw)
-        except json.JSONDecodeError as exc:
-            fail_parse(f"检索输出第 {lineno} 行 JSON 解析失败: {exc}")
-        if not isinstance(res.get("query_id"), str) or not isinstance(res.get("matched"), list):
-            fail_parse(f"检索输出第 {lineno} 行缺少 query_id/matched 字段")
-        results[res["query_id"]] = res["matched"]
-    return results
+def check_fresh10():
+    """核第 10 套测试集结构（不打印任何题面 value）。"""
+    try:
+        blob = FRESH10_PATH.read_bytes()
+    except OSError as exc:
+        fail_parse(f"无法读取 {FRESH10_PATH}: {exc}")
+    sha = hashlib.sha256(blob).hexdigest()
+    if sha != FRESH10_SHA256:
+        fail_inconsistent(f"fresh10 sha256 不符: {sha}")
+    rows = load_jsonl(FRESH10_PATH)
+    if len(rows) != FRESH10_ROWS:
+        fail_inconsistent(f"fresh10 行数 {len(rows)} != {FRESH10_ROWS}")
+    def_counts = {}
+    disclosure = 0
+    for idx, (lineno, _raw, row) in enumerate(rows, 1):
+        if list(row.keys()) != ROW_KEYS:
+            fail_parse(f"fresh10 第 {lineno} 行键集/键序不符（须恰 6 字段固定序）")
+        qid = row.get("query_id")
+        if qid != f"K-{idx:03d}":
+            fail_inconsistent(f"fresh10 第 {lineno} 行 query_id 不连续: {qid}")
+        if row.get("track") != "paraphrase":
+            fail_inconsistent(f"fresh10 {qid} track 不是 paraphrase")
+        expected = row.get("expected")
+        if not isinstance(expected, str) or not expected:
+            fail_parse(f"fresh10 {qid} 缺少 expected")
+        if idx <= DEF_ROWS:
+            def_counts[expected] = def_counts.get(expected, 0) + 1
+        else:
+            disclosure += 1
+    if set(def_counts) != set(FROZEN_ENTRY_HITS):
+        fail_inconsistent("判定档条目集合与冻结基准键集不一致")
+    bad = sorted(e for e, n in def_counts.items() if n != PER_ENTRY)
+    if bad:
+        fail_inconsistent(f"判定档 K-001–K-048 每条目须恰 {PER_ENTRY} 条，不符: {bad}")
+    print(f"fresh10 结构核对: sha256 一致、{FRESH10_ROWS} 行、K-001–K-072 连续无重、"
+          f"6 字段键序一致、track 全 paraphrase、判定档 {DEF_ROWS} 条每 24 条目各 {PER_ENTRY} 条、"
+          f"披露档 {disclosure} 条（不打印题面）")
 
 
-def compute_flagged(label, testset_path):
-    """按口径甲与阈值实算单个测试集低于阈值条目集合（不硬编码）。"""
-    rows = load_jsonl(testset_path)
-    results = retrieval_results(testset_path)
-    per_entry = {}
-    track_hit = track_total = 0
-    for lineno, _raw, row in rows:
-        if row.get("status") == "impasse" or row.get("track") != MAIN_TRACK:
-            continue
-        qid, expected = row.get("query_id"), row.get("expected")
-        if not isinstance(qid, str) or not isinstance(expected, str):
-            fail_parse(f"{label}第 {lineno} 行缺少 query_id/expected")
-        if qid not in results:
-            fail_parse(f"{label}查询 {qid} 无对应检索结果")
-        is_hit = expected in results[qid]
-        agg = per_entry.setdefault(expected, {"hit": 0, "total": 0})
-        agg["hit"] += int(is_hit)
-        agg["total"] += 1
-        track_hit += int(is_hit)
-        track_total += 1
-    if track_total == 0:
-        fail_parse(f"{label}无 {MAIN_TRACK} 档有效查询，无法判定")
-    flagged = sorted(
-        eid for eid, v in per_entry.items()
-        if v["total"] > 0 and v["hit"] / v["total"] < THRESHOLD
-    )
-    return per_entry, track_hit, track_total, flagged
-
-
-def scan_marked():
-    """扫描两条知识数据源的标记，返回 (本体标记集合, 方法标记集合)。"""
+def knowledge_sources():
+    """读两条知识数据源，返回 (16 术语行序, 8 方法块序, 本体标记集合, 方法标记集合)。"""
+    terms = []
     marked_onto = set()
     for lineno, raw, obj in load_jsonl(ONTOLOGY_PATH):
         term = obj.get("term")
         if not isinstance(term, str) or not term.strip():
             fail_parse(f"本体第 {lineno} 行缺少 term 字段")
+        terms.append(term)
         if obj.get("status") == MARKER:
             marked_onto.add(term)
         elif MARKER in raw:
             fail_inconsistent(f"本体第 {lineno} 行（{term}）文本含 {MARKER} 但 status 键不是该标记")
+    if len(terms) != 16:
+        fail_inconsistent(f"本体术语数 {len(terms)} != 16")
 
     try:
         text = METHODS_PATH.read_text(encoding="utf-8")
     except OSError as exc:
         fail_parse(f"无法读取 {METHODS_PATH}: {exc}")
+    methods = []
     marked_methods = set()
     blocks = re.split(r"^(####\s+(M-[A-Z]+-\d+)\b[^\n]*)$", text, flags=re.MULTILINE)
     # re.split 带捕获组：[前导文本, 标题行, 方法ID, 块体, 标题行, 方法ID, 块体, ...]
     for i in range(1, len(blocks) - 2, 3):
         mid, body = blocks[i + 1], blocks[i + 2]
+        methods.append(mid)
         status_values = []
         for line in body.splitlines():
             if not line.strip().startswith("|"):
@@ -154,69 +193,89 @@ def scan_marked():
             marked_methods.add(mid)
         elif MARKER in body:
             fail_inconsistent(f"方法块 {mid} 文本含 {MARKER} 但未解析到对应 status 标记行")
-    return marked_onto, marked_methods
+    if len(methods) != 8:
+        fail_inconsistent(f"方法块数 {len(methods)} != 8")
+    return terms, methods, marked_onto, marked_methods
 
 
-def check_charter(flagged, totals):
-    """C1 块当前状态行须含阈值 0.9、标记、并集各条目 ID 与两套实测合计字面量。"""
+def check_frozen(terms, methods):
+    """核冻结表键集＝16 术语（anchored 行序）＋8 方法（registry 块序），复算 flagged。"""
+    expected_order = terms + methods
+    if list(FROZEN_ENTRY_HITS.keys()) != expected_order:
+        fail_inconsistent("FROZEN_ENTRY_HITS 键集/顺序与两条知识数据源（16 术语行序＋8 方法块序）不一致")
+    sum_hit = sum_total = 0
+    print(f"冻结基准（第 10 套主配置 {PRIMARY_CONFIG} 定义改写型档，0330 一次性实测，不重跑）:")
+    for eid, (hit, total) in FROZEN_ENTRY_HITS.items():
+        if total != PER_ENTRY:
+            fail_inconsistent(f"冻结基准 {eid} total={total} != {PER_ENTRY}")
+        sum_hit += hit
+        sum_total += total
+        recall = hit / total
+        verdict = "低于阈值" if recall < THRESHOLD else "不低于阈值"
+        print(f"  {eid}: {hit}/{total} = {recall:.4f}（{verdict}）")
+    if sum_hit != DEF_ROWS or sum_total != DEF_ROWS:
+        fail_inconsistent(f"冻结基准合计 {sum_hit}/{sum_total} != {DEF_ROWS}/{DEF_ROWS}")
+    print(f"冻结基准合计: {sum_hit}/{sum_total} = {sum_hit / sum_total:.4f}")
+    flagged = sorted(
+        eid for eid, (hit, total) in FROZEN_ENTRY_HITS.items()
+        if total > 0 and hit / total < THRESHOLD
+    )
+    if flagged:
+        fail_inconsistent(f"冻结基准复算 flagged 须为 ∅，实际: {flagged}")
+    return flagged
+
+
+def check_charter():
+    """C1 检查行与当前状态行须含必需要素且不含旧过渡语。"""
     try:
         lines = CHARTER_PATH.read_text(encoding="utf-8").splitlines()
     except OSError as exc:
         fail_parse(f"无法读取 {CHARTER_PATH}: {exc}")
     in_c1 = False
+    check_line = status_line = None
     for line in lines:
         m = re.match(r"^\*\*(C\d)", line)
         if m:
             in_c1 = m.group(1) == "C1"
             continue
+        if in_c1 and line.startswith("**检查**："):
+            check_line = line
         if in_c1 and line.startswith("**当前状态**："):
-            tokens = ["0.9", MARKER, *flagged, *(f"{hit}/{total}" for hit, total in totals)]
-            missing = [token for token in tokens if token not in line]
-            if missing:
-                fail_inconsistent(f"CHARTER C1 当前状态行缺少要素: {missing}")
-            return line
-    fail_inconsistent("CHARTER.md 未找到 C1 块的当前状态行")
+            status_line = line
+    if check_line is None or status_line is None:
+        fail_inconsistent("CHARTER.md 未找到 C1 块的检查行/当前状态行")
+    combined = check_line + "\n" + status_line
+    missing = [token for token in CHARTER_REQUIRED if token not in combined]
+    if missing:
+        fail_inconsistent(f"CHARTER C1 检查/当前状态行缺少要素: {missing}")
+    present = [token for token in CHARTER_FORBIDDEN if token in combined]
+    if present:
+        fail_inconsistent(f"CHARTER C1 检查/当前状态行仍含旧过渡语: {present}")
 
 
 def main():
     argparse.ArgumentParser(
         prog="check_unusable_at_small_scale.py",
-        description="维护期检查：unusable_at_small_scale 标记集合 = 主测试集与留出集按 C1 阈值 0.9/口径甲判定的低于阈值条目集合并集（任一口径甲测试集低于阈值即标记，adr/0041-c1-holdout-union-marking.md，批次 0242），且 CHARTER C1 当前状态一致（只读，非门禁、不进 pins）。",
+        description="维护期检查：unusable_at_small_scale 标记集合 = 第 10 套主配置 --c1-v3 定义改写型档冻结基准复算的低于阈值条目集合（分层口径，adr/0057-c1-marker-reeval-and-checker-stratified-switch.md，批次 0331），且 CHARTER C1 检查/当前状态一致（只读、不调用检索、不重跑第 10 套，非门禁、不进 pins）。",
     ).parse_args()
 
     print(f"阈值: {THRESHOLD}")
-    print(f"主口径: {MAIN_TRACK}（每查询取 top-3 候选，条目级召回，命中 = expected in matched）")
-    print("并集规则: 任一口径甲测试集低于阈值即标记（adr/0041-c1-holdout-union-marking.md，批次 0242）")
-    union_flagged = set()
-    totals = []
-    for label, testset_path in TESTSETS:
-        per_entry, track_hit, track_total, flagged = compute_flagged(label, testset_path)
-        totals.append((track_hit, track_total))
-        union_flagged |= set(flagged)
-        print(f"[{label}] {testset_path.relative_to(ROOT)}")
-        print(f"{MAIN_TRACK} 档合计: {track_hit}/{track_total} = {track_hit / track_total:.4f}")
-        print("逐条目命中（仅计入判定分母的条目）:")
-        for eid in sorted(per_entry):
-            v = per_entry[eid]
-            recall = v["hit"] / v["total"]
-            verdict = "低于阈值" if recall < THRESHOLD else "不低于阈值"
-            print(f"  {eid}: {v['hit']}/{v['total']} = {recall:.4f}（{verdict}）")
-        print(f"低于阈值集合（{label}）: {flagged}")
-    flagged = sorted(union_flagged)
-    marked_onto, marked_methods = scan_marked()
+    print("口径: 浅层/分层口径（定义改写型档驱动标记，口径甲 top-3、条目级召回；情境口语型档只披露、不设阈值）")
+    print(f"判定基准: 第 10 套一次性冻结基准（主配置 {PRIMARY_CONFIG}，ADR-0057；不调用检索、不重跑第 10 套）")
+    check_fresh10()
+    terms, methods, marked_onto, marked_methods = knowledge_sources()
+    flagged = check_frozen(terms, methods)
     marked = marked_onto | marked_methods
     missing = sorted(set(flagged) - marked)
     extra = sorted(marked - set(flagged))
-
-    print(f"并集 flagged（两测试集低于阈值集合并集）: {flagged}")
+    print(f"低于阈值 {len(flagged)} 条（flagged={flagged}）")
     print(f"marked（本体）: {sorted(marked_onto)}")
     print(f"marked（方法）: {sorted(marked_methods)}")
-    print(f"missing（应标未标）: {missing}")
-    print(f"extra（多标）: {extra}")
+    print(f"标记集合 {len(marked)} 条")
     if missing or extra:
-        fail_inconsistent(f"标记集合与并集判定集合不一致: missing={missing} extra={extra}")
-    charter_line = check_charter(flagged, totals)
-    print(f"CHARTER C1 当前状态一致性: 一致（{charter_line[:60]}…）")
+        fail_inconsistent(f"标记集合与冻结基准判定集合不一致: missing={missing} extra={extra}")
+    check_charter()
+    print("CHARTER C1 一致（检查/当前状态行要素齐全、无旧过渡语）")
     print("通过")
     return 0
 

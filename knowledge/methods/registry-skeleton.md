@@ -35,7 +35,6 @@ method = {
 | `scale_applicability` | `small` / `medium` / `large` |
 | `grounding_ref` | `PMBOK8-2025`（仅原则层交叉验证；具体公式为通用运筹学方法，本技能不宣称其为 PMBOK 原文） |
 | `provenance_note` | PERT 公式为通用运筹学方法；本条目将其作为估算方法登记，不宣称 PMBOK 原文包含该公式。`grounding_ref` 指向 PMBOK 仅用于原则层一致性检查。**待补充更精确的来源锚定**（登记于 `TODO.md`）。 |
-| `status` | `unusable_at_small_scale` |
 
 #### M-DEC-01 WBS 工作分解
 
@@ -126,7 +125,6 @@ method = {
 | `scale_applicability` | `small` / `medium` / `large` |
 | `grounding_ref` | `PMBOK8-2025`（仅原则层交叉验证） |
 | `provenance_note` | 通用方法学条目，`grounding_ref` 指向 PMBOK8-2025 仅作原则层一致性检查，不宣称 PMBOK 原文包含本条目的步骤表述。支撑关系：对应 `CLOSURE_ACCEPTANCE_LINK`（G-F2）的检查子句（每个 Deliverable 有验收/移交断言；「已验收」断言由具名 Accountable 引用签收）。**待补充更精确的来源锚定**（登记于 `TODO.md`）。 |
-| `status` | `unusable_at_small_scale` |
 
 #### M-STATUS-01 状态报告与偏差升级
 
@@ -142,7 +140,6 @@ method = {
 | `scale_applicability` | `small` / `medium` / `large` |
 | `grounding_ref` | `PMBOK8-2025`（仅原则层交叉验证） |
 | `provenance_note` | 通用方法学条目，`grounding_ref` 指向 PMBOK8-2025 仅作原则层一致性检查，不宣称 PMBOK 原文包含本条目的步骤表述。支撑关系：状态证据对应 `SCHEDULE_EVIDENCE_LINK`（G-F4，时间承诺关联依据断言）；偏差报告与状态快照对应运行期工件契约 `runtime/artifacts/deviation-report.schema.json` 与 `runtime/artifacts/status-snapshot.schema.json`。**待补充更精确的来源锚定**（登记于 `TODO.md`）。 |
-| `status` | `unusable_at_small_scale` |
 
 ### 待填充类别
 
