@@ -2301,6 +2301,11 @@
         },
         {
           "file": "spec/ASSUMPTION_PROTOCOL.md",
+          "line": 148,
+          "form": "glossary_link"
+        },
+        {
+          "file": "spec/ASSUMPTION_PROTOCOL.md",
           "line": 153,
           "form": "code"
         },
@@ -2518,6 +2523,11 @@
           "file": "GRAMMAR.md",
           "line": 112,
           "form": "code"
+        },
+        {
+          "file": "GRAMMAR.md",
+          "line": 112,
+          "form": "glossary_link"
         },
         {
           "file": "GRAMMAR.md",
@@ -3271,7 +3281,7 @@
         },
         {
           "file": "CHANGELOG.md",
-          "line": 1111,
+          "line": 257,
           "form": "term_id"
         },
         {
@@ -3328,6 +3338,11 @@
           "file": "GRAMMAR.md",
           "line": 14,
           "form": "code"
+        },
+        {
+          "file": "GRAMMAR.md",
+          "line": 14,
+          "form": "glossary_link"
         },
         {
           "file": "GRAMMAR.md",
@@ -4177,11 +4192,22 @@
     },
     "T-B-007": {
       "term": "三值逻辑",
-      "locations": []
+      "locations": [
+        {
+          "file": "spec/ASSUMPTION_PROTOCOL.md",
+          "line": 122,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-B-008": {
       "term": "槽位（slot）",
       "locations": [
+        {
+          "file": "GRAMMAR.md",
+          "line": 28,
+          "form": "glossary_link"
+        },
         {
           "file": "spec/methods/skill-card.md",
           "line": 8,
@@ -4191,11 +4217,22 @@
     },
     "T-B-009": {
       "term": "连接实例（connection instance）",
-      "locations": []
+      "locations": [
+        {
+          "file": "spec/D6_REBASELINE_PROPOSAL.md",
+          "line": 471,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-B-010": {
       "term": "契约（contract）",
       "locations": [
+        {
+          "file": "GRAMMAR.md",
+          "line": 64,
+          "form": "glossary_link"
+        },
         {
           "file": "spec/methods/skill-card.md",
           "line": 95,
@@ -4205,11 +4242,22 @@
     },
     "T-B-011": {
       "term": "不可裁剪集（non-trimmable set）",
-      "locations": []
+      "locations": [
+        {
+          "file": "GRAMMAR.md",
+          "line": 202,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-B-012": {
       "term": "规则状态（rule status）",
       "locations": [
+        {
+          "file": "spec/ASSUMPTION_PROTOCOL.md",
+          "line": 176,
+          "form": "glossary_link"
+        },
         {
           "file": "spec/methods/human-checklist.md",
           "line": 4,
@@ -4229,11 +4277,22 @@
     },
     "T-B-013": {
       "term": "出处门槛",
-      "locations": []
+      "locations": [
+        {
+          "file": "TODO.md",
+          "line": 168,
+          "form": "term_id"
+        }
+      ]
     },
     "T-B-014": {
       "term": "自包含三级",
       "locations": [
+        {
+          "file": "spec/COMPILATION_META.md",
+          "line": 84,
+          "form": "glossary_link"
+        },
         {
           "file": "spec/methods/human-checklist.md",
           "line": 142,
@@ -4253,19 +4312,43 @@
     },
     "T-B-015": {
       "term": "论断级映射（claim_mapping）",
-      "locations": []
+      "locations": [
+        {
+          "file": "GRAMMAR.md",
+          "line": 14,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-B-016": {
       "term": "权威层级（authority_tier）",
-      "locations": []
+      "locations": [
+        {
+          "file": "spec/D6_REBASELINE_PROPOSAL.md",
+          "line": 605,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-B-017": {
       "term": "核验状态（verification_method）",
-      "locations": []
+      "locations": [
+        {
+          "file": "spec/ANCHOR_SPEC.md",
+          "line": 33,
+          "form": "glossary_link"
+        }
+      ]
     },
     "T-B-018": {
       "term": "来源状态",
-      "locations": []
+      "locations": [
+        {
+          "file": "TODO.md",
+          "line": 168,
+          "form": "term_id"
+        }
+      ]
     },
     "T-B-019": {
       "term": "检查机械化",
@@ -4284,6 +4367,11 @@
           "file": "CHANGELOG-archive.md",
           "line": 114,
           "form": "term_id"
+        },
+        {
+          "file": "spec/ASSUMPTION_PROTOCOL.md",
+          "line": 17,
+          "form": "glossary_link"
         },
         {
           "file": "spec/methods/human-checklist.md",
@@ -4307,7 +4395,7 @@
       "locations": [
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -4334,6 +4422,11 @@
           "file": "spec/INTERFACE_CONTRACT_SPEC.md",
           "line": 168,
           "form": "code"
+        },
+        {
+          "file": "spec/INTERFACE_CONTRACT_SPEC.md",
+          "line": 168,
+          "form": "glossary_link"
         }
       ]
     },
@@ -4342,7 +4435,7 @@
       "locations": [
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -4359,6 +4452,11 @@
           "file": "adr/0060-m6-content-completion.md",
           "line": 39,
           "form": "term_id"
+        },
+        {
+          "file": "spec/INTERFACE_CONTRACT_SPEC.md",
+          "line": 171,
+          "form": "glossary_link"
         }
       ]
     },
@@ -4833,7 +4931,7 @@
         },
         {
           "file": "scripts/README.md",
-          "line": 128,
+          "line": 129,
           "form": "code"
         },
         {
@@ -5544,7 +5642,7 @@
       "locations": [
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -5574,7 +5672,7 @@
       "locations": [
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -5609,7 +5707,7 @@
       "locations": [
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -5649,7 +5747,7 @@
         },
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -6650,7 +6748,7 @@
         },
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -6919,6 +7017,16 @@
           "form": "code"
         },
         {
+          "file": "CHANGELOG-archive-003.md",
+          "line": 57,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-003.md",
+          "line": 67,
+          "form": "code"
+        },
+        {
           "file": "CHANGELOG-archive.md",
           "line": 451,
           "form": "code"
@@ -7010,17 +7118,7 @@
         },
         {
           "file": "CHANGELOG.md",
-          "line": 58,
-          "form": "code"
-        },
-        {
-          "file": "CHANGELOG.md",
-          "line": 68,
-          "form": "code"
-        },
-        {
-          "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -7300,7 +7398,7 @@
       "locations": [
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -7487,7 +7585,7 @@
       "locations": [
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -7512,7 +7610,7 @@
       "locations": [
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -7537,7 +7635,7 @@
       "locations": [
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -7562,7 +7660,7 @@
       "locations": [
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -7587,7 +7685,7 @@
       "locations": [
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -7612,7 +7710,7 @@
       "locations": [
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -7637,7 +7735,7 @@
       "locations": [
         {
           "file": "CHANGELOG.md",
-          "line": 1135,
+          "line": 281,
           "form": "term_id"
         },
         {
@@ -8096,7 +8194,7 @@
         },
         {
           "file": "scripts/README.md",
-          "line": 66,
+          "line": 67,
           "form": "glossary_link"
         },
         {

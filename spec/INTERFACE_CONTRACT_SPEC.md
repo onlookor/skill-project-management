@@ -165,10 +165,10 @@ assumption_refs:
 - 优先级从低到高：`SKILL.md` 内嵌 < 独立契约文件 < 注册表条目；
 - 合并是**字段级**的，不是整文件替换；
 - 字段状态三值：未声明（继承低层级）、声明值（覆盖低层级）、显式移除（`null`，覆盖为“无”，不允许低层级回填）；
-- 列表字段默认**替换**，不追加；追加需显式声明 `merge: append`；
+- 列表字段默认**替换**，不追加；追加需显式声明 `merge: append`（定义见 `GLOSSARY.md#T-B-021`）；
 - 同级冲突必须报错（`contract_conflict`），不得静默取值；
 - `null` 作用于 `required: true` 的槽位 → `contract_violation`，契约不可满足，阻断；
-- `immutable: true` 字段不允许高层级覆盖，覆盖报 `contract_violation`。
+- `immutable: true`（定义见 `GLOSSARY.md#T-B-022`）字段不允许高层级覆盖，覆盖报 `contract_violation`。
 
 **启用条件**：需要 ADR 论证真实需求出现（如三个以上技能、或同一技能在不同部署中有不同槽位填充）。
 

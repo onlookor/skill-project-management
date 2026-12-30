@@ -11,7 +11,7 @@
 | 字段 | 含义 |
 |---|---|
 | **陈述** | 自足的条件式陈述（满足 `CONSTITUTION.md` 第 7.1、7.2 级自包含） |
-| `grounding_ref` | 指向 `SOURCE_LEDGER.md` 的条目 ID，且该条目的 `claim_mapping` 必须包含本条规则 |
+| `grounding_ref`（定义见 `GLOSSARY.md#T-B-003`） | 指向 `SOURCE_LEDGER.md` 的条目 ID，且该条目的 `claim_mapping`（定义见 `GLOSSARY.md#T-B-015`）必须包含本条规则 |
 | `provenance_note` | 形式化边界说明：哪些内容是来源的，哪些是技能自身的形式化贡献 |
 | `check` | 在 `spec/methods/deterministic-checker.md` 附录 A 中注册的检查项标识 |
 | `severity` | `block`（阻断）/ `warn`（告警）/ `advisory`（提示） |
@@ -25,7 +25,7 @@
 
 **G-A1（项目的最小本体条件）**
 
-> 一个 `Project` 节点存在，当且仅当以下四个槽位同时被填充：至少一个 `Actor`；至少一个 `Outcome`；该 `Actor` 对 `Outcome` 的 `Commitment`；至少一个作用于该 `Outcome` 或 `Commitment` 的 `Constraint`。
+> 一个 `Project` 节点存在，当且仅当以下四个槽位（定义见 `GLOSSARY.md#T-B-008`）同时被填充：至少一个 `Actor`；至少一个 `Outcome`；该 `Actor` 对 `Outcome` 的 `Commitment`；至少一个作用于该 `Outcome` 或 `Commitment` 的 `Constraint`。
 
 - `grounding_ref`：`ProjectCO-2024`；`ISO21502-2020`
 - `provenance_note`：ProjectCO 将 `Project`、`Actor`、`Commitment`、`Constraint` 置于核心层并明确其领域无关定位；ISO 21502:2020 将项目定义为受约束的、有开始和结束的独特过程。本规则将二者合取为最小存在条件，合取形式为技能自身贡献。
@@ -61,7 +61,7 @@
 
 **G-B2（标签值集的封闭性）**
 
-> `process_group` 和 `subject_group` 的合法值**只能**来自 G-B1 所列的两套枚举（ISO 21502:2020 第 6 章的八个生命周期位置与第 7 章的十七个管理实践）。不允许引入自定义值来“扩充”分类。如果领域技能需要表达该标准未覆盖的管理关注点，它应当通过接口契约新增 `subject_group_extension` 槽位，并在该槽位中显式声明其与基础值的关系（`specializes` / `cross_cuts` / `orthogonal_to`），而不是污染基础枚举。
+> `process_group` 和 `subject_group` 的合法值**只能**来自 G-B1 所列的两套枚举（ISO 21502:2020 第 6 章的八个生命周期位置与第 7 章的十七个管理实践）。不允许引入自定义值来“扩充”分类。如果领域技能需要表达该标准未覆盖的管理关注点，它应当通过接口契约（定义见 `GLOSSARY.md#T-B-010`）新增 `subject_group_extension` 槽位，并在该槽位中显式声明其与基础值的关系（`specializes` / `cross_cuts` / `orthogonal_to`），而不是污染基础枚举。
 
 - `grounding_ref`：`ISO21502-2020`
 - `provenance_note`：值集取自 ISO 21502:2020 第 6、7 章的实践标题（印刷页 18–45）；扩展机制为技能自身贡献。原文只提供两套实践的对照关系（附录 A），不宣称两维独立或正交，因此本规则只要求双标签，不引入“正交”语义。
@@ -109,7 +109,7 @@
 
 **G-D2（全改善声明的审查）**
 
-> 如果一条变更提议声称同时 `mitigates` 所有已识别的 `Constraint`，而没有任何 `trades_off` 或 `exacerbates`，该声明不得被直接接受。它必须被降级为 `assumption`，并附带一个验证条件：在什么证据出现时该“全改善”声明可以被确认为真。在验证条件被满足之前，它不得作为变更批准的依据。
+> 如果一条变更提议声称同时 `mitigates` 所有已识别的 `Constraint`，而没有任何 `trades_off` 或 `exacerbates`，该声明不得被直接接受。它必须被降级为 `assumption`（定义见 `GLOSSARY.md#T-B-002`），并附带一个验证条件：在什么证据出现时该“全改善”声明可以被确认为真。在验证条件被满足之前，它不得作为变更批准的依据。
 
 - `grounding_ref`：`ISO21502-2020`
 - `provenance_note`：约束之间通常存在权衡关系；声称无权衡的“全改善”是对默认假设的偏离。本规则不宣称“全改善不可能”，只要求它承担举证责任。形式为技能自身贡献。
@@ -199,7 +199,7 @@
 
 ### 规则组 G：适用性裁剪
 
-> **规则组 G 的整体状态：`assumption` 级。** 本组规则定义“规则集本身如何被裁剪”，其锚定来源（PRINCE2 的“根据环境裁剪”原则）在裁剪的**最小不可裁剪集**上尚待核验；在核验完成前，本组规则以 `assumption` 形式存在，只输出 `advisory`。核验登记于 `TODO.md`。
+> **规则组 G 的整体状态：`assumption` 级。** 本组规则定义“规则集本身如何被裁剪”，其锚定来源（PRINCE2 的“根据环境裁剪”原则）在裁剪的**最小不可裁剪集**（定义见 `GLOSSARY.md#T-B-011`）上尚待核验；在核验完成前，本组规则以 `assumption` 形式存在，只输出 `advisory`。核验登记于 `TODO.md`。
 
 **G-G1（裁剪必须显式声明）**
 

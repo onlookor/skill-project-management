@@ -5,7 +5,7 @@
     "rule:G-A1": {
       "path": "GRAMMAR.md",
       "heading": "G-A1",
-      "sha256": "0394197e9a0b569c1e0893dc6c41a437f391506a725b97e32e5e33714031c313"
+      "sha256": "745ff570771549f0aa975ac05b91a1f0c804b25509fa8bed07dab325db317967"
     },
     "rule:G-A2": {
       "path": "GRAMMAR.md",
@@ -20,7 +20,7 @@
     "rule:G-B2": {
       "path": "GRAMMAR.md",
       "heading": "G-B2",
-      "sha256": "c4c8c616ea969698681c226e8539f851e16a412d575f76e250a959401d6fef96"
+      "sha256": "a9ada0289743f051a7b873d261cff816dae6bd2dc2825c4798acfc9ec888e33a"
     },
     "rule:G-C1": {
       "path": "GRAMMAR.md",
@@ -40,7 +40,7 @@
     "rule:G-D2": {
       "path": "GRAMMAR.md",
       "heading": "G-D2",
-      "sha256": "bfc035f9b4c082f0a51b6571bf1282a7ad6c054f543fda32807ef1a59a11381c"
+      "sha256": "00bdc96ead2e6b2dfc95879ef260c4f327ebdcf09ed5c317a9d95c7c9722ae51"
     },
     "rule:G-E1": {
       "path": "GRAMMAR.md",
