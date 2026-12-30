@@ -49,6 +49,7 @@ SAME_SOURCE_MARKERS = (
 MILESTONE_RE = re.compile(r"^M([0-7])$")
 GAP_ID_RE = re.compile(r"^G-\d{3}$")
 RG_ID_RE = re.compile(r"^(RG-\d{2})(?:\s|（|$)")
+RG_SUSPECT_RE = re.compile(r"^\**\s*RG[-_]?\d+")
 CFG_ID_RE = re.compile(r"CFG-\d{2}")
 TODO_ID_RE = re.compile(r"^T-\d{3}$")
 RG_FIELDS = (
@@ -158,8 +159,9 @@ def parse_rg(text: str):
 
     首列形如 `RG-NN` 的行必须恰为 8 列，且同一编号只能出现一次：
     列数不符（如漏写“关联”列后的 7 列）与重复编号都会使后者静默覆盖前者，
-    因此一律报结构错误，不得 `continue` 跳过。未显式引用 `G-NNN` 时仍不校验
-    与缺口主表的对应关系（两套编号不同源）。
+    因此一律报结构错误，不得 `continue` 跳过。首列疑似 RG 编号却不符合规范
+    （如 `RG-1`、`**RG-01**`、`RG_01`）同样报结构错误。未显式引用 `G-NNN` 时
+    仍不校验与缺口主表的对应关系（两套编号不同源）。
     """
     rows = {}
     errors: list[str] = []
@@ -182,6 +184,11 @@ def parse_rg(text: str):
             continue
         match = RG_ID_RE.match(first)
         if match is None:
+            if RG_SUSPECT_RE.match(first):
+                errors.append(
+                    f"[错误] 疑似 RG 编号但格式非法：{first}；"
+                    "规范格式为 RG-NN（两位数字，首列单独成格），不得跳过"
+                )
             continue
         if len(cells) == 9 and cells[-1] == "":
             cells = cells[:8]
@@ -400,6 +407,9 @@ def rg_parse_self_test() -> int:
         ("R07", "RG 编号重复", ledger(row, row), "编号重复"),
         ("R08", "单行完整", ledger(row), None),
         ("R09", "未显式引用 G 编号", ledger(short.replace("| 出口 |", "| 出口 | 无 |")), None),
+        ("R10", "格式非法：RG-1（少一位）", ledger("| RG-1 | open | L2 | 原判 | 吸收 | 剩余 | 出口 | G-001 |"), "疑似 RG 编号但格式非法"),
+        ("R11", "格式非法：**RG-01**（加粗）", ledger("| **RG-01** | open | L2 | 原判 | 吸收 | 剩余 | 出口 | G-001 |"), "疑似 RG 编号但格式非法"),
+        ("R12", "格式非法：RG_01（下划线）", ledger("| RG_01 | open | L2 | 原判 | 吸收 | 剩余 | 出口 | G-001 |"), "疑似 RG 编号但格式非法"),
     ]
     print("| 编号 | 场景 | 预期 | 实际 | 证据 |")
     print("|---|---|---|---|---|")

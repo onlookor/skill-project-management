@@ -332,3 +332,13 @@
 - `spec/INTERFACE_CONTRACT_SPEC.md` §5 加注版本语义：`pm_contract_version`（当前 `0.1`）为契约文件格式接口版本，与发布版本号、解析器代际名「v1 单层解析」相互独立（`CONSTITUTION.md` 第 9 条「外部引用」；`adr/0003`）；`manifest.json` 不改值。
 - 边界：不新增 ADR、不发布 tag、不改 `manifest.json`、不改检索/阈值/测试集/C1、不推进 0338；只 commit 不 push。
 - 门禁：`check_glossary_usage.py` rc=0（122 术语/1552 位置/0 错/17 警）；`check_anchors.py` 0 错/8 警；`check_changelog_archive.py` 五项全过；`check_no_raw_material.py` 407 文件 0 错；`check_clause_basis.py` rc=1 恰 2 既有；`check_state.py` rc=0；其余门禁 rc=0。
+
+## 批次 0338 — 2026-12-30（治理收口（第 2 档）：T-160 补 RG 编号宽口径校验＋自测；T-162 补归一化范围口径；T-159 按现状关闭；只 commit 不 push）
+
+- 裁定：人类责任方 2026-12-30「推进第 2 档」，三项逐项选择：① T-160 补实现＋自测；② T-162 文档澄清、钉扎脚本不动；③ T-159 按现状关闭（dropped）。
+- r1 停点：PM 单据读单前门禁把 `git rev-parse v1.0.0^{}`（解引用提交 `d7003bf5…`）与附注标签对象哈希 `e9c7d946…` 配对，执行方按 S1 零仓库写入即止；r2 更正该读数后执行，其余逐字文本不变。
+- `scripts/check_gap_ledger.py`：`parse_rg()` 增「疑似 RG 编号」宽口径识别（`RG-1`、`**RG-01**`、`RG_01` 等格式非法即报结构错误，不再静默跳过），自测补 R10–R12；`--self-test` rc=0、`check_gap_ledger.py` rc=0；不引入 RG↔G 映射。
+- `AGENTS.md` 3.5.2/3.5.3 与 `validation/reviews/2026-11-15-a2-comparison-scope.md`：写明 `section_text()` 的归一化范围（逐行去行尾空白、裁区段首尾空行；行内字符、缩进与行序不归一化；A.2 另按复核索引排除签收行）；`scripts/check_spec_pins.py` 属钉扎对象未改，比较结果不变，`checker-pins.json` 原样。
+- `TODO.md`：T-160、T-162 置 `done`；T-159 置 `dropped`（按现状关闭：登记表三组为空、无登记对象，钉扎面已按 `adr/0029` 缩减，通道撤除由 T-149 跟踪）；追加 T-311 执行记录。
+- 边界：不改钉扎对象、不新增 ADR、不发布 tag、不改 `manifest.json`、不改检索/阈值/测试集/C1、不推进 0339；只 commit 不 push。
+- 门禁：`check_glossary_usage.py` rc=0（122 术语/1552 位置/0 错/17 警，`knowledge/glossary-usage.json` 由 `--write` 恰 1 次生成，`GLOSSARY.md` 未变）；`check_anchors.py` 0 错/8 警；`check_changelog_archive.py` 五项全过；`check_no_raw_material.py` 407 文件 0 错；`check_gap_ledger.py --self-test` rc=0、`check_gap_ledger.py` rc=0；`check_clause_basis.py` rc=1 恰 2 既有；`check_state.py` rc=0（按 v1.0.0 领先 36→37）；其余门禁 rc=0。
