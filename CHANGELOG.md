@@ -324,3 +324,11 @@
 - `TODO.md`：T-150 置 `done`（D6-v7 验收通过，2026-12-26；证据＝`validation/d6/acceptance.json`、配置快照 `acceptance-config.json`/lock、结果表与错题清单 `validation/d6/results/model-arms/SUMMARY.md`）；T-196/T-197/T-200 经核实已于批次 0140/0141 `done`，未改行；追加 T-309 执行记录。
 - 边界：不发布 tag、不改 `manifest.json`、不改检索/阈值/测试集/C1、不改 `CHARTER.md`、不新增 ADR、不推进 0337；只 commit 不 push。
 - 门禁：`check_glossary_usage.py` rc=0（122 术语/1552 位置/0 错/17 警）；`check_anchors.py` 0 错/8 警；`check_changelog_archive.py` 五项全过；`check_no_raw_material.py` 407 文件 0 错；`check_clause_basis.py` rc=1 恰 2 既有；`check_state.py` rc=0；其余门禁 rc=0。
+
+## 批次 0337 — 2026-12-30（治理收口（第 1 档）：15 条验证债按取代关闭＋T-147/T-148 关闭＋T-236/T-237/T-238 与 T-209 关闭；`pm_contract_version` 维持 0.1 并澄清；只 commit 不 push）
+
+- 裁定：人类责任方 2026-12-30「推进第一档」，四组逐项选择：① 15 条验证债按取代关闭；② T-147/T-148 两条都关闭；③ T-236 关 done、T-237/T-238 按休眠关闭；④ 维持 `pm_contract_version` 0.1 并澄清。
+- `TODO.md`：T-168～T-178、T-180～T-183 共 15 条置 `dropped`（所涉受钉对象已随 `adr/0029` 钉扎缩减退出钉扎面或已有合格复核；现行两 pins 复核齐全、`no-review-declarations.json` 为空；不表示已验证内容）；T-147、T-148 置 `done`；T-236 置 `done`；T-237、T-238 置 `dropped`（随 `adr/0035` 本体休眠不实现）；T-209 置 `done`；追加 T-310 执行记录。
+- `spec/INTERFACE_CONTRACT_SPEC.md` §5 加注版本语义：`pm_contract_version`（当前 `0.1`）为契约文件格式接口版本，与发布版本号、解析器代际名「v1 单层解析」相互独立（`CONSTITUTION.md` 第 9 条「外部引用」；`adr/0003`）；`manifest.json` 不改值。
+- 边界：不新增 ADR、不发布 tag、不改 `manifest.json`、不改检索/阈值/测试集/C1、不推进 0338；只 commit 不 push。
+- 门禁：`check_glossary_usage.py` rc=0（122 术语/1552 位置/0 错/17 警）；`check_anchors.py` 0 错/8 警；`check_changelog_archive.py` 五项全过；`check_no_raw_material.py` 407 文件 0 错；`check_clause_basis.py` rc=1 恰 2 既有；`check_state.py` rc=0；其余门禁 rc=0。
