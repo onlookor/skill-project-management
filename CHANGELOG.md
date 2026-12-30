@@ -315,3 +315,12 @@
 - 变更：`ROADMAP.md` M6 状态与关闭证据（7 行）、`TODO.md` M6 状态行与 T-308、`CHANGELOG.md` 本块、`knowledge/glossary-usage.json`（`check_glossary_usage.py --write` 恰 1 次生成；`GLOSSARY.md` 未变）。
 - 门禁：`check_glossary_usage.py` rc=0；`check_anchors.py` 0 错/8 警；`check_changelog_archive.py` 五项全过；`check_no_raw_material.py` 407 文件 0 错；`check_clause_basis.py` rc=1 恰 2 既有；其余门禁 rc=0。
 - 边界：不发布 tag、不改 `manifest.json`（保持 `development`）、不改 `CHARTER.md`、不改检索算法/阈值/测试集/C1 宣称、不宣称发布或生效；只 commit 不 push。
+
+## 批次 0336 — 2026-12-30（治理收口：ROADMAP M6 范围说明澄清＋STATE 例外表修正＋T-150 核实关闭；只 commit 不 push）
+
+- 裁定：人类责任方 2026-12-30「先只做第 0 档＋T-150/T-196/197/200 的核实关闭」。
+- `ROADMAP.md` M6 的 `v0.9.0` 范围说明：内容条数已补齐（批次 0333，`adr/0060`），M6 已于批次 0335 关闭（出口证据见本节）；出口条件原文不变。
+- `STATE.md` 例外表：`knowledge/methods/registry-skeleton.md` 由 `skeleton` 改 `active`（22 条方法条目已落盘，M6 已关闭，批次 0335）。
+- `TODO.md`：T-150 置 `done`（D6-v7 验收通过，2026-12-26；证据＝`validation/d6/acceptance.json`、配置快照 `acceptance-config.json`/lock、结果表与错题清单 `validation/d6/results/model-arms/SUMMARY.md`）；T-196/T-197/T-200 经核实已于批次 0140/0141 `done`，未改行；追加 T-309 执行记录。
+- 边界：不发布 tag、不改 `manifest.json`、不改检索/阈值/测试集/C1、不改 `CHARTER.md`、不新增 ADR、不推进 0337；只 commit 不 push。
+- 门禁：`check_glossary_usage.py` rc=0（122 术语/1552 位置/0 错/17 警）；`check_anchors.py` 0 错/8 警；`check_changelog_archive.py` 五项全过；`check_no_raw_material.py` 407 文件 0 错；`check_clause_basis.py` rc=1 恰 2 既有；`check_state.py` rc=0；其余门禁 rc=0。
