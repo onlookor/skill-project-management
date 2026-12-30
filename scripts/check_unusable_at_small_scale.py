@@ -75,7 +75,7 @@ CHARTER_REQUIRED = [
     "48/48",
     "24 条目均 2/2",
     "低于阈值条目 0 条",
-    "不构成 C1 达标宣称",
+    "C1 达标（限定口径，见 `adr/0058-c1-conformance-claim.md`）",
     "adr/0057-c1-marker-reeval-and-checker-stratified-switch.md",
     "不重跑第 10 套",
 ]
@@ -83,6 +83,8 @@ CHARTER_FORBIDDEN = [
     "待第 5 套验收集后统一复评",
     "4 条已标记",
     "维持不动",
+    "不构成 C1 达标宣称",
+    "达标宣称待人类另行裁定",
 ]
 
 
