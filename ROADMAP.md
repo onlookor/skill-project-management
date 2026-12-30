@@ -188,6 +188,13 @@
   3. `GLOSSARY.md` A 类与 `knowledge/anchored-entries.jsonl` 的同步检查 0 错误；T-028、T-029、T-092 的重复登记合并为一次执行。
   4. 两个方法声明文件落盘（CM-SKILL-CARD、CM-HUMAN-CHECK），各逐条论证 P1–P6；CM-PACT、CM-NEURO-SYMB 暂缓登记，候选资格保留（依 `adr/0038`，accepted）；`spec/COMPILATION_METHODS.md` 的登记与声明一致。
   5. T-071、T-072 的一致性检查项可运行，或给出可复核的检查规格并登记未实现原因。
+- **状态**：已关闭（2026-12-30，批次 0335；人类责任方 2026-12-30 裁定「关闭 M6」）。出口 1–5 均已满足，关闭证据见下；本次不发布 tag（`v0.8.0` 属发布点，另行裁定），`manifest.json` 保持 `development`。
+- **关闭证据**：
+  - 出口 1：`knowledge/methods/registry-skeleton.md` 方法条目 22 条，覆盖 8 类（`estimation` 4、`decomposition` 3、`risk` 3、`earned_value` 3、`procurement` 2、`stakeholder` 1、`communication` 1、`quality` 3），另含 `charter` 1、`status` 1；每条含检索键（`category`/`method_name`/`scale_applicability`）、定义（`method_name`/`when_to_use`/`steps`）与 `grounding_ref`（22 条均指向 `SOURCE_LEDGER.md` active 条目：21 条含 `PMBOK8-2025`，`M-PROC-01` 为 `ISO21502-2020`，`M-EV-01` 另含 `GAO-20-195G`、`AACE-RP-82R-13`、`DOE-G-413.3-10A`）；`python3 scripts/check_ledger_landings.py` 输出「13 个条目，12 个 active，0 个错误，1 个警告」（警告为未被引用的 `SPRINGER-PMBOK-2024`）。
+  - 出口 2：`CHARTER.md` 承诺 C1 当前状态已写入阈值 0.9、`paraphrase` 档条目级召回（每查询取前 3 候选）、分层口径（`adr/0044-c1-scope-and-stratified-metric.md`）与第 10 套主配置 `--c1-v3` 一次性实测结论（`adr/0057`、`adr/0058`）；`python3 scripts/check_unusable_at_small_scale.py` 退出 0（`标记集合 0 条`）。
+  - 出口 3：`check_glossary_usage.py` 退出 0（122 条术语、0 错误）；T-090 的 S1–S5 同步检查 overall=pass、0 错误（2026-12-14 批次 0226 执行记录，`scripts/check_glossary_sync.md` 为规格）；T-028、T-029、T-092 已于批次 0226 合并执行（`adr/0039`）。
+  - 出口 4：`spec/methods/skill-card.md`（CM-SKILL-CARD）与 `spec/methods/human-checklist.md`（CM-HUMAN-CHECK）两份声明文件落盘并逐条论证 P1–P6；`python3 scripts/check_method_p6.py` 退出 0（3 份声明文件，27 条判定，PASS 27/FAIL 0）；`python3 scripts/check_method_registry.py` 退出 0（5 个方法，17 条判定，PASS 17/FAIL 0）；CM-PACT、CM-NEURO-SYMB 依 `adr/0038` 暂缓登记（T-062、T-063 `dropped`），`spec/COMPILATION_METHODS.md` 登记与声明一致。
+  - 出口 5：T-071、T-072 的一致性检查项可运行（`scripts/check_method_registry.py`、`scripts/check_method_p6.py` 及各自负例 `scripts/test_method_consistency.py`、`scripts/test_method_p6.py`）；T-093 内联定义检查 `scripts/check_inline_terms.py` 退出 0（22 条 B 类术语、通过 20、缺席 2、失败 0）。
 - **依赖**：M4（来源）、M1（输出格式）。**并行**：T-060–T-063 可提前；T-020–T-027 可分批。
 
 ### M7 治理收口与 v0.9.0

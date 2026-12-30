@@ -142,6 +142,8 @@
 
 ### M6 知识层与术语
 
+**状态**：已关闭（2026-12-30，批次 0335；出口证据见 `ROADMAP.md` 的 M6）。
+
 | 编号 | 里程碑 | 性质 | 工作项 | 治理路径 | 前置依赖 | 状态 |
 |---|---|---|---|---|---|---|
 | T-020 | M6 | 方法条目 | 填充 `estimation` 类别：类比估算、参数估算、自下而上估算 | 来源治理 | T-004 | `done`（2026-12-30，批次 0333，`adr/0060-m6-content-completion.md`，对应方法 ID M-EST-02、M-EST-03、M-EST-04 已入库、字段同构、`grounding_ref` `PMBOK8-2025` 仅原则层交叉验证、通用方法学条目；来源精度补强仍由 T-004 跟踪） |
@@ -299,3 +301,4 @@
 | T-305 | M6 | 执行记录 | 2026-12-30 批次 0332 C1 达标宣称（限定口径，ADR-0058，accepted；人类裁定行逐字「2026-12-30 人类责任方：批准 C1 达标宣称（限定口径）」、批准指令原文「批准，按草案执行」；A/B 句逐字落地；依据：第 10 套主配置 `--c1-v3` 定义改写型 48/48＝1.0000、门槛 ≥44/48、24 条目均 2/2、低于阈值 0 条（0 标记，ADR-0057 复评）；披露三配置读数仅披露不改变判定；不覆盖情境口语型/默认通道/其它配置/未预注册集/语义检索（T-254 保持 open）；不宣称 M6 closed、不宣称 v3 有效或默认口径切换；历史冻结记录不回改；见 `adr/0058-c1-conformance-claim.md` 与 CHANGELOG 批次 0332；只 commit 不 push） | 执行报告（仓库外） | T-254 | `done`（2026-12-30，批次 0332：执行记录完成；证据＝/home/wgz/projects/skills/2026-12-10/round157-artifacts/batch0332-exec-report.md 及其 sha256 侧车与 exec0332-*；执行基线 69075f3fe8620cd5e088f6577fac73fe9b9b8c35；不宣称通过/生效/M6 closed） |
 | T-306 | M6 | 执行记录 | 2026-12-30 批次 0333 T-254 终止与 M6 内容补齐：T-254 `dropped`、ADR-0059；方法条目 14 条（T-020–T-027 done）、术语 16 条（T-091 done）、ADR-0060；两检查器最小同步（冻结 24 条目不变、允许方法库扩充；桥接语义源锁重冻一次）；M6 未 closed、T-093 仍 open；不改检索算法/阈值/测试集/C1 宣称；只 commit 不 push | 执行报告（仓库外） | T-254、T-091 | `done`（2026-12-30，批次 0333：执行记录完成；证据＝/home/wgz/projects/skills/2026-12-10/round157-artifacts/batch0333-r2-exec-report.md 及其 sha256 侧车与 exec0333-r2-*；不宣称通过/生效/M6 closed） |
 | T-307 | M6 | 执行记录 | 2026-12-30 批次 0334 T-093 内联定义检查＋CHANGELOG 滚动归档：新增 scripts/check_inline_terms.py（全局首次出现、指向或内联定义正则、缺席报告、--root/--self-test）；GRAMMAR.md 与 spec/ 6 文件 16 处 B 类术语指向补齐；CHANGELOG 归档卷3（0241–0304 搬入，截止 0305）；锚点基线仅最小重冻 3 条规则指纹（G-A1/G-B2/G-D2，保留既有 8 警告）；TODO T-093 done；M6 未 closed；不改检索算法/阈值/测试集/C1 宣称；只 commit 不 push | 执行报告（仓库外） | T-093 | `done`（2026-12-30，批次 0334：执行记录完成；证据＝/home/wgz/projects/skills/2026-12-10/round157-artifacts/batch0334-r3-exec-report.md 及其 sha256 侧车与 exec0334-r3-*（r1/r2 停点证据与 exec0334-* 保留）；不宣称通过/生效/M6 closed） |
+| T-308 | M6 | 执行记录 | 2026-12-30 批次 0335 关闭 M6（人类责任方裁定「关闭 M6」）：`ROADMAP.md` M6 补状态与出口 1–5 关闭证据；`TODO.md` M6 补已关闭状态行与本行；不发布 tag（`v0.8.0` 另行裁定）、`manifest.json` 保持 `development`；不改检索算法/默认/阈值 0.9/口径甲/测试集/C1 宣称；只 commit 不 push | 执行报告（仓库外） | 无 | `done`（2026-12-30，批次 0335：关闭记录完成；证据＝/home/wgz/projects/skills/2026-12-10/round157-artifacts/batch0335-r3-exec-report.md 及其 sha256 侧车与 exec0335-r3-*；不宣称发布/生效） |

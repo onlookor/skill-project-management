@@ -302,3 +302,16 @@
 - **提交形态**：单提交，首行「批次 0334：…」，正常钩子；不 amend/不 tag/不 push；提交后 porcelain 0、ls-files 407、origin/main 仍 f96dcdef7171933739b925c32a4400fef3f19145、origin/main..HEAD＝1、tag 6、v1.0.0 不变；允许路径恰 15（r1 12 路径＋scripts/anchor_baseline.json＋GLOSSARY.md＋knowledge/glossary-usage.json）。
 - **非声称与口径**：M6 未 closed；不改检索算法/默认/阈值 0.9/口径甲/测试集/C1 宣称；不宣称通过/生效/达标；不写本批 commit sha、无发布目标标头；交付即止，不做 L1、不推送、不推进 0335。
 - **关联**：T-093 done、T-307（本批执行记录）；执行报告 batch0334-r3-exec-report.md 及其 sha256 侧车、exec0334-r3-*（同目录 round157-artifacts/）；r1/r2 停点证据与 exec0334-* 保留。
+
+## 批次 0335 — 2026-12-30（关闭 M6：ROADMAP M6 状态与出口 1–5 关闭证据；TODO M6 已关闭状态行＋T-308 执行记录；不发布 tag；只 commit 不 push）
+
+- 裁定：人类责任方 2026-12-30 逐字「关闭M6」。
+- r1/r2 停点：均为 PM 单据缺陷（r1 出口 1 全称断言错误；r2 §4 预演哈希与逐字文本不一致且 §3 缺 CHANGELOG 块逐字全文），执行方按 S4 停机，仓库零写入；r3 由同一份文本生成单据与预期哈希。
+- 出口 1：方法条目 22 条覆盖 8 类（`estimation` 4、`decomposition` 3、`risk` 3、`earned_value` 3、`procurement` 2、`stakeholder` 1、`communication` 1、`quality` 3），另含 `charter` 1、`status` 1；每条含检索键、定义与 `grounding_ref`（22 条均指向 `SOURCE_LEDGER.md` active 条目：21 条含 `PMBOK8-2025`，`M-PROC-01` 为 `ISO21502-2020`，`M-EV-01` 另含 `GAO-20-195G`、`AACE-RP-82R-13`、`DOE-G-413.3-10A`）；`check_ledger_landings.py` 13 条目/12 active/0 错/1 警告。
+- 出口 2：`CHARTER.md` C1 当前状态（阈值 0.9、`paraphrase` 档条目级召回每查询取前 3 候选、分层口径 `adr/0044`、第 10 套 `--c1-v3` 一次性实测）已写入（`adr/0057`、`adr/0058`）；`check_unusable_at_small_scale.py` 退出 0（标记集合 0 条）。
+- 出口 3：`check_glossary_usage.py` 退出 0（122 术语、0 错）；T-090 同步检查 overall=pass、0 错（批次 0226，`scripts/check_glossary_sync.md` 为规格）；T-028/T-029/T-092 合并执行（`adr/0039`）。
+- 出口 4：`spec/methods/skill-card.md`、`spec/methods/human-checklist.md` 两份声明文件 P1–P6 齐备；`check_method_p6.py` 3 份/27 判定 PASS 27/FAIL 0；`check_method_registry.py` 5 方法/17 判定 PASS 17/FAIL 0；CM-PACT/CM-NEURO-SYMB 依 `adr/0038` 暂缓（T-062/T-063 `dropped`）。
+- 出口 5：T-071/T-072 检查项可运行（含负例 `test_method_consistency.py`、`test_method_p6.py`）；T-093 `check_inline_terms.py` 退出 0（22 条 B 类/通过 20/缺席 2/失败 0）。
+- 变更：`ROADMAP.md` M6 状态与关闭证据（7 行）、`TODO.md` M6 状态行与 T-308、`CHANGELOG.md` 本块、`knowledge/glossary-usage.json`（`check_glossary_usage.py --write` 恰 1 次生成；`GLOSSARY.md` 未变）。
+- 门禁：`check_glossary_usage.py` rc=0；`check_anchors.py` 0 错/8 警；`check_changelog_archive.py` 五项全过；`check_no_raw_material.py` 407 文件 0 错；`check_clause_basis.py` rc=1 恰 2 既有；其余门禁 rc=0。
+- 边界：不发布 tag、不改 `manifest.json`（保持 `development`）、不改 `CHARTER.md`、不改检索算法/阈值/测试集/C1 宣称、不宣称发布或生效；只 commit 不 push。
