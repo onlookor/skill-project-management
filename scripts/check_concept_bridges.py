@@ -5,7 +5,8 @@
 非门禁：不接入 .githooks、不进 checker-pins.json。只读、纯标准库、确定性、无网络。
 检查 knowledge/concept-bridges.jsonl 的 schema/排序/唯一性/来源白名单/证据回指/
 表 sha256 冻结锁/语义源锁（anchored-entries.jsonl 的 term+definition+label_zh 与
-registry-skeleton.md 方法块六字段）。
+registry-skeleton.md 方法块六字段）。批次 0333（ADR-0060）：方法条目 8→22 后按原算法
+重冻语义源锁一次；表锁/桥接表/逻辑不变。
 退出码：0 = 通过；1 = 检查失败；2 = 解析/用法错误。
 """
 
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # 冻结锁（ADR-0042，批次 0245）：表文件 sha256 与语义源锁哈希。
 TABLE_SHA256 = "16425ffc64d085479ad8a0dfacef9df4e28ed8d60bd7f86672b4c0050542b32d"
-SOURCE_LOCK_SHA256 = "dbafb271c4896b0126be2f5e00e5838eabd18c820b15b2ae77925009c7b9d538"
+SOURCE_LOCK_SHA256 = "48210c952ae1cc4507b12565c2039d75cae239482c9fe77e95a645a4f782e3ec"
 
 FIELDS = ("surface", "concept", "entry_id", "source", "evidence", "lang", "note")
 SOURCES = ("derived:def-phrase", "derived:variant", "derived:term-split",

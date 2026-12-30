@@ -290,6 +290,16 @@
 - `first_used_in`：`CONSTITUTION.md` 第 8 条
 - `status`：`active`
 
+**T-B-021 merge: append**
+- 定义：接口契约列表字段的显式追加合并策略：列表字段在多层契约合并时默认替换、不追加，仅在显式声明本策略时才追加合并（须处理顺序、去重与来源归属）。定义见 `contracts/resolver.md` 第 2.3 节。
+- `first_used_in`：`contracts/resolver.md` 第 2.3 节
+- `status`：`active`
+
+**T-B-022 immutable**
+- 定义：接口契约字段的不可覆盖标记（`immutable: true`）：高层级试图覆盖 immutable 字段判 `contract_violation` 并阻断；覆盖权本身因此成为可声明的治理对象。定义见 `contracts/resolver.md` 第 2.6 节。
+- `first_used_in`：`contracts/resolver.md` 第 2.6 节
+- `status`：`active`
+
 #### C. 编译域术语
 
 > 编译域的完整定义见 `spec/COMPILATION_META.md` 与 `spec/COMPILATION_METHODS.md`。此处是核心术语的摘要。
@@ -367,6 +377,26 @@
 **T-C-015 编译产物版本对齐**
 - 定义：编译产物的版本必须与 `GRAMMAR.md` 版本、`SOURCE_LEDGER.md` 版本、方法版本三者对齐。任一变化触发重编译。Agent 不得运行过期编译产物（`CONSTITUTION.md` 第 10.6 条）。
 - `first_used_in`：`spec/COMPILATION_META.md` 第 7.5 条
+- `status`：`active`
+
+**T-C-016 checker_error**
+- 定义：编译域执行期失败分类之一（F-C4 执行失败）：校验器内部错误；处置为记录、重试，持续失败则升级为方法缺陷（走 CHANGELOG）。定义见 `spec/methods/deterministic-checker.md` 第 8.2 节。
+- `first_used_in`：`spec/methods/deterministic-checker.md` 第 8.2 节
+- `status`：`active`
+
+**T-C-017 input_missing**
+- 定义：编译域执行期失败分类之一（F-C4 执行失败）：必需输入缺失；处置为输出 `cannot_evaluate` 并附 `missing_input` 清单，按 `ASSUMPTION_PROTOCOL.md` 第 5 节处理。定义见 `spec/methods/deterministic-checker.md` 第 8.2 节。
+- `first_used_in`：`spec/methods/deterministic-checker.md` 第 8.2 节
+- `status`：`active`
+
+**T-C-018 schema_mismatch**
+- 定义：编译域执行期失败分类之一（F-C4 执行失败）：输入不符合谓词/槽位 schema；处置为记录并输出 `cannot_evaluate`，不当作通过。定义见 `spec/methods/deterministic-checker.md` 第 8.2 节。
+- `first_used_in`：`spec/methods/deterministic-checker.md` 第 8.2 节
+- `status`：`active`
+
+**T-C-019 rule_status_unknown**
+- 定义：编译域执行期失败分类之一（F-C4 执行失败）：规则状态未登记；属执行层缺陷，阻断该检查项执行直至状态补登。定义见 `spec/methods/deterministic-checker.md` 第 8.2 节。
+- `first_used_in`：`spec/methods/deterministic-checker.md` 第 8.2 节
 - `status`：`active`
 
 #### D. 治理术语
@@ -494,6 +524,21 @@
 - `first_used_in`：`adr/0037-pending-source-review-record.md` 决定第 2 项
 - `status`：`active`
 
+**T-D-025 proposed**
+- 定义：ADR 状态取值之一：决策已提出、尚未获批的草案状态；处于 proposed 的 ADR 不能作为修改立法文件的依据。状态取值定义见 `CONSTITUTION.md` 第 4 条。
+- `first_used_in`：`CONSTITUTION.md` 第 4 条
+- `status`：`active`
+
+**T-D-026 accepted**
+- 定义：ADR 状态取值之一：已获批准状态；只有 accepted 状态的 ADR 才能作为修改立法文件的依据。状态取值定义见 `CONSTITUTION.md` 第 4 条。
+- `first_used_in`：`CONSTITUTION.md` 第 4 条
+- `status`：`active`
+
+**T-D-027 retired**
+- 定义：编译方法状态取值之一：已淘汰（曾在编译方法注册表登记、现已不再启用）；与 `enabled`（当前启用）与 `candidate`（已注册未启用）并列。定义见 `spec/COMPILATION_METHODS.md` 字段说明。
+- `first_used_in`：`spec/COMPILATION_METHODS.md` 字段说明
+- `status`：`active`
+
 #### E. 行业缩写与标准术语
 
 > 本类条目是描述性的，不是规范性锚点（规范性锚点在 `SOURCE_LEDGER.md`）。首次出现必须内联展开。
@@ -555,6 +600,48 @@
 **T-E-010 MTTR**
 - 定义：Mean Time To Recovery，平均恢复时长。可用性/可靠性指标。
 - `grounding_ref`：无（通用可靠性工程术语；本技能不将其作为规则锚定）
+- `first_used_in`：`GLOSSARY.md`（本条目）
+- `status`：`active`
+
+**T-E-011 SLA**
+- 定义：Service Level Agreement，服务级别协议。服务提供方与客户之间约定的服务水平承诺。
+- `grounding_ref`：无（行业通用缩写，非本技能规则锚定）
+- `first_used_in`：`GLOSSARY.md`（本条目）
+- `status`：`active`
+
+**T-E-012 SLO**
+- 定义：Service Level Objective，服务级别目标。对服务水平指标设定的可度量目标值。
+- `grounding_ref`：无（行业通用缩写，非本技能规则锚定）
+- `first_used_in`：`GLOSSARY.md`（本条目）
+- `status`：`active`
+
+**T-E-013 RPO**
+- 定义：Recovery Point Objective，恢复点目标。可容忍的数据丢失时间窗口。
+- `grounding_ref`：无（行业通用缩写，非本技能规则锚定）
+- `first_used_in`：`GLOSSARY.md`（本条目）
+- `status`：`active`
+
+**T-E-014 RTO**
+- 定义：Recovery Time Objective，恢复时间目标。可容忍的服务中断时长。
+- `grounding_ref`：无（行业通用缩写，非本技能规则锚定）
+- `first_used_in`：`GLOSSARY.md`（本条目）
+- `status`：`active`
+
+**T-E-015 CI/CD**
+- 定义：Continuous Integration / Continuous Delivery（或 Deployment），持续集成／持续交付（或部署）。自动化构建、测试与发布的实践链路。
+- `grounding_ref`：无（行业通用缩写，非本技能规则锚定）
+- `first_used_in`：`GLOSSARY.md`（本条目）
+- `status`：`active`
+
+**T-E-016 API**
+- 定义：Application Programming Interface，应用程序编程接口。软件系统之间约定的调用接口。
+- `grounding_ref`：无（行业通用缩写，非本技能规则锚定）
+- `first_used_in`：`CHARTER.md` 第 2 条 C2（领域真空句示例词）
+- `status`：`active`
+
+**T-E-017 IDL**
+- 定义：Interface Definition Language，接口定义语言。以语言无关方式描述接口与数据结构的规范语言。
+- `grounding_ref`：无（行业通用缩写，非本技能规则锚定）
 - `first_used_in`：`GLOSSARY.md`（本条目）
 - `status`：`active`
 
@@ -681,12 +768,7 @@
 
 ### 6. 待补充
 
-以下术语已识别但首批未收录，登记于 `TODO.md` T-091：
-
-- 编译域：`checker_error`、`input_missing`、`schema_mismatch`、`rule_status_unknown`（执行失败分类）
-- 治理域：`proposed`、`accepted`、`retired`（ADR 状态与编译方法状态）
-- 接口契约：`merge: append`、`immutable` 标记
-- 行业缩写：`SLA`、`SLO`、`RPO`、`RTO`、`CI/CD`、`API`、`IDL`
+无（原列术语已于批次 0333 按 ADR-0060 与 T-091 补齐）。原待补充清单登记于 `TODO.md` T-091（已 done）；不新增未决术语。
 
 ## 4. 术语使用位置（生成）
 
@@ -713,7 +795,7 @@
 | T-A-016 | TailoringRecord | [`CHANGELOG-archive-002.md`](CHANGELOG-archive-002.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`adr/0039-anchored-core-terms-sync.md`](adr/0039-anchored-core-terms-sync.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md) |
 | T-B-001 | grounded | [`AGENTS.md`](AGENTS.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`QUICKSTART.md`](QUICKSTART.md)、[`spec/ASSUMPTION_PROTOCOL.md`](spec/ASSUMPTION_PROTOCOL.md)、[`spec/COMPILATION_META.md`](spec/COMPILATION_META.md)、[`spec/CONTEXT_ASSEMBLY.md`](spec/CONTEXT_ASSEMBLY.md)、[`spec/GROUNDING_CRITERIA.md`](spec/GROUNDING_CRITERIA.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
 | T-B-002 | assumption | [`AGENTS.md`](AGENTS.md)、[`CHANGELOG-archive-002.md`](CHANGELOG-archive-002.md)、[`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHARTER.md`](CHARTER.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`ERRATA.md`](ERRATA.md)、[`GAP_LEDGER.md`](GAP_LEDGER.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`QUICKSTART.md`](QUICKSTART.md)、[`README.en.md`](README.en.md)、[`README.md`](README.md)、[`ROADMAP.md`](ROADMAP.md)、[`TODO.md`](TODO.md)、[`adr/0005-source-ledger-scope.md`](adr/0005-source-ledger-scope.md)、[`adr/0012-gap-ledger-and-adjudication.md`](adr/0012-gap-ledger-and-adjudication.md)、[`adr/0013-unified-adjudication-of-check-semantics.md`](adr/0013-unified-adjudication-of-check-semantics.md)、[`adr/0017-grounding-ref-vs-evidence.md`](adr/0017-grounding-ref-vs-evidence.md)、[`contracts/resolver.md`](contracts/resolver.md)、[`spec/ASSUMPTION_PROTOCOL.md`](spec/ASSUMPTION_PROTOCOL.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/COMPILATION_META.md`](spec/COMPILATION_META.md)、[`spec/COMPILATION_METHODS.md`](spec/COMPILATION_METHODS.md)、[`spec/CONTEXT_ASSEMBLY.md`](spec/CONTEXT_ASSEMBLY.md)、[`spec/GROUNDING_CRITERIA.md`](spec/GROUNDING_CRITERIA.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/M3_M4_PLAN.md`](spec/M3_M4_PLAN.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md)、[`spec/pilot/pilot-artifact.md`](spec/pilot/pilot-artifact.md)、[`validation/CHECKLIST.md`](validation/CHECKLIST.md) |
-| T-B-003 | grounding_ref | [`AGENTS.md`](AGENTS.md)、[`CHANGELOG-archive-002.md`](CHANGELOG-archive-002.md)、[`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHANGELOG.md`](CHANGELOG.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`GAP_LEDGER.md`](GAP_LEDGER.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`README.en.md`](README.en.md)、[`README.md`](README.md)、[`ROADMAP.md`](ROADMAP.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`adr/0001-separate-grammar-from-governance.md`](adr/0001-separate-grammar-from-governance.md)、[`adr/0005-source-ledger-scope.md`](adr/0005-source-ledger-scope.md)、[`adr/0006-knowledge-sources-vs-normative-basis.md`](adr/0006-knowledge-sources-vs-normative-basis.md)、[`adr/0007-anchor-discipline.md`](adr/0007-anchor-discipline.md)、[`adr/0010-self-authored-ontology-in-git.md`](adr/0010-self-authored-ontology-in-git.md)、[`adr/0017-grounding-ref-vs-evidence.md`](adr/0017-grounding-ref-vs-evidence.md)、[`adr/0020-case-material-handling.md`](adr/0020-case-material-handling.md)、[`adr/0021-evm-source-admission.md`](adr/0021-evm-source-admission.md)、[`adr/0027-fix-constitution-cross-reference.md`](adr/0027-fix-constitution-cross-reference.md)、[`adr/0031-evm-source-verification-and-landing.md`](adr/0031-evm-source-verification-and-landing.md)、[`adr/0032-landing-pending-criterion-alignment.md`](adr/0032-landing-pending-criterion-alignment.md)、[`adr/0035-ontology-dormant.md`](adr/0035-ontology-dormant.md)、[`adr/0039-anchored-core-terms-sync.md`](adr/0039-anchored-core-terms-sync.md)、[`knowledge/methods/registry-skeleton.md`](knowledge/methods/registry-skeleton.md)、[`ontology/README.md`](ontology/README.md)、[`scripts/README.md`](scripts/README.md)、[`scripts/check_glossary_sync.md`](scripts/check_glossary_sync.md)、[`spec/ANCHOR_SPEC.md`](spec/ANCHOR_SPEC.md)、[`spec/ASSUMPTION_PROTOCOL.md`](spec/ASSUMPTION_PROTOCOL.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/COMPILATION_META.md`](spec/COMPILATION_META.md)、[`spec/GOVERNANCE_RESTRUCTURE.md`](spec/GOVERNANCE_RESTRUCTURE.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/M3_M4_DECISIONS.md`](spec/M3_M4_DECISIONS.md)、[`spec/M3_M4_PLAN.md`](spec/M3_M4_PLAN.md)、[`spec/ONTOLOGY_FEASIBILITY.md`](spec/ONTOLOGY_FEASIBILITY.md)、[`spec/RAW_MATERIAL_ADMISSION.md`](spec/RAW_MATERIAL_ADMISSION.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md)、[`spec/pilot/M3_M4_PILOT_REPORT.md`](spec/pilot/M3_M4_PILOT_REPORT.md)、[`validation/reviews/2026-11-14-t139-user-adjudication.md`](validation/reviews/2026-11-14-t139-user-adjudication.md)、[`validation/reviews/2026-11-15-admission-r2-review.md`](validation/reviews/2026-11-15-admission-r2-review.md) |
+| T-B-003 | grounding_ref | [`AGENTS.md`](AGENTS.md)、[`CHANGELOG-archive-002.md`](CHANGELOG-archive-002.md)、[`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHANGELOG.md`](CHANGELOG.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`GAP_LEDGER.md`](GAP_LEDGER.md)、[`GRAMMAR.md`](GRAMMAR.md)、[`README.en.md`](README.en.md)、[`README.md`](README.md)、[`ROADMAP.md`](ROADMAP.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`TODO.md`](TODO.md)、[`adr/0001-separate-grammar-from-governance.md`](adr/0001-separate-grammar-from-governance.md)、[`adr/0005-source-ledger-scope.md`](adr/0005-source-ledger-scope.md)、[`adr/0006-knowledge-sources-vs-normative-basis.md`](adr/0006-knowledge-sources-vs-normative-basis.md)、[`adr/0007-anchor-discipline.md`](adr/0007-anchor-discipline.md)、[`adr/0010-self-authored-ontology-in-git.md`](adr/0010-self-authored-ontology-in-git.md)、[`adr/0017-grounding-ref-vs-evidence.md`](adr/0017-grounding-ref-vs-evidence.md)、[`adr/0020-case-material-handling.md`](adr/0020-case-material-handling.md)、[`adr/0021-evm-source-admission.md`](adr/0021-evm-source-admission.md)、[`adr/0027-fix-constitution-cross-reference.md`](adr/0027-fix-constitution-cross-reference.md)、[`adr/0031-evm-source-verification-and-landing.md`](adr/0031-evm-source-verification-and-landing.md)、[`adr/0032-landing-pending-criterion-alignment.md`](adr/0032-landing-pending-criterion-alignment.md)、[`adr/0035-ontology-dormant.md`](adr/0035-ontology-dormant.md)、[`adr/0039-anchored-core-terms-sync.md`](adr/0039-anchored-core-terms-sync.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md)、[`knowledge/methods/registry-skeleton.md`](knowledge/methods/registry-skeleton.md)、[`ontology/README.md`](ontology/README.md)、[`scripts/README.md`](scripts/README.md)、[`scripts/check_glossary_sync.md`](scripts/check_glossary_sync.md)、[`spec/ANCHOR_SPEC.md`](spec/ANCHOR_SPEC.md)、[`spec/ASSUMPTION_PROTOCOL.md`](spec/ASSUMPTION_PROTOCOL.md)、[`spec/CHECKER_INPUT_SCHEMA.md`](spec/CHECKER_INPUT_SCHEMA.md)、[`spec/COMPILATION_META.md`](spec/COMPILATION_META.md)、[`spec/GOVERNANCE_RESTRUCTURE.md`](spec/GOVERNANCE_RESTRUCTURE.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/M3_M4_DECISIONS.md`](spec/M3_M4_DECISIONS.md)、[`spec/M3_M4_PLAN.md`](spec/M3_M4_PLAN.md)、[`spec/ONTOLOGY_FEASIBILITY.md`](spec/ONTOLOGY_FEASIBILITY.md)、[`spec/RAW_MATERIAL_ADMISSION.md`](spec/RAW_MATERIAL_ADMISSION.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md)、[`spec/pilot/M3_M4_PILOT_REPORT.md`](spec/pilot/M3_M4_PILOT_REPORT.md)、[`validation/reviews/2026-11-14-t139-user-adjudication.md`](validation/reviews/2026-11-14-t139-user-adjudication.md)、[`validation/reviews/2026-11-15-admission-r2-review.md`](validation/reviews/2026-11-15-admission-r2-review.md) |
 | T-B-004 | 保守假设（conservative assumption） | [`spec/methods/human-checklist.md`](spec/methods/human-checklist.md) |
 | T-B-005 | 可推翻指标（refutable indicator） | （无） |
 | T-B-006 | 待对齐映射（alignment mapping） | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
@@ -731,6 +813,8 @@
 | T-B-018 | 来源状态 | （无） |
 | T-B-019 | 检查机械化 | [`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
 | T-B-020 | 可选插件 | [`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
+| T-B-021 | merge: append | [`CHANGELOG.md`](CHANGELOG.md)、[`TODO.md`](TODO.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md)、[`contracts/resolver.md`](contracts/resolver.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md) |
+| T-B-022 | immutable | [`CHANGELOG.md`](CHANGELOG.md)、[`TODO.md`](TODO.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md) |
 | T-C-001 | 编译元框架（compilation meta-framework） | （无） |
 | T-C-002 | 编译方法（compilation method） | （无） |
 | T-C-003 | P1–P6（编译产物必须满足的性质） | （无） |
@@ -746,6 +830,10 @@
 | T-C-013 | 运行时目标（runtime target） | （无） |
 | T-C-014 | 不可映射项（unmappable item） | [`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
 | T-C-015 | 编译产物版本对齐 | [`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
+| T-C-016 | checker_error | [`CHANGELOG.md`](CHANGELOG.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
+| T-C-017 | input_missing | [`CHANGELOG.md`](CHANGELOG.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
+| T-C-018 | schema_mismatch | [`CHANGELOG.md`](CHANGELOG.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
+| T-C-019 | rule_status_unknown | [`CHANGELOG-archive-002.md`](CHANGELOG-archive-002.md)、[`CHANGELOG.md`](CHANGELOG.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
 | T-D-001 | CHARTER | （无） |
 | T-D-002 | CONSTITUTION | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
 | T-D-003 | GRAMMAR | [`TODO.md`](TODO.md) |
@@ -770,6 +858,9 @@
 | T-D-022 | review | [`CHANGELOG-archive-002.md`](CHANGELOG-archive-002.md)、[`ROADMAP.md`](ROADMAP.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`adr/0037-pending-source-review-record.md`](adr/0037-pending-source-review-record.md)、[`scripts/README.md`](scripts/README.md)、[`spec/VALIDATION_CHAIN.md`](spec/VALIDATION_CHAIN.md) |
 | T-D-023 | verdict | [`CHANGELOG-archive-002.md`](CHANGELOG-archive-002.md)、[`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`adr/0037-pending-source-review-record.md`](adr/0037-pending-source-review-record.md)、[`spec/VALIDATION_CHAIN.md`](spec/VALIDATION_CHAIN.md)、[`spec/methods/deterministic-checker.md`](spec/methods/deterministic-checker.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md)、[`spec/pilot/pilot-artifact.md`](spec/pilot/pilot-artifact.md) |
 | T-D-024 | signer_role | [`CHANGELOG-archive-002.md`](CHANGELOG-archive-002.md)、[`ROADMAP.md`](ROADMAP.md)、[`SOURCE_LEDGER.md`](SOURCE_LEDGER.md)、[`adr/0037-pending-source-review-record.md`](adr/0037-pending-source-review-record.md)、[`spec/VALIDATION_CHAIN.md`](spec/VALIDATION_CHAIN.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md) |
+| T-D-025 | proposed | [`AGENTS.md`](AGENTS.md)、[`CHANGELOG-archive-002.md`](CHANGELOG-archive-002.md)、[`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHANGELOG.md`](CHANGELOG.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`ERRATA.md`](ERRATA.md)、[`GAP_LEDGER.md`](GAP_LEDGER.md)、[`STATE.md`](STATE.md)、[`TODO.md`](TODO.md)、[`adr/0013-unified-adjudication-of-check-semantics.md`](adr/0013-unified-adjudication-of-check-semantics.md)、[`adr/0014-validation-chain-self-attestation.md`](adr/0014-validation-chain-self-attestation.md)、[`adr/0015-trust-root-external-infrastructure.md`](adr/0015-trust-root-external-infrastructure.md)、[`adr/0032-landing-pending-criterion-alignment.md`](adr/0032-landing-pending-criterion-alignment.md)、[`adr/0033-source-revision-status-not-added.md`](adr/0033-source-revision-status-not-added.md)、[`adr/0034-history-rewrite-decision.md`](adr/0034-history-rewrite-decision.md)、[`adr/0035-ontology-dormant.md`](adr/0035-ontology-dormant.md)、[`adr/0036-m6-content-out-of-v090-scope.md`](adr/0036-m6-content-out-of-v090-scope.md)、[`adr/0037-pending-source-review-record.md`](adr/0037-pending-source-review-record.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md)、[`adr/README.md`](adr/README.md)、[`spec/GOVERNANCE_RESTRUCTURE.md`](spec/GOVERNANCE_RESTRUCTURE.md)、[`spec/RAW_MATERIAL_ADMISSION.md`](spec/RAW_MATERIAL_ADMISSION.md) |
+| T-D-026 | accepted | [`AGENTS.md`](AGENTS.md)、[`CHANGELOG-archive-002.md`](CHANGELOG-archive-002.md)、[`CHANGELOG-archive.md`](CHANGELOG-archive.md)、[`CHANGELOG.md`](CHANGELOG.md)、[`CHARTER.md`](CHARTER.md)、[`CONSTITUTION.md`](CONSTITUTION.md)、[`GAP_LEDGER.md`](GAP_LEDGER.md)、[`ROADMAP.md`](ROADMAP.md)、[`STATE.md`](STATE.md)、[`TODO.md`](TODO.md)、[`adr/0003-version-and-state-governance.md`](adr/0003-version-and-state-governance.md)、[`adr/0012-gap-ledger-and-adjudication.md`](adr/0012-gap-ledger-and-adjudication.md)、[`adr/0013-unified-adjudication-of-check-semantics.md`](adr/0013-unified-adjudication-of-check-semantics.md)、[`adr/0016-pmbok8-concept-layer-use.md`](adr/0016-pmbok8-concept-layer-use.md)、[`adr/0017-grounding-ref-vs-evidence.md`](adr/0017-grounding-ref-vs-evidence.md)、[`adr/0018-raw-material-admission-control.md`](adr/0018-raw-material-admission-control.md)、[`adr/0027-fix-constitution-cross-reference.md`](adr/0027-fix-constitution-cross-reference.md)、[`adr/0028-gap-ledger-freeze-and-runtime-exception.md`](adr/0028-gap-ledger-freeze-and-runtime-exception.md)、[`adr/0038-m6-declaration-scope.md`](adr/0038-m6-declaration-scope.md)、[`adr/0041-c1-holdout-union-marking.md`](adr/0041-c1-holdout-union-marking.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md)、[`adr/README.md`](adr/README.md)、[`spec/GAP_LEDGER_MECHANISM.md`](spec/GAP_LEDGER_MECHANISM.md)、[`spec/GOVERNANCE_RESTRUCTURE.md`](spec/GOVERNANCE_RESTRUCTURE.md)、[`spec/PREDICATION_DESIGN.md`](spec/PREDICATION_DESIGN.md)、[`spec/RAW_MATERIAL_ADMISSION.md`](spec/RAW_MATERIAL_ADMISSION.md)、[`spec/methods/human-checklist.md`](spec/methods/human-checklist.md)、[`validation/reviews/2026-11-15-admission-axis-authorization.md`](validation/reviews/2026-11-15-admission-axis-authorization.md)、[`validation/reviews/2026-11-15-jsonschema-dependency.md`](validation/reviews/2026-11-15-jsonschema-dependency.md) |
+| T-D-027 | retired | [`CHANGELOG.md`](CHANGELOG.md)、[`adr/0038-m6-declaration-scope.md`](adr/0038-m6-declaration-scope.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md)、[`spec/COMPILATION_METHODS.md`](spec/COMPILATION_METHODS.md) |
 | T-E-001 | PMBOK | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
 | T-E-002 | PRINCE2 | （无） |
 | T-E-003 | ISO 21502:2020 | [`CHANGELOG-archive.md`](CHANGELOG-archive.md) |
@@ -780,6 +871,13 @@
 | T-E-008 | RACI | [`adr/0042-c1-concept-bridges-prereg.md`](adr/0042-c1-concept-bridges-prereg.md) |
 | T-E-009 | SOW / RFQ / RFP | [`knowledge/concept-bridges.jsonl`](knowledge/concept-bridges.jsonl) |
 | T-E-010 | MTTR | （无） |
+| T-E-011 | SLA | [`CHANGELOG.md`](CHANGELOG.md)、[`TODO.md`](TODO.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md) |
+| T-E-012 | SLO | [`CHANGELOG.md`](CHANGELOG.md)、[`TODO.md`](TODO.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md) |
+| T-E-013 | RPO | [`CHANGELOG.md`](CHANGELOG.md)、[`TODO.md`](TODO.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md) |
+| T-E-014 | RTO | [`CHANGELOG.md`](CHANGELOG.md)、[`TODO.md`](TODO.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md) |
+| T-E-015 | CI/CD | [`CHANGELOG.md`](CHANGELOG.md)、[`TODO.md`](TODO.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md) |
+| T-E-016 | API | [`CHANGELOG.md`](CHANGELOG.md)、[`TODO.md`](TODO.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md) |
+| T-E-017 | IDL | [`CHANGELOG.md`](CHANGELOG.md)、[`TODO.md`](TODO.md)、[`adr/0060-m6-content-completion.md`](adr/0060-m6-content-completion.md) |
 | T-F-001 | subject_type | [`contracts/resolver.md`](contracts/resolver.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
 | T-F-002 | deliverable_forms | [`contracts/resolver.md`](contracts/resolver.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |
 | T-F-003 | constraint_domains | [`contracts/resolver.md`](contracts/resolver.md)、[`spec/INTERFACE_CONTRACT_SPEC.md`](spec/INTERFACE_CONTRACT_SPEC.md)、[`spec/methods/skill-card.md`](spec/methods/skill-card.md) |

@@ -3516,6 +3516,46 @@
         },
         {
           "file": "TODO.md",
+          "line": 147,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 148,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 149,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 150,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 151,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 152,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 153,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 154,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
           "line": 189,
           "form": "code"
         },
@@ -3710,6 +3750,26 @@
           "form": "code"
         },
         {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 11,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 29,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 61,
+          "form": "code"
+        },
+        {
           "file": "knowledge/methods/registry-skeleton.md",
           "line": 36,
           "form": "code"
@@ -3772,6 +3832,76 @@
         {
           "file": "knowledge/methods/registry-skeleton.md",
           "line": 142,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 156,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 171,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 186,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 201,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 216,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 231,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 246,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 261,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 276,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 291,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 306,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 321,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 336,
+          "form": "code"
+        },
+        {
+          "file": "knowledge/methods/registry-skeleton.md",
+          "line": 351,
           "form": "code"
         },
         {
@@ -4169,6 +4299,66 @@
           "file": "spec/methods/skill-card.md",
           "line": 240,
           "form": "glossary_link"
+        }
+      ]
+    },
+    "T-B-021": {
+      "term": "merge: append",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "TODO.md",
+          "line": 166,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 39,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 39,
+          "form": "term_id"
+        },
+        {
+          "file": "contracts/resolver.md",
+          "line": 66,
+          "form": "code"
+        },
+        {
+          "file": "spec/INTERFACE_CONTRACT_SPEC.md",
+          "line": 168,
+          "form": "code"
+        }
+      ]
+    },
+    "T-B-022": {
+      "term": "immutable",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "TODO.md",
+          "line": 166,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 39,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 39,
+          "form": "term_id"
         }
       ]
     },
@@ -5349,6 +5539,146 @@
         }
       ]
     },
+    "T-C-016": {
+      "term": "checker_error",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 40,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 40,
+          "form": "term_id"
+        },
+        {
+          "file": "spec/methods/deterministic-checker.md",
+          "line": 213,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 214,
+          "form": "code"
+        }
+      ]
+    },
+    "T-C-017": {
+      "term": "input_missing",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 40,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 40,
+          "form": "term_id"
+        },
+        {
+          "file": "spec/methods/deterministic-checker.md",
+          "line": 214,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 193,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 214,
+          "form": "code"
+        }
+      ]
+    },
+    "T-C-018": {
+      "term": "schema_mismatch",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 40,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 40,
+          "form": "term_id"
+        },
+        {
+          "file": "spec/methods/deterministic-checker.md",
+          "line": 215,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 193,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 214,
+          "form": "code"
+        }
+      ]
+    },
+    "T-C-019": {
+      "term": "rule_status_unknown",
+      "locations": [
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 872,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 40,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 40,
+          "form": "term_id"
+        },
+        {
+          "file": "spec/methods/deterministic-checker.md",
+          "line": 216,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 193,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/skill-card.md",
+          "line": 214,
+          "form": "code"
+        }
+      ]
+    },
     "T-D-001": {
       "term": "CHARTER",
       "locations": []
@@ -6150,6 +6480,851 @@
         }
       ]
     },
+    "T-D-025": {
+      "term": "proposed",
+      "locations": [
+        {
+          "file": "AGENTS.md",
+          "line": 66,
+          "form": "code"
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 374,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 426,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 442,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 446,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 456,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 470,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 481,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 494,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 505,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 510,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 549,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 560,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 734,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 747,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 495,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 505,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 528,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 566,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 591,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 613,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 635,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 695,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 756,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 792,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 917,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 921,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 932,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 2115,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 2742,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 2745,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 2760,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 2842,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "CONSTITUTION.md",
+          "line": 112,
+          "form": "code"
+        },
+        {
+          "file": "ERRATA.md",
+          "line": 172,
+          "form": "code"
+        },
+        {
+          "file": "GAP_LEDGER.md",
+          "line": 278,
+          "form": "code"
+        },
+        {
+          "file": "STATE.md",
+          "line": 48,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 98,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 174,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 179,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 186,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 187,
+          "form": "code"
+        },
+        {
+          "file": "adr/0013-unified-adjudication-of-check-semantics.md",
+          "line": 3,
+          "form": "code"
+        },
+        {
+          "file": "adr/0013-unified-adjudication-of-check-semantics.md",
+          "line": 159,
+          "form": "code"
+        },
+        {
+          "file": "adr/0014-validation-chain-self-attestation.md",
+          "line": 3,
+          "form": "code"
+        },
+        {
+          "file": "adr/0015-trust-root-external-infrastructure.md",
+          "line": 3,
+          "form": "code"
+        },
+        {
+          "file": "adr/0032-landing-pending-criterion-alignment.md",
+          "line": 47,
+          "form": "code"
+        },
+        {
+          "file": "adr/0033-source-revision-status-not-added.md",
+          "line": 38,
+          "form": "code"
+        },
+        {
+          "file": "adr/0034-history-rewrite-decision.md",
+          "line": 40,
+          "form": "code"
+        },
+        {
+          "file": "adr/0035-ontology-dormant.md",
+          "line": 44,
+          "form": "code"
+        },
+        {
+          "file": "adr/0036-m6-content-out-of-v090-scope.md",
+          "line": 21,
+          "form": "code"
+        },
+        {
+          "file": "adr/0036-m6-content-out-of-v090-scope.md",
+          "line": 72,
+          "form": "code"
+        },
+        {
+          "file": "adr/0036-m6-content-out-of-v090-scope.md",
+          "line": 80,
+          "form": "code"
+        },
+        {
+          "file": "adr/0037-pending-source-review-record.md",
+          "line": 73,
+          "form": "code"
+        },
+        {
+          "file": "adr/0037-pending-source-review-record.md",
+          "line": 81,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 41,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 41,
+          "form": "term_id"
+        },
+        {
+          "file": "adr/README.md",
+          "line": 25,
+          "form": "code"
+        },
+        {
+          "file": "adr/README.md",
+          "line": 42,
+          "form": "code"
+        },
+        {
+          "file": "adr/README.md",
+          "line": 50,
+          "form": "code"
+        },
+        {
+          "file": "spec/GOVERNANCE_RESTRUCTURE.md",
+          "line": 242,
+          "form": "code"
+        },
+        {
+          "file": "spec/RAW_MATERIAL_ADMISSION.md",
+          "line": 3,
+          "form": "code"
+        },
+        {
+          "file": "spec/RAW_MATERIAL_ADMISSION.md",
+          "line": 215,
+          "form": "code"
+        }
+      ]
+    },
+    "T-D-026": {
+      "term": "accepted",
+      "locations": [
+        {
+          "file": "AGENTS.md",
+          "line": 74,
+          "form": "code"
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 356,
+          "form": "code"
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 357,
+          "form": "code"
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 358,
+          "form": "code"
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 359,
+          "form": "code"
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 360,
+          "form": "code"
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 361,
+          "form": "code"
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 362,
+          "form": "code"
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 374,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 456,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 470,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 481,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 510,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 560,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 734,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 747,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 752,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 1068,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 1069,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 1102,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 1118,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive-002.md",
+          "line": 1138,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 451,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 461,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 479,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 495,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 863,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 870,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 932,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 934,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 978,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 1019,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 1130,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 1157,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 1983,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 1999,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 2115,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 2750,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 2760,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG-archive.md",
+          "line": 2763,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 58,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 68,
+          "form": "code"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "CHARTER.md",
+          "line": 81,
+          "form": "code"
+        },
+        {
+          "file": "CONSTITUTION.md",
+          "line": 112,
+          "form": "code"
+        },
+        {
+          "file": "CONSTITUTION.md",
+          "line": 120,
+          "form": "code"
+        },
+        {
+          "file": "GAP_LEDGER.md",
+          "line": 39,
+          "form": "code"
+        },
+        {
+          "file": "GAP_LEDGER.md",
+          "line": 58,
+          "form": "code"
+        },
+        {
+          "file": "GAP_LEDGER.md",
+          "line": 83,
+          "form": "code"
+        },
+        {
+          "file": "GAP_LEDGER.md",
+          "line": 109,
+          "form": "code"
+        },
+        {
+          "file": "GAP_LEDGER.md",
+          "line": 110,
+          "form": "code"
+        },
+        {
+          "file": "GAP_LEDGER.md",
+          "line": 111,
+          "form": "code"
+        },
+        {
+          "file": "GAP_LEDGER.md",
+          "line": 264,
+          "form": "code"
+        },
+        {
+          "file": "GAP_LEDGER.md",
+          "line": 279,
+          "form": "code"
+        },
+        {
+          "file": "GAP_LEDGER.md",
+          "line": 283,
+          "form": "code"
+        },
+        {
+          "file": "GAP_LEDGER.md",
+          "line": 288,
+          "form": "code"
+        },
+        {
+          "file": "ROADMAP.md",
+          "line": 80,
+          "form": "code"
+        },
+        {
+          "file": "ROADMAP.md",
+          "line": 81,
+          "form": "code"
+        },
+        {
+          "file": "STATE.md",
+          "line": 15,
+          "form": "code"
+        },
+        {
+          "file": "STATE.md",
+          "line": 33,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 97,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 99,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 101,
+          "form": "code"
+        },
+        {
+          "file": "TODO.md",
+          "line": 127,
+          "form": "code"
+        },
+        {
+          "file": "adr/0003-version-and-state-governance.md",
+          "line": 34,
+          "form": "code"
+        },
+        {
+          "file": "adr/0012-gap-ledger-and-adjudication.md",
+          "line": 36,
+          "form": "code"
+        },
+        {
+          "file": "adr/0013-unified-adjudication-of-check-semantics.md",
+          "line": 3,
+          "form": "code"
+        },
+        {
+          "file": "adr/0013-unified-adjudication-of-check-semantics.md",
+          "line": 105,
+          "form": "code"
+        },
+        {
+          "file": "adr/0013-unified-adjudication-of-check-semantics.md",
+          "line": 142,
+          "form": "code"
+        },
+        {
+          "file": "adr/0016-pmbok8-concept-layer-use.md",
+          "line": 3,
+          "form": "code"
+        },
+        {
+          "file": "adr/0017-grounding-ref-vs-evidence.md",
+          "line": 3,
+          "form": "code"
+        },
+        {
+          "file": "adr/0018-raw-material-admission-control.md",
+          "line": 60,
+          "form": "code"
+        },
+        {
+          "file": "adr/0018-raw-material-admission-control.md",
+          "line": 61,
+          "form": "code"
+        },
+        {
+          "file": "adr/0027-fix-constitution-cross-reference.md",
+          "line": 48,
+          "form": "code"
+        },
+        {
+          "file": "adr/0028-gap-ledger-freeze-and-runtime-exception.md",
+          "line": 71,
+          "form": "code"
+        },
+        {
+          "file": "adr/0028-gap-ledger-freeze-and-runtime-exception.md",
+          "line": 182,
+          "form": "code"
+        },
+        {
+          "file": "adr/0038-m6-declaration-scope.md",
+          "line": 9,
+          "form": "code"
+        },
+        {
+          "file": "adr/0038-m6-declaration-scope.md",
+          "line": 40,
+          "form": "code"
+        },
+        {
+          "file": "adr/0038-m6-declaration-scope.md",
+          "line": 47,
+          "form": "code"
+        },
+        {
+          "file": "adr/0041-c1-holdout-union-marking.md",
+          "line": 42,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 41,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 41,
+          "form": "term_id"
+        },
+        {
+          "file": "adr/README.md",
+          "line": 25,
+          "form": "code"
+        },
+        {
+          "file": "adr/README.md",
+          "line": 35,
+          "form": "code"
+        },
+        {
+          "file": "adr/README.md",
+          "line": 42,
+          "form": "code"
+        },
+        {
+          "file": "adr/README.md",
+          "line": 50,
+          "form": "code"
+        },
+        {
+          "file": "spec/GAP_LEDGER_MECHANISM.md",
+          "line": 52,
+          "form": "code"
+        },
+        {
+          "file": "spec/GAP_LEDGER_MECHANISM.md",
+          "line": 54,
+          "form": "code"
+        },
+        {
+          "file": "spec/GOVERNANCE_RESTRUCTURE.md",
+          "line": 219,
+          "form": "code"
+        },
+        {
+          "file": "spec/GOVERNANCE_RESTRUCTURE.md",
+          "line": 242,
+          "form": "code"
+        },
+        {
+          "file": "spec/PREDICATION_DESIGN.md",
+          "line": 3,
+          "form": "code"
+        },
+        {
+          "file": "spec/RAW_MATERIAL_ADMISSION.md",
+          "line": 226,
+          "form": "code"
+        },
+        {
+          "file": "spec/RAW_MATERIAL_ADMISSION.md",
+          "line": 264,
+          "form": "code"
+        },
+        {
+          "file": "spec/RAW_MATERIAL_ADMISSION.md",
+          "line": 291,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/human-checklist.md",
+          "line": 58,
+          "form": "code"
+        },
+        {
+          "file": "validation/reviews/2026-11-15-admission-axis-authorization.md",
+          "line": 22,
+          "form": "code"
+        },
+        {
+          "file": "validation/reviews/2026-11-15-jsonschema-dependency.md",
+          "line": 56,
+          "form": "code"
+        }
+      ]
+    },
+    "T-D-027": {
+      "term": "retired",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "adr/0038-m6-declaration-scope.md",
+          "line": 28,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 41,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 41,
+          "form": "term_id"
+        },
+        {
+          "file": "spec/COMPILATION_METHODS.md",
+          "line": 11,
+          "form": "code"
+        }
+      ]
+    },
     "T-E-001": {
       "term": "PMBOK",
       "locations": [
@@ -6306,6 +7481,181 @@
     "T-E-010": {
       "term": "MTTR",
       "locations": []
+    },
+    "T-E-011": {
+      "term": "SLA",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "TODO.md",
+          "line": 166,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "term_id"
+        }
+      ]
+    },
+    "T-E-012": {
+      "term": "SLO",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "TODO.md",
+          "line": 166,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "term_id"
+        }
+      ]
+    },
+    "T-E-013": {
+      "term": "RPO",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "TODO.md",
+          "line": 166,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "term_id"
+        }
+      ]
+    },
+    "T-E-014": {
+      "term": "RTO",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "TODO.md",
+          "line": 166,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "term_id"
+        }
+      ]
+    },
+    "T-E-015": {
+      "term": "CI/CD",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "TODO.md",
+          "line": 166,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "term_id"
+        }
+      ]
+    },
+    "T-E-016": {
+      "term": "API",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "TODO.md",
+          "line": 166,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "term_id"
+        }
+      ]
+    },
+    "T-E-017": {
+      "term": "IDL",
+      "locations": [
+        {
+          "file": "CHANGELOG.md",
+          "line": 1135,
+          "form": "term_id"
+        },
+        {
+          "file": "TODO.md",
+          "line": 166,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "code"
+        },
+        {
+          "file": "adr/0060-m6-content-completion.md",
+          "line": 42,
+          "form": "term_id"
+        }
+      ]
     },
     "T-F-001": {
       "term": "subject_type",

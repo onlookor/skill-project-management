@@ -1127,3 +1127,13 @@ sha256：侧车 round151-d6v6-l1-review.md.sha256 = 24458a8cd8dbe91612989378e1d5
 - **非声称与口径**：本宣称严格限 A/B 句（主配置 `--c1-v3`＋定义改写型档＋第 10 套预注册未见集）；不覆盖情境口语型、默认通道/其它配置、未预注册集或语义检索能力；不宣称 M6 closed、不宣称 v3 有效或默认口径切换；落地状态以待同号 L1 复核为限，执行方不自宣通过/生效；T-254 保持 open；manifest release_state=development。
 - **交付即止**：不做 L1、不推送、不宣称通过/生效、不提出/推进 0333。
 - **关联**：ADR-0044/0056/0057/0058；T-305（本批新增 done）、T-254（open）；执行报告 /home/wgz/projects/skills/2026-12-10/round157-artifacts/batch0332-exec-report.md 及其 sha256 侧车；证据 exec0332-*（同目录）。
+
+## 批次 0333 — 2026-12-30（T-254 终止：ADR-0059，TODO 标 dropped；M6 内容补齐：ADR-0060，方法条目 14 条＋术语 16 条；同步适配两检查器＋桥接语义源锁重冻一次；M6 未 closed、T-093 仍 open；只 commit 不 push）
+
+- 裁定：人类责任方「T-254终止。补齐内容」（r1 停点后选「授权同步适配（推荐）」）。
+- ADR-0059（accepted）：T-254 终止标 `dropped`，不实施降级改进、不解挂、不重启；理由＝C1 限定口径已由 ADR-0058 独立成立，成功率极低且无增益；边界＝不改检索算法/默认/阈值 0.9/口径甲/top-3/分层/测试集，不宣称语义检索；历史「T-254 保持 open」属记录时点陈述、不回改。
+- ADR-0060（accepted）：方法（estimation:M-EST-02、M-EST-03、M-EST-04；decomposition:M-DEC-02、M-DEC-03；risk:M-RISK-02、M-RISK-03；earned_value:M-EV-02、M-EV-03；procurement:M-PROC-02；stakeholder:M-STK-01；communication:M-COM-01；quality:M-QUAL-02、M-QUAL-03；T-020–T-027 done；registry 8→22；retrieve 仅头注 1 行）；术语（B2:T-B-021、T-B-022；C4:T-C-016、T-C-017、T-C-018、T-C-019；D3:T-D-025、T-D-026、T-D-027；E7:T-E-011、T-E-012、T-E-013、T-E-014、T-E-015、T-E-016、T-E-017；T-091 done；GLOSSARY 第 6 节清空；B/C/D→ADR、E→CHANGELOG；`--write` 恰 1 次，122 术语）；CHARTER 仅 L26 短语；TODO 改行并追加 T-306；来源＝通用方法学条目，grounding_ref PMBOK8-2025 仅原则层交叉检查，不宣称原文含步骤，更精确来源待补（T-020–024→T-004/002；T-025–027 待定）；非声称＝不改 C1 宣称/检索/阈值/测试集，不宣称语义检索。
+- 同步适配：基于 r1 停点 STOP-batch0333-S2-registry-gate-conflict.json，ADR-0042 §4 通道下人类本次明确授权（本批一次、不转授权、不回改 0042/0053/0054/0057/0058）。check_unusable_at_small_scale.py：冻结 24 条目不变、允许扩容、新方法禁带标记；check_concept_bridges.py：仅按原算法重冻 SOURCE_LOCK_SHA256 旧 dbafb271c4896b0126be2f5e00e5838eabd18c820b15b2ae77925009c7b9d538 → 新 48210c952ae1cc4507b12565c2039d75cae239482c9fe77e95a645a4f782e3ec，表锁/表/逻辑不变；非门禁、不进 pins；README 两行。
+- 门禁两轮（exec0333-r2-gates-*）：no_raw 405/0、anchors 162/0/8 警、state 31→32、glossary rc=0、unusable rc=0、bridges PASS、clause_basis rc=1 恰 2、其余 rc=0。
+- 提交形态：单提交「批次 0333：…」、正常钩子、不 amend/tag/push；post：porcelain 0、ls-files 405、ahead=1、tag 6、v1.0.0 不变；交付即止（不做 L1、不宣称通过/生效/达标、不推进 0334）。
+- 关联：T-306；报告 batch0333-r2-exec-report.md＋侧车、exec0333-r2-* 见 round157-artifacts/。

@@ -3,7 +3,7 @@
 """C1 检索通道（T-040，批次 0218；分档报告 T-245，批次 0219；降级匹配 T-252，批次 0236）。
 
 只读两个数据源，不读取其他任何数据：
-  knowledge/methods/registry-skeleton.md  方法条目（8 条）
+  knowledge/methods/registry-skeleton.md  方法条目（22 条）
   knowledge/anchored-entries.jsonl        本体条目（16 行）
 
 纯标准库、确定性、无外部索引、不调用模型；精确/子串均无命中时使用确定性词面重叠（字符二元组覆盖率）降级匹配取前 3 候选（非语义模型匹配）。

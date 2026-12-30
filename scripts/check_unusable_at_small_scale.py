@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """维护期检查：unusable_at_small_scale 标记集合与 C1 阈值判定一致性（批次 0238 建立，ADR-0040；
 批次 0242 改为双测试集并集口径，ADR-0041；批次 0331 改为分层口径＋第 10 套一次性冻结基准，
-ADR-0057，见 adr/0057-c1-marker-reeval-and-checker-stratified-switch.md）。
+ADR-0057，见 adr/0057-c1-marker-reeval-and-checker-stratified-switch.md；批次 0333（ADR-0060）：
+方法库可扩充，冻结基准 24 条目不变；新增方法不得带标记）。
 
 分层口径：定义改写型档按阈值 0.9（口径甲 top-3、条目级召回）驱动标记；情境口语型档只披露、
 不设阈值、不作标记触发依据。判定基准＝第 10 套 C1 验收集主配置 --c1-v3 一次性实测的
@@ -156,7 +157,7 @@ def check_fresh10():
 
 
 def knowledge_sources():
-    """读两条知识数据源，返回 (16 术语行序, 8 方法块序, 本体标记集合, 方法标记集合)。"""
+    """读两条知识数据源，返回 (16 术语行序, 全部方法块序, 本体标记集合, 方法标记集合)。"""
     terms = []
     marked_onto = set()
     for lineno, raw, obj in load_jsonl(ONTOLOGY_PATH):
@@ -195,16 +196,20 @@ def knowledge_sources():
             marked_methods.add(mid)
         elif MARKER in body:
             fail_inconsistent(f"方法块 {mid} 文本含 {MARKER} 但未解析到对应 status 标记行")
-    if len(methods) != 8:
-        fail_inconsistent(f"方法块数 {len(methods)} != 8")
+    if len(set(methods)) != len(methods):
+        fail_inconsistent(f"方法块 ID 存在重复: {methods}")
     return terms, methods, marked_onto, marked_methods
 
 
 def check_frozen(terms, methods):
-    """核冻结表键集＝16 术语（anchored 行序）＋8 方法（registry 块序），复算 flagged。"""
-    expected_order = terms + methods
-    if list(FROZEN_ENTRY_HITS.keys()) != expected_order:
-        fail_inconsistent("FROZEN_ENTRY_HITS 键集/顺序与两条知识数据源（16 术语行序＋8 方法块序）不一致")
+    """核冻结表：16 术语行序＝前 16 键；8 冻结方法均存在且相对顺序不变；复算 flagged。"""
+    frozen_keys = list(FROZEN_ENTRY_HITS)
+    frozen_terms = frozen_keys[:16]
+    frozen_methods = frozen_keys[16:]
+    if terms != frozen_terms:
+        fail_inconsistent("FROZEN_ENTRY_HITS 前 16 键与本体术语行序不一致")
+    if [m for m in methods if m in set(frozen_methods)] != frozen_methods:
+        fail_inconsistent("FROZEN_ENTRY_HITS 的 8 个冻结方法须全部存在且相对顺序不变")
     sum_hit = sum_total = 0
     print(f"冻结基准（第 10 套主配置 {PRIMARY_CONFIG} 定义改写型档，0330 一次性实测，不重跑）:")
     for eid, (hit, total) in FROZEN_ENTRY_HITS.items():
