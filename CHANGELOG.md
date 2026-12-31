@@ -423,3 +423,10 @@
 - 改动：`GAP_LEDGER.md` 缺口主表新增 G-030（`closed`、`implementation-defect`、L2、`check-change`、关联 T-157、登记里程碑 M7、待裁定方 人类责任方；关闭依据按 AGENTS 3.6.6 写 `外部复核：`＋sha256＋基线，并带 `caveat：刻度取值合理性明文不判（无权威来源，范围外）`）；RG 节追加「批次 0346 追记」（RG-08 由 G-030 承接关闭，RG 行状态按机制保持 `open`、不填 G 编号；RG-07 维持 `open`）；`TODO.md` T-319 置 `done`；`CHANGELOG.md` 本条目。
 - 边界：不改 RG 表任何行、不改核查矩阵与 A 表、不改代码/契约/运行期对象/钉扎面/pins/glossary、不改 `AGENTS.md`/`ROADMAP.md`/`spec/**`/`adr/**`、不关闭 RG-07、不宣称复核通过/发布/生效；正常钩子提交（不 `--no-verify`）；只 commit 不 push。
 - 门禁：`check_gap_ledger.py` rc=0（30 条：open 8 / closed 22）；`check_anchors.py` rc=0（0 错）；`check_state.py` rc=0；`check_glossary_usage.py` rc=0；`check_clause_basis.py` rc=1 恰 2 既有；其余见 `exec0346-gates-rc.txt`。
+
+## 批次 0347 — 2026-12-31（第 3 档：T-158 核销关闭；只读复核确认配置解释器与工件 `config_ref` 契约已落地；正常钩子提交、只 commit 不 push）
+
+- 裁定与依据：人类责任方 2026-12-31 第 3 档裁定 T-158 按「核销关闭（推荐）」收口。只读复核（基线 `36f96e0ce9d44d91bc6e7eaa1473fb6d1d9e5af1`）确认：① `scripts/pm_config.py` 已按批次 0095 实现 CFG-01～15 求值、采样、`config_digest`/`item_digests` 写入与 9.4 可比性函数；② 7 份 `runtime/artifacts/*.schema.json`（含 `deviation-report.schema.json`）顶层必填段均含 `config_ref`（`schema_version`/`config_digest`/`item_digests` 必填、`defaulted` 可选），与 `spec/methods/skill-card.md` 第 48–49 行一致；③ `runtime/demo/inputs/` 6 份工件输入、`runtime/demo/r2/` 正负例、`validation/d6/tasks/task-set.json` 与各变体输入均带 `config_ref`；④ 9.5 的 A1–A6 随 D6-v7 验收落地（任务集 `config_ref`、run 记录 `config_digest`、`V-CFG03/05/09/14/15` 变体题单列、`acceptance.json` 跨配置不可比规则）；`spec/CHECKER_INPUT_SCHEMA.md` §7（批次 0083）已登记配置错误分类与快照/可比性。TODO 原记「未做：9.5 的 A1–A6 旧工件契约接入」字面已过时，无待改契约缺口。
+- 改动：`TODO.md` T-158 追加批次 0347 关闭追记并置 `done`；`CHANGELOG.md` 本条目；`knowledge/glossary-usage.json` 由 `check_glossary_usage.py --write` 重生成（若有漂移）。
+- 边界：不改任何代码/契约/运行期对象/钉扎面/pins/样例/`spec/**`/`adr/**`/`AGENTS.md`/`ROADMAP.md`；不动 `deviation-report.schema.json`（不触钉扎，不适用 3.5.3 与同号 L1）；不宣称复核通过/发布/生效；正常钩子提交（不 `--no-verify`）；只 commit 不 push。
+- 门禁：见 `exec0347-gates-rc.txt`（`check_clause_basis.py` rc=1 恰 2 既有）。
