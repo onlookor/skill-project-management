@@ -2,11 +2,11 @@
   "meta": {
     "generated_from": {
       "runtime/artifacts/audit-trail.schema.json": "sha256:0b1d8b2a81d5df1f184567b9353f764cd11d25369141e15c24be7a5ed85271ac",
-      "runtime/artifacts/cost-budget.schema.json": "sha256:2fbc94d92b91106e84ef2c00f1df21555627bd2b1fe3d37a1c35d6ac9f211974",
+      "runtime/artifacts/cost-budget.schema.json": "sha256:024615af4d65097c5d8540a81154bc1a917b28b166554f48a0e5bae855ab46e3",
       "runtime/artifacts/dependency-graph.schema.json": "sha256:9e9c5a4993a8007b9a5993ba2132bb1da4ba0fe6aebe2f20a6d4bf6f3c289506",
       "runtime/artifacts/deviation-report.schema.json": "sha256:99062de4d269c457b23bdb32f18c5fc95970f09e33f135532324a3d7b6d97416",
       "runtime/artifacts/evm-record.schema.json": "sha256:5f3eae02403ba8883d122344c6a27d77681828396244b428b2bb2899b33ae772",
-      "runtime/artifacts/risk-register.schema.json": "sha256:2a49dd8324652f2a4c098bed530a21c9c5c233b72feebe99e4f87d2fd558e0d2",
+      "runtime/artifacts/risk-register.schema.json": "sha256:b60f73a480772048408505aec716c98406937a3b1e9254d4c4e84d1bbbbbe351",
       "runtime/artifacts/status-snapshot.schema.json": "sha256:29b6ff4962790024801826847f96aa87769ef5cc40a706fd8c5bc4c2daf432e0",
       "validation/d6/acceptance-config.json": "sha256:afaea2fbc77ea30841eef2e5847eb029af341d635d268697fa194e6868382440",
       "validation/d6/acceptance-config.lock.json": "sha256:c1df7e9c466b953930a466686d6410bd0e30b3e701c2ae878e44c9fef7ce5f99",

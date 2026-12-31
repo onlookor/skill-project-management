@@ -1,7 +1,37 @@
 {
   "version": 1,
   "note": "钉扎面无复核对象的例外登记（AGENTS.md 3.5.3）。basis 为固定字面量 `无复核声明（不构成认可，不放行）` 的对象必须在此登记，且会持续报错；只有 --no-verify 能提交，每次绕过须在 TODO.md 生成到期项。本文件本身不纳入内容钉扎（ADR-0026：派生物钉状态，不钉内容）：键集合不变量由 scripts/check_ledger_invariant.py 校验（登记键集合==两个 pins 中仍无复核声明的对象集合），改表仍须与对应 pins 改动同批提交。`date_unverified` 记录“日期未核验”的显式欠账（批次 0092）：检查器不消费该键，欠账由 check_spec_pins.py 的实测报错体现。",
-  "checker": {},
-  "spec": {},
+  "checker": {
+    "scripts/config_codes.py": {
+      "reason": "T-157 RG-08（批次 0343）：CFG-14.matrix 取值表结构校验（仅 score_rule=matrix 时允许给出；须为刻度见方、1..scale² 的整数表）",
+      "missing_review": "L1 非同源复核（批次 0343 同号复核）",
+      "due": "M7 出口前",
+      "owner": "PM 会话（出复核单）",
+      "todo": "T-315"
+    },
+    "scripts/pm_caps.py": {
+      "reason": "T-157（批次 0343）：新增 budget.wbs_reconciliation（同一 WBS 节点单一科目归属）与 risk.residual_response（已声明应对者残余须低于初始）；CFG-14.score_rule=matrix 按 matrix 取值表求初始评分（缺表/越界仍 cannot_evaluate）",
+      "missing_review": "L1 非同源复核（批次 0343 同号复核）",
+      "due": "M7 出口前",
+      "owner": "PM 会话（出复核单）",
+      "todo": "T-316"
+    },
+    "scripts/test_pm_runtime.py": {
+      "reason": "T-157（批次 0343）：绑定表增 budget.wbs_reconciliation 与 risk.residual_response；新增 RG-07/RG-08/matrix 正反例自测",
+      "missing_review": "L1 非同源复核（批次 0343 同号复核）",
+      "due": "M7 出口前",
+      "owner": "PM 会话（出复核单）",
+      "todo": "T-317"
+    }
+  },
+  "spec": {
+    "contracts/schema/runtime-config.schema.json": {
+      "reason": "T-157 RG-08（批次 0343）：CFG-14 增可选 matrix 取值表（3×3/5×5 整数评分表），使 score_rule=matrix 可求值；缺表仍 cannot_evaluate",
+      "missing_review": "L1 非同源复核（批次 0343 同号复核）",
+      "due": "M7 出口前",
+      "owner": "PM 会话（出复核单）",
+      "todo": "T-318"
+    }
+  },
   "date_unverified": {}
 }

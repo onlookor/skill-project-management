@@ -149,6 +149,8 @@
 
 **编号补齐（批次 0084）**：RG-08 的风险刻度与 RG-07 的成本科目表原在 9.2 中无 CFG 编号，由责任方裁定新增 **CFG-14（风险刻度）** 与 **CFG-15（成本科目表）**，按 CFG-01～13 的既有体例落盘（判定性、无默认、缺失即 `cannot_evaluate`）；T-157 随之关闭。原“按未注册配置项报 `config_invalid`”的临时口径作废。两项的判据部分仍为缺口，状态保持 `open`。
 
+**批次 0343 追记（RG-07 / RG-08 判据部分，不关闭任何条目）**：按人类责任方 2026-12-31 第 3 档裁定，机械补齐两处判据——RG-07 新增 `budget.wbs_reconciliation`（同一 `wbs_ref` 仅归一个 `account_code`），与 `budget.accounts_registered`（工作包声明 `account_code` 均在 CFG-15 内）、`budget.total_conserved`（逐节点守恒）合为工作包声明的三件套；RG-08 补实现 `risk.residual_response`（声明应对者残余须低于初始）并给 `CFG-14` 增可选 `matrix` 取值表（缺表仍 `cannot_evaluate`）。**明文不判**：刻度取值与科目编码取值的合理性。两条 RG 状态仍 `open`（WBS 工件无 schema、取值合理性无权威来源），关闭另行裁定；本批改动按 3.5.3 以无复核声明登记（T-315–T-318），待同号 L1 复核后转写 basis 并删除登记。
+
 ## 批次 0095 实施进展（不关闭任何条目）
 
 **性质**：本段只记录“缺口的判据部分被机械化到什么程度”，**不构成任何条目的关闭依据**，也不改变第 2 节任何 `G-NNN` 的状态与核查矩阵。新增脚本均已在 `scripts/no-review-declarations.json` 登记无复核声明（T-167）。
@@ -156,8 +158,8 @@
 | 编号 | 本批机械化部分 | 仍未机械化（缺口成立的原因） |
 |---|---|---|
 | RG-02 工件字段集 | 6 份工件 schema（依赖图、成本预算、风险登记册、状态快照、EVM 记录、审计留痕）以 JSON Schema 子集落地，含字段集、必填性与引用关系；工件信封强制 `x-checks`/`x-provenance` | 章程、WBS、进度计划、状态报告四类工件未落 schema；字段级枚举仍只覆盖本批六类 |
-| RG-07 成本科目 | `CFG-15` 求值（编码唯一、父科目存在、无环）；`budget.total_conserved` 校验总额守恒，并逐节点比对子树合计（旧实现只保证总数、不保证每个节点，本批已改为逐节点）；科目汇总与 WBS 交叉一致 | 科目表与 WBS 的对应口径未定义；守恒只在本批 schema 的字段形态内可判，跨工件口径缺判据 |
-| RG-08 风险登记册 | `CFG-14` 刻度求值（尺寸、标签、评分规则、分档边界）；`risk.residual_response` 校验残余风险须有对应应对；`score_rule=matrix` 无矩阵取值时判 `cannot_evaluate` | 字段集的完整枚举与“刻度取值的合理性”仍无判据；矩阵评分规则缺可求值的取值表（本批按 `cannot_evaluate` 处理，不猜） |
+| RG-07 成本科目 | `CFG-15` 求值（编码唯一、父科目存在、无环）；`budget.total_conserved` 校验总额守恒，并逐节点比对子树合计（旧实现只保证总数、不保证每个节点，本批已改为逐节点）；`budget.accounts_registered` 校验工作包声明的 `account_code` 均在科目表内。**批次 0343 补**：`budget.wbs_reconciliation` 校验同一 `wbs_ref` 下工作包须归于同一 `account_code`（一 WBS 节点单一科目归属）；本行原记「科目汇总与 WBS 交叉一致」无对应检查，已更正 | WBS 工件尚无 schema，跨工件（WBS 节点—科目—成本）对账不可机械判；科目编码取值是否合理不判；守恒只在本批 schema 的字段形态内可判，跨工件口径缺判据 |
+| RG-08 风险登记册 | `CFG-14` 刻度求值（尺寸、标签、评分规则、分档边界）；`score_rule=matrix` 无矩阵取值时判 `cannot_evaluate`。**批次 0343 更正**：本行原记「`risk.residual_response` 校验残余风险须有对应应对」有误——该检查在批次 0095 并未实现（批次 0343 已补实现：声明应对 `avoid`/`transfer`/`mitigate` 者，`residual_score` 须低于初始评分）；同批 `CFG-14` 增可选 `matrix` 取值表（3×3/5×5 整数评分表），`score_rule=matrix` 可按表求初始评分，缺表仍 `cannot_evaluate`；字段集与枚举（十字段必填、`response_strategy`/`status` 枚举、概率影响 1..5）已在 `risk-register.schema.json` 落地 | 刻度取值的**合理性**仍明文不判（技能只校验结构与可求值）；CFG-18 扩展类别使 `category` 不在 schema 内固定枚举，仍由 `risk.category_registered` 判 |
 | RG-09 状态采集 | `CFG-04`–`CFG-08` 采样网格求值（口径、周期分数、基准、固定间隔、日历/时区/节假日）；采样点缺失判 `cannot_evaluate`，不默认通过 | 最小采集字典（字段集、口径一致性规则、缺数处理的业务判据）仍缺；本批只保证“没采到不许判过” |
 | RG-10 偏差阈值 | `CFG-01/02/03` 求值（分档维度、档数与标签、边界与偏差点）；越界值判 `cannot_evaluate` | 数值该取多少仍无权威来源；技能不判断项目取值是否合理（同原判） |
 | RG-11 挣值 | `CFG-13` 计量规则求值；SV/CV/SPI/CPI 与 EAC 三法按工件显式声明的方法计算；方法未声明判 `cannot_evaluate` | 单一主源仍未固定（T-155）；**扩大缺口**：EAC 三法未在 CFG 注册编号，方法选择目前由工件字段承载而非配置项，与“可复现”要求存在张力，需裁定是否新增 CFG 编号 |

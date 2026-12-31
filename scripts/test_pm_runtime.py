@@ -39,7 +39,8 @@ EXPECTED_BINDINGS = {
     "audit-trail": ["audit.chain_digest", "audit.evidence_present", "audit.exit_code_valid",
                     "audit.required_fields", "audit.sequence_strict"],
     "cost-budget": ["budget.accounts_registered", "budget.currency_match", "budget.package_unique",
-                    "budget.time_phased_sum", "budget.total_conserved"],
+                    "budget.time_phased_sum", "budget.total_conserved",
+                    "budget.wbs_reconciliation"],
     "dependency-graph": ["dep.acyclic", "dep.endpoints_exist", "dep.ids_unique", "dep.types_valid",
                          "dep.wbs_mapping", "schedule.critical_path", "schedule.duration_limit"],
     "deviation-report": ["deviation.band_consistent", "deviation.custom_metric",
@@ -47,7 +48,8 @@ EXPECTED_BINDINGS = {
     "evm-record": ["evm.budget_consistent", "evm.currency_match", "evm.eac_method",
                    "evm.ev_measurement", "evm.formulas", "evm.term_aliases"],
     "risk-register": ["risk.band_consistent", "risk.category_registered", "risk.owner_registered",
-                      "risk.required_fields", "risk.residual_le_initial", "risk.scale_in_range"],
+                      "risk.required_fields", "risk.residual_le_initial", "risk.residual_response",
+                      "risk.scale_in_range"],
     "status-snapshot": ["status.account_registered", "status.currency_match", "status.dictionary_fields",
                         "status.no_implicit_zero", "status.sample_grid"],
 }
@@ -998,6 +1000,98 @@ def main() -> int:
             "币种越界 → violation（越界=1，与类别同档）",
             [f["status"] for f in pm_caps._check_budget_currency(budget_badcur, ctx_budget)],
             ["violation"],
+        )
+
+        print("[批次 0343：T-157 RG-07/RG-08 机械判据]")
+
+        def wbs_conflict(body: dict) -> None:
+            body["data"]["work_packages"][1]["wbs_ref"] = "WP1"
+
+        wbs_case = mutate(INPUTS / "budget.json", temp / "budget-wbs.json", wbs_conflict)
+        check(
+            "RG-07 同一 WBS 跨两个科目 → 1",
+            pm_check.validate_artifact(read(wbs_case), state)["exit_code"],
+            1,
+        )
+
+        def wbs_single(body: dict) -> None:
+            body["data"]["work_packages"][1]["wbs_ref"] = "WP1"
+            body["data"]["work_packages"][1]["account_code"] = "1100"
+
+        wbs_ok = mutate(INPUTS / "budget.json", temp / "budget-wbs-ok.json", wbs_single)
+        check(
+            "RG-07 同一 WBS 归同一科目 → 0",
+            pm_check.validate_artifact(read(wbs_ok), state)["exit_code"],
+            0,
+        )
+
+        def response_flat(body: dict) -> None:
+            body["data"]["risks"][0]["residual_score"] = 6
+
+        resp_case = mutate(INPUTS / "risk.json", temp / "risk-response.json", response_flat)
+        check(
+            "RG-08 已声明应对但残余未低于初始 → 1",
+            pm_check.validate_artifact(read(resp_case), state)["exit_code"],
+            1,
+        )
+
+        matrix_cfg = copy.deepcopy(read(CONFIG))
+        matrix_cfg["config"]["CFG-14"]["score_rule"] = "matrix"
+        matrix_cfg["config"]["CFG-14"]["matrix"] = [[1, 2, 3], [2, 4, 6], [3, 6, 9]]
+        matrix_path = temp / "config-matrix.json"
+        write(matrix_path, matrix_cfg)
+        matrix_state = pm_config.evaluate(matrix_path, None)
+        check("CFG-14 matrix 表结构合法 → 0", matrix_state.exit_code, 0)
+
+        def with_config_ref(body: dict) -> None:
+            body["config_ref"]["config_digest"] = matrix_state.snapshot["config_digest"]
+            body["config_ref"]["item_digests"] = matrix_state.snapshot["item_digests"]
+
+        matrix_risk = mutate(INPUTS / "risk.json", temp / "risk-matrix.json", with_config_ref)
+        check(
+            "矩阵评分下风险登记册通过（R-001 6→4、R-003 9→6）",
+            pm_check.validate_artifact(read(matrix_risk), matrix_state)["exit_code"],
+            0,
+        )
+
+        def matrix_flat(body: dict) -> None:
+            with_config_ref(body)
+            body["data"]["risks"][0]["residual_score"] = 6
+
+        matrix_bad = mutate(INPUTS / "risk.json", temp / "risk-matrix-flat.json", matrix_flat)
+        check(
+            "矩阵评分下残余未低于初始 → 1",
+            pm_check.validate_artifact(read(matrix_bad), matrix_state)["exit_code"],
+            1,
+        )
+
+        no_matrix_cfg = copy.deepcopy(matrix_cfg)
+        no_matrix_cfg["config"]["CFG-14"].pop("matrix")
+        no_matrix_path = temp / "config-matrix-absent.json"
+        write(no_matrix_path, no_matrix_cfg)
+        no_matrix_state = pm_config.evaluate(no_matrix_path, None)
+
+        def with_no_matrix_ref(body: dict) -> None:
+            body["config_ref"]["config_digest"] = no_matrix_state.snapshot["config_digest"]
+            body["config_ref"]["item_digests"] = no_matrix_state.snapshot["item_digests"]
+
+        no_matrix_risk = mutate(
+            INPUTS / "risk.json", temp / "risk-matrix-absent.json", with_no_matrix_ref
+        )
+        check(
+            "score_rule=matrix 缺矩阵表 → 3（无法判定，不猜）",
+            pm_check.validate_artifact(read(no_matrix_risk), no_matrix_state)["exit_code"],
+            3,
+        )
+
+        bad_matrix_cfg = copy.deepcopy(matrix_cfg)
+        bad_matrix_cfg["config"]["CFG-14"]["matrix"] = [[1, 2, 3], [2, 4, 6]]
+        bad_matrix_path = temp / "config-matrix-shape.json"
+        write(bad_matrix_path, bad_matrix_cfg)
+        check(
+            "CFG-14 matrix 行数不符刻度 → 2",
+            pm_config.evaluate(bad_matrix_path, None).exit_code,
+            2,
         )
 
         print("[第八批：配置不可用]")

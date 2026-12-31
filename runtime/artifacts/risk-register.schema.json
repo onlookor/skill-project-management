@@ -9,7 +9,8 @@
     "risk.residual_le_initial",
     "risk.owner_registered",
     "risk.category_registered",
-    "risk.band_consistent"
+    "risk.band_consistent",
+    "risk.residual_response"
   ],
   "x-core-categories": [
     "technical",

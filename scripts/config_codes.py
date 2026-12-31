@@ -548,6 +548,33 @@ def config_findings(
                             "detail": f"CFG-14.scale={risk.get('scale')} 时 {field} 应为 {expected} 个标签，实得 {len(labels)}",
                         }
                     )
+            matrix = risk.get("matrix")
+            if matrix is not None:
+                if risk.get("score_rule") != "matrix":
+                    findings.append(
+                        {
+                            "code": "config_invalid",
+                            "detail": "CFG-14 仅 score_rule=matrix 时允许给出 matrix 取值表",
+                        }
+                    )
+                elif not (
+                    isinstance(matrix, list)
+                    and len(matrix) == expected
+                    and all(isinstance(row, list) and len(row) == expected for row in matrix)
+                    and all(
+                        isinstance(value, int)
+                        and not isinstance(value, bool)
+                        and 1 <= value <= expected * expected
+                        for row in matrix
+                        for value in row
+                    )
+                ):
+                    findings.append(
+                        {
+                            "code": "config_invalid",
+                            "detail": f"CFG-14.matrix 须为 {expected}×{expected} 的 1..{expected * expected} 整数表",
+                        }
+                    )
 
     # CFG-09 与 CFG-16 共用一张表（R1 裁定）：项目货币必须在允许集合内，集合不得重复。
     currencies = config.get("CFG-16")

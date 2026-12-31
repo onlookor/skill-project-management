@@ -556,6 +556,14 @@
         }
       },
       {
+        "id": "budget.wbs_reconciliation",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [],
+          "procedures": []
+        }
+      },
+      {
         "id": "dep.acyclic",
         "implemented": true,
         "referenced_by": {
@@ -784,6 +792,14 @@
           "procedures": [
             "risk_review"
           ]
+        }
+      },
+      {
+        "id": "risk.residual_response",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [],
+          "procedures": []
         }
       },
       {
@@ -1037,15 +1053,17 @@
     "tasks": 8,
     "procedures": 5,
     "artifacts": 7,
-    "checks_implemented": 38,
+    "checks_implemented": 40,
     "checks_referenced": 34,
     "methods": 7,
     "gates": 5,
     "config_keys": 19
   },
   "unreferenced_checks": [
+    "budget.wbs_reconciliation",
     "evm.currency_match",
     "risk.category_registered",
+    "risk.residual_response",
     "schedule.duration_limit",
     "status.currency_match"
   ]

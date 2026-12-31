@@ -513,6 +513,32 @@ def _check_budget_periods(data: dict, ctx: dict) -> list[dict]:
     return [_ok("budget.time_phased_sum", "每个工作包的分时段金额之和等于总额")]
 
 
+def _check_budget_wbs(data: dict, ctx: dict) -> list[dict]:
+    """RG-07（批次 0343）：同一 WBS 节点下的工作包须归于同一成本科目。"""
+    mapping: dict[str, set[str]] = {}
+    for package in data.get("work_packages", []):
+        mapping.setdefault(str(package.get("wbs_ref", "")), set()).add(
+            str(package.get("account_code", ""))
+        )
+    conflicts = sorted(ref for ref, accounts in mapping.items() if len(accounts) > 1)
+    if conflicts:
+        detail = "；".join(f"{ref} → {sorted(mapping[ref])}" for ref in conflicts)
+        return [
+            _bad(
+                "budget.wbs_reconciliation",
+                f"同一 WBS 节点跨多个成本科目：{detail}",
+                "data.work_packages",
+            )
+        ]
+    return [
+        _ok(
+            "budget.wbs_reconciliation",
+            f"{len(mapping)} 个 WBS 节点均为单一科目归属",
+            "data.work_packages",
+        )
+    ]
+
+
 def _check_budget_currency(data: dict, ctx: dict) -> list[dict]:
     return _check_currency("budget.currency_match", data, ctx)
 
@@ -575,10 +601,32 @@ def _risk_scale(config: dict) -> tuple[int | None, str]:
     return size, ""
 
 
+def _risk_matrix(config: dict) -> tuple[list[list[int]] | None, int | None, str]:
+    """CFG-14.matrix 取值表：须为刻度尺寸见方的整数表（批次 0343）。"""
+    size, why = _risk_scale(config)
+    if size is None:
+        return None, None, why
+    settings = config.get("CFG-14") or {}
+    matrix = settings.get("matrix")
+    if (
+        not isinstance(matrix, list)
+        or len(matrix) != size
+        or any(not isinstance(row, list) or len(row) != size for row in matrix)
+    ):
+        return None, size, f"CFG-14.score_rule=matrix，但配置未提供 {size}×{size} 矩阵取值，初始评分无法计算"
+    return matrix, size, ""
+
+
 def _risk_initial_score(risk: dict, config: dict) -> tuple[int | None, str]:
     settings = config.get("CFG-14") or {}
     if settings.get("score_rule") == "matrix":
-        return None, "CFG-14.score_rule=matrix，但配置未提供矩阵取值，初始评分无法计算"
+        matrix, size, why = _risk_matrix(config)
+        if matrix is None:
+            return None, why
+        probability, impact = int(risk["probability"]), int(risk["impact"])
+        if not (1 <= probability <= size and 1 <= impact <= size):
+            return None, f"概率/影响超出 {size}×{size} 刻度，矩阵无对应取值"
+        return int(matrix[probability - 1][impact - 1]), ""
     return int(risk["probability"]) * int(risk["impact"]), ""
 
 
@@ -637,6 +685,31 @@ def _check_risk_residual(data: dict, ctx: dict) -> list[dict]:
         findings.append(_unknown("risk.residual_le_initial", sorted(set(unknown))[0]))
     if not findings:
         findings.append(_ok("risk.residual_le_initial", "残余评分均不高于初始评分"))
+    return findings
+
+
+def _check_risk_response(data: dict, ctx: dict) -> list[dict]:
+    """RG-08（批次 0343）：声明了应对（avoid/transfer/mitigate）的风险，残余评分须低于初始评分。"""
+    bad = []
+    unknown = []
+    for risk in data.get("risks", []):
+        if risk.get("response_strategy") not in ("avoid", "transfer", "mitigate"):
+            continue
+        score, why = _risk_initial_score(risk, ctx["config"])
+        if score is None:
+            unknown.append(why)
+            continue
+        if int(risk["residual_score"]) >= score:
+            bad.append(risk["id"])
+    findings = []
+    if bad:
+        findings.append(
+            _bad("risk.residual_response", f"已声明应对但残余评分未低于初始评分：{bad}")
+        )
+    if unknown:
+        findings.append(_unknown("risk.residual_response", sorted(set(unknown))[0]))
+    if not findings:
+        findings.append(_ok("risk.residual_response", "已声明应对的风险残余评分均低于初始评分"))
     return findings
 
 
@@ -1302,9 +1375,11 @@ CHECK_REGISTRY = {
     "budget.total_conserved": _check_budget_total,
     "budget.time_phased_sum": _check_budget_periods,
     "budget.currency_match": _check_budget_currency,
+    "budget.wbs_reconciliation": _check_budget_wbs,
     "risk.required_fields": _check_risk_required,
     "risk.scale_in_range": _check_risk_scale,
     "risk.residual_le_initial": _check_risk_residual,
+    "risk.residual_response": _check_risk_response,
     "risk.owner_registered": _check_risk_owner,
     "risk.category_registered": _check_risk_category,
     "risk.band_consistent": _check_risk_band,

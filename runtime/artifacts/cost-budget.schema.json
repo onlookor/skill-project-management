@@ -8,7 +8,8 @@
     "budget.package_unique",
     "budget.total_conserved",
     "budget.time_phased_sum",
-    "budget.currency_match"
+    "budget.currency_match",
+    "budget.wbs_reconciliation"
   ],
   "x-provenance": {
     "requires": [

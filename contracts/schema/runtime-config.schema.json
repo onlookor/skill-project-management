@@ -560,6 +560,21 @@
               ],
               "maxLength": 16
             },
+            "matrix": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 5,
+              "items": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 5,
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 25
+                }
+              }
+            },
             "bands": {
               "type": "array",
               "minItems": 3,
