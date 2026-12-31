@@ -408,3 +408,11 @@
 - 台账与关闭：`scripts/no-review-declarations.json` 四组归一为 `{}`（checker 三条＋spec 一条删除）；`TODO.md` 关闭 T-315/T-316/T-317/T-318（均置 `done` 并记 L1 产物）；`scripts/checker-pins.json` 仅三对象 basis 改（+3/-3）；`scripts/spec-pins.json` 仅该区段 basis 改（+1/-1，不增 history、不改指纹）。
 - 边界：不改任何受钉对象字节、不改 `contracts/**`、不改 `runtime/**`、不改 `validation/**`、不改 `AGENTS.md`、不改冻结面、不新增 ADR、不发布 tag、不改 `manifest.json`、不改检索/阈值/测试集/C1、不关闭 RG-07/RG-08、不宣称复核通过/生效；正常钩子提交（不 `--no-verify`）；只 commit 不 push。
 - 门禁：`check_checker_pins.py` rc=0（14 对象/维护期 31/快照一致/问题 0，basis 升级 3）；`check_spec_pins.py` rc=0（区段 3/已登记 3/问题 0，本次变更 0、basis 升级 1）；`check_ledger_invariant.py` rc=0（一致）；`check_glossary_usage.py` rc=0；`check_anchors.py` rc=0（0 错）；`check_state.py` rc=0；`test_checker_pins.py` 27/27；`test_spec_pins.py` 29/29；`test_pm_runtime.py` 193/0；`check_clause_basis.py` rc=1 恰 2 既有；其余见 `exec0344-gates-rc.txt`。
+
+## 批次 0345 — 2026-12-31（RG-08 关闭：ADR-0061 登记批；冻结台账主表新增 G-030 承接关闭；先登记后执行；只 commit 不 push）
+
+- 裁定：人类责任方 2026-12-31 逐项裁定 RG-08 关闭（closed）、RG-07 维持 open；并在关闭路径四选项中选定「ADR＋主表新增 G-030 承接（推荐）」。
+- 依据与约束：RG-08 可机械判判据已由批次 0343 补齐并经同号 L1 复核 PASS（`round157-artifacts/l1-0343-review.md`，sha256 `f065e2c4063a4feaaddca38bd34b50b632221a8fc5fad4034ef4013ca45a6620`，基线 `96a0bf41645c1bab7e21ad23a490fca3c252ad1a`），批次 0344 已转写钉扎 basis；`scripts/check_gap_ledger.py` 规定 RG 表不得以 `closed` 收尾（关闭走主表关闭依据），`GAP_LEDGER.md` 按 ADR-0028 冻结（新增条目走 ADR），故以 ADR-0061 授权一次性例外：执行批（0346）在主表新增 G-030（`closed`）承接 RG-08 关闭，RG-08 行状态按机制保持 `open` 并追记。
+- ADR-0061（accepted）：`adr/0061-rg08-closure-via-g030.md`（新建）；`TODO.md` 追加 T-319（执行批 0346，`open`）；本批不改 `GAP_LEDGER.md`、不改任何代码/契约/运行期对象/钉扎面。
+- 边界：不改受钉对象与 `contracts/**`、`runtime/**`、`validation/**`、`AGENTS.md`、`ROADMAP.md`、`spec/GAP_LEDGER_MECHANISM.md`、`scripts/check_gap_ledger.py`，不发布 tag、不改 `manifest.json`、不改检索/阈值/测试集/C1、不关闭 RG-07、不宣称复核通过/生效；正常钩子提交；只 commit 不 push。
+- 门禁：`check_state.py` rc=0；`check_gap_ledger.py` rc=0（29 条：open 8 / closed 21，本批未动台账）；`check_anchors.py` rc=0（0 错）；`check_glossary_usage.py` rc=0；其余见 `exec0345-gates-rc.txt`。
