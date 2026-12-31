@@ -833,9 +833,14 @@ verdict: fail
 reason: missing_constraint_link
 ```
 
-#### A.1.5 `ROLE_MINIMAL_COMPLETENESS`（G-E1，`block`）
+#### A.1.5 `ROLE_MINIMAL_COMPLETENESS`（G-E1，`block` / `warn`）
 
-**判定依据**：A 表“每个决策类 `Commitment` 有唯一 `accountable_by` 指向 `HumanActor`/`LegalEntity`，且至少一个 `responsible_by`；重合时有 `role_merge_declaration`”。
+**判定依据**：A 表“每个决策类 `Commitment` 有唯一 `accountable_by` 指向 `HumanActor`/`LegalEntity`，且至少一个 `responsible_by`；重合时有 `role_merge_declaration`”。按 A.2 子句拆为两种情形，**不混判**：
+
+- `G-E1#1` / `G-E1#2`（`block`）：问责结构根本性缺失——无唯一 `accountable_by`、`Accountable` 非 `HumanActor`/`LegalEntity`、无 `responsible_by`、`actors[].type` 缺失等 → `verdict: fail`（或 `cannot_evaluate`），按 A.2 原因码列返回原因码；
+- `G-E1#3`（`warn`）：问责结构完整但 `Accountable` 与 `Responsible` 重合且缺 `role_merge_declaration` → `severity: warn`、`verdict: fail`、`reason: missing_role_merge_declaration`；已声明 `role_merge_declaration` 时 `G-E1#3` 通过（样例 6）。
+
+**判定列格式**：本组样例期望输出逐行固定为 `check_id` / `source_rule` / `severity`（仅 `warn` 级显式给出，`block` 级省略，同 A.1 导语）/ `verdict` / `reason`；`reason` 只取 A.2「原因码」列登记值。
 
 **样例 1（触发 → `fail`）**：`Accountable` 落在 `AIActor` 上。
 
@@ -879,7 +884,7 @@ verdict: pass
 reason: null
 ```
 
-> 边界说明：`Accountable` 与 `Responsible` 重合但缺 `role_merge_declaration` 的子情形，按 A.2 的 `G-E1#3` 判 `warn`，不再与本组 `block` 样例混判（ADR-0013 / G-004）。该子情形样例待 T-100 关闭时补充；在此之前，本组两个样例的预期不变。
+> 边界说明：`Accountable` 与 `Responsible` 重合但缺 `role_merge_declaration` 的子情形由 `G-E1#3` 单独承接（`warn`，样例 4），不再与本组 `block` 样例混判（ADR-0013 / G-004 / T-100）；重合且已声明 `role_merge_declaration` 的通过样例见样例 6。
 
 **样例 3（触发 `G-E1#2` → `fail`）**：承诺没有 `Responsible`。
 
@@ -897,7 +902,7 @@ verdict: fail
 reason: missing_responsible
 ```
 
-**样例 4（触发 `G-E1#3` → `fail`，`warn`）**：`Accountable` 与 `Responsible` 重合且未声明。
+**样例 4（触发 `G-E1#3` → `fail`，severity `warn`）**：`Accountable` 与 `Responsible` 重合且未声明。
 
 ```yaml
 actors: [{ id: "A-1", type: "HumanActor" }]
@@ -933,6 +938,22 @@ check_id: ROLE_MINIMAL_COMPLETENESS
 source_rule: G-E1
 verdict: cannot_evaluate
 reason: missing_input
+```
+
+**样例 6（`G-E1#3` 通过 → `pass`）**：`Accountable` 与 `Responsible` 重合但已声明 `role_merge_declaration`。
+
+```yaml
+actors: [{ id: "A-1", type: "HumanActor" }]
+commitments: [{ id: "C-1", accountable_by: "A-1", responsible_by: ["A-1"], role_merge_declaration: "同一人兼任，经责任人书面批准" }]
+```
+
+期望输出：
+
+```yaml
+check_id: ROLE_MINIMAL_COMPLETENESS
+source_rule: G-E1
+verdict: pass
+reason: null
 ```
 
 #### A.1.6 `DUAL_DIMENSION_ANNOTATION`（G-B1，`advisory` / `active`）

@@ -36,7 +36,8 @@
 - **发现方式**：QUICKSTART 最小走查样例（第 2.3 节 C-002 的检查）暴露。
 - **修正**：登记为待修正项（见 `TODO.md` T-100）；在修正前，QUICKSTART 中的输出按“role_merge_declaration 缺失触发 warn”处理，并在 `spec/methods/deterministic-checker.md` 附录 A 的判定摘要中加注。
 - **波及文件**：`spec/methods/deterministic-checker.md`、`QUICKSTART.md`。
-- **状态**：`open`（待修正）
+- **批次 0341 追记**：`spec/methods/deterministic-checker.md` 附录 A.1.5 已按 `G-E1#1`–`G-E1#3` 拆为两情形（问责结构根本性缺失 `block`；角色合并声明缺失 `warn`），补判定列格式与样例 6，`QUICKSTART.md` 2.3/2.5 同步。
+- **状态**：`open`（批次 0341 已修正，待同号 L1 非同源复核关闭）
 
 #### E-005 — `GLOSSARY.md` 与 `anchored-entries.jsonl` 的同步无机制保障
 

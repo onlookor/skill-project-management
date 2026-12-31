@@ -327,7 +327,8 @@
     "G-E1#3": {
       "check_id": "ROLE_MINIMAL_COMPLETENESS",
       "positive": [
-        "A.1.5-2"
+        "A.1.5-2",
+        "A.1.5-6"
       ],
       "negative": [
         {

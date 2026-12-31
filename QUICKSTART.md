@@ -127,7 +127,7 @@ verdict: pass
           注: C-002 的 Accountable 与 Responsible 重合，但 A-001 是 HumanActor，
               且 role_merge_declaration 未在输入中声明 —— 触发 advisory 提示
 rule_status: active
-severity: block → 因 role_merge_declaration 缺失，实际输出 warn
+severity: warn（G-E1#3：role_merge_declaration 缺失；问责结构完整，G-E1#1/G-E1#2 通过，block 不触发）
 
 ### AI_AUTONOMY_DELEGATION_AUDITABLE (G-E2)
 verdict: cannot_evaluate
@@ -154,7 +154,7 @@ severity: warn
 
 ## 告警项
 
-- 承诺 C-002 的 Accountable 与 Responsible 重合（A-001），未声明 role_merge_declaration（G-E1: warn）
+- 承诺 C-002 的 Accountable 与 Responsible 重合（A-001），未声明 role_merge_declaration（G-E1#3: warn，reason: missing_role_merge_declaration）
   修复建议：在输入中补充 role_merge_declaration，说明合并理由
 - AI 文档扫描 Agent（A-002）的自治权范围未声明（G-E2: cannot_evaluate，severity=warn）
   修复建议：补充 delegated_from 链，终至 A-001，并声明范围/边界/撤销条件
@@ -172,7 +172,7 @@ severity: warn
 - 本次走查完成了 S2 场景的完整流程：输入 → 装配 → 检查 → 输出。
 - 检查器能正确判出 `pass`（G-A1、G-A2、G-E1）、`fail`（G-C1）、`cannot_evaluate`（G-C2、G-E2）。
 - `grounded` / `assumption` / 违规 / 告警的分离清晰。
-- 走查暴露了一个规格缺口：`ROLE_MINIMAL_COMPLETENESS` 的 `warn` 与 `block` 混合逻辑（Accountable/Responsible 重合触发 warn，但缺失 `role_merge_declaration` 时应整体降为 warn 还是整体 block？）——该缺口登记于 `ERRATA.md` 与 `TODO.md`。
+- 走查暴露的 `ROLE_MINIMAL_COMPLETENESS` warn/block 混合判定缺口（ERRATA E-004 / T-100）已按附录 A.1.5 拆为两情形：问责结构根本性缺失为 `block`（G-E1#1/G-E1#2），角色合并声明缺失为 `warn`（G-E1#3），二者不混判。
 
 ### 3. 与真实 LLM 的接合示例
 

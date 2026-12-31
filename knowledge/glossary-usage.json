@@ -26,12 +26,12 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 145,
+          "line": 146,
           "form": "code"
         },
         {
           "file": "ERRATA.md",
-          "line": 209,
+          "line": 210,
           "form": "code"
         },
         {
@@ -151,7 +151,7 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1459,
+          "line": 1480,
           "form": "code"
         },
         {
@@ -186,22 +186,22 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 140,
+          "line": 141,
           "form": "code"
         },
         {
           "file": "ERRATA.md",
-          "line": 142,
+          "line": 143,
           "form": "code"
         },
         {
           "file": "ERRATA.md",
-          "line": 145,
+          "line": 146,
           "form": "code"
         },
         {
           "file": "ERRATA.md",
-          "line": 209,
+          "line": 210,
           "form": "code"
         },
         {
@@ -311,12 +311,12 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 917,
+          "line": 922,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1545,
+          "line": 1566,
           "form": "code"
         },
         {
@@ -366,22 +366,22 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 140,
+          "line": 141,
           "form": "code"
         },
         {
           "file": "ERRATA.md",
-          "line": 142,
+          "line": 143,
           "form": "code"
         },
         {
           "file": "ERRATA.md",
-          "line": 145,
+          "line": 146,
           "form": "code"
         },
         {
           "file": "ERRATA.md",
-          "line": 209,
+          "line": 210,
           "form": "code"
         },
         {
@@ -636,12 +636,12 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 145,
+          "line": 146,
           "form": "code"
         },
         {
           "file": "ERRATA.md",
-          "line": 209,
+          "line": 210,
           "form": "code"
         },
         {
@@ -771,7 +771,7 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1577,
+          "line": 1598,
           "form": "code"
         },
         {
@@ -831,22 +831,22 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 140,
+          "line": 141,
           "form": "code"
         },
         {
           "file": "ERRATA.md",
-          "line": 142,
+          "line": 143,
           "form": "code"
         },
         {
           "file": "ERRATA.md",
-          "line": 145,
+          "line": 146,
           "form": "code"
         },
         {
           "file": "ERRATA.md",
-          "line": 209,
+          "line": 210,
           "form": "code"
         },
         {
@@ -1011,7 +1011,7 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1459,
+          "line": 1480,
           "form": "code"
         },
         {
@@ -1056,17 +1056,17 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 143,
+          "line": 144,
           "form": "code"
         },
         {
           "file": "ERRATA.md",
-          "line": 145,
+          "line": 146,
           "form": "code"
         },
         {
           "file": "ERRATA.md",
-          "line": 209,
+          "line": 210,
           "form": "code"
         },
         {
@@ -1351,17 +1351,17 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1263,
+          "line": 1284,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1325,
+          "line": 1346,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1459,
+          "line": 1480,
           "form": "code"
         },
         {
@@ -1496,47 +1496,57 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 861,
+          "line": 841,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 882,
+          "line": 845,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 900,
+          "line": 866,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 917,
+          "line": 887,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1263,
+          "line": 905,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1265,
+          "line": 922,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1295,
+          "line": 943,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1459,
+          "line": 1284,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1577,
+          "line": 1286,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/deterministic-checker.md",
+          "line": 1316,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/deterministic-checker.md",
+          "line": 1480,
           "form": "code"
         },
         {
@@ -1546,12 +1556,17 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1620,
+          "line": 1619,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1666,
+          "line": 1641,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/deterministic-checker.md",
+          "line": 1687,
           "form": "code"
         },
         {
@@ -1641,22 +1656,32 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 861,
+          "line": 841,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 882,
+          "line": 866,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 884,
+          "line": 887,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 900,
+          "line": 889,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/deterministic-checker.md",
+          "line": 905,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/deterministic-checker.md",
+          "line": 943,
           "form": "code"
         },
         {
@@ -1711,12 +1736,12 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1082,
+          "line": 1103,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1124,
+          "line": 1145,
           "form": "code"
         },
         {
@@ -1802,6 +1827,11 @@
         {
           "file": "spec/methods/deterministic-checker.md",
           "line": 838,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/deterministic-checker.md",
+          "line": 840,
           "form": "code"
         },
         {
@@ -1905,6 +1935,11 @@
           "form": "code"
         },
         {
+          "file": "spec/methods/deterministic-checker.md",
+          "line": 840,
+          "form": "code"
+        },
+        {
           "file": "spec/methods/human-checklist.md",
           "line": 58,
           "form": "code"
@@ -2001,17 +2036,17 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 840,
+          "line": 845,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1265,
+          "line": 1286,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1391,
+          "line": 1412,
           "form": "code"
         },
         {
@@ -2081,7 +2116,7 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1666,
+          "line": 1687,
           "form": "code"
         }
       ]
@@ -2156,12 +2191,12 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1459,
+          "line": 1480,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1461,
+          "line": 1482,
           "form": "code"
         }
       ]
@@ -2241,7 +2276,7 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1786,
+          "line": 1807,
           "form": "code"
         },
         {
@@ -2511,7 +2546,7 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 203,
+          "line": 204,
           "form": "code"
         },
         {
@@ -2986,62 +3021,62 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1166,
+          "line": 1187,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1189,
+          "line": 1210,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1325,
+          "line": 1346,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1457,
+          "line": 1478,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1459,
+          "line": 1480,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1575,
+          "line": 1596,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1664,
+          "line": 1685,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1741,
+          "line": 1762,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1784,
+          "line": 1805,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1857,
+          "line": 1878,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1897,
+          "line": 1918,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1969,
+          "line": 1990,
           "form": "code"
         },
         {
@@ -4700,6 +4735,11 @@
           "form": "code"
         },
         {
+          "file": "CHANGELOG.md",
+          "line": 372,
+          "form": "code"
+        },
+        {
           "file": "GAP_LEDGER.md",
           "line": 3,
           "form": "code"
@@ -5166,7 +5206,12 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1545,
+          "line": 843,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/deterministic-checker.md",
+          "line": 1566,
           "form": "code"
         },
         {
@@ -5300,13 +5345,18 @@
           "form": "code"
         },
         {
-          "file": "ERRATA.md",
-          "line": 118,
+          "file": "CHANGELOG.md",
+          "line": 372,
           "form": "code"
         },
         {
           "file": "ERRATA.md",
-          "line": 151,
+          "line": 119,
+          "form": "code"
+        },
+        {
+          "file": "ERRATA.md",
+          "line": 152,
           "form": "code"
         },
         {
@@ -5467,6 +5517,11 @@
         {
           "file": "spec/methods/deterministic-checker.md",
           "line": 384,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/deterministic-checker.md",
+          "line": 843,
           "form": "code"
         },
         {
@@ -6457,6 +6512,11 @@
           "form": "code"
         },
         {
+          "file": "CHANGELOG.md",
+          "line": 372,
+          "form": "code"
+        },
+        {
           "file": "SOURCE_LEDGER.md",
           "line": 27,
           "form": "code"
@@ -6479,6 +6539,11 @@
         {
           "file": "spec/methods/deterministic-checker.md",
           "line": 382,
+          "form": "code"
+        },
+        {
+          "file": "spec/methods/deterministic-checker.md",
+          "line": 843,
           "form": "code"
         },
         {
@@ -6768,7 +6833,7 @@
         },
         {
           "file": "ERRATA.md",
-          "line": 172,
+          "line": 173,
           "form": "code"
         },
         {
@@ -7515,6 +7580,21 @@
           "form": "term_id"
         },
         {
+          "file": "CHANGELOG.md",
+          "line": 368,
+          "form": "term_id"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "line": 371,
+          "form": "term_id"
+        },
+        {
+          "file": "TODO.md",
+          "line": 191,
+          "form": "term_id"
+        },
+        {
           "file": "knowledge/concept-bridges.jsonl",
           "line": 34,
           "form": "term_id"
@@ -7970,12 +8050,12 @@
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1001,
+          "line": 1022,
           "form": "code"
         },
         {
           "file": "spec/methods/deterministic-checker.md",
-          "line": 1040,
+          "line": 1061,
           "form": "code"
         },
         {
