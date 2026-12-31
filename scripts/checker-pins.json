@@ -15,7 +15,7 @@
     },
     "scripts/check_checker_pins.py": {
       "sha256": "ea07e8dfbabcf402973562ccab3900ab5408999f05960446b9b6dbcf541d27b5",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：批次 0339 同号 L1 只读复核（复核方会话 6b363403e3fd671b38462f27 独立于执行与 PM，清单 1–13 全 PASS，阻塞缺陷 0，观察 O-A～O-D 备案）；复核产物：/home/wgz/projects/skills/2026-12-10/round157-artifacts/l1-0339-review.md；sha256：28d75495f1cf91db2b7438687cdb871293719dad96efe6cea2de1f65f47e607a；复核基线：a9fe464bf43309d90bc5c7872566d5a0460233a0；区段：scripts/check_checker_pins.py；结论：通过"
     },
     "scripts/check_no_raw_material.py": {
       "sha256": "986fe49b6adde5708ed4b867a1517423598923556b4ba6da441f95f0671ae713",
@@ -23,7 +23,7 @@
     },
     "scripts/check_spec_pins.py": {
       "sha256": "e39b1639c093697575b81fe3bb7ef84dc7834f2ed19f18089d5ae5fb7256431b",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：批次 0339 同号 L1 只读复核（复核方会话 6b363403e3fd671b38462f27 独立于执行与 PM，清单 1–13 全 PASS，阻塞缺陷 0，观察 O-A～O-D 备案）；复核产物：/home/wgz/projects/skills/2026-12-10/round157-artifacts/l1-0339-review.md；sha256：28d75495f1cf91db2b7438687cdb871293719dad96efe6cea2de1f65f47e607a；复核基线：a9fe464bf43309d90bc5c7872566d5a0460233a0；区段：scripts/check_spec_pins.py；结论：通过"
     },
     "scripts/config_codes.py": {
       "sha256": "d25aa61e23c7ec0f6a515e2a4b3aa7955e746e2b8d03c76cb0e95c90abf339b9",
