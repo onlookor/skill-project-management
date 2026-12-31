@@ -374,3 +374,13 @@
 - **改动文件（恰 9）**：`GLOSSARY.md`、`spec/methods/deterministic-checker.md`、`QUICKSTART.md`、`ERRATA.md`、`GAP_LEDGER.md`、`TODO.md`、`CHANGELOG.md`、`validation/checker-prototype/coverage.json`、`knowledge/glossary-usage.json`。
 - **边界**：不改任何受钉对象字节、不改 `spec-pins.json`、不改 `AGENTS.md`、不改冻结面、不新增 ADR、不发布 tag、不改 `manifest.json`、不改检索/阈值/测试集/C1、不推进后续批次；正常钩子提交（不 `--no-verify`）；只 commit 不 push。
 - **待复核**：T-100 按裁定需同号 L1 非同源复核；复核 PASS 后另批关闭 T-100/G-004/ERRATA E-004。
+
+## 批次 0342 — 2026-12-31（第 3 档收口：关闭 T-100 与 ERRATA E-004，统一 G-004 关闭依据；只 commit 不 push）
+
+- **性质与依据**：文档/台账状态收口批次（恰 5 文件，不改受钉对象字节、不改 schema、不新增 ADR）。人类责任方 2026-12-31 裁定：「先出 0342 关闭批，处理 T-100 和 E-004 的关闭」；并就 G-004 裁定「同时改写关闭依据」、E-004 裁定「标 closed 并写依据」。
+- **关闭依据**：批次 0341 同号 L1 只读复核 PASS（报告 `/home/wgz/projects/skills/2026-12-10/round157-artifacts/l1-0341-review.md`，sha256 `cc9386e069ff3ee4195be7f6a8f67026ddbc057d2d80bf9c185d0987acb545ed`；复核基线 `422d52d1503e18e2efb354eb5d02b35f9bd12bc0`；复核方会话 `6b36541ae3fd671b3846341b`；清单 1–13 全 PASS、阻塞缺陷 0，观察 O-4 为既有口径矛盾）；PM 已核收（`pm-acceptance-batch0341-l1.md`）。
+- **T-100（关闭）**：`TODO.md` 由 `in-progress` 置 `done`，追记关闭依据与 2026-11-14 首轮关闭被非同源复核推翻后的补全过程（附录 A.1.5 两情形判定、判定列格式与原因码口径、样例 6、`QUICKSTART.md` 2.3/2.5 同步、ERRATA E-004 与 G-004 追记）。
+- **ERRATA E-004（关闭）**：追加「批次 0342 追记」，状态由 `open` 置 `closed`（2026-12-31，依据：批次 0341 同号 L1 非同源复核 PASS）。
+- **GAP_LEDGER G-004（统一口径）**：说明列追加批次 0342 追记；关闭依据由 2026-11-14 首轮复核记录（`REPORT_48128a8.md`）改指批次 0341 同号 L1 复核报告（`外部复核：…/l1-0341-review.md；sha256：…；基线：422d52d1…`），消除 L1 观察 O-4 所述「状态列 `closed` 与『复核重开』措辞」的既存矛盾；状态列维持 `closed`。
+- **改动文件（恰 5）**：`TODO.md`、`ERRATA.md`、`GAP_LEDGER.md`、`CHANGELOG.md`、`knowledge/glossary-usage.json`（仅由 `check_glossary_usage.py --write` 重建，如使用位置变更）。
+- **边界**：不改任何受钉对象字节、不改 `scripts/spec-pins.json`、不改 `AGENTS.md`、不改冻结面、不新增 ADR、不发布 tag、不改 `manifest.json`、不改检索/阈值/测试集/C1、不推进后续批次；正常钩子提交（不 `--no-verify`）；只 commit 不 push。

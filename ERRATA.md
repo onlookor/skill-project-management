@@ -37,7 +37,8 @@
 - **修正**：登记为待修正项（见 `TODO.md` T-100）；在修正前，QUICKSTART 中的输出按“role_merge_declaration 缺失触发 warn”处理，并在 `spec/methods/deterministic-checker.md` 附录 A 的判定摘要中加注。
 - **波及文件**：`spec/methods/deterministic-checker.md`、`QUICKSTART.md`。
 - **批次 0341 追记**：`spec/methods/deterministic-checker.md` 附录 A.1.5 已按 `G-E1#1`–`G-E1#3` 拆为两情形（问责结构根本性缺失 `block`；角色合并声明缺失 `warn`），补判定列格式与样例 6，`QUICKSTART.md` 2.3/2.5 同步。
-- **状态**：`open`（批次 0341 已修正，待同号 L1 非同源复核关闭）
+- **批次 0342 追记**：批次 0341 同号 L1 只读复核 PASS（报告 `l1-0341-review.md`，sha256 `cc9386e069ff3ee4195be7f6a8f67026ddbc057d2d80bf9c185d0987acb545ed`；复核基线 `422d52d1503e18e2efb354eb5d02b35f9bd12bc0`；清单 1–13 全 PASS、阻塞缺陷 0），本批关闭。
+- **状态**：`closed`（2026-12-31，批次 0342；依据：批次 0341 同号 L1 非同源复核 PASS）
 
 #### E-005 — `GLOSSARY.md` 与 `anchored-entries.jsonl` 的同步无机制保障
 
