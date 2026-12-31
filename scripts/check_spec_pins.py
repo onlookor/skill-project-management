@@ -83,6 +83,8 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from pin_facts import baseline_blob, is_head_ancestor, resolve_commit
+
 PINS = Path("scripts/spec-pins.json")
 REGISTRY = Path("scripts/no-review-declarations.json")
 METHOD = "spec/methods/deterministic-checker.md"
@@ -175,17 +177,6 @@ def a2_marker_dates(text: str) -> list[str]:
     return stamps
 
 
-def resolve_commit(root: Path, ref: str) -> str | None:
-    """把提交号（含缩写）解析为完整对象 id；不可解析返回 None。"""
-    result = subprocess.run(
-        ["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
-        cwd=root,
-        capture_output=True,
-        text=True,
-    )
-    return result.stdout.strip() or None if result.returncode == 0 else None
-
-
 def a2_date_evidence_errors(
     root: Path, key: str, basis: str | None, stamp: str
 ) -> list[str]:
@@ -234,15 +225,14 @@ def a2_signoff_fact_errors(
             f"与日期 `{signed_at}` 无法核验"
         )
         return errors
-    if signed_baseline != recorded.group(1):
-        signed_id = resolve_commit(root, signed_baseline)
-        recorded_id = resolve_commit(root, recorded.group(1))
-        if signed_id != recorded_id:
-            errors.append(
-                f"{key}：签收行基线 `{signed_baseline}` 与 basis "
-                f"`复核基线：{recorded.group(1)}` 不一致"
-            )
-    if resolve_commit(root, signed_baseline) is None:
+    signed_id = resolve_commit(root, signed_baseline)
+    recorded_id = resolve_commit(root, recorded.group(1))
+    if signed_id != recorded_id:
+        errors.append(
+            f"{key}：签收行基线 `{signed_baseline}` 与 basis "
+            f"`复核基线：{recorded.group(1)}` 不一致"
+        )
+    if signed_id is None:
         errors.append(f"{key}：签收行基线不存在于仓库：{signed_baseline}")
     try:
         date.fromisoformat(signed_at)
@@ -331,14 +321,12 @@ def comparable_text(spec: dict, text: str) -> str:
 
 
 def baseline_section(root: Path, sha: str, spec: dict) -> str | None:
-    """按区段定位规则，从 `git show <sha>:<path>` 中取出同一区段文本。"""
-    shown = subprocess.run(
-        ["git", "show", f"{sha}:{spec['path']}"], cwd=root, capture_output=True
-    )
-    if shown.returncode != 0:
+    """按区段定位规则，从基线提交（不受 replace 影响）中取出同一区段文本。"""
+    shown = baseline_blob(root, sha, spec["path"])
+    if shown is None:
         return None
     try:
-        return comparable_text(spec, shown.stdout.decode("utf-8"))
+        return comparable_text(spec, shown.decode("utf-8"))
     except (UnicodeDecodeError, ValueError):
         return None
 
@@ -368,19 +356,11 @@ def valid_basis(root: Path, text: str, key: str) -> tuple[bool, str]:
     baseline = re.search(r"复核基线：`?([0-9a-f]{7,40})`?", text)
     if baseline is None:
         return False, "缺少 `复核基线：<提交号>`"
-    sha = baseline.group(1)
-    exists = subprocess.run(
-        ["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=root, capture_output=True
-    )
-    if exists.returncode != 0:
-        return False, f"复核基线不存在：{sha}"
-    ancestor = subprocess.run(
-        ["git", "merge-base", "--is-ancestor", sha, "HEAD"],
-        cwd=root,
-        capture_output=True,
-    )
-    if ancestor.returncode != 0:
-        return False, f"复核基线不是 HEAD 的祖先提交（无关提交）：{sha}"
+    sha = resolve_commit(root, baseline.group(1))
+    if sha is None:
+        return False, f"复核基线不存在：{baseline.group(1)}"
+    if not is_head_ancestor(root, sha):
+        return False, f"复核基线不是 HEAD 的祖先提交（无关提交）：{baseline.group(1)}"
     recorded = re.search(r"sha256：`?([0-9a-f]{64})`?", text)
     if recorded is None:
         return False, "缺少 `sha256：<64 位十六进制>`"
@@ -870,14 +850,12 @@ def split_entries(
 
 def baseline_entries(root: Path, sha: str, spec: dict) -> dict[str, str] | None:
     """复核基线处的同一区段按同一切分规则取词条；不可取或切分报错返回 None。"""
-    shown = subprocess.run(
-        ["git", "show", f"{sha}:{spec['path']}"], cwd=root, capture_output=True
-    )
-    if shown.returncode != 0:
+    shown = baseline_blob(root, sha, spec["path"])
+    if shown is None:
         return None
     try:
         entries, errors = split_entries(
-            shown.stdout.decode("utf-8"), spec["start"], spec["end"]
+            shown.decode("utf-8"), spec["start"], spec["end"]
         )
     except (UnicodeDecodeError, ValueError):
         return None

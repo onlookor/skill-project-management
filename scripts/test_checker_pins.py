@@ -28,6 +28,8 @@ CP22 哈希未变、旧 basis 为无复核声明、提供合格复核记录 → 
 CP23 旧 basis 已合格时，提供另一份合格记录也不无谓改写；
 CP24 仅给无复核字面量时不误升级（声明不是升级候选）。
 CP25 `check_ledger_invariant.py` 是登记键：改动不更新登记 → 阻断（T-205 之后该对象名不再豁免于钉扎面）。
+CP26 `git replace` 把基线提交替换成当前内容所在提交 → 仍阻断（basis 失效，T-163）；
+CP27 纯十六进制命名的标签（`deadbeef`→当前提交）冒充基线 → 阻断（复核基线不存在，T-163）。
 
 用法：python3 scripts/test_checker_pins.py [--root DIR]
 退出码：0 = 全部符合预期；1 = 至少一例不符。
@@ -322,6 +324,42 @@ def main() -> int:
         failures += 0 if ok else 1
         rows.append(("CP18", "复核基线是无关提交", "阻断" if ok else "未阻断",
                      str(result.returncode), evidence(result.stdout, expected)))
+        mutate_basis(current_basis)
+
+        # CP26：git replace 把旧基线对象换成当前内容所在提交，旧实现会误判“基线内容一致”。
+        subprocess.run(
+            ["git", "replace", baseline_sha, changed_sha],
+            cwd=base, check=True, env=GIT_ENV,
+        )
+        mutate_basis(valid_basis)
+        result = run(root, base)
+        expected = "内容与当前内容不一致"
+        ok = result.returncode == 1 and expected in result.stdout
+        failures += 0 if ok else 1
+        rows.append(("CP26", "git replace 替换基线对象", "阻断" if ok else "未阻断",
+                     str(result.returncode), evidence(result.stdout, expected)))
+        subprocess.run(
+            ["git", "replace", "-d", baseline_sha],
+            cwd=base, check=True, env=GIT_ENV,
+        )
+        mutate_basis(current_basis)
+
+        # CP27：纯十六进制命名的标签不是提交对象，不得被 rev-parse 当作基线。
+        subprocess.run(
+            ["git", "-c", "user.email=t@example.com", "-c", "user.name=t",
+             "tag", "deadbeef", changed_sha],
+            cwd=base, check=True, env=GIT_ENV,
+        )
+        mutate_basis(
+            current_basis.replace(f"复核基线：{changed_sha}", "复核基线：deadbeef")
+        )
+        result = run(root, base)
+        expected = "复核基线不存在：deadbeef"
+        ok = result.returncode == 1 and expected in result.stdout
+        failures += 0 if ok else 1
+        rows.append(("CP27", "十六进制命名标签冒充基线", "阻断" if ok else "未阻断",
+                     str(result.returncode), evidence(result.stdout, expected)))
+        subprocess.run(["git", "tag", "-d", "deadbeef"], cwd=base, check=True, env=GIT_ENV)
         mutate_basis(current_basis)
 
         # 钉扎面以登记键为唯一作用域（ADR-0029 甲一）：未登记的 helper 不阻断，

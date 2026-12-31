@@ -14,16 +14,16 @@
       "basis": "非同源复核：第五十八至六十轮合并复核（review-r58），复核方独立于批次 0186–0188 实现与执行，基线处内容逐字节一致；复核产物：/home/wgz/projects/skills/2026-12-10/review-r58/REPORT_b462730_prepush.md；sha256：4549abe448fb5e9145ff5244573b8bff2960a6811713078bccfeb6101bd1e4ee；复核基线：b462730；区段：.githooks/pre-push；结论：认可"
     },
     "scripts/check_checker_pins.py": {
-      "sha256": "495ef2072928213616799f2fe9d7071638d1c5280efb24ef2ffe98e3224ce9aa",
-      "basis": "非同源复核：第四十轮复核（复核单 round40-review.md），独立取证，2026-11-24；复核产物：/home/wgz/projects/skills/2026-11-23/review-b40/REPORT_8837f2.md；sha256：1546140b7467742527527f57cc7a8750461a60234944be7895b300c72d826d1e；复核基线：8837f2745de9063004ead03fce96e895a559b779；区段：scripts/check_checker_pins.py；结论：认可"
+      "sha256": "ea07e8dfbabcf402973562ccab3900ab5408999f05960446b9b6dbcf541d27b5",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/check_no_raw_material.py": {
       "sha256": "986fe49b6adde5708ed4b867a1517423598923556b4ba6da441f95f0671ae713",
       "basis": "非同源复核：第四十轮复核（复核单 round40-review.md），独立取证，2026-11-24；复核产物：/home/wgz/projects/skills/2026-11-23/review-b40/REPORT_8837f2.md；sha256：1546140b7467742527527f57cc7a8750461a60234944be7895b300c72d826d1e；复核基线：8837f2745de9063004ead03fce96e895a559b779；区段：scripts/check_no_raw_material.py；结论：认可"
     },
     "scripts/check_spec_pins.py": {
-      "sha256": "cc6be3570497c360baa62dc192b4124241ff5c91d473588a4b25415596d52aed",
-      "basis": "非同源复核：第五十五轮复核，复核方独立于批次 0181 执行方；复核产物：/home/wgz/projects/skills/2026-12-10/review-r55/REPORT_c491db4_check_spec_pins.md；sha256：7914e72fa48858e8b882387d52599249ce92aaec62e9bbae8aaa7a4c13b46f9a；复核基线：c491db461140b3e011a5c6b7d46e6b21a30be73e；区段：scripts/check_spec_pins.py；结论：认可。"
+      "sha256": "e39b1639c093697575b81fe3bb7ef84dc7834f2ed19f18089d5ae5fb7256431b",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/config_codes.py": {
       "sha256": "d25aa61e23c7ec0f6a515e2a4b3aa7955e746e2b8d03c76cb0e95c90abf339b9",

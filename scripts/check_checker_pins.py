@@ -46,6 +46,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from pin_facts import baseline_blob, is_head_ancestor, resolve_commit
+
 PINS = Path("scripts/checker-pins.json")
 REGISTRY = Path("scripts/no-review-declarations.json")
 # 台账自身不再内容钉扎（ADR-0026），不在附加对象内。
@@ -136,19 +138,11 @@ def valid_basis(root: Path, text: str, key: str) -> tuple[bool, str]:
     baseline = re.search(r"复核基线：`?([0-9a-f]{7,40})`?", text)
     if baseline is None:
         return False, "缺少 `复核基线：<提交号>`"
-    sha = baseline.group(1)
-    exists = subprocess.run(
-        ["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=root, capture_output=True
-    )
-    if exists.returncode != 0:
-        return False, f"复核基线不存在：{sha}"
-    ancestor = subprocess.run(
-        ["git", "merge-base", "--is-ancestor", sha, "HEAD"],
-        cwd=root,
-        capture_output=True,
-    )
-    if ancestor.returncode != 0:
-        return False, f"复核基线不是 HEAD 的祖先提交（无关提交）：{sha}"
+    sha = resolve_commit(root, baseline.group(1))
+    if sha is None:
+        return False, f"复核基线不存在：{baseline.group(1)}"
+    if not is_head_ancestor(root, sha):
+        return False, f"复核基线不是 HEAD 的祖先提交（无关提交）：{baseline.group(1)}"
     recorded = re.search(r"sha256：`?([0-9a-f]{64})`?", text)
     if recorded is None:
         return False, "缺少 `sha256：<64 位十六进制>`"
@@ -169,12 +163,10 @@ def valid_basis(root: Path, text: str, key: str) -> tuple[bool, str]:
     target = root / key
     if not target.is_file():
         return False, f"受保护对象不存在：{key}"
-    shown = subprocess.run(
-        ["git", "show", f"{sha}:{key}"], cwd=root, capture_output=True
-    )
-    if shown.returncode != 0:
+    shown = baseline_blob(root, sha, key)
+    if shown is None:
         return False, f"复核基线 {sha} 中不存在对象 {key}"
-    if shown.stdout != target.read_bytes():
+    if shown != target.read_bytes():
         return False, (
             f"basis 失效：复核基线 {sha} 处的 {key} 内容与当前内容不一致，需重新取证"
             "（复核只对基线处的内容负责）"

@@ -71,6 +71,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from pin_facts import baseline_blob, is_head_ancestor, resolve_commit
+
 GRAMMAR = "GRAMMAR.md"
 METHOD = "spec/methods/deterministic-checker.md"
 SCHEMA = "spec/CHECKER_INPUT_SCHEMA.md"
@@ -336,17 +338,6 @@ def parse_a2_signoff(text: str) -> tuple[str, str, str] | None:
     return None
 
 
-def resolve_commit(root: Path, ref: str) -> str | None:
-    """把提交号（含缩写）解析为完整对象 id；不可解析返回 None。"""
-    result = subprocess.run(
-        ["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
-        cwd=root,
-        capture_output=True,
-        text=True,
-    )
-    return result.stdout.strip() or None if result.returncode == 0 else None
-
-
 def a2_section_lines(text: str) -> list[str] | None:
     """A.2 区段的逐行原文，边界取自 `a2_region`（与签收行定位、子句解析同一定义）。"""
     region = a2_region(text)
@@ -377,25 +368,14 @@ def a2_content_lines(text: str) -> list[str] | None:
 
 
 def baseline_method_text(root: Path, ref: str) -> str | None:
-    """`git show <ref>:<METHOD>` 的文本；提交或路径取不到返回 None。"""
-    shown = subprocess.run(
-        ["git", "show", f"{ref}:{METHOD}"], cwd=root, capture_output=True
-    )
-    if shown.returncode != 0:
+    """基线提交（不受 replace 影响）中方法与文件的文本；提交或路径取不到返回 None。"""
+    shown = baseline_blob(root, ref, METHOD)
+    if shown is None:
         return None
     try:
-        return shown.stdout.decode("utf-8")
+        return shown.decode("utf-8")
     except UnicodeDecodeError:
         return None
-
-
-def is_head_ancestor(root: Path, ref: str) -> bool:
-    result = subprocess.run(
-        ["git", "merge-base", "--is-ancestor", ref, "HEAD"],
-        cwd=root,
-        capture_output=True,
-    )
-    return result.returncode == 0
 
 
 def a2_signoff_shape_issues(method_text: str) -> list[str]:
@@ -427,8 +407,8 @@ def a2_signoff_fact_issues(
     errors: list[str] = []
     try:
         resolved = resolve_commit(root, baseline)
-        ancestor = is_head_ancestor(root, baseline) if resolved else False
-        base_text = baseline_method_text(root, baseline) if resolved else None
+        ancestor = is_head_ancestor(root, resolved) if resolved else False
+        base_text = baseline_method_text(root, resolved) if resolved else None
     except OSError as error:
         return [
             f"无法调用 git（{error.strerror or error}）；规则 8 依赖 git 取证，"
