@@ -27,11 +27,11 @@
     },
     "scripts/config_codes.py": {
       "sha256": "1a80eabba8207f5a3c77fdb92fdf2ee89978ca2523cc9035d0fc172c6050b27c",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：批次 0343 同号 L1 只读复核（复核方会话 6b36658be3fd671b384636bb 独立于执行与 PM，清单 1–13 全 PASS，阻塞缺陷 0，观察 O-1～O-6 备案）；复核产物：/home/wgz/projects/skills/2026-12-10/round157-artifacts/l1-0343-review.md；sha256：f065e2c4063a4feaaddca38bd34b50b632221a8fc5fad4034ef4013ca45a6620；复核基线：96a0bf41645c1bab7e21ad23a490fca3c252ad1a；区段：scripts/config_codes.py；结论：通过"
     },
     "scripts/pm_caps.py": {
       "sha256": "558433104766c9e555148c333cb24fd17700c6e37d2904a151548672ec4fce1c",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：批次 0343 同号 L1 只读复核（复核方会话 6b36658be3fd671b384636bb 独立于执行与 PM，清单 1–13 全 PASS，阻塞缺陷 0，观察 O-1～O-6 备案）；复核产物：/home/wgz/projects/skills/2026-12-10/round157-artifacts/l1-0343-review.md；sha256：f065e2c4063a4feaaddca38bd34b50b632221a8fc5fad4034ef4013ca45a6620；复核基线：96a0bf41645c1bab7e21ad23a490fca3c252ad1a；区段：scripts/pm_caps.py；结论：通过"
     },
     "scripts/pm_check.py": {
       "sha256": "5cbacef5b0bbc8d6531cb8f58dd4eb2c2c7a4bd4474f70dee469be109e844b30",
@@ -47,7 +47,7 @@
     },
     "scripts/test_pm_runtime.py": {
       "sha256": "214ee2999612db104ce5688305176218986b6223ed7c6192e82daa3f6e1896c5",
-      "basis": "无复核声明（不构成认可，不放行）"
+      "basis": "非同源复核：批次 0343 同号 L1 只读复核（复核方会话 6b36658be3fd671b384636bb 独立于执行与 PM，清单 1–13 全 PASS，阻塞缺陷 0，观察 O-1～O-6 备案）；复核产物：/home/wgz/projects/skills/2026-12-10/round157-artifacts/l1-0343-review.md；sha256：f065e2c4063a4feaaddca38bd34b50b632221a8fc5fad4034ef4013ca45a6620；复核基线：96a0bf41645c1bab7e21ad23a490fca3c252ad1a；区段：scripts/test_pm_runtime.py；结论：通过"
     },
     "scripts/check_ledger_invariant.py": {
       "sha256": "106c028448573f2469c2645f2b1b98a5e832dcd33bbdbaa0bcc6b52f1e7bde7b",

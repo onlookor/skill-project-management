@@ -6,7 +6,7 @@
       "sha256": "dac7f4696f1e0b347ff8eb623b50640271edcf0de26a16ba7b982622d0ca29f4",
       "path": "contracts/schema/runtime-config.schema.json",
       "anchor": "f9f675fdf97b42d2dc119fb58a63f32d580a676111c3429c100421c52778cf9c",
-      "basis": "无复核声明（不构成认可，不放行）",
+      "basis": "非同源复核：批次 0343 同号 L1 只读复核（复核方会话 6b36658be3fd671b384636bb 独立于执行与 PM，清单 1–13 全 PASS，阻塞缺陷 0，观察 O-1～O-6 备案）；复核产物：/home/wgz/projects/skills/2026-12-10/round157-artifacts/l1-0343-review.md；sha256：f065e2c4063a4feaaddca38bd34b50b632221a8fc5fad4034ef4013ca45a6620；复核基线：96a0bf41645c1bab7e21ad23a490fca3c252ad1a；区段：contracts/schema/runtime-config.schema.json；结论：通过",
       "history": [
         {
           "section": "contracts/schema/runtime-config.schema.json",
