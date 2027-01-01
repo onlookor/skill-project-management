@@ -375,7 +375,7 @@
 
 **G-A2#2 可达性**：schema 第 2、3 节已为 `commitments[]` / `deliverables[]` 声明可选 `node_type`。提供且不在 `management_node_type` 内 → `cannot_evaluate` / `undefined_enum_value`；未提供视为“未断言节点类型”，不触发本子句，也不影响 `G-A2#1`。这样该子句在声明输入域内可达，且不需要把 `node_type` 变成所有样例的必填键。
 
-> 复核签收：外部复核基线 `c7b1de1`；2026-12-13；A.2 指纹 `c4297dd2671d`
+> 复核签收：外部复核基线 `412801a`；2027-01-01；A.2 指纹 `2f7ac88708bc`
 
 ### A.1 参考样例（T-011）
 

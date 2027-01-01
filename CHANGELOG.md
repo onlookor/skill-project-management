@@ -465,3 +465,15 @@
 - 边界：不动 A.2 签收行、不关闭 T-320/T-189/T-184、不做同号 L1 复核、不改 AGENTS/ROADMAP/adr/pins/no-review-declarations、不发布 tag/manifest、不改检索算法/阈值/测试集/C1。
 - 门禁：见 `exec0350-gates-rc.txt`（除上述 `check_three_table.py` rc=1、`test_check_table_mutations.py` rc=2、`check_clause_basis.py` rc=1 外其余 rc=0；`check_anchors.py` 222 Markdown/0 错误/8 警告/525 提示）。
 - 关联：ADR-0062、T-189、T-320、T-321、T-184。
+
+## 批次 0351 — 2027-01-01（T-321 签收转写批：更新 A.2 复核签收行并落 L1 复核转录件；关闭 T-321/T-320/T-189/T-184；正常钩子提交、只 commit 不 push）
+
+- 依据：批次 0350 同号 L1 非同源复核（复核方会话 `6b37829a3f70881079ccd070`，判定 PASS-WITH-NOTES，结论「实质收敛」，产物 `round157-artifacts/l1-0350-review.md`，sha256 `4f369bcddedd2d96abe6d563fd22bba3abbc199d969098458fc844874defc827`，复核基线 `412801af4ed8c257633a53dff393376683c4dd0b`），PM 核收 ACCEPT（`round157-artifacts/pm-acceptance-batch0350-l1.md`，sha256 `7e48386ac1e9de4edf3e2b31cf707f41a20bbb9ab23b0ec4d061de7bc8b5f35b`）。
+- 改动（恰 4 文件，含 1 新建）：
+  1. `spec/methods/deterministic-checker.md`：A.2 区段尾部复核签收行由基线 `c7b1de1`／日期 `2026-12-13`／指纹 `c4297dd2671d` 更新为 `412801a`／`2027-01-01`／`2f7ac88708bc`（A.2 正文与 A 表零改动）。
+  2. `validation/reviews/2027-01-01-a2-l1-batch0350.md`：新建，落批次 0350 同号 L1 复核六要素记录与索引（签收说明性文字载体）。
+  3. `TODO.md`：T-321、T-320、T-189、T-184 置 `done` 并记 L1 产物与签收基线（T-184 原悬置依赖 T-189 已结，第三轮复核结论「可以关闭」且两 pin 与台账事项前序已清偿；7 条名义谓词定稿经 ADR-0062 修订为均为 proxy）。
+  4. `CHANGELOG.md`：本条目。
+- 边界：不改 A.2 正文与 A 表、不改判定类型/指纹、不改 `scripts/**`、`contracts/**`、`runtime/**`、`adr/**`、`AGENTS.md`、`GAP_LEDGER.md`、pins 与 `no-review-declarations.json`、`GLOSSARY.md` 与术语基线、`manifest.json`；不发布 tag、不改检索/阈值/测试集/C1；不宣称发布或生效；正常钩子提交（不 `--no-verify`）；只 commit 不 push。
+- 门禁：`check_three_table.py` rc=0（A.2 签收与指纹同步、基线处区段文本一致）；`test_check_table_mutations.py` rc=0（变异 21/21、签收场景 19/19）；`check_state.py` rc=0（468 跟踪文件）；`check_anchors.py` rc=0（223 Markdown/0 错误/8 警告/530 提示）；`check_glossary_usage.py` rc=0；其余见 `exec0351-gates-rc.txt`（`check_clause_basis.py` rc=1 恰 2 既有）。
+- 关联：ADR-0062、T-184、T-189、T-320、T-321、批次 0350 同号 L1 复核。
