@@ -499,3 +499,20 @@
 - 3.5.3 说明：受钉对象 `scripts/pm_caps.py`、`scripts/test_pm_runtime.py` 以固定字面量无复核声明登记（T-322/T-323）；正常钩子会阻断，按 AGENTS 3.5.3 例外通道 `git commit --no-verify` 提交，附 `Hook-Bypass` 三项 trailer；待同号 L1 复核合格后另批转写 basis、删除登记条目并关闭 T-322/T-323。
 - 边界：不改 AGENTS.md、不新增 ADR、不关闭 RG-07、不改 `spec/**`、`contracts/**`、`adr/**`、`runtime-config.schema.json` 及其他 7 份工件 schema 正文、不发布 tag、不改 manifest.json、不改检索/阈值/测试集/C1；不宣称复核通过或生效；只 commit 不 push、不 tag、不 amend。
 - 关联：RG-07、T-322、T-323、批次 0352 同号 L1 复核（待出）。
+
+## 批次 0353 — 2027-01-01（批次 0352 钉扎签收转写：按同号 L1 复核产物转写两受钉对象 basis；删除无复核声明登记；关闭 T-322/T-323；正常钩子提交、只 commit 不 push）
+
+- 裁定：人类责任方 2027-01-01 裁定「先出转写批（推荐）」（RG-07 关闭承接「转写完成后启动（推荐）」）；按 AGENTS 3.5.3 复核合格后另批转写并关闭，无需另裁。
+- 依据：批次 0352 同号 L1 复核 `round157-artifacts/l1-0352-review.md`（sha256 `db883d1f4084ab4d521dff9b408360beaa259572820c73c113696049baf82962`，复核方会话 `6b3796ee3f70881079ccd3a4`，2027-01-01，PASS-WITH-NOTES：清单 1–13 全 PASS、0 阻塞、观察 O-1–O-6 备案，两受钉对象均认可/通过）；PM 核收 `round157-artifacts/pm-acceptance-batch0352-l1.md`（sha256 `a9d2213db476a9d7a0dc69a56a50d09c40d5f904d852b186bac413e6ebbd0b5d`，ACCEPT）；复核基线 `b682a5d4057c4899d740b5b5bbe6cc9cd1029d52`。
+- basis 逐字转写（两对象 basis 均为批次 0352 同号 L1 复核记录，仅末尾 `区段：` 与本项一致）：
+  - `scripts/pm_caps.py`：`非同源复核：批次 0352 同号 L1 只读复核（复核方会话 6b3796ee3f70881079ccd3a4 独立于执行 6b3791213f70881079ccd2ec 与 PM 6b3084a544713d6ee2c89d7e，清单 1–13 全 PASS、判定 PASS-WITH-NOTES、阻塞缺陷 0、观察 O-1–O-6 备案）；复核产物：/home/wgz/projects/skills/2026-12-10/round157-artifacts/l1-0352-review.md；sha256：db883d1f4084ab4d521dff9b408360beaa259572820c73c113696049baf82962；复核基线：b682a5d4057c4899d740b5b5bbe6cc9cd1029d52；区段：scripts/pm_caps.py；结论：通过`
+  - `scripts/test_pm_runtime.py`：`非同源复核：批次 0352 同号 L1 只读复核（复核方会话 6b3796ee3f70881079ccd3a4 独立于执行 6b3791213f70881079ccd2ec 与 PM 6b3084a544713d6ee2c89d7e，清单 1–13 全 PASS、判定 PASS-WITH-NOTES、阻塞缺陷 0、观察 O-1–O-6 备案）；复核产物：/home/wgz/projects/skills/2026-12-10/round157-artifacts/l1-0352-review.md；sha256：db883d1f4084ab4d521dff9b408360beaa259572820c73c113696049baf82962；复核基线：b682a5d4057c4899d740b5b5bbe6cc9cd1029d52；区段：scripts/test_pm_runtime.py；结论：通过`
+- 改动（恰 4 文件）：
+  1. `scripts/checker-pins.json`：两对象 basis 由固定字面量改为上述复核记录（哈希与其余 12 对象、note 不变；+2/-2）。
+  2. `scripts/no-review-declarations.json`：删除 `checker` 两条登记，`checker`/`spec`/`date_unverified` 均归一 `{}`（+1/-16）。
+  3. `TODO.md`：T-322、T-323 置 `done` 并记 L1 产物、sha256 与批次 0353（+2/-2）。
+  4. `CHANGELOG.md`：本条目。
+- 边界：不改受钉对象字节（`scripts/pm_caps.py` sha256 `272e13afc68f41feb37fd451114c0ded1d4cdd4493df99a97278976c562615f5`、`scripts/test_pm_runtime.py` sha256 `4dd0be88b5e66459ba6b248fa7f5726138eaa32f757bb04c9c6bb66fe0664b45` 均不变）、不改 `scripts/spec-pins.json`、不改 `spec/**`、`contracts/**`、`adr/**`、`AGENTS.md`、`GAP_LEDGER.md`、不改 `GLOSSARY.md`/术语基线、`manifest.json`、不新增 ADR、不发布 tag、不关闭 RG-07（仍 `open`）、不宣称发布或生效；正常钩子提交（不 `--no-verify`）；只 commit 不 push。
+- 门禁：`check_checker_pins.py` rc=0（登记 14 个对象/维护期 31/快照一致/问题 0，两对象 basis 合格）；`check_spec_pins.py` rc=0（区段 3/已登记 3/复核记录 0/问题 0）；`check_ledger_invariant.py` rc=0（一致）；`test_checker_pins.py` 27/27；`test_spec_pins.py` 29/29；`test_pm_runtime.py` 210/0；`check_state.py` rc=0（470 跟踪文件；`v1.0.0..HEAD` 51）；`check_anchors.py` rc=0（223 Markdown/0 错误/8 警告/535 提示）；`check_glossary_usage.py` rc=0；`check_clause_basis.py` rc=1 恰 2 既有（`D6-5-MILESTONES`、`scripts/test_pm_runtime.py:1996`）；其余见 `exec0353-gates-rc.txt`。
+- 3.5.3 说明：两受钉对象复核合格后按 3.5.3 转写 basis 并删除 `no-review-declarations.json` 对应条目；`check_checker_pins.py` 与 `check_ledger_invariant.py` 均转绿，正常钩子提交。T-322/T-323 关闭；RG-07 关闭承接待人类责任方另裁（ADR + G-031 同源外部复核证据），本批不关闭 RG-07。
+- 关联：T-322、T-323、RG-07、批次 0352 同号 L1 复核、批次 0352。
