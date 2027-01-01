@@ -524,3 +524,10 @@
 - ADR-0063（accepted）：`adr/0063-rg07-closure-via-g031.md`（新建）；`TODO.md` 追加 T-324（执行批 0355，`open`）；本批不改 `GAP_LEDGER.md`、不改任何代码/契约/运行期对象/钉扎面/术语基线。
 - 边界：不改受钉对象与 `contracts/**`、`runtime/**`、`validation/**`、`AGENTS.md`、`ROADMAP.md`、`spec/GAP_LEDGER_MECHANISM.md`、`scripts/check_gap_ledger.py`，不发布 tag、不改 `manifest.json`、不改检索/阈值/测试集/C1、不改 RG-08/G-030、不宣称复核通过/生效；正常钩子提交；只 commit 不 push。
 - 门禁：`check_state.py` rc=0（471 跟踪文件、`v1.0.0..HEAD` 52→53）；`check_gap_ledger.py` rc=0（30 条：open 8 / closed 22，本批未动台账）；`check_anchors.py` rc=0（0 错）；`check_glossary_usage.py` rc=0；`check_clause_basis.py` rc=1 恰 2 既有；其余见 `exec0354-gates-rc.txt`。
+
+## 批次 0355 — 2027-01-01（RG-07 关闭承接执行批：按 ADR-0063 在缺口主表新增 G-031（closed，外部复核依据）；RG 节追加追记；T-324 置 done；正常钩子提交、只 commit 不 push）
+
+- 裁定与依据：人类责任方 2027-01-01 裁定 RG-07 关闭（closed）、RG-08 维持既有 G-030 承接，并选定「ADR＋主表新增 G-031 承接」（ADR-0063，accepted，批次 0354 登记）；关闭依据为批次 0352 同号 L1 只读复核 `round157-artifacts/l1-0352-review.md`（sha256 `db883d1f4084ab4d521dff9b408360beaa259572820c73c113696049baf82962`，基线 `b682a5d4057c4899d740b5b5bbe6cc9cd1029d52`，判定 PASS-WITH-NOTES，阻塞缺陷 0，观察 O-1–O-6）。
+- 改动：`GAP_LEDGER.md` 缺口主表新增 G-031（`closed`、`implementation-defect`、L2、`check-change`、关联 T-324、登记里程碑 M7、待裁定方 人类责任方；关闭依据按 AGENTS 3.6.6 写 `外部复核：`＋sha256＋基线，并带 caveat：科目编码取值合理性明文不判、O-3–O-6 观察项备案）；RG 节追加「批次 0355 追记」（RG-07 由 G-031 承接关闭，RG 行状态按机制保持 `open`、不填 G 编号；RG-08 与其余 RG 不变）；`TODO.md` T-324 置 `done`；`knowledge/glossary-usage.json` 经 `check_glossary_usage.py --write` 重生成；`CHANGELOG.md` 本条目。
+- 边界：不改 RG 表任何行、不改核查矩阵与 A 表、不改代码/契约/运行期对象/钉扎面/pins/glossary 源、不改 `AGENTS.md`/`ROADMAP.md`/`spec/**`/`adr/**`、不改 RG-08/G-030、不宣称复核通过/发布/生效；正常钩子提交（不 `--no-verify`）；只 commit 不 push。
+- 门禁：`check_gap_ledger.py` rc=0（31 条：open 8 / closed 23）；`check_anchors.py` rc=0（0 错）；`check_state.py` rc=0（471 跟踪文件、`v1.0.0..HEAD` 53→54）；`check_glossary_usage.py` rc=0；`check_clause_basis.py` rc=1 恰 2 既有；其余见 `exec0355-gates-rc.txt`。
