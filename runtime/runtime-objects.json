@@ -34,7 +34,8 @@
         "domain": "cost",
         "procedure": "cost_baseline",
         "outputs": [
-          "cost-budget"
+          "cost-budget",
+          "wbs"
         ],
         "gates": [
           "GATE-COST"
@@ -44,7 +45,11 @@
           "budget.currency_match",
           "budget.package_unique",
           "budget.time_phased_sum",
-          "budget.total_conserved"
+          "budget.total_conserved",
+          "budget.wbs_reconciliation",
+          "wbs.account_mapping",
+          "wbs.children_conserved",
+          "wbs.structure"
         ]
       },
       {
@@ -219,14 +224,19 @@
       {
         "id": "cost_baseline",
         "schemas": [
-          "cost-budget"
+          "cost-budget",
+          "wbs"
         ],
         "checks": [
           "budget.accounts_registered",
           "budget.currency_match",
           "budget.package_unique",
           "budget.time_phased_sum",
-          "budget.total_conserved"
+          "budget.total_conserved",
+          "budget.wbs_reconciliation",
+          "wbs.account_mapping",
+          "wbs.children_conserved",
+          "wbs.structure"
         ],
         "methods": [
           "budget.rollup"
@@ -237,8 +247,16 @@
             "op": "fill_schema"
           },
           {
+            "id": "S1B",
+            "op": "fill_schema"
+          },
+          {
             "id": "S2",
             "op": "compute"
+          },
+          {
+            "id": "S2B",
+            "op": "check"
           },
           {
             "id": "S3",
@@ -432,6 +450,11 @@
         "id": "status-snapshot",
         "schema": "runtime/artifacts/status-snapshot.schema.json",
         "artifact_type": "status-snapshot"
+      },
+      {
+        "id": "wbs",
+        "schema": "runtime/artifacts/wbs.schema.json",
+        "artifact_type": "wbs"
       }
     ],
     "checks": [
@@ -559,8 +582,12 @@
         "id": "budget.wbs_reconciliation",
         "implemented": true,
         "referenced_by": {
-          "catalog": [],
-          "procedures": []
+          "catalog": [
+            "T02"
+          ],
+          "procedures": [
+            "cost_baseline"
+          ]
         }
       },
       {
@@ -901,6 +928,42 @@
             "status_review"
           ]
         }
+      },
+      {
+        "id": "wbs.account_mapping",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T02"
+          ],
+          "procedures": [
+            "cost_baseline"
+          ]
+        }
+      },
+      {
+        "id": "wbs.children_conserved",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T02"
+          ],
+          "procedures": [
+            "cost_baseline"
+          ]
+        }
+      },
+      {
+        "id": "wbs.structure",
+        "implemented": true,
+        "referenced_by": {
+          "catalog": [
+            "T02"
+          ],
+          "procedures": [
+            "cost_baseline"
+          ]
+        }
       }
     ],
     "methods": [
@@ -1052,15 +1115,14 @@
   "counts": {
     "tasks": 8,
     "procedures": 5,
-    "artifacts": 7,
-    "checks_implemented": 40,
-    "checks_referenced": 34,
+    "artifacts": 8,
+    "checks_implemented": 43,
+    "checks_referenced": 38,
     "methods": 7,
     "gates": 5,
     "config_keys": 19
   },
   "unreferenced_checks": [
-    "budget.wbs_reconciliation",
     "evm.currency_match",
     "risk.category_registered",
     "risk.residual_response",

@@ -34,7 +34,7 @@ INPUTS = DEMO / "inputs"
 CONFIG = DEMO / "config.json"
 LOCK = DEMO / "config.lock.json"
 
-# ADR-0030：工件契约 x-checks 绑定拓扑基线（7 契约 / 38 条）
+# ADR-0030：工件契约 x-checks 绑定拓扑基线（8 契约 / 43 条）
 EXPECTED_BINDINGS = {
     "audit-trail": ["audit.chain_digest", "audit.evidence_present", "audit.exit_code_valid",
                     "audit.required_fields", "audit.sequence_strict"],
@@ -52,6 +52,7 @@ EXPECTED_BINDINGS = {
                       "risk.scale_in_range"],
     "status-snapshot": ["status.account_registered", "status.currency_match", "status.dictionary_fields",
                         "status.no_implicit_zero", "status.sample_grid"],
+    "wbs": ["wbs.account_mapping", "wbs.children_conserved", "wbs.structure"],
 }
 
 PASSED = 0
@@ -1023,6 +1024,165 @@ def main() -> int:
             "RG-07 同一 WBS 归同一科目 → 0",
             pm_check.validate_artifact(read(wbs_ok), state)["exit_code"],
             0,
+        )
+
+        print("[批次 0352：RG-07 WBS 工件与成本交叉判据]")
+
+        def wbs_instance() -> dict:
+            body = copy.deepcopy(read(INPUTS / "budget.json"))
+            body["artifact_type"] = "wbs"
+            body["provenance"] = {"wbs.nodes": "input:wbs-input.json#/nodes"}
+            body["data"] = {
+                "nodes": [
+                    {"id": "W0", "parent_ref": None, "budget": 10000},
+                    {"id": "WP1", "parent_ref": "W0", "budget": 5000, "account_code": "1100"},
+                    {"id": "WP2", "parent_ref": "W0", "budget": 3000, "account_code": "2100"},
+                    {"id": "WP3", "parent_ref": "W0", "budget": 2000, "account_code": "1100"},
+                ]
+            }
+            return body
+
+        wbs_checks = [
+            "wbs.structure",
+            "wbs.account_mapping",
+            "wbs.children_conserved",
+        ]
+        ctx_wbs = {"config": state.config, "artifacts": {"cost_budget": budget_data}}
+
+        def wbs_statuses(body: dict, ctx: dict | None = None) -> list[str]:
+            active = ctx or ctx_wbs
+            return [
+                f["status"]
+                for f in pm_caps.run_checks(wbs_checks, body["data"], active)
+            ]
+
+        def wbs_cross(body: dict, budget: dict | None = None, ctx: dict | None = None):
+            active = ctx or {
+                "config": state.config,
+                "artifacts": {"cost_budget": budget or budget_data, "wbs": body["data"]},
+            }
+            return pm_caps.run_checks(
+                ["budget.wbs_reconciliation"], budget or budget_data, active
+            )
+
+        wbs_body = wbs_instance()
+        check(
+            "WBS 正例三项检查全 pass",
+            wbs_statuses(wbs_body),
+            ["pass", "pass", "pass"],
+        )
+        check(
+            "WBS 单工件正例 → 0",
+            pm_check.validate_artifact(wbs_body, state)["exit_code"],
+            0,
+        )
+        check(
+            "WBS 预算—成本交叉正例 → pass",
+            [f["status"] for f in wbs_cross(wbs_body)],
+            ["pass"],
+        )
+        check(
+            "预算无 WBS 工件时保持原判 → pass",
+            [
+                f["status"]
+                for f in pm_caps.run_checks(
+                    ["budget.wbs_reconciliation"], budget_data, ctx_budget
+                )
+            ],
+            ["pass"],
+        )
+        wbs_bad_shape = copy.deepcopy(wbs_body)
+        wbs_bad_shape["data"]["nodes"][1].pop("parent_ref")
+        check(
+            "WBS 缺 parent_ref → 2（契约结构违规）",
+            pm_check.validate_artifact(wbs_bad_shape, state)["exit_code"],
+            2,
+        )
+        wbs_dup = copy.deepcopy(wbs_body)
+        wbs_dup["data"]["nodes"][2]["id"] = "WP1"
+        check(
+            "WBS 节点 id 重复 → structure violation",
+            wbs_statuses(wbs_dup)[0],
+            "violation",
+        )
+        check(
+            "WBS 结构违规单验 → 1",
+            pm_check.validate_artifact(wbs_dup, state)["exit_code"],
+            1,
+        )
+        wbs_missing_parent = copy.deepcopy(wbs_body)
+        wbs_missing_parent["data"]["nodes"][3]["parent_ref"] = "W9"
+        check(
+            "WBS 父节点未定义 → structure violation",
+            wbs_statuses(wbs_missing_parent)[0],
+            "violation",
+        )
+        wbs_cycle = copy.deepcopy(wbs_body)
+        wbs_cycle["data"]["nodes"][0]["parent_ref"] = "WP3"
+        check(
+            "WBS 成环 → structure violation",
+            wbs_statuses(wbs_cycle)[0],
+            "violation",
+        )
+        wbs_unreg = copy.deepcopy(wbs_body)
+        wbs_unreg["data"]["nodes"][2]["account_code"] = "9999"
+        check(
+            "WBS 叶子科目未登记 CFG-15 → account_mapping violation",
+            wbs_statuses(wbs_unreg)[1],
+            "violation",
+        )
+        wbs_internal_account = copy.deepcopy(wbs_body)
+        wbs_internal_account["data"]["nodes"][0]["account_code"] = "1000"
+        check(
+            "WBS 非叶子声明科目 → account_mapping violation",
+            wbs_statuses(wbs_internal_account)[1],
+            "violation",
+        )
+        wbs_root_bad = copy.deepcopy(wbs_body)
+        wbs_root_bad["data"]["nodes"][0]["budget"] = 11000
+        check(
+            "WBS 父预算≠子节点之和 → children_conserved violation",
+            wbs_statuses(wbs_root_bad)[2],
+            "violation",
+        )
+        wbs_leaf_bad = copy.deepcopy(wbs_body)
+        wbs_leaf_bad["data"]["nodes"][0]["budget"] = 11000
+        wbs_leaf_bad["data"]["nodes"][1]["budget"] = 6000
+        check(
+            "WBS 叶子预算≠工作包合计 → 预算交叉 violation",
+            [f["status"] for f in wbs_cross(wbs_leaf_bad)],
+            ["violation"],
+        )
+        wbs_code_bad = copy.deepcopy(wbs_body)
+        wbs_code_bad["data"]["nodes"][2]["account_code"] = "1100"
+        check(
+            "WBS 叶子科目≠工作包科目 → 预算交叉 violation",
+            [f["status"] for f in wbs_cross(wbs_code_bad)],
+            ["violation"],
+        )
+        budget_extra = copy.deepcopy(budget_data)
+        budget_extra["work_packages"].append(
+            {
+                "id": "WP4",
+                "wbs_ref": "W9",
+                "account_code": "1100",
+                "amount": 100,
+                "periods": [],
+            }
+        )
+        check(
+            "预算工作包引用未定义 WBS 节点 → 预算交叉 violation",
+            [f["status"] for f in wbs_cross(wbs_body, budget_extra)],
+            ["violation"],
+        )
+        wbs_no_config = {
+            "config": {k: v for k, v in state.config.items() if k != "CFG-15"},
+            "artifacts": {"cost_budget": budget_data, "wbs": wbs_body["data"]},
+        }
+        check(
+            "WBS 预算交叉缺 CFG-15 → cannot_evaluate",
+            [f["status"] for f in wbs_cross(wbs_body, ctx=wbs_no_config)],
+            ["cannot_evaluate"],
         )
 
         def response_flat(body: dict) -> None:

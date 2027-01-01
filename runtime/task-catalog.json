@@ -33,7 +33,8 @@
       ],
       "procedure": "cost_baseline.json",
       "outputs": [
-        "cost-budget"
+        "cost-budget",
+        "wbs"
       ],
       "gates": [
         "GATE-COST"
@@ -43,7 +44,11 @@
         "budget.package_unique",
         "budget.total_conserved",
         "budget.time_phased_sum",
-        "budget.currency_match"
+        "budget.currency_match",
+        "budget.wbs_reconciliation",
+        "wbs.structure",
+        "wbs.account_mapping",
+        "wbs.children_conserved"
       ]
     },
     {

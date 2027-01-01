@@ -12,6 +12,14 @@
       "fails": "block"
     },
     {
+      "id": "S1B",
+      "op": "fill_schema",
+      "schema": "wbs",
+      "input": "wbs.json",
+      "slot": "wbs",
+      "fails": "block"
+    },
+    {
       "id": "S2",
       "op": "compute",
       "method": "budget.rollup",
@@ -24,6 +32,21 @@
       ]
     },
     {
+      "id": "S2B",
+      "op": "check",
+      "checks": [
+        "wbs.structure",
+        "wbs.account_mapping",
+        "wbs.children_conserved"
+      ],
+      "input": "wbs",
+      "slot": "wbs_checks",
+      "fails": "block",
+      "needs": [
+        "S1B"
+      ]
+    },
+    {
       "id": "S3",
       "op": "check",
       "checks": [
@@ -31,13 +54,15 @@
         "budget.package_unique",
         "budget.total_conserved",
         "budget.time_phased_sum",
-        "budget.currency_match"
+        "budget.currency_match",
+        "budget.wbs_reconciliation"
       ],
       "input": "budget",
       "slot": "budget_checks",
       "fails": "block",
       "needs": [
-        "S2"
+        "S2",
+        "S2B"
       ]
     },
     {

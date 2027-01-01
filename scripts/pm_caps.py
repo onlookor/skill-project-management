@@ -6,7 +6,7 @@
 | 能力 | CAP | RG | 本模块落点 |
 |---|---|---|---|
 | 依赖图 | CAP-13 / CAP-15 | RG-06 | `CHECK_REGISTRY` 的 `dep.*`、`schedule.critical_path`；`COMPUTE_REGISTRY["schedule.cpm"]` |
-| 预算汇总 | CAP-19 | RG-07 | `budget.*`；`COMPUTE_REGISTRY["budget.rollup"]` |
+| 预算汇总 | CAP-19 | RG-07 | `budget.*`、`wbs.*`；`COMPUTE_REGISTRY["budget.rollup"]` |
 | 风险登记册 | CAP-25 / CAP-23 | RG-08 | `risk.*`；`COMPUTE_REGISTRY["risk.ranking"]` |
 | 状态采集 | CAP-35 | RG-09 | `status.*`；`COMPUTE_REGISTRY["status.collect"]` |
 | 偏差阈值 | CAP-16 | RG-10 | `deviation.*`；`COMPUTE_REGISTRY["deviation.map"]` |
@@ -514,7 +514,7 @@ def _check_budget_periods(data: dict, ctx: dict) -> list[dict]:
 
 
 def _check_budget_wbs(data: dict, ctx: dict) -> list[dict]:
-    """RG-07（批次 0343）：同一 WBS 节点下的工作包须归于同一成本科目。"""
+    """RG-07：同一 WBS 节点单一科目；提供 `wbs` 工件时做 WBS—成本交叉对账。"""
     mapping: dict[str, set[str]] = {}
     for package in data.get("work_packages", []):
         mapping.setdefault(str(package.get("wbs_ref", "")), set()).add(
@@ -530,11 +530,281 @@ def _check_budget_wbs(data: dict, ctx: dict) -> list[dict]:
                 "data.work_packages",
             )
         ]
+    wbs = ctx["artifacts"].get("wbs")
+    if not isinstance(wbs, dict):
+        return [
+            _ok(
+                "budget.wbs_reconciliation",
+                f"{len(mapping)} 个 WBS 节点均为单一科目归属",
+                "data.work_packages",
+            )
+        ]
+    blocked = _require_config(
+        "budget.wbs_reconciliation", ctx["config"], ("CFG-15",), "WBS—成本交叉核对"
+    )
+    if blocked:
+        return [blocked]
+    packages = data.get("work_packages")
+    if not isinstance(packages, list) or not packages:
+        return [
+            _unknown(
+                "budget.wbs_reconciliation",
+                "cost_budget 工件未给出工作包：WBS—成本交叉一致不可机械判",
+            )
+        ]
+    accounts = _account_map(ctx["config"])
+    children = _wbs_children(wbs)
+    leaves = _wbs_leaves(children)
+    nodes = {
+        str(node.get("id", "")): node
+        for node in wbs.get("nodes", [])
+        if isinstance(node, dict)
+    }
+    issues: list[str] = []
+    unknown_refs = sorted(ref for ref in mapping if ref not in nodes)
+    if unknown_refs:
+        issues.append(f"工作包引用未定义节点 {unknown_refs}")
+    non_leaf_refs = sorted(
+        ref for ref in mapping if ref in nodes and ref not in leaves
+    )
+    if non_leaf_refs:
+        issues.append(f"工作包挂在非叶子节点 {non_leaf_refs}")
+    by_ref: dict[str, list[dict]] = {}
+    for package in packages:
+        if isinstance(package, dict):
+            by_ref.setdefault(str(package.get("wbs_ref", "")), []).append(package)
+    # 叶子声明预算须等于该节点下工作包合计；叶子科目须与工作包科目一致。
+    wbs_direct: dict[str, float] = {code: 0.0 for code in accounts}
+    for leaf in sorted(leaves):
+        node = nodes.get(leaf, {})
+        own = by_ref.get(leaf, [])
+        try:
+            own_total = sum(float(pkg.get("amount", 0.0)) for pkg in own)
+            declared = float(node.get("budget", 0.0))
+        except (TypeError, ValueError):
+            issues.append(f"叶子 {leaf} 预算或工作包金额不可求")
+            continue
+        if abs(declared - own_total) > 1e-6:
+            issues.append(f"叶子 {leaf} 声明预算 {declared} ≠ 工作包合计 {own_total}")
+        code = node.get("account_code")
+        package_codes = sorted({str(pkg.get("account_code", "")) for pkg in own})
+        if package_codes and package_codes != [code]:
+            issues.append(
+                f"叶子 {leaf} 声明科目 {code} 与工作包科目 {package_codes} 不一致"
+            )
+        if isinstance(code, str) and code in wbs_direct:
+            wbs_direct[code] += declared
+    roots = [node for node in nodes.values() if node.get("parent_ref") is None]
+    total = sum(
+        float(pkg.get("amount", 0.0)) for pkg in packages if isinstance(pkg, dict)
+    )
+    if len(roots) == 1:
+        root_budget = float(roots[0].get("budget", 0.0))
+        if abs(root_budget - total) > 1e-6:
+            issues.append(f"根预算 {root_budget} ≠ 工作包总额 {total}")
+    # 科目汇总与 WBS 交叉一致：两路独立上卷后逐科目比对。
+    direct: dict[str, float] = {code: 0.0 for code in accounts}
+    for package in packages:
+        if not isinstance(package, dict):
+            continue
+        code = package.get("account_code")
+        if code in direct:
+            direct[code] += float(package.get("amount", 0.0))
+    expected = _subtree_expected(accounts, direct)
+    wbs_expected = _subtree_expected(accounts, wbs_direct)
+    mismatched = sorted(
+        code
+        for code in accounts
+        if abs(expected.get(code, 0.0) - wbs_expected.get(code, 0.0)) > 1e-6
+    )
+    if mismatched:
+        issues.append(f"科目汇总与 WBS 叶子预算上卷不一致：{mismatched}")
+    if issues:
+        return [
+            _bad("budget.wbs_reconciliation", "；".join(issues), "data.work_packages")
+        ]
     return [
         _ok(
             "budget.wbs_reconciliation",
-            f"{len(mapping)} 个 WBS 节点均为单一科目归属",
+            f"{len(mapping)} 个工作包节点单一科目归属；WBS—成本交叉一致，合计 {total}",
             "data.work_packages",
+        )
+    ]
+
+
+# ---------------------------------------------------------------- WBS（RG-07）
+
+
+def _wbs_children(data: dict) -> dict[str, list[str]]:
+    """按 parent_ref 建立直接子节点表；无效父引用不建边，留给 wbs.structure 判。"""
+    ids = {
+        str(node.get("id", ""))
+        for node in data.get("nodes", [])
+        if isinstance(node, dict)
+    }
+    children: dict[str, list[str]] = {key: [] for key in ids}
+    for node in data.get("nodes", []):
+        if not isinstance(node, dict):
+            continue
+        parent = node.get("parent_ref")
+        if isinstance(parent, str) and parent in children:
+            children[parent].append(str(node.get("id", "")))
+    return children
+
+
+def _wbs_leaves(children: dict[str, list[str]]) -> set[str]:
+    return {key for key, kids in children.items() if not kids}
+
+
+def _check_wbs_structure(data: dict, ctx: dict) -> list[dict]:
+    nodes = [node for node in data.get("nodes", []) if isinstance(node, dict)]
+    ids = [str(node.get("id", "")) for node in nodes]
+    seen: set[str] = set()
+    duplicates_seen: list[str] = []
+    for key in ids:
+        if key in seen:
+            duplicates_seen.append(key)
+        seen.add(key)
+    duplicates = sorted(set(duplicates_seen))
+    if duplicates:
+        return [_bad("wbs.structure", f"WBS 节点 id 重复：{duplicates}", "data.nodes")]
+    known = set(ids)
+    missing_parent = sorted(
+        {
+            str(node.get("parent_ref"))
+            for node in nodes
+            if node.get("parent_ref") is not None
+            and node.get("parent_ref") not in known
+        }
+    )
+    if missing_parent:
+        return [
+            _bad("wbs.structure", f"父节点未定义：{missing_parent}", "data.nodes")
+        ]
+    roots = sorted(
+        str(node.get("id", "")) for node in nodes if node.get("parent_ref") is None
+    )
+    if len(roots) != 1:
+        return [
+            _bad(
+                "wbs.structure",
+                f"必须恰有一个根节点（parent_ref=null），实得 {len(roots)}：{roots}",
+                "data.nodes",
+            )
+        ]
+    children = _wbs_children(data)
+    reached: set[str] = set()
+    stack = [roots[0]]
+    while stack:
+        cursor = stack.pop()
+        if cursor in reached:
+            continue
+        reached.add(cursor)
+        stack.extend(children.get(cursor, []))
+    unreached = sorted(known - reached)
+    if unreached:
+        return [
+            _bad(
+                "wbs.structure",
+                f"存在从根不可达的节点（含环）：{unreached}",
+                "data.nodes",
+            )
+        ]
+    return [
+        _ok(
+            "wbs.structure",
+            f"{len(ids)} 个节点单根且无环，全部从根可达（根 {roots[0]}）",
+        )
+    ]
+
+
+def _check_wbs_accounts(data: dict, ctx: dict) -> list[dict]:
+    blocked = _require_config(
+        "wbs.account_mapping", ctx["config"], ("CFG-15",), "WBS 科目映射核对"
+    )
+    if blocked:
+        return [blocked]
+    accounts = _account_map(ctx["config"])
+    children = _wbs_children(data)
+    leaves = _wbs_leaves(children)
+    missing: list[str] = []
+    unregistered: set[str] = set()
+    internal_declared: list[str] = []
+    for node in data.get("nodes", []):
+        if not isinstance(node, dict):
+            continue
+        node_id = str(node.get("id", ""))
+        code = node.get("account_code")
+        if node_id in leaves:
+            if not isinstance(code, str) or not code:
+                missing.append(node_id)
+            elif code not in accounts:
+                unregistered.add(code)
+        elif code is not None:
+            internal_declared.append(node_id)
+    if missing:
+        return [
+            _bad(
+                "wbs.account_mapping",
+                f"叶子节点未声明 account_code：{sorted(missing)}",
+                "data.nodes",
+            )
+        ]
+    if unregistered:
+        return [
+            _bad(
+                "wbs.account_mapping",
+                f"叶子节点科目未登记于 CFG-15：{sorted(unregistered)}",
+                "data.nodes",
+            )
+        ]
+    if internal_declared:
+        return [
+            _bad(
+                "wbs.account_mapping",
+                f"非叶子节点不得声明 account_code：{sorted(internal_declared)}",
+                "data.nodes",
+            )
+        ]
+    return [
+        _ok(
+            "wbs.account_mapping",
+            f"{len(leaves)} 个叶子节点均声明单一且已登记的科目",
+        )
+    ]
+
+
+def _check_wbs_children(data: dict, ctx: dict) -> list[dict]:
+    children = _wbs_children(data)
+    nodes = {
+        str(node.get("id", "")): node
+        for node in data.get("nodes", [])
+        if isinstance(node, dict)
+    }
+    wrong: list[str] = []
+    for node_id, kids in children.items():
+        if not kids or node_id not in nodes:
+            continue
+        try:
+            declared = float(nodes[node_id]["budget"])
+            expected = sum(float(nodes[kid]["budget"]) for kid in kids if kid in nodes)
+        except (KeyError, TypeError, ValueError):
+            wrong.append(f"{node_id}（预算不可求）")
+            continue
+        if abs(declared - expected) > 1e-6:
+            wrong.append(f"{node_id}（声明 {declared} ≠ 子节点合计 {expected}）")
+    if wrong:
+        return [
+            _bad(
+                "wbs.children_conserved",
+                f"父节点预算不等于直接子节点之和：{sorted(wrong)}",
+                "data.nodes",
+            )
+        ]
+    return [
+        _ok(
+            "wbs.children_conserved",
+            "每个非叶子节点预算均等于直接子节点预算之和",
         )
     ]
 
@@ -1376,6 +1646,9 @@ CHECK_REGISTRY = {
     "budget.time_phased_sum": _check_budget_periods,
     "budget.currency_match": _check_budget_currency,
     "budget.wbs_reconciliation": _check_budget_wbs,
+    "wbs.structure": _check_wbs_structure,
+    "wbs.account_mapping": _check_wbs_accounts,
+    "wbs.children_conserved": _check_wbs_children,
     "risk.required_fields": _check_risk_required,
     "risk.scale_in_range": _check_risk_scale,
     "risk.residual_le_initial": _check_risk_residual,
@@ -1430,6 +1703,8 @@ CHECK_CONFIG_KEYS = {
     "evm.currency_match": ("CFG-09", "CFG-16"),
     "status.currency_match": ("CFG-09", "CFG-16"),
     "schedule.duration_limit": ("CFG-17",),
+    "budget.wbs_reconciliation": ("CFG-15",),
+    "wbs.account_mapping": ("CFG-15",),
     "risk.category_registered": ("CFG-18",),
 }
 

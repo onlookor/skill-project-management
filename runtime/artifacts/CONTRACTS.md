@@ -23,13 +23,19 @@
 
 依赖图的 `activities[].duration_days` 与 `activities[].due_day` 只由契约规定形状（整数、单位天、`due_day` 从项目开始日计），**契约不设上限**；上限是项目参数，取 `CFG-17 duration_limit_days`（推荐 36500 天，无 schema 默认值）。超限判违规（退出码 1，报实际值与阈值）；`CFG-17` 缺失判 `cannot_evaluate`（退出码 3）。依据：`spec/PREDICATION_RULINGS.md` §3（R2 / G-024）。
 
+## wbs（CAP-19 / RG-07）
+
+- `data.nodes[]` 为单根节点树：`id`、`parent_ref`（根为 `null`）、`budget`；叶子节点声明 `account_code`，非叶子节点不得声明 `account_code`。
+- 绑定检查：`wbs.structure`（id 唯一、父节点存在、单根、无环且全部可达）、`wbs.account_mapping`（叶子科目均登记于 CFG-15）、`wbs.children_conserved`（非叶子节点预算＝直接子节点预算之和）。
+- 交叉对账：当同一工序槽位提供 `wbs` 与 `cost-budget` 工件时，`budget.wbs_reconciliation` 追加校验——工作包须挂在已定义的叶子节点，叶子声明预算＝该节点工作包合计，叶子声明科目＝工作包科目，根预算＝工作包总额，且 WBS 叶子预算按 CFG-15 上卷的科目合计与工作包科目上卷一致；缺 `cost-budget` 工件时保持预算工件原先的单一科目归属判定，缺 CFG-15 时交叉对账判 `cannot_evaluate`。
+
 ### 契约严格度（CFG-19）
 
 `dependency-graph` 的 `data.wbs_node_ids` 与 `dependencies[].lag` 在契约里**保持可选**，必填性由项目配置 `CFG-19 artifact_strictness` 决定：`strict`（缺失等价此档）下缺任一字段即入口拒绝（退出码 2，finding `artifact.strict_required` 列出全部缺失路径）；`lenient` 下不拒绝，由 `dep.wbs_mapping` / `schedule.critical_path` 判 `cannot_evaluate`（3）。依据：`spec/PREDICATION_RULINGS.md` §5、§7（R4 / G-029）。
 
 ## `limitations` 与 `unsupported` 的分工
 
-- **`unsupported`**（7 个工件 schema 共有）：技能能力未覆盖、无法机械判定的项。模型自报后产生 `artifact.unsupported` finding（`cannot_evaluate`），按既有优先级参与聚合。
-- **`limitations`**（7 个工件 schema 共有，可选数组）：数据与素材局限的显式披露。**不改判定、不产生 finding、不参与聚合**；填写与否不改变任何退出码。
+- **`unsupported`**（8 个工件 schema 共有）：技能能力未覆盖、无法机械判定的项。模型自报后产生 `artifact.unsupported` finding（`cannot_evaluate`），按既有优先级参与聚合。
+- **`limitations`**（8 个工件 schema 共有，可选数组）：数据与素材局限的显式披露。**不改判定、不产生 finding、不参与聚合**；填写与否不改变任何退出码。
 - **H1 聚合窄改（D6-v4 裁定 r143）**：存在 `violation` finding 时，模型自报的 `artifact.unsupported` 不参与聚合（被排除的 finding 仍保留在输出 `findings` 中，带 `aggregation: excluded_violation_present` 留痕）。H1 **仅覆盖 `artifact.unsupported` 一条**；`config.*` 与缺配置/缺输入/缺人签产生的 `cannot_evaluate` 维持原优先级 `4 > 2 > 3 > 1 > 0`，`PRECEDENCE` 常量本身不改。
 - 本节解释语义，不替代 schema 与检查器。

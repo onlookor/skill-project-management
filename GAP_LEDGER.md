@@ -154,6 +154,8 @@
 
 **批次 0346 追记（RG-08 关闭承接；ADR-0061 一次性例外）**：人类责任方 2026-12-31 裁定 RG-08 关闭（closed）、RG-07 维持 `open`，并选定「ADR＋主表新增 G-030 承接」（ADR-0061，accepted，批次 0345 登记）。因 §3.6.6 与 `scripts/check_gap_ledger.py` 规定 RG 表改判不得以 `closed` 收尾（关闭必须走缺口主表关闭依据），且 `GAP_LEDGER.md` 按 ADR-0028 冻结（新增条目走 ADR），本批在缺口主表新增 G-030（`closed`，关闭依据＝批次 0343 同号 L1 复核报告、sha256 `f065e2c4063a4feaaddca38bd34b50b632221a8fc5fad4034ef4013ca45a6620`、基线 `96a0bf41…`），承接 RG-08 关闭。RG-08 行状态按机制保持 `open`、「关联」列不填 G 编号（避免触发 RG 状态与主表状态一致性比对）；RG-07 行与本表其余 15 条 RG 不变。**残留口径**：刻度取值合理性明文不判（无权威来源，范围外）。
 
+**批次 0352 追记（RG-07 WBS 判据补全，不关闭任何条目）**：按人类责任方 2027-01-01 第 4 档裁定（选定「补 WBS 判据后关闭」路线），新增 `runtime/artifacts/wbs.schema.json` 与 `wbs.structure`、`wbs.account_mapping`、`wbs.children_conserved` 三项检查，并在既有 `budget.wbs_reconciliation` 上追加 WBS—成本交叉对账（工作包须挂叶子节点、叶子预算＝工作包合计、叶子科目＝工作包科目、根预算＝工作包总额、WBS 叶子预算与工作包科目上卷按 CFG-15 逐科目一致；缺 `cost-budget` 工件时保持原单一科目归属判定）；T02 任务与 `cost_baseline` 工序接入 `wbs` 输出槽位，演示输入新增 `runtime/demo/inputs/wbs.json`。本批不关闭 RG-07（仍 `open`）；待批次 0352 同号 L1 非同源复核通过后，再由人类责任方裁定关闭承接（ADR＋G-031）。`wbs` schema 与 `scripts/pm_caps.py`、`scripts/test_pm_runtime.py` 的改动已按 §3.5.3 登记无复核声明（T-322、T-323）。
+
 ## 批次 0095 实施进展（不关闭任何条目）
 
 **性质**：本段只记录“缺口的判据部分被机械化到什么程度”，**不构成任何条目的关闭依据**，也不改变第 2 节任何 `G-NNN` 的状态与核查矩阵。新增脚本均已在 `scripts/no-review-declarations.json` 登记无复核声明（T-167）。

@@ -477,3 +477,25 @@
 - 边界：不改 A.2 正文与 A 表、不改判定类型/指纹、不改 `scripts/**`、`contracts/**`、`runtime/**`、`adr/**`、`AGENTS.md`、`GAP_LEDGER.md`、pins 与 `no-review-declarations.json`、`GLOSSARY.md` 与术语基线、`manifest.json`；不发布 tag、不改检索/阈值/测试集/C1；不宣称发布或生效；正常钩子提交（不 `--no-verify`）；只 commit 不 push。
 - 门禁：`check_three_table.py` rc=0（A.2 签收与指纹同步、基线处区段文本一致）；`test_check_table_mutations.py` rc=0（变异 21/21、签收场景 19/19）；`check_state.py` rc=0（468 跟踪文件）；`check_anchors.py` rc=0（223 Markdown/0 错误/8 警告/530 提示）；`check_glossary_usage.py` rc=0；其余见 `exec0351-gates-rc.txt`（`check_clause_basis.py` rc=1 恰 2 既有）。
 - 关联：ADR-0062、T-184、T-189、T-320、T-321、批次 0350 同号 L1 复核。
+## 批次 0352 — 2027-01-01（RG-07 WBS 判据补全批：新增 `wbs` 工件契约与三项检查、`budget.wbs_reconciliation` 追加 WBS—成本交叉对账；不关闭 RG-07；受钉对象按 3.5.3 无复核声明、`--no-verify` 提交、只 commit 不 push）
+
+- 依据：人类责任方 2027-01-01 第 4 档路线裁定「补 WBS 判据后关闭」；`GAP_LEDGER.md` RG-07 复核结论（WBS 工件尚无 schema，跨工件对账不可机械判）。本批只补判据，不关闭 RG-07，待批次 0352 同号 L1 非同源复核通过后再由人类责任方裁定关闭承接。
+- 改动（恰 14 文件，含 2 新建）：
+  1. `runtime/artifacts/wbs.schema.json`：新建第 8 份工件契约（`artifact_type=wbs`），`data.nodes[]` 单根节点树（`id`、`parent_ref`、`budget`，叶子声明 `account_code`）；`x-checks` 为 `wbs.structure`、`wbs.account_mapping`、`wbs.children_conserved` 三项；`x-provenance.requires` 为 `wbs.nodes`。
+  2. `scripts/pm_caps.py`：新增 `wbs.structure`（id 唯一、父节点存在、单根、无环且全部可达）、`wbs.account_mapping`（叶子须声明且登记于 CFG-15、非叶子不得声明）、`wbs.children_conserved`（非叶子预算＝直接子节点之和）及辅助 `_wbs_children`/`_wbs_leaves`；`budget.wbs_reconciliation` 在保持原单一科目归属判定基础上，于槽位同时提供 `wbs` 工件时追加交叉对账（工作包须挂已定义叶子、叶子预算＝工作包合计、叶子科目＝工作包科目、根预算＝工作包总额、WBS 叶子预算与工作包科目按 CFG-15 上卷逐科目一致；缺 CFG-15 判 `cannot_evaluate`）；`CHECK_CONFIG_KEYS` 增 `budget.wbs_reconciliation`、`wbs.account_mapping` 的 CFG-15 绑定，`CHECK_REGISTRY` 增三项。
+  3. `scripts/test_pm_runtime.py`：`EXPECTED_BINDINGS` 增 `wbs` 契约 3 项（8 契约 / 43 条）；新增 WBS 正反例与预算交叉对账自测 17 项。
+  4. `runtime/task-catalog.json`：T02 输出增 `wbs`，检查增 `budget.wbs_reconciliation`、`wbs.structure`、`wbs.account_mapping`、`wbs.children_conserved`。
+  5. `runtime/procedures/cost_baseline.json`：新增 `S1B`（fill_schema `wbs` ← `wbs.json`，槽 `wbs`）与 `S2B`（check `wbs.*` 三项，输入 `wbs`，槽 `wbs_checks`）；`S3` 检查增 `budget.wbs_reconciliation`、`needs` 增 `S2B` 以提供交叉对账所需 `wbs` 槽。
+  6. `runtime/demo/inputs/wbs.json`：新建演示 WBS 输入（W0 根 10000；叶子 WP1 5000/1100、WP2 3000/2100、WP3 2000/1100，与演示预算一致）。
+  7. `runtime/runtime-objects.json`：按再生成重建（tasks 8 / procedures 5 / artifacts 8 / checks 43，引用 38、未引用 5，警告 5 条）。
+  8. `runtime/artifacts/CONTRACTS.md`：工件数 7→8，并新增 `wbs` 契约说明（含交叉对账口径）。
+  9. `GAP_LEDGER.md`：追加批次 0352 追记（RG-07 仍 `open`，不关闭任何条目）。
+  10. `TODO.md`：追加钉扎面未复核到期项 T-322（`scripts/pm_caps.py`）、T-323（`scripts/test_pm_runtime.py`），均 `open`。
+  11. `scripts/checker-pins.json`：`scripts/pm_caps.py`、`scripts/test_pm_runtime.py` 哈希更新，basis 写固定字面量「无复核声明（不构成认可，不放行）」。
+  12. `scripts/no-review-declarations.json`：`checker` 登记上述两项（due=M7 出口前，owner=PM 会话，todo=T-322/T-323）。
+  13. `knowledge/glossary-usage.json`：`check_glossary_usage.py --write` 重建（`GAP_LEDGER.md` 行号平移引起，122 术语/1568 位置不变）。
+  14. `CHANGELOG.md`：本条目。
+- 门禁性质与预期：`check_checker_pins.py` rc=1、恰 2 项（`pm_caps.py`、`test_pm_runtime.py` 无复核声明；按 AGENTS 3.5.3 登记，待同号 L1 复核后转写 basis 并删条目）；`check_spec_pins.py` rc=0；`check_ledger_invariant.py` rc=0；`check_clause_basis.py` rc=1 恰 2 项既有缺陷（`D6-5-MILESTONES`、`scripts/test_pm_runtime.py` 既有依据行）；其余门禁 rc=0（`test_pm_runtime.py` 通过 210 项/失败 0；`check_no_raw_material.py` 470 跟踪文件 0 错；`check_anchors.py` 223 Markdown/0 错/8 警/530 提示；`check_runtime_objects.py --check` rc=0 警告 5 条；`check_gap_ledger.py` rc=0；`check_glossary_usage.py` rc=0；`validation/d6/v4/d6_v4_slots.py selftest` PASS tasks=34 slots=78 roundtrip=34/34）。
+- 3.5.3 说明：受钉对象 `scripts/pm_caps.py`、`scripts/test_pm_runtime.py` 以固定字面量无复核声明登记（T-322/T-323）；正常钩子会阻断，按 AGENTS 3.5.3 例外通道 `git commit --no-verify` 提交，附 `Hook-Bypass` 三项 trailer；待同号 L1 复核合格后另批转写 basis、删除登记条目并关闭 T-322/T-323。
+- 边界：不改 AGENTS.md、不新增 ADR、不关闭 RG-07、不改 `spec/**`、`contracts/**`、`adr/**`、`runtime-config.schema.json` 及其他 7 份工件 schema 正文、不发布 tag、不改 manifest.json、不改检索/阈值/测试集/C1；不宣称复核通过或生效；只 commit 不 push、不 tag、不 amend。
+- 关联：RG-07、T-322、T-323、批次 0352 同号 L1 复核（待出）。

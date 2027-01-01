@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "runtime/artifacts/wbs.schema.json",
+  "title": "WBS 工件（CAP-19 / RG-07）",
+  "description": "工作分解结构（WBS）节点树与成本科目映射。每个非叶子节点的预算须等于直接子节点预算之和（`wbs.children_conserved`）；叶子节点声明 `account_code`，其预算与科目在提供 `cost-budget` 工件时由 `budget.wbs_reconciliation` 与工作包交叉对账（根合计、科目上卷一并比对，需 CFG-15）。",
+  "x-checks": [
+    "wbs.structure",
+    "wbs.account_mapping",
+    "wbs.children_conserved"
+  ],
+  "x-provenance": {
+    "requires": [
+      "wbs.nodes"
+    ],
+    "$comment": "节点树与预算声明必须指回工作分解与估算输入；不得由解释器或模型自行生成节点或金额。"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_type",
+    "artifact_version",
+    "project_id",
+    "config_ref",
+    "provenance",
+    "data"
+  ],
+  "properties": {
+    "artifact_type": {
+      "type": "string",
+      "const": "wbs",
+      "maxLength": 40
+    },
+    "artifact_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "maxLength": 16
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "maxLength": 64
+    },
+    "config_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "config_digest",
+        "item_digests"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "config.schema/1",
+          "maxLength": 40
+        },
+        "config_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "maxLength": 72
+        },
+        "item_digests": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "maxLength": 64
+          }
+        },
+        "defaulted": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "pattern": "^(CFG-10|CFG-11)$",
+            "maxLength": 8
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    },
+    "unsupported": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "description": "技能能力未覆盖、无法机械判定的项；数据/素材局限请写 limitations（不参与判定）"
+    },
+    "limitations": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "description": "数据与素材局限的显式披露：不改判定、不产生 finding、不参与聚合"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodes"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "parent_ref",
+              "budget"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                "maxLength": 32
+              },
+              "parent_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+                "maxLength": 32
+              },
+              "budget": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "account_code": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Z0-9._-]{0,31}$",
+                "maxLength": 32
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
