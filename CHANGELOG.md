@@ -516,3 +516,11 @@
 - 门禁：`check_checker_pins.py` rc=0（登记 14 个对象/维护期 31/快照一致/问题 0，两对象 basis 合格）；`check_spec_pins.py` rc=0（区段 3/已登记 3/复核记录 0/问题 0）；`check_ledger_invariant.py` rc=0（一致）；`test_checker_pins.py` 27/27；`test_spec_pins.py` 29/29；`test_pm_runtime.py` 210/0；`check_state.py` rc=0（470 跟踪文件；`v1.0.0..HEAD` 51）；`check_anchors.py` rc=0（223 Markdown/0 错误/8 警告/535 提示）；`check_glossary_usage.py` rc=0；`check_clause_basis.py` rc=1 恰 2 既有（`D6-5-MILESTONES`、`scripts/test_pm_runtime.py:1996`）；其余见 `exec0353-gates-rc.txt`。
 - 3.5.3 说明：两受钉对象复核合格后按 3.5.3 转写 basis 并删除 `no-review-declarations.json` 对应条目；`check_checker_pins.py` 与 `check_ledger_invariant.py` 均转绿，正常钩子提交。T-322/T-323 关闭；RG-07 关闭承接待人类责任方另裁（ADR + G-031 同源外部复核证据），本批不关闭 RG-07。
 - 关联：T-322、T-323、RG-07、批次 0352 同号 L1 复核、批次 0352。
+
+## 批次 0354 — 2027-01-01（RG-07 关闭承接：ADR-0063 登记批；冻结台账主表新增 G-031 承接关闭；先登记后执行；只 commit 不 push）
+
+- 裁定：人类责任方 2027-01-01 在「补 WBS 判据后关闭」路线下，确认批次 0352 WBS 判据补全经同号 L1 非同源复核（`round157-artifacts/l1-0352-review.md`，sha256 `db883d1f4084ab4d521dff9b408360beaa259572820c73c113696049baf82962`，基线 `b682a5d4057c4899d740b5b5bbe6cc9cd1029d52`，判定 PASS-WITH-NOTES，阻塞缺陷 0，观察 O-1–O-6）与批次 0353 basis 转写完成后，裁定 RG-07（成本科目，CAP-19，L2）状态关闭（closed），并选定「ADR＋主表新增 G-031 承接」路径。
+- 依据与约束：`scripts/check_gap_ledger.py` 规定 RG 表不得以 `closed` 收尾（关闭走主表关闭依据），`GAP_LEDGER.md` 按 ADR-0028 冻结（新增条目走 ADR），故以 ADR-0063 授权一次性例外：执行批（0355）在主表新增 G-031（`closed`，外部复核依据；caveat：科目编码取值合理性明文不判）承接 RG-07 关闭，RG-07 行状态按机制保持 `open` 并追记；不改 RG 表任何行。
+- ADR-0063（accepted）：`adr/0063-rg07-closure-via-g031.md`（新建）；`TODO.md` 追加 T-324（执行批 0355，`open`）；本批不改 `GAP_LEDGER.md`、不改任何代码/契约/运行期对象/钉扎面/术语基线。
+- 边界：不改受钉对象与 `contracts/**`、`runtime/**`、`validation/**`、`AGENTS.md`、`ROADMAP.md`、`spec/GAP_LEDGER_MECHANISM.md`、`scripts/check_gap_ledger.py`，不发布 tag、不改 `manifest.json`、不改检索/阈值/测试集/C1、不改 RG-08/G-030、不宣称复核通过/生效；正常钩子提交；只 commit 不 push。
+- 门禁：`check_state.py` rc=0（471 跟踪文件、`v1.0.0..HEAD` 52→53）；`check_gap_ledger.py` rc=0（30 条：open 8 / closed 22，本批未动台账）；`check_anchors.py` rc=0（0 错）；`check_glossary_usage.py` rc=0；`check_clause_basis.py` rc=1 恰 2 既有；其余见 `exec0354-gates-rc.txt`。
