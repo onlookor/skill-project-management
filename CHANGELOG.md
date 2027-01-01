@@ -430,3 +430,10 @@
 - 改动：`TODO.md` T-158 追加批次 0347 关闭追记并置 `done`；`CHANGELOG.md` 本条目；`knowledge/glossary-usage.json` 由 `check_glossary_usage.py --write` 重生成（若有漂移）。
 - 边界：不改任何代码/契约/运行期对象/钉扎面/pins/样例/`spec/**`/`adr/**`/`AGENTS.md`/`ROADMAP.md`；不动 `deviation-report.schema.json`（不触钉扎，不适用 3.5.3 与同号 L1）；不宣称复核通过/发布/生效；正常钩子提交（不 `--no-verify`）；只 commit 不 push。
 - 门禁：见 `exec0347-gates-rc.txt`（`check_clause_basis.py` rc=1 恰 2 既有）。
+
+## 批次 0348 — 2026-12-31（第 3 档：T-080＋T-101 合并收口——补齐反例检验用例库；正常钩子提交、只 commit 不 push）
+
+- 裁定与依据：人类责任方 2026-12-31 第 3 档裁定第 3 档下一项「出 T-080」，并将 T-080 范围裁为「合并 T-080＋T-101 一次补齐（推荐）」：补齐全套反例检验用例，覆盖 `validation/test-cases/README.md` 第 2 节全部要求（17 条规则各正/反；G-A1/G-A2/G-C1/G-D1/G-E1 空集/单元素/多元素量词边界；G-E1、G-D2 例外触发；全部三值规则 `cannot_evaluate`），同步覆盖表与方法第 3.3 节状态句，`TODO.md` T-080/T-101 置 done。
+- 改动：新增 57 个 `validation/test-cases/TC-*.md`，更新 `TC-E1-04.md`（对齐 A.2 的 `missing_role_merge_declaration` 与 verdict fail / severity warn，移除会触发 `missing_input` 的显式 null 声明）；重写 `validation/test-cases/README.md` 覆盖表（60 个用例覆盖 17/17 条规则，删除未落盘/未覆盖声明）；`spec/methods/deterministic-checker.md` 第 3.3 节状态句改为已落盘；`TODO.md` T-080/T-101 置 done；`CHANGELOG.md` 本条目。
+- 边界：不改任何代码/契约/运行期对象/钉扎面/pins/A.1 与 A.2 判定列/样例/`adr/**`/`AGENTS.md`/`ROADMAP.md`/`GAP_LEDGER.md`；不触钉扎、不适用 3.5.3 与同号 L1；不宣称复核通过/发布/生效；正常钩子提交（不 `--no-verify`）；只 commit 不 push。
+- 门禁：见 `exec0348-gates-rc.txt`（`check_clause_basis.py` rc=1 恰 2 既有）。
