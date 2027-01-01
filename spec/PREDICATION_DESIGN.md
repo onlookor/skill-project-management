@@ -47,7 +47,7 @@
 3. `proxy` 行必须写非空 `代理依据`，路径的**每个段**（去掉 `[]`）都能在 `spec/CHECKER_INPUT_SCHEMA.md` 第 2 节的对象名或键名中找到；找不到即 rc=1。路径的实例存在性不在此规则内（空数组合法）。
 4. `human` 行必须写判定人与封闭判据（A.2 条件列内以“判据：”开头）；否则 rc=1。
 5. `computed` 行不得直接出现在任何 `check_id` 的判定列；P0 只强制这一条。A.2 尚无“消费方”列，“只能被 mechanical 消费”在 P2 引入 computed 行时随消费列一起校验。
-6. 7 条名义谓词白名单固定为：`G-C1#2`/`G-C2#1`/`G-D2#2`/`G-F1#2`/`G-F3#2`/`G-G1#2` 为 `proxy`，`G-F2#2` 为 `human`；白名单外的 proxy/human 一律 rc=1，新增/删除需 ADR。
+6. 7 条名义谓词白名单固定为：`G-C1#2`/`G-C2#1`/`G-D2#2`/`G-F1#2`/`G-F2#2`/`G-F3#2`/`G-G1#2` 均为 `proxy`；白名单外的 proxy/human 一律 rc=1，新增/删除需 ADR。
 7. A 表由 A.2 `--write` 派生时，判定类型与代理依据进入**子句指纹**：手改 A 表、或只改 A.2 两列而不重建 A 表，都会使指纹不一致而失败。A 表一行一 `check_id`，无法逐子句容纳两列，故“同步带出两列”由指纹绑定实现，而不是新增 A 表列。
 
 ### 2.3 finding 署名
@@ -217,11 +217,11 @@ literal    := string | number | "true" | "false" | "null" | date
 | `G-C1#2` | `statement` 非空 + `statement_kind` 枚举 | **明标代理** | `proxy_basis=assertions[].statement, assertions[].statement_kind`；语义准确性人判 | P0 |
 | `G-D2#2` | `assumption.status == satisfied` | **明标代理** | `proxy_basis=changes[].assumption.status, assertions[].assumption.status`；P1 增 `verification_evidence_ref`，仍为声明 | P0/P1 |
 | `G-F1#2` | 四个键非空（`outcomes`/`constraints`/`accountable`/`authorizing_assertion`） | **明标代理** | `proxy_basis=charters[].outcomes, charters[].constraints, charters[].accountable, charters[].authorizing_assertion` | P0 |
-| `G-F2#2` | `accountable_confirmation` 布尔 | **降级为 human** | 布尔无法代理“问责确认”；机器只记 `pending_human`，由具名人类签收 | P0 |
+| `G-F2#2` | `accountable_confirmation` 接受具名字符串引用（此前仅按布尔理解） | **明标代理（改判 proxy）** | `proxy_basis=assertions[].accountable_confirmation, actors[].type`；机器只核具名 `Accountable` 引用代理字段（合法引用 pass，缺失/布尔/非法类型 `cannot_evaluate`/`pending_human`），真实签收语义仍由人类评审复核（ADR-0062） | P0（0350 改判） |
 | `G-F3#2` | 四个键非空（`deliverable_form`/`acceptance_criteria`/`constrained_by`/`accountable_signature`） | **明标代理** | `proxy_basis=contracts[].deliverable_form, contracts[].acceptance_criteria, contracts[].constrained_by, contracts[].accountable_signature` | P0 |
 | `G-G1#2` | 四个键非空（`trimmed_rule`/`rationale`/`scope`/`approver`） | **明标代理** | `proxy_basis=tailoring_records[].trimmed_rule, tailoring_records[].rationale, tailoring_records[].scope, tailoring_records[].approver` | P0 |
 
-约束：`G-F2#2` 降级后，其 `check_id` 的聚合结论在无人类签收时为 `cannot_evaluate`，不得为 `pass`；不得用布尔 `true` 冒充签收。其余 6 条保留现 severity，不因标注而改变阻断力。
+约束：`G-F2#2` 改判 `proxy` 后，机器只核具名引用与 `actors[].type` 代理字段：合法具名引用为 `pass`，缺失/布尔/非法类型为 `cannot_evaluate`（原因码 `pending_human`）；代理 `pass` 不等于语义签收已核实，真实签收语义仍由人类评审复核；不得用布尔 `true` 冒充签收。其余 6 条保留现 severity，不因标注而改变阻断力。
 
 ## 7. 与既有缺口/工作项的关系
 

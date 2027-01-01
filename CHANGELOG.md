@@ -444,3 +444,24 @@
 - 改动（恰 3 文件）：新建 `adr/0062-g-f2-2-proxy-amendment.md`（accepted；裁定、替代方案、影响与后续）；`TODO.md` 给 T-189 追加裁定追记并追加执行项 T-320（`open`）；`CHANGELOG.md` 追加本条目。
 - 边界：本批为 ADR 登记批，遵守 T-189「先裁定再动 A.2」；不改 `spec/**`、`scripts/**`、`contracts/**`、`runtime/**`、`validation/**`、`GAP_LEDGER.md`、`AGENTS.md`、`ROADMAP.md`、`adr/README.md`、pins/术语基线；不关闭 T-189/T-184、不关闭 RG-07、不宣称复核通过/生效；正常钩子提交（不 `--no-verify`）；只 commit 不 push。
 - 门禁：见 `exec0349-gates-rc.txt`（`check_clause_basis.py` rc=1 恰 2 既有）。
+
+## 批次 0350 — 2027-01-01（T-189 实施批：按 ADR-0062 将 `G-F2#2` 改判 `proxy`；A.2/文档/白名单/变异测试/注释同步；登记 T-321 待同号 L1 复核；正常钩子提交、只 commit 不 push）
+
+- 裁定与依据：T-189 方案①、ADR-0062（`G-F2#2` 由 `human` 改判 `proxy`，代理依据 `assertions[].accountable_confirmation`、`actors[].type`；判定条件去掉“判据：”前缀；原因码仍 `pending_human`，verdict/severity/样例不变；真实签收语义仍由人类评审复核）。实施项 T-320。
+- 提交路线（人类责任方 2027-01-01 在对话中裁定）：按现行钩子实况走正常钩子提交，不使用 `--no-verify`、无 `Hook-Bypass` trailer；不改 `scripts/no-review-declarations.json`（A.2 已随 ADR-0029 退出 `spec-pins` 登记面，无对应登记对象可写）；仍按 T-320 在 `TODO.md` 新建复核到期项 T-321（A.2 同号 L1 非同源复核与签收行转写，due=M2 出口前，owner=PM 会话）。
+- 改动（恰 14 文件）：
+  1. `spec/methods/deterministic-checker.md`：A.2 `G-F2#2` 行由 `human` 改 `proxy`（删除“判据：”前缀、填代理依据 `assertions[].accountable_confirmation`, `actors[].type`）；运行 `check_three_table.py --write` 重建 A 表 `CLOSURE_ACCEPTANCE_LINK` 指纹为 `e58faba9f613`（A.2 当前指纹 `2f7ac88708bc`）；签收行本体未更新（留待 L1 复核后另批）。
+  2. `scripts/check_three_table.py`：`NOMINAL_WHITELIST["G-F2#2"]` 由 `"human"` 改 `"proxy"`，规则 14 注释改为 7 条名义谓词均为 proxy。
+  3. `scripts/test_check_table_mutations.py`：M15 改为构造 human 负例（把 G-F2#2 行改回 human 且不带“判据：”前缀，预期命中规则 12）；M20 指纹更新为 `e58faba9f613` → 旧口径变体 `f8347f8bed57`。
+  4. `spec/PREDICATION_DESIGN.md`：规则 6 白名单 7 条均为 proxy；§6 `G-F2#2` 处置改“明标代理（改判 proxy）”并写目标判据/约束。
+  5. `spec/PREDICATION_PLAN.md`：§2.2 追加 2027-01-01 批次 0350 T-189/ADR-0062 更正段（保留历史验收记录不改写）。
+  6. `spec/methods/human-checklist.md`：§1/§3/§4 同步 G-F2#2 的 proxy 代理字段与人类真实签收语义复核，不再称其为 human 子句。
+  7. `spec/methods/skill-card.md`：不可映射项去掉 G-F2#2 human 子句并重编号（4 项→3 项）；人类判定说明更新为当前 A.2 无 human 子句、G-F2#2 为 proxy。
+  8. `spec/COMPILATION_METHODS.md`：CM-SKILL-CARD unmappable 由 4 项改 3 项（移除 G-F2#2 人类判定子句）。
+  9. `validation/checker-prototype/checker.py` 与 `validation/pinned/checker.py`：`G-F2#2` 注释同步为 proxy 与代理依据说明，逻辑不变；两文件保持逐字节一致。
+  10. `TODO.md`：T-189/T-320 追加批次 0350 追记（仍 `open`，待 L1 与签收）；追加 T-321 复核到期项（`open`）。
+  11. `GLOSSARY.md`、`knowledge/glossary-usage.json`：`check_glossary_usage.py --write` 重建术语使用位置基线（仅行号/位置随文档行移位更新，122 条术语/1568 个位置）。
+- 预期漂移声明（S2 预期内）：`check_three_table.py` rc=1、恰 2 项错误（A.2 签收指纹未同步 `c4297dd2671d`→`2f7ac88708bc`；签收基线 `c7b1de1` 处 A.2 文本与当前不一致），签收行按 L1 非同源复核后另批更新；`test_check_table_mutations.py` rc=2（基线因上述签收未同步未通过），M15/M20 变更待 L1 签收后复跑；`check_clause_basis.py` rc=1 恰 2 项既有缺陷（`D6-5-MILESTONES` 与 `scripts/test_pm_runtime.py` 的既有依据行缺陷）。
+- 边界：不动 A.2 签收行、不关闭 T-320/T-189/T-184、不做同号 L1 复核、不改 AGENTS/ROADMAP/adr/pins/no-review-declarations、不发布 tag/manifest、不改检索算法/阈值/测试集/C1。
+- 门禁：见 `exec0350-gates-rc.txt`（除上述 `check_three_table.py` rc=1、`test_check_table_mutations.py` rc=2、`check_clause_basis.py` rc=1 外其余 rc=0；`check_anchors.py` 222 Markdown/0 错误/8 警告/525 提示）。
+- 关联：ADR-0062、T-189、T-320、T-321、T-184。

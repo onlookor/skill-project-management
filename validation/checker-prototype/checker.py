@@ -1090,10 +1090,12 @@ def check_project_charter(data: dict) -> list[tuple]:
 
 
 def check_closure_acceptance(data: dict) -> list[tuple]:
-    """G-F2#2 为 human：具名 Accountable 引用签收；布尔 true 只记 pending_human。
+    """G-F2#2 为 proxy：机器只核具名 Accountable 引用代理字段；布尔 true 只记 pending_human。
 
+    代理依据为 `assertions[].accountable_confirmation` 与 `actors[].type`（ADR-0062）；
     布尔 `accountable_confirmation: true` 不是签收，机器无法据此判定问责确认；
-    只有字符串引用能解析到 `HumanActor` / `LegalEntity` 时才 pass。
+    只有字符串引用能解析到 `HumanActor` / `LegalEntity` 时才 pass。代理通过不等于语义签收已核实，
+    真实签收语义仍由人类评审复核。
     """
     results = []
     actors = {

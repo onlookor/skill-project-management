@@ -55,8 +55,7 @@
 
 1. 全部 `check_id` 的机器判定（谓词求值、verdict 聚合、原因码输出）——需机器判定而非 AI 执行，由 CM-DET-CHECKER 承担。
 2. G-C2 的互斥判定子句——需对两条断言做跨断言语义比对（同一 `Subject` 同一属性的不相容值），卡片只承接"冲突时同时呈现两条断言及其 `grounding_ref`"的呈现规程，判定由 `ASSERTION_MUTUAL_EXCLUSION` 承担。
-3. `G-F2#2` 的人类判定子句（原因码 `pending_human`）——签收判断只能由人判，由 CM-HUMAN-CHECK 承担。
-4. 规则组 B、F、G 不在本方法声明覆盖内——B 组双标签为机械检查，F、G 组为 assumption 级检查项，均由已启用的 CM-DET-CHECKER 承担（注册表载明其覆盖全部规则组）。
+3. 规则组 B、F、G 不在本方法声明覆盖内——B 组双标签为机械检查，F、G 组为 assumption 级检查项，均由已启用的 CM-DET-CHECKER 承担（注册表载明其覆盖全部规则组；`G-F2#2` 已改判 `proxy`，机器只核具名引用代理字段，真实签收语义由 CM-HUMAN-CHECK 复核）。
 
 规则状态（`GLOSSARY.md#T-B-012`）导致的 severity 降级不是不可映射，是 P6 的合规执行。唯一的方法层限制是 `check_id` 的判定逻辑依赖宿主提供的谓词求值能力；宿主无法提供任何谓词求值能力时退化为"检查清单 + 人工执行"（方法文件第 1.2 节、第 10 节）。
 
@@ -157,7 +156,7 @@
 - **原因码语义**：`reason` 取自附录 A 表与 A.2 子句表登记的原因码，该列是子句与稳定 `reason` 的唯一映射，原型只能返回列出的原因码。`fail` 的原因码按子句登记（例如 `missing_actor`、`unanchored_management_item`、`deliverable_without_assertion`）；入口处的 `cannot_evaluate` 原因码是 `applicability_pending` 与 `missing_input`；`not_applicable` 的 `reason` 为 `null`。verdict 聚合顺序为 `fail > cannot_evaluate > pass`，severity 取失败子句中的最高级（`advisory` < `warn` < `block`）。消费方以 `check_id` + `reason` 判别，不得只凭 `dangling_reference` 推断规则语义（附录 A、A.2）。
 - **severity 不得运行时改级**：宿主不得自行把 `block` 降为 `warn`，生成模型不得声称"这条可以放宽"；任何改变 severity 的动作 = 成文法变更 = ADR + 批准（方法文件第 4.5 节）。
 - **执行职能的边界**：规则检查必须由确定性校验器执行，生成模型只负责槽位填充、局部判断与自然语言表述，不得"阅读检查清单并自行判断合规"（检查机械化，`GLOSSARY.md#T-B-019`）；契约解析的槽位合并、`null` 处理、必填校验与冲突检测由宿主运行时机械执行（`CONSTITUTION.md` 第 1 条）。
-- **人类判定子句**：附录 A.2 登记为 `human` 的子句只有 `G-F2#2`（原因码 `pending_human`），机器实现只输出 `cannot_evaluate`，由人类评审闭环（`spec/methods/human-checklist.md`）。
+- **人类判定子句**：当前附录 A.2 没有 `human` 子句；`G-F2#2` 已改判 `proxy`（ADR-0062），机器只检查 `assertions[].accountable_confirmation`、`actors[].type` 两个代理字段（合法具名引用可 `pass`，布尔 true 或无效引用仍记 `cannot_evaluate`/`pending_human`），真实签收语义由人类评审闭环（`spec/methods/human-checklist.md`）。
 
 **来源**：`spec/COMPILATION_META.md` P2/P3；`spec/methods/deterministic-checker.md` 第 4.2、4.4、4.5 节与附录 A、A.2；`CONSTITUTION.md` 第 1 条。
 

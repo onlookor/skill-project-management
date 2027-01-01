@@ -18,7 +18,7 @@
 | 评审点（check_id） | 对应规则 | 人类判断内容 |
 |---|---|---|
 | `PROJECT_CHARTER_EXISTENCE` | G-F1 | 项目章程四元素是否充分支撑项目存在声明 |
-| `CLOSURE_ACCEPTANCE_LINK` | G-F2 | 关闭与验收的关联是否成立；含 `G-F2#2` 签收判断子句 |
+| `CLOSURE_ACCEPTANCE_LINK` | G-F2 | 关闭与验收的关联是否成立；复核 `G-F2#2` 真实签收语义（机器只做 `proxy` 代理检查） |
 | `PROCUREMENT_CONTRACT_ANCHOR` | G-F3 | 采购/合同锚定是否覆盖实际采购关系 |
 | `SCHEDULE_EVIDENCE_LINK` | G-F4 | 进度证据与里程碑/约束的链接是否可信 |
 | `TAILORING_RECORD_EXISTENCE` | G-G1 | 裁剪记录是否存在且理由合理 |
@@ -41,7 +41,7 @@
 
 **读 severity 的位置**：severity 取失败子句中的最高级（`advisory` < `warn` < `block`），`pass` 时取注册表声明的 severity；同一 `check_id` 的不同失败子句可以给出不同 severity，人工核对以结论记录上的 severity 为准（`spec/methods/deterministic-checker.md` 附录 A.2）。
 
-**判定类型为 `human` 的子句**：附录 A.2 中判定类型登记为 `human` 的子句只有 `G-F2#2`（承接的 `check_id` 是 `CLOSURE_ACCEPTANCE_LINK`）：判据是存在"已验收"断言时由具名 `Accountable` 引用签收，布尔 true 不构成签收；未满足时原因码为 `pending_human`。该子句只能由人判（`spec/methods/deterministic-checker.md` 附录 A.2；`validation/CHECKLIST.md` 规则组 F）。
+**`G-F2#2` 的判定类型（ADR-0062，批次 0350）**：附录 A.2 中 `G-F2#2` 已由 `human` 改判 `proxy`（承接的 `check_id` 是 `CLOSURE_ACCEPTANCE_LINK`），当前 A.2 没有 `human` 子句。机器只检查代理字段 `assertions[].accountable_confirmation` 与 `actors[].type`：存在"已验收"断言时，合法具名 `Accountable` 引用可 `pass`，布尔 true 或无效引用记 `cannot_evaluate`/`pending_human`；代理 `pass` 不等于语义签收已核实，真实签收语义仍须由人类评审复核，布尔 true 不构成签收（`spec/methods/deterministic-checker.md` 附录 A.2；`validation/CHECKLIST.md` 规则组 F）。
 
 **不可映射项清单**（定义见 `GLOSSARY.md#T-C-014`）：
 
@@ -79,7 +79,7 @@
 
 1. 评审点 `TAILORING_RECORD_EXISTENCE` 的判断内容"裁剪记录是否存在且理由合理"——回溯 `GRAMMAR.md` G-G1 陈述（"必须产生一条 `TailoringRecord`，该记录至少声明：被裁剪的规则 ID、裁剪理由、裁剪的适用范围……以及裁剪的批准者"），来源 `PRINCE2-2023`（"根据环境裁剪"原则）。"理由合理"是对规则陈述已要求的"裁剪理由"字段做充分性判断，不新增字段、不新增义务。
 2. 评审点 `CLOSURE_ACCEPTANCE_LINK`——回溯 G-F2 陈述（"该 `Assertion` 必须关联一个 `Accountable` 的确认记录"），来源 `PRINCE2-2023`（"关注产品"原则与阶段收尾）。确认记录是否构成签收由人判断；评审点不放宽"缺少验收断言的 `Deliverable` 不得随项目收尾而关闭"。
-3. `G-F2#2` 签收判断子句的判据逐字承接：存在"已验收"断言时由具名 `Accountable` 引用签收，布尔 true 不构成签收；未满足时原因码为 `pending_human`。评审点不得把布尔 true 认作签收，也不得把具名引用放宽为任意提及。
+3. `G-F2#2` 判据逐字承接：存在"已验收"断言时由具名 `Accountable` 引用签收，布尔 true 不构成签收；未满足时原因码为 `pending_human`。改判 `proxy` 后机器只核具名引用与 `actors[].type` 代理字段，代理通过不等于签收成立；评审点仍须由人确认真实签收语义，不得把布尔 true 认作签收，也不得把具名引用放宽为任意提及。
 
 **P1b 不丢失**：第 1 节已列出 7 个评审点（F、G 组的人类判断子层）、`G-F2#2` 与不可映射项及其承担方法。启用集方面：注册表启用状态节载明唯一已启用方法是 CM-DET-CHECKER（ADR-0002），其覆盖为 A–G 全部 17 条规则与 17 个 `check_id`；本方法 `candidate` 未启用，不承担启用集覆盖义务，F、G 组的机械子句全部由该已启用方法覆盖，无悬空规则。启用后与其他方法在同一规则上的优先级由 ADR 声明（`spec/COMPILATION_META.md` 第 5.2 条）。
 
@@ -110,7 +110,7 @@
 
 禁止的中间态："待定""基本通过""大致符合""部分满足"。
 
-**与机器结论的关系**：机器结论枚举是 `{pass, fail, cannot_evaluate, not_applicable}`（`spec/methods/deterministic-checker.md` 第 4.2 节）；人类评审结论是对人类判断子层的判定，不改写机器 `verdict`。机器输出 `cannot_evaluate`（原因码 `pending_human`）时由人类评审闭环，结论记入评审记录；两者冲突时以机器判定为准并记保真缺陷（第 8 节）。人类评审结论与 `spec/methods/deterministic-checker.md` 第 4.2 节退化形态四值同构使用同一组中文标签与同一映射（人类裁定 T-246，方案 A）。
+**与机器结论的关系**：机器结论枚举是 `{pass, fail, cannot_evaluate, not_applicable}`（`spec/methods/deterministic-checker.md` 第 4.2 节）；人类评审结论是对人类判断子层的判定，不改写机器 `verdict`。`G-F2#2` 改判 `proxy` 后，机器 `pass` 只表示具名引用代理字段通过，不代表语义签收已核实，仍须由人类评审复核真实签收语义；机器输出 `cannot_evaluate`（原因码 `pending_human`）时同样由人类评审闭环，结论记入评审记录；两者冲突时以机器判定为准并记保真缺陷（第 8 节）。人类评审结论与 `spec/methods/deterministic-checker.md` 第 4.2 节退化形态四值同构使用同一组中文标签与同一映射（人类裁定 T-246，方案 A）。
 
 **来源**：`spec/COMPILATION_META.md` P2/P3；`CONSTITUTION.md` 第 1 条；`spec/methods/deterministic-checker.md` 第 4.2 节与附录 A.2。
 

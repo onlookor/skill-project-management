@@ -300,7 +300,7 @@
 | `ROLE_MINIMAL_COMPLETENESS` | G-E1 | `G-E1#1`–`G-E1#3` | `2ff54e5f2efb` | `actors`, `commitments` | missing_accountable / missing_input / multiple_accountable / unknown_accountable / accountable_not_human / undefined_enum_value / missing_responsible / missing_role_merge_declaration | active |
 | `AI_AUTONOMY_DELEGATION_AUDITABLE` | G-E2 | `G-E2#1`–`G-E2#3` | `decb3e22bee3` | `actors`, `autonomy_grants`, `assertions` | delegation_chain_not_accountable / accountable_not_human / invalid_path / dangling_reference / missing_input / undefined_enum_value / assertion_incomplete / assumption_unclosed | active |
 | `PROJECT_CHARTER_EXISTENCE` | G-F1 | `G-F1#1`–`G-F1#2` | `9d06ffd2ad1e` | `projects`, `charters`, `outcomes`, `constraints`, `actors`, `assertions` | missing_charter / incomplete_charter | assumption |
-| `CLOSURE_ACCEPTANCE_LINK` | G-F2 | `G-F2#1`–`G-F2#2` | `4a2a75651185` | `deliverables`, `actors` | missing_acceptance_assertion / pending_human | assumption |
+| `CLOSURE_ACCEPTANCE_LINK` | G-F2 | `G-F2#1`–`G-F2#2` | `e58faba9f613` | `deliverables`, `actors` | missing_acceptance_assertion / pending_human | assumption |
 | `PROCUREMENT_CONTRACT_ANCHOR` | G-F3 | `G-F3#1`–`G-F3#2` | `6a75f9d125a7` | `commitments`, `contracts`, `constraints`, `actors` | missing_contract / incomplete_contract | assumption |
 | `SCHEDULE_EVIDENCE_LINK` | G-F4 | `G-F4#1` | `1fe03a9e1fba` | `commitments` | missing_schedule_evidence | assumption |
 | `TAILORING_RECORD_EXISTENCE` | G-G1 | `G-G1#1`–`G-G1#2` | `18261d4c8bd4` | `tailoring_actions`, `tailoring_records`, `actors` | missing_tailoring_record / incomplete_tailoring_record | assumption |
@@ -346,7 +346,7 @@
 | `G-F1#1` | G-F1 | 执行阶段 `Project` 有 `ProjectCharter` | `missing_charter` | `PROJECT_CHARTER_EXISTENCE` | `advisory` | checked | assumption | mechanical | — |
 | `G-F1#2` | G-F1 | 章程关联 Outcome 陈述、Constraint、Accountable、启动授权 | `incomplete_charter` | `PROJECT_CHARTER_EXISTENCE` | `advisory` | checked | assumption | proxy | `charters[].outcomes`, `charters[].constraints`, `charters[].accountable`, `charters[].authorizing_assertion` |
 | `G-F2#1` | G-F2 | 每个 `Deliverable` 有验收/移交断言 | `missing_acceptance_assertion` | `CLOSURE_ACCEPTANCE_LINK` | `advisory` | checked | assumption | mechanical | — |
-| `G-F2#2` | G-F2 | 判据：存在“已验收”断言时，由具名 `Accountable` 引用签收；布尔 true 不构成签收 | `pending_human` | `CLOSURE_ACCEPTANCE_LINK` | `advisory` | checked | assumption | human | — |
+| `G-F2#2` | G-F2 | 存在“已验收”断言时，由具名 `Accountable` 引用签收；布尔 true 不构成签收 | `pending_human` | `CLOSURE_ACCEPTANCE_LINK` | `advisory` | checked | assumption | proxy | `assertions[].accountable_confirmation`, `actors[].type` |
 | `G-F3#1` | G-F3 | 外部采购承诺有 `Contract` 节点 | `missing_contract` | `PROCUREMENT_CONTRACT_ANCHOR` | `advisory` | checked | assumption | mechanical | — |
 | `G-F3#2` | G-F3 | 契约声明四项内容 | `incomplete_contract` | `PROCUREMENT_CONTRACT_ANCHOR` | `advisory` | checked | assumption | proxy | `contracts[].deliverable_form`, `contracts[].acceptance_criteria`, `contracts[].constrained_by`, `contracts[].accountable_signature` |
 | `G-F4#1` | G-F4 | 时间承诺关联依据断言 | `missing_schedule_evidence` | `SCHEDULE_EVIDENCE_LINK` | `advisory` | checked | assumption | mechanical | — |

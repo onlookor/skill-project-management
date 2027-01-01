@@ -177,10 +177,10 @@ MUTATIONS: list[tuple[str, str, str, str, str, str]] = [
     ),
     (
         "M15",
-        "human 缺判据",
-        "G-F2#2 的判定条件去掉“判据：”前缀",
-        "| `G-F2#2` | G-F2 | 判据：存在“已验收”断言时，由具名 `Accountable` 引用签收；布尔 true 不构成签收 |",
-        "| `G-F2#2` | G-F2 | 存在“已验收”断言时，由具名 `Accountable` 引用签收；布尔 true 不构成签收 |",
+        "构造 human 负例缺判据",
+        "把 G-F2#2 行构造为 human 且判定条件不带“判据：”前缀",
+        "| `G-F2#2` | G-F2 | 存在“已验收”断言时，由具名 `Accountable` 引用签收；布尔 true 不构成签收 | `pending_human` | `CLOSURE_ACCEPTANCE_LINK` | `advisory` | checked | assumption | proxy | `assertions[].accountable_confirmation`, `actors[].type` |",
+        "| `G-F2#2` | G-F2 | 存在“已验收”断言时，由具名 `Accountable` 引用签收；布尔 true 不构成签收 | `pending_human` | `CLOSURE_ACCEPTANCE_LINK` | `advisory` | checked | assumption | human | — |",
         "未以“判据：”开头",
     ),
     (
@@ -219,8 +219,8 @@ MUTATIONS: list[tuple[str, str, str, str, str, str]] = [
         "M20",
         "A 表未绑定两列",
         "把 CLOSURE_ACCEPTANCE_LINK 的 A 表指纹改成“排除判定类型/代理依据”的变体（旧口径）",
-        "| `CLOSURE_ACCEPTANCE_LINK` | G-F2 | `G-F2#1`–`G-F2#2` | `4a2a75651185` | `deliverables`, `actors` | missing_acceptance_assertion / pending_human | assumption |",
-        "| `CLOSURE_ACCEPTANCE_LINK` | G-F2 | `G-F2#1`–`G-F2#2` | `60e828e623ce` | `deliverables`, `actors` | missing_acceptance_assertion / pending_human | assumption |",
+        "| `CLOSURE_ACCEPTANCE_LINK` | G-F2 | `G-F2#1`–`G-F2#2` | `e58faba9f613` | `deliverables`, `actors` | missing_acceptance_assertion / pending_human | assumption |",
+        "| `CLOSURE_ACCEPTANCE_LINK` | G-F2 | `G-F2#1`–`G-F2#2` | `f8347f8bed57` | `deliverables`, `actors` | missing_acceptance_assertion / pending_human | assumption |",
         "未绑定判定类型/代理依据",
     ),
     (

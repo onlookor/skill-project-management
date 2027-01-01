@@ -1480,6 +1480,11 @@
           "form": "code"
         },
         {
+          "file": "spec/PREDICATION_DESIGN.md",
+          "line": 220,
+          "form": "code"
+        },
+        {
           "file": "spec/methods/deterministic-checker.md",
           "line": 343,
           "form": "code"
@@ -1621,7 +1626,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 92,
+          "line": 91,
           "form": "code"
         }
       ]
@@ -1866,7 +1871,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 92,
+          "line": 91,
           "form": "code"
         }
       ]
@@ -1971,7 +1976,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 92,
+          "line": 91,
           "form": "code"
         }
       ]
@@ -2416,7 +2421,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 206,
+          "line": 205,
           "form": "code"
         }
       ]
@@ -3131,17 +3136,17 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 136,
+          "line": 135,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 204,
+          "line": 203,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 206,
+          "line": 205,
           "form": "code"
         },
         {
@@ -4280,7 +4285,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 95,
+          "line": 94,
           "form": "glossary_link"
         }
       ]
@@ -4310,12 +4315,12 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 61,
+          "line": 60,
           "form": "glossary_link"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 204,
+          "line": 203,
           "form": "glossary_link"
         }
       ]
@@ -4350,7 +4355,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 190,
+          "line": 189,
           "form": "glossary_link"
         }
       ]
@@ -4400,7 +4405,7 @@
       "locations": [
         {
           "file": "spec/methods/skill-card.md",
-          "line": 159,
+          "line": 158,
           "form": "glossary_link"
         }
       ]
@@ -4430,7 +4435,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 240,
+          "line": 239,
           "form": "glossary_link"
         }
       ]
@@ -5116,11 +5121,6 @@
         },
         {
           "file": "spec/PREDICATION_DESIGN.md",
-          "line": 224,
-          "form": "code"
-        },
-        {
-          "file": "spec/PREDICATION_DESIGN.md",
           "line": 260,
           "form": "code"
         },
@@ -5271,42 +5271,42 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 61,
+          "line": 60,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 76,
+          "line": 75,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 80,
+          "line": 79,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 80,
+          "line": 79,
           "form": "glossary_link"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 123,
+          "line": 122,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 157,
+          "line": 156,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 180,
+          "line": 179,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 182,
+          "line": 181,
           "form": "code"
         },
         {
@@ -5541,22 +5541,22 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 134,
+          "line": 133,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 136,
+          "line": 135,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 182,
+          "line": 181,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 182,
+          "line": 181,
           "form": "glossary_link"
         },
         {
@@ -5576,12 +5576,12 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 180,
+          "line": 179,
           "form": "glossary_link"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 204,
+          "line": 203,
           "form": "glossary_link"
         }
       ]
@@ -5658,12 +5658,12 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 109,
+          "line": 108,
           "form": "glossary_link"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 242,
+          "line": 241,
           "form": "glossary_link"
         }
       ]
@@ -5697,7 +5697,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 230,
+          "line": 229,
           "form": "glossary_link"
         }
       ]
@@ -5727,7 +5727,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 214,
+          "line": 213,
           "form": "code"
         }
       ]
@@ -5762,7 +5762,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 214,
+          "line": 213,
           "form": "code"
         }
       ]
@@ -5797,7 +5797,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 214,
+          "line": 213,
           "form": "code"
         }
       ]
@@ -5837,7 +5837,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 214,
+          "line": 213,
           "form": "code"
         }
       ]
@@ -6113,7 +6113,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 204,
+          "line": 203,
           "form": "code"
         },
         {
@@ -6578,17 +6578,17 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 180,
+          "line": 179,
           "form": "code"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 180,
+          "line": 179,
           "form": "glossary_link"
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 182,
+          "line": 181,
           "form": "code"
         },
         {
@@ -7860,7 +7860,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 88,
+          "line": 87,
           "form": "code"
         }
       ]
@@ -7890,7 +7890,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 89,
+          "line": 88,
           "form": "code"
         }
       ]
@@ -7930,7 +7930,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 90,
+          "line": 89,
           "form": "code"
         }
       ]
@@ -7965,7 +7965,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 91,
+          "line": 90,
           "form": "code"
         }
       ]
@@ -7990,7 +7990,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 92,
+          "line": 91,
           "form": "code"
         }
       ]
@@ -8060,7 +8060,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 93,
+          "line": 92,
           "form": "code"
         }
       ]
@@ -8070,7 +8070,7 @@
       "locations": [
         {
           "file": "spec/methods/skill-card.md",
-          "line": 95,
+          "line": 94,
           "form": "glossary_link"
         }
       ]
@@ -8154,7 +8154,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 105,
+          "line": 104,
           "form": "glossary_link"
         }
       ]
@@ -8299,7 +8299,7 @@
         },
         {
           "file": "spec/methods/skill-card.md",
-          "line": 103,
+          "line": 102,
           "form": "glossary_link"
         }
       ]

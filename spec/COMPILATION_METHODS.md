@@ -44,7 +44,7 @@
 | `spec` | `spec/methods/skill-card.md`（已落盘，批次 0217 重写） |
 | `scope` | 规则组 A、C、D、E 的“活动规程”形态（与 `spec/methods/skill-card.md` 第 1 节一致，批次 0221 同步） |
 | `runtime_target` | 技能卡片宿主（AI 执行活动规程） |
-| `unmappable` | 4 项：全部 `check_id` 的机器判定、G-C2 互斥判定子句、`G-F2#2` 人类判定子句、规则组 B/F/G（由 CM-DET-CHECKER 承担）；详见声明文件第 1 节 |
+| `unmappable` | 3 项：全部 `check_id` 的机器判定、G-C2 互斥判定子句、规则组 B/F/G（由 CM-DET-CHECKER 承担）；详见声明文件第 1 节 |
 | `enabled_by` | 未启用 |
 | `enabled_date` | — |
 
