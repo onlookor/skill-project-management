@@ -437,3 +437,10 @@
 - 改动：新增 57 个 `validation/test-cases/TC-*.md`，更新 `TC-E1-04.md`（对齐 A.2 的 `missing_role_merge_declaration` 与 verdict fail / severity warn，移除会触发 `missing_input` 的显式 null 声明）；重写 `validation/test-cases/README.md` 覆盖表（60 个用例覆盖 17/17 条规则，删除未落盘/未覆盖声明）；`spec/methods/deterministic-checker.md` 第 3.3 节状态句改为已落盘；`TODO.md` T-080/T-101 置 done；`CHANGELOG.md` 本条目。
 - 边界：不改任何代码/契约/运行期对象/钉扎面/pins/A.1 与 A.2 判定列/样例/`adr/**`/`AGENTS.md`/`ROADMAP.md`/`GAP_LEDGER.md`；不触钉扎、不适用 3.5.3 与同号 L1；不宣称复核通过/发布/生效；正常钩子提交（不 `--no-verify`）；只 commit 不 push。
 - 门禁：见 `exec0348-gates-rc.txt`（`check_clause_basis.py` rc=1 恰 2 既有）。
+
+## 批次 0349 — 2027-01-01（T-189 裁定登记批：ADR-0062 选定方案①——G-F2#2 由 human 改判 proxy，代理依据 assertions[].accountable_confirmation、actors[].type；先裁定再动 A.2；追加 T-320；正常钩子提交、只 commit 不 push）
+
+- 裁定与依据：人类责任方 2027-01-01 在对话中授权 PM 对 T-189 作出裁定；PM 在三个候选方案中选定方案①「改成 `proxy` 并给出代理字段路径」：`G-F2#2` 由 `human` 改判 `proxy`，代理字段为 `assertions[].accountable_confirmation`、`actors[].type`；判定条件去掉“判据：”前缀，原因码仍 `pending_human`，verdict/severity/样例期望不变；真实问责签收语义仍由人类评审复核。同次另裁定 RG-07 归入第 4 档高成本类（不改台账，本批不涉及）。依据 `spec/PREDICATION_DESIGN.md` §2.1（proxy 只检查规范语义的代理，语义本身仍需人读）与 T-184 复核结论；方案②/③因需新增子句/签收字段或改变 verdict 语义而拒绝。
+- 改动（恰 3 文件）：新建 `adr/0062-g-f2-2-proxy-amendment.md`（accepted；裁定、替代方案、影响与后续）；`TODO.md` 给 T-189 追加裁定追记并追加执行项 T-320（`open`）；`CHANGELOG.md` 追加本条目。
+- 边界：本批为 ADR 登记批，遵守 T-189「先裁定再动 A.2」；不改 `spec/**`、`scripts/**`、`contracts/**`、`runtime/**`、`validation/**`、`GAP_LEDGER.md`、`AGENTS.md`、`ROADMAP.md`、`adr/README.md`、pins/术语基线；不关闭 T-189/T-184、不关闭 RG-07、不宣称复核通过/生效；正常钩子提交（不 `--no-verify`）；只 commit 不 push。
+- 门禁：见 `exec0349-gates-rc.txt`（`check_clause_basis.py` rc=1 恰 2 既有）。
