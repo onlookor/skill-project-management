@@ -1117,12 +1117,39 @@ def main() -> int:
             wbs_statuses(wbs_missing_parent)[0],
             "violation",
         )
-        wbs_cycle = copy.deepcopy(wbs_body)
-        wbs_cycle["data"]["nodes"][0]["parent_ref"] = "WP3"
+        wbs_no_root = copy.deepcopy(wbs_body)
+        wbs_no_root["data"]["nodes"][0]["parent_ref"] = "WP3"
         check(
-            "WBS 成环 → structure violation",
-            wbs_statuses(wbs_cycle)[0],
+            "WBS 无根节点 → structure violation",
+            wbs_statuses(wbs_no_root)[0],
             "violation",
+        )
+        wbs_missing_leaf_account = copy.deepcopy(wbs_body)
+        wbs_missing_leaf_account["data"]["nodes"][2].pop("account_code")
+        missing_account_findings = pm_caps.run_checks(
+            wbs_checks, wbs_missing_leaf_account["data"], ctx_wbs
+        )
+        check(
+            "WBS 叶子缺 account_code → account_mapping violation（其余两项 pass）",
+            [
+                (f["status"], "未声明 account_code" in f["detail"])
+                for f in missing_account_findings
+            ],
+            [("pass", False), ("violation", True), ("pass", False)],
+        )
+        wbs_unreachable = copy.deepcopy(wbs_body)
+        wbs_unreachable["data"]["nodes"][1]["parent_ref"] = "WP2"
+        wbs_unreachable["data"]["nodes"][2]["parent_ref"] = "WP1"
+        unreachable_findings = pm_caps.run_checks(
+            ["wbs.structure"], wbs_unreachable["data"], ctx_wbs
+        )
+        check(
+            "WBS 从根不可达/成环 → structure violation（命中不可达分支）",
+            [
+                (f["status"], "从根不可达" in f["detail"])
+                for f in unreachable_findings
+            ],
+            [("violation", True)],
         )
         wbs_unreg = copy.deepcopy(wbs_body)
         wbs_unreg["data"]["nodes"][2]["account_code"] = "9999"
@@ -1152,6 +1179,39 @@ def main() -> int:
             "WBS 叶子预算≠工作包合计 → 预算交叉 violation",
             [f["status"] for f in wbs_cross(wbs_leaf_bad)],
             ["violation"],
+        )
+        wbs_leaf_budget_bad = copy.deepcopy(wbs_body)
+        wbs_leaf_budget_bad["data"]["nodes"][1]["budget"] = 6000
+        wbs_leaf_budget_bad["data"]["nodes"][3]["budget"] = 1000
+        check(
+            "WBS 叶子声明预算≠工作包合计（单因子隔离）→ 预算交叉 violation",
+            (
+                wbs_statuses(wbs_leaf_budget_bad),
+                [f["status"] for f in wbs_cross(wbs_leaf_budget_bad)],
+            ),
+            (["pass", "pass", "pass"], ["violation"]),
+        )
+        budget_root_bad = copy.deepcopy(budget_data)
+        budget_root_bad["work_packages"].append(
+            {
+                "id": "WP4",
+                "wbs_ref": "WP1",
+                "account_code": "1100",
+                "amount": 500,
+                "periods": [],
+            }
+        )
+        # 新增工作包并同步叶预算，叶子预算与科目上卷均平，仅根预算未更新；
+        # 本用例只调用 budget.wbs_reconciliation，不调用 wbs.children_conserved。
+        wbs_root_budget_bad = copy.deepcopy(wbs_body)
+        wbs_root_budget_bad["data"]["nodes"][1]["budget"] = 5500
+        check(
+            "WBS 根预算≠工作包总额（单因子隔离）→ 预算交叉 violation",
+            [
+                (f["status"], "根预算" in f["detail"])
+                for f in wbs_cross(wbs_root_budget_bad, budget_root_bad)
+            ],
+            [("violation", True)],
         )
         wbs_code_bad = copy.deepcopy(wbs_body)
         wbs_code_bad["data"]["nodes"][2]["account_code"] = "1100"

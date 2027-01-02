@@ -46,8 +46,8 @@
       "basis": "非同源复核：第三十一轮复核（批次 0158，复核单 round31-review.md），针对当前内容独立取证；复核产物：/home/wgz/projects/skills/2026-11-22/review-b29/pm-schema-container-shapes.md；sha256：6b1a9ba92c16d01cedeefc075b390f37e007ad0d4d21eb84c547549916bec933；复核基线：4cfbb51597ac545b93437eee0b5fd0ef55fad726；区段：scripts/pm_schema.py；结论：认可"
     },
     "scripts/test_pm_runtime.py": {
-      "sha256": "4dd0be88b5e66459ba6b248fa7f5726138eaa32f757bb04c9c6bb66fe0664b45",
-      "basis": "非同源复核：批次 0352 同号 L1 只读复核（复核方会话 6b3796ee3f70881079ccd3a4 独立于执行 6b3791213f70881079ccd2ec 与 PM 6b3084a544713d6ee2c89d7e，清单 1–13 全 PASS、判定 PASS-WITH-NOTES、阻塞缺陷 0、观察 O-1–O-6 备案）；复核产物：/home/wgz/projects/skills/2026-12-10/round157-artifacts/l1-0352-review.md；sha256：db883d1f4084ab4d521dff9b408360beaa259572820c73c113696049baf82962；复核基线：b682a5d4057c4899d740b5b5bbe6cc9cd1029d52；区段：scripts/test_pm_runtime.py；结论：通过"
+      "sha256": "a6fc33d9dfb90ec6c50332683bc360907cccd4f314a7d634c6462fda881fe657",
+      "basis": "无复核声明（不构成认可，不放行）"
     },
     "scripts/check_ledger_invariant.py": {
       "sha256": "106c028448573f2469c2645f2b1b98a5e832dcd33bbdbaa0bcc6b52f1e7bde7b",

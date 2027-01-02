@@ -531,3 +531,17 @@
 - 改动：`GAP_LEDGER.md` 缺口主表新增 G-031（`closed`、`implementation-defect`、L2、`check-change`、关联 T-324、登记里程碑 M7、待裁定方 人类责任方；关闭依据按 AGENTS 3.6.6 写 `外部复核：`＋sha256＋基线，并带 caveat：科目编码取值合理性明文不判、O-3–O-6 观察项备案）；RG 节追加「批次 0355 追记」（RG-07 由 G-031 承接关闭，RG 行状态按机制保持 `open`、不填 G 编号；RG-08 与其余 RG 不变）；`TODO.md` T-324 置 `done`；`knowledge/glossary-usage.json` 经 `check_glossary_usage.py --write` 重生成；`CHANGELOG.md` 本条目。
 - 边界：不改 RG 表任何行、不改核查矩阵与 A 表、不改代码/契约/运行期对象/钉扎面/pins/glossary 源、不改 `AGENTS.md`/`ROADMAP.md`/`spec/**`/`adr/**`、不改 RG-08/G-030、不宣称复核通过/发布/生效；正常钩子提交（不 `--no-verify`）；只 commit 不 push。
 - 门禁：`check_gap_ledger.py` rc=0（31 条：open 8 / closed 23）；`check_anchors.py` rc=0（0 错）；`check_state.py` rc=0（471 跟踪文件、`v1.0.0..HEAD` 53→54）；`check_glossary_usage.py` rc=0；`check_clause_basis.py` rc=1 恰 2 既有；其余见 `exec0355-gates-rc.txt`。
+
+## 批次 0356 — 2027-01-01（O-3/O-4 测试补强批：WBS 四条子规则单因子隔离与真实成环/不可达自测、修正无根用例标题；受钉对象按 3.5.3 无复核声明、`--no-verify` 提交、只 commit 不 push）
+
+- 依据：`round157-artifacts/l1-0352-review.md`（sha256 `db883d1f4084ab4d521dff9b408360beaa259572820c73c113696049baf82962`）观察项 O-3/O-4；人类责任方 2027-01-01 确认将 O-3/O-4 排入 0355 核收推送后的 0356 批；本批不改判据行为，仅补测试。
+- 改动（恰 5 文件）：
+  1. `scripts/test_pm_runtime.py`：WBS 自测净增 4 项（210→214）：①叶子缺 `account_code` 仅触发 `wbs.account_mapping` 未声明分支（其余两项 pass，并断言命中「未声明 account_code」而非未登记分支）；②叶子声明预算≠工作包合计单因子隔离（两叶子同科目等额对冲，`wbs_statuses` 三项全 pass、仅 `budget.wbs_reconciliation` 报叶子预算不符，科目上卷仍平）；③根预算≠工作包总额单因子隔离（新增工作包并同步叶预算，叶子预算与科目上卷均平，仅根预算未更新；只调用 `budget.wbs_reconciliation`，不调用 `wbs.children_conserved`）；④真实从根不可达/成环用例（根节点唯一，另建 WP1↔WP2 环组件，命中「从根不可达（含环）」分支）；原「WBS 成环」无根用例更正标题为「WBS 无根节点 → structure violation」，保留无根覆盖。
+  2. `scripts/checker-pins.json`：`scripts/test_pm_runtime.py` 快照哈希更新为 `a6fc33d9dfb90ec6c50332683bc360907cccd4f314a7d634c6462fda881fe657`，basis 置固定字面量 `无复核声明（不构成认可，不放行）`；`scripts/pm_caps.py` 条目不变。
+  3. `scripts/no-review-declarations.json`：`checker` 新增 `scripts/test_pm_runtime.py` 登记（reason=批次 0356 O-3/O-4 测试补强：补齐 WBS 四条子规则单因子隔离/回应用例（叶子缺 account_code、根预算≠工作包总额、叶子声明预算≠工作包合计、从根不可达/成环），修正无根用例标题；missing_review=L1 非同源复核（批次 0356 同号复核）；due=M7 出口前；owner=PM 会话（出复核单）；todo=T-325）。
+  4. `TODO.md`：追加钉扎面未复核到期项 T-325（`open`）。
+  5. `CHANGELOG.md`：本条目。
+- 门禁性质与预期：`check_checker_pins.py` rc=1、恰 1 项（`scripts/test_pm_runtime.py` 无复核声明；按 AGENTS 3.5.3 登记，待同号 L1 复核）；`check_ledger_invariant.py` rc=0（登记键集合与 pins 无复核对象相等）；`check_spec_pins.py` rc=0；`check_state.py` rc=0（471 跟踪文件、`v1.0.0..HEAD` 55）；`check_clause_basis.py` rc=1 恰 2 项既有缺陷（`D6-5-MILESTONES`、`scripts/test_pm_runtime.py:2056` 既有依据行）；`check_gap_ledger.py` rc=0；`check_anchors.py` rc=0（543 提示）；`check_glossary_usage.py` rc=0；`test_pm_runtime.py` 通过 214/失败 0；其余门禁 rc=0。PM 预览变异验证：分别使四条子规则分支失效，自测各失败 1 项（4/4 捕获）。
+- 3.5.3 说明：受钉对象 `scripts/test_pm_runtime.py` 以固定字面量无复核声明登记（T-325）；正常钩子会阻断，按 AGENTS 3.5.3 例外通道 `git commit --no-verify` 提交，附 `Hook-Bypass: pin-review-debt`、`Hook-Bypass-Reason: ...`、`Hook-Bypass-Items: T-325` 三项 trailer；待同号 L1 复核合格后另批转写 basis、删除登记条目并关闭 T-325。
+- 边界：不改 `scripts/pm_caps.py` 判据行为、不改 `wbs.schema.json`/`runtime/**`/`spec/**`/`contracts/**`/`adr/**`/`AGENTS.md`/`ROADMAP.md`、不改 `GLOSSARY.md`/术语源/锚点基线/检查器与钩子、不关闭 RG-07/不重开 G-031、不发布 tag、不改 `manifest.json`；不宣称复核通过或生效；只 commit 不 push、不 tag、不 amend。
+- 关联：O-3、O-4、T-325、批次 0356 同号 L1 复核（待出）、批次 0353 转写先例。
